@@ -192,7 +192,7 @@ def test_sibling_ecosystem_and_urls() -> None:
         content = (ROOT / filename).read_text(encoding="utf-8")
         assert "https://github.com/research-line/fst-nash" in content
         assert "https://github.com/research-line/functional-stability-theory" in content
-        assert "https://github.com/ellmos-ai/open-compute-mcp" in content
+        assert "https://github.com/open201miles/open-compute-mcp" in content
         assert "https://github.com/doc-bricks/CleanMarkdown" in content
         assert "https://github.com/open-bricks" in content
 

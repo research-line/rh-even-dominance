@@ -332,9 +332,9 @@ Dieses mathematische Forschungsrepository ist Teil der **`research-line`** Open-
 | **[`research-line/economic-sanctions-coercive-diplomacy`](https://github.com/research-line/economic-sanctions-coercive-diplomacy)** | Quantitative Geopolitische Ökonomie | Sanktionswirkungsmodellierung, Bilateraler Handel, Ökonometrie |
 | **[`research-line/crm-cosmology`](https://github.com/research-line/crm-cosmology)** | Relativistische Felder & Kosmologie | Feldentwicklung, Geodäten-Integratoren, Hochpräzisionssimulation |
 | **[`research-line/ai-elite-swr`](https://github.com/research-line/ai-elite-swr)** | Open-Science-Forschungsworkflows | Workflow-Automatisierung, Evidenz-Tracing, Protokollprüfung |
-| **[`ellmos-ai/open-compute-mcp`](https://github.com/ellmos-ai/open-compute-mcp)** | Hochleistungs-Mathematik/Compute-Engine | Numerische Algorithmen, Matrixzerlegung, Scientific Computing |
-| **[`ellmos-ai/ellmos-codecommander-mcp`](https://github.com/ellmos-ai/ellmos-codecommander-mcp)** | Codeanalyse & Strukturelles Refactoring | Statische Analyse, Abhängigkeitsgraphen, Qualitätssicherung |
-| **[`ellmos-ai/ellmos-filecommander-mcp`](https://github.com/ellmos-ai/ellmos-filecommander-mcp)** | Local-First Datei- & Inhalts-Engine | Resiliente Dateioperationen, Sicheres Löschen, Hashing |
+| **[`open201miles/open-compute-mcp`](https://github.com/open201miles/open-compute-mcp)** | Hochleistungs-Mathematik/Compute-Engine | Numerische Algorithmen, Matrixzerlegung, Scientific Computing |
+| **[`open201miles/codecommander-mcp`](https://github.com/open201miles/codecommander-mcp)** | Codeanalyse & Strukturelles Refactoring | Statische Analyse, Abhängigkeitsgraphen, Qualitätssicherung |
+| **[`open201miles/filecommander-mcp`](https://github.com/open201miles/filecommander-mcp)** | Local-First Datei- & Inhalts-Engine | Resiliente Dateioperationen, Sicheres Löschen, Hashing |
 | **[`doc-bricks/CleanMarkdown`](https://github.com/doc-bricks/CleanMarkdown)** | Markdown-Linting & Normalisierung | Überschriftenstrukturen, Tabellenformatierung, Dokumentenhygiene |
 | **[`doc-bricks/DokuZen`](https://github.com/doc-bricks/DokuZen)** | Mehrsprachige Dokumentations-Engine | Zweisprachige Ausrichtung, Technische Doku, Markdown-Synthese |
 | **[`open-bricks`](https://github.com/open-bricks)** | Open-Source-Dachorganisation | Modulare Infrastruktur, Standards, Open-Science-Governance |
