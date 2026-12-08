@@ -1,0 +1,63 @@
+{
+  "title_en": "Forensic Architecture, Kernel Type-Checking Audit, and the 12 + j Ackermann Induction Ladder of Alpöge's 41 Lean Statements",
+  "title_de": "Forensische Architektur, Kernel-Typprüfungs-Audit und die 12 + j-Ackermann-Induktionsleiter von Alpöges 41 Lean-Statements",
+  "manuscript_version": "0.1",
+  "date": "2026-12-08",
+  "license": "CC-BY-4.0",
+  "state": "PUBLISHED",
+  "doi": "10.5281/zenodo.24977939",
+  "concept_doi": "10.5281/zenodo.24977938",
+  "zenodo_record": "24977939",
+  "scientific_scope": "Cold Lean v4.36.0 kernel type-checking audit (41/41 rc=0), 4-pillar dependency DAG, 12+j Ackermann ladder, Mumford-Deligne node cancellation, and weight-0 motivic horizon; no truth claim on sorry-stubbed proofs.",
+  "verification": {
+    "en_pages": 19,
+    "de_pages": 19
+  },
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2066,
+      "sha256": "9ca2416c6a2b3c38bfab00087a7dfe1920abb5219c522bb7adb5b6c141cd0429"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 1584,
+      "sha256": "6f575d2c74b598f5c68e0a3e45f5858fd11f2faf4b21f16aa6d788438e9cb489"
+    },
+    {
+      "name": "alpoge_41_lean_forensics_v0.1_de.pdf",
+      "bytes": 882803,
+      "sha256": "0325019cffdfdef84e2e804d39985243125905e82be820b0be849715ed8c7ec5"
+    },
+    {
+      "name": "alpoge_41_lean_forensics_v0.1_de.tex",
+      "bytes": 91174,
+      "sha256": "d462a2efe9cee6b2124d5e5396add22c0e3090fb6d34ea49ef5964dd653289b9"
+    },
+    {
+      "name": "alpoge_41_lean_forensics_v0.1_en.pdf",
+      "bytes": 877890,
+      "sha256": "05285cc40bc0a481b709ca1153f04ad31c75d0b058ad0d6c36f5b9c989cdaf9a"
+    },
+    {
+      "name": "alpoge_41_lean_forensics_v0.1_en.tex",
+      "bytes": 93259,
+      "sha256": "2e098b74161618b7f6004a76101dba73b11d29aa63a520b38d217214d30d9bce"
+    },
+    {
+      "name": "supplementary/audit/audit_results_v4_36_0.json",
+      "bytes": 21933,
+      "sha256": "c2f5a0f8057c8186261b6dd77b1ea9cd0a80c20f07e211bcc682ed44682561bc"
+    },
+    {
+      "name": "supplementary/audit/forensic_table_41.json",
+      "bytes": 11526,
+      "sha256": "077a0e076d8d2b2cafffda64e0e5f8685de95f94f93e60d9900310904fe5e732"
+    },
+    {
+      "name": "supplementary/scripts/audit_alpoge_41.py",
+      "bytes": 4295,
+      "sha256": "5eeb643731e2243b4127f91d0b18783955f08965afabf11d7d73356217d61b7c"
+    }
+  ]
+}

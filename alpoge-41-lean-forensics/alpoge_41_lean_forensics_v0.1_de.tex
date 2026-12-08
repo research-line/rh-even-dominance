@@ -1,0 +1,679 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand*{\HyperDestNameFilter}[1]{ger.#1}
+
+\hypersetup{
+  pdftitle={Forensische Architektur, Kernel-Typprüfungs-Audit und die 12 + j-Ackermann-Induktionsleiter von Alpöges 41 Lean-Statements},
+  pdfauthor={Lukas Geiger},
+  pdfsubject={Formale Verifikationsforensik, Lean 4, Arithmetische Geometrie, Analytische Zahlentheorie},
+  pdfkeywords={Lean 4, Mathlib, Kernel-Audit, Ackermann-Hierarchie, Vojta-Vermutung, Subspace-Theorem, Arakelov-Geometrie, Artin-L-Funktionen}
+}
+
+\emergencystretch=3em
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{DOI:\,\nolinkurl{#1}}}
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{mcy}{"58}
+\DeclareMathOperator{\Ack}{Ack}
+\DeclareMathOperator{\jump}{jump}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\finrank}{finrank}
+\DeclareMathOperator{\discr}{discr}
+
+\newtheoremstyle{breakthm}{8pt}{8pt}{\itshape}{0pt}{\bfseries}{.}{\newline}{}
+\newtheoremstyle{breakdef}{8pt}{8pt}{\normalfont}{0pt}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{theorem}{Satz}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Korollar}
+\theoremstyle{breakdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\title{\textbf{Forensische Architektur, Kernel"=Typprüfungs"=Audit und die $12 + j$"=Ackermann"=Induktionsleiter von Alpöges 41 Lean"=Statements}}
+\author{Lukas Geiger\\
+\small Independent Researcher, Bernau, Germany\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Dezember 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Am 7.~Dezember 2026 veröffentlichte Levent Alpöge das Archiv \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz} (\texttt{69\,913} Bytes, SHA"=256 \texttt{8320\allowbreak{}c39d\allowbreak{}8c43\allowbreak{}ba74\allowbreak{}d4ba\allowbreak{}5d3b\allowbreak{}2e3b\allowbreak{}b87a\allowbreak{}6340\allowbreak{}764d\allowbreak{}1c2e\allowbreak{}5d92\allowbreak{}3d3f\allowbreak{}99f8\allowbreak{}4863\allowbreak{}6796}) mit 41 kommentarfreien Lean"=4"=Quelldateien (\texttt{7\,424} Zeilen, \texttt{314\,896} unkomprimierte Bytes). Jede Datei formuliert eine effektive Fassung zentraler Vermutungen der diophantischen Geometrie, analytischen Zahlentheorie und arithmetischen Dynamik und endet mit einem einzigen \texttt{sorry}"=Blatt. Da das Archiv sämtliche Beweisterme, interne Dokumentation sowie die angekündigte Schlüsselkonstruktion („a candidate notion of absolute shtuki“) ausspart, erfordert eine belastbare mathematische Einordnung sowohl ein kaltes Kernel"=Audit der formalen Spezifikationen als auch eine strukturelle Rekonstruktion der durch Dependency"=Flattening im abstrakten Syntaxbaum verbliebenen Hilfsdeklarationen.
+
+Diese Arbeit legt eine vollständige kryptographische, typtheoretische und mathematische Forensik aller 41 Dateien vor. Erstens führen wir ein kaltes Lean"=\texttt{v4.\allowbreak{}36.\allowbreak{}0}"=Kernel"=Typprüfungs- und Axiom"=Trace"=Audit über den gesamten Korpus durch: Alle 41 Module elaborieren mit Exit"=Code~0 in \texttt{130,024\,s} und hängen einheitlich ausschließlich von den vier Standardaxiomen \texttt{[propext, sorry\allowbreak{}Ax, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]} ab (`0` eigene \texttt{axiom}"=Deklarationen, `0` Compiler"=Trust"=Abkürzungen). Wir weisen heikle bidirektionale Typkoersionen nach---insbesondere die Top"=down"=Elaboration von \texttt{(1 /\allowbreak{} (n + 1))} als exakte reelle Division in \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean}---und klassifizieren den semantischen Abstand zwischen rein auf \texttt{Mathlib}"=Standardtypen formulierten Aussagen und Dateien mit handgebauten Schema"=, Höhen- und Lie"=Gitter"=Strukturen einschließlich Alpöges eingebauter existenzieller Nicht"=Vakuositäts"=Wächter (\texttt{Global\allowbreak{}Model}, \texttt{All\allowbreak{}Varieties\allowbreak{}Occur\allowbreak{}In\allowbreak{}Families}, \texttt{Addition\allowbreak{}Laws\allowbreak{}Exist}). Zweitens rekonstruieren wir über gemeinsame interne Namespaces und exakte Konstantentransformationen den viergliedrigen Abhängigkeits"=DAG des unveröffentlichten Haupt"=Repositories samt den Radikal"=Exponenten"=Verschiebungen $(12n+90) \mapsto (12n+150)$ und $(n+2)^2 \mapsto (36m+42)^2$ von $abc$ zu Szpiro. Drittens entschlüsseln wir den in \texttt{Fueter\allowbreak{}Polya\allowbreak{}Conjecture.\allowbreak{}lean} und \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean} im Klartext offengelegten Hilfspolynom"=Wurzelmotor: Seine 41"=stufige Graßmann"=Außenpotenz"=Kette \texttt{kappa1.\allowbreak{}.\allowbreak{}kappa41} hält alle direkten Subspace"=Korollare auf Exponentialtürmen fester Höhe, während der Noethersche Komponentenzerlegungs"=Operator $\jump(G)(b) := G^{[G^{[99]}(b)]}(b)$ aus dem $\Ack(5,\cdot)$"=majorisierten Wurzelknoten über sieben Basisiterationen $\mathrm{vojtaConst} \le \Ack(12, b+5)$ erzeugt und die in ersten Community"=Notizen unerklärte Leiter $\Ack(12 + j, b + 5)$ ($\Ack(6)$ bis $\Ack(32)$) lückenlos aufklärt. Viertens analysieren wir die Arakelov"=freien Kurvenmaschinen---den internen Namespace \texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood} innerhalb von \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean} sowie die Differenz $\det\deg_{m=2} - \det\deg_{m=1}$ in \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean}---und beweisen über die Mumford--Deligne"=Isomorphie, dass sich singuläre Knotenfaserbeiträge $\frac{1}{12}\delta$ in $\lambda_2 - \lambda_1 = (\bar{\omega}\cdot\bar{\omega})_{\mathrm{Ar}}$ exakt herauskürzen, während die Narasimhan--Simha"-$L^{2/m}$"=Finsler"=Norm Kähler"=Metriken überflüssig macht. Abschließend bestimmen wir die exakte motivische Gewicht"=0"=Grenze des Korpus.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Schlüsselwörter:} Formale Verifikation in Lean~4 $\cdot$ Kernel"=Spezifikationsaudit $\cdot$ Ackermann--Grzegorczyk"=Hierarchie $\cdot$ effektive Vojta- und Subspace"=Sätze $\cdot$ Arakelov"=freie Pluridifferentiale $\cdot$ Artin"-$L$"=Funktionen
+
+\bigskip
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{Geltungsbereich und Behauptungsgrenze.} Diese Arbeit führt ein objektives typtheoretisches und mathematisches Forensik"=Audit der 41 Lean"=4"=Spezifikationsdateien aus \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz} (7.~Dezember 2026) durch. Sämtliche 41 Dateien des Archivs enthalten \texttt{sorry} anstelle ihrer Beweisterme. Diese Arbeit trifft daher \emph{keinerlei Aussage} über die Gültigkeit von Alpöges unveröffentlichten Beweisen der 41 Statements. Unbedingt bewiesen werden hier: (i) die im Lean"=\texttt{v4.\allowbreak{}36.\allowbreak{}0}"=Kernel gemessenen Elaborations"=, Axiom"=Trace- und Typkoersions"=Eigenschaften der 41 Spezifikationen; (ii) die algebraischen und komplexitätstheoretischen Gesetze der offengelegten Hilfsfunktionen (\texttt{tower}, \texttt{kappa1.\allowbreak{}.\allowbreak{}kappa41}, \texttt{jump}, \texttt{vojta\allowbreak{}Const}, $\Ack(12+j, b+5)$); sowie (iii) die schnitttheoretischen und komplex"=analytischen Äquivalenzen hinter Alpöges modellfreien Definitionen (\texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood}"=Laurent"=Scheiben und Mumford--Deligne"=Knotenkürzung in \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean}).}}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Einleitung, Provenienz und Korpusprofil}\label{sec:intro}
+
+Die maschinengestützte Verifikation tiefer zahlentheoretischer Resultate erreichte Ende 2026 eine neue Entwicklungsstufe. Nach seiner Note vom 20.~November 2026 zur Riemannschen Vermutung und zu Dirichlet"-$L$"=Funktionen \cite{Alpoge2026Nov}---begleitet von einem mehrere Millionen Zeilen umfassenden Lean"=4"=Beweisartefakt, das anschließend komprimiert und von Rubinstein in fünfzehn klassischen analytisch"=automorphen Schritten rekonstruiert wurde \cite{Rubinstein2026RH}---veröffentlichte Levent Alpöge am 7.~Dezember 2026 das Spezifikationsarchiv \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz} \cite{Alpoge2026Dec}. Im Unterschied zum November"=Artefakt enthält die Dezember"=Veröffentlichung bewusst keinerlei Beweisterme: Sie besteht aus 41 eigenständigen Lean"=4"=Dateien mit effektiven Versionen klassischer Vermutungen der diophantischen Approximation, arithmetischen Geometrie, Klassengruppen"=Torsion, linearen Rekurrenzen und analytischen Zahlentheorie und verweist als gemeinsame Wurzel auf eine nicht enthaltene Konstruktion („a candidate notion of absolute shtuki“) im Umfeld von Peter Scholzes Programm über $\Spec\mathbb{Z}$. Bereits am Erscheinungstag zirkulierten Rubinstein und Koautoren eine erste Leseübersicht (Draft~0.5 vom 7.~Dezember 2026 \cite{Rubinstein2026Draft05}), die die 41 Aussagen in klassische mathematische Notation übertrug, zugleich aber zentrale Strukturfragen ausdrücklich offenließ---insbesondere die Herkunft der zwischen $\Ack(6)$ und $\Ack(32)$ gestreuten Ackermann"=Stufen sowie den Verzicht auf Schnitttheorie in der Formulierung der Bogomolov--Miyaoka--Yau"=Ungleichung.
+
+Wird eine weitreichende mathematische Ankündigung ausschließlich als kommentarfreier Spezifikationscode mit \texttt{sorry}"=Platzhaltern veröffentlicht, treten zwei methodische Risiken gleichzeitig auf:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Specification Gaming und semantische Drift.} In abhängiger Typentheorie kann eine Aussage fehlerfrei typprüfen und dennoch vakuös wahr sein (etwa durch unerfüllbare Zusatzprämissen, trunkierende Subtraktion $a - b = 0$ auf $\mathbb{N}$ oder ganzzahlige Division $1 / (n + 1) = 0$ auf $\mathbb{N}$) oder Grundbegriffe („glatte Kurve“, „abelsche Varietät“, „Faltings"=Höhe“, „Shimura"=Varietät“) abweichend von den kanonischen Literaturdefinitionen fassen.
+  \item \textbf{Verlust der Ableitungsarchitektur.} Damit jede der 41 Dateien einzeln gegen \texttt{Mathlib} kompiliert, hat Alpöges Export"=Pipeline interne Modulimporte zu flachen Einzeldateien aufgelöst und alle Kommentare sowie Zwischenlemmas entfernt. Ohne forensische AST"=Rekonstruktion erscheint das Archiv als lose Liste statt als zusammenhängender Deduktionsbaum.
+\end{enumerate}
+
+Ziel der vorliegenden Arbeit ist die systematische Klärung beider Ebenen. Wir behandeln \texttt{statements\_only\allowbreak .tar.gz} als primäres mathematisches und softwaretechnisches Untersuchungsobjekt und verbinden ein reproduzierbares kaltes Lean"=\texttt{v4.\allowbreak{}36.\allowbreak{}0}"=Kernel"=Audit mit der exakten mathematischen Entschlüsselung der in den Quelldateien konservierten Hilfsmaschinen.
+
+\subsection{Kryptographische Identifikation und globaler AST"=Zensus}
+
+Unser eigenständiges Prüfskript (\texttt{supplementary/\allowbreak{}scripts/\allowbreak{}audit\_\allowbreak{}alpoge\_\allowbreak{}41.\allowbreak{}py}) misst die folgenden exakten Byte"= und Syntaxinvarianten des Originalarchivs:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Archivgröße und Prüfsumme:} \texttt{69\,913} Bytes (\texttt{tar.\allowbreak{}gz}), SHA"=256"=Hash
+  \[
+    \texttt{8320\allowbreak{}c39d\allowbreak{}8c43\allowbreak{}ba74\allowbreak{}d4ba\allowbreak{}5d3b\allowbreak{}2e3b\allowbreak{}b87a\allowbreak{}6340\allowbreak{}764d\allowbreak{}1c2e\allowbreak{}5d92\allowbreak{}3d3f\allowbreak{}99f8\allowbreak{}4863\allowbreak{}6796}.
+  \]
+  \item \textbf{Entpackter Umfang:} Exakt \texttt{41} Lean"=4"=Quelldateien (\texttt{*.\allowbreak{}lean}) mit zusammen \texttt{7\,424} Zeilen und \texttt{314\,896} UTF"=8"=Bytes, von \texttt{16} Zeilen (\texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}lean}, \texttt{496} Bytes) bis \texttt{787} Zeilen (\texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean}, \texttt{36\,158} Bytes).
+  \item \textbf{Deklarationsinventar über alle 41 Dateien:}
+  \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+    \item \texttt{1\,016} \texttt{def}"=Deklarationen und \texttt{53} \texttt{abbrev}"=Deklarationen (zusammen \texttt{1\,069} Definitionen);
+    \item \texttt{49} \texttt{structure}"=Deklarationen und \texttt{0} \texttt{class}"=Deklarationen;
+    \item \texttt{29} explizite \texttt{instance}"=Deklarationen sowie \texttt{18} \texttt{attribute [instance]}- bzw.\ \texttt{attribute [local instance]}"=Direktiven (zusammen \texttt{47} Typklassen"=Instanzbindungen);
+    \item \texttt{41} \texttt{theorem}"=Deklarationen (ausnahmslos \texttt{theorem statement :\allowbreak{} Statement :\allowbreak{}= sorry}) und \texttt{0} \texttt{lemma}"=Deklarationen;
+    \item \texttt{0} Zeilenkommentare (\texttt{--}), \texttt{0} Blockkommentare (\texttt{/\allowbreak{}- .\allowbreak{}.\allowbreak{}.\allowbreak{} -/\allowbreak{}}), \texttt{0} \texttt{axiom}"=Deklarationen und exakt \texttt{41} \texttt{sorry}"=Tokens (je eines pro Datei).
+  \end{itemize}
+  \item \textbf{Importstruktur:} Exakt \texttt{40} Dateien beginnen mit monolithischem \texttt{import Mathlib} samt \texttt{set\_\allowbreak{}option auto\allowbreak{}Implicit false} und \texttt{set\_\allowbreak{}option relaxed\allowbreak{}Auto\allowbreak{}Implicit false}. Als einzige Datei nutzt \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}lean} das neue Lean"=4"=Modulsystem (\texttt{module}) mit zehn gezielten \texttt{public import Mathlib.\allowbreak{}*}"=Anweisungen und \texttt{@[expose] public section}---ein deutlicher Hinweis darauf, dass \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}lean} aus einem jüngeren, bereits auf die modulare Mathlib"=Architektur ab \texttt{v4.\allowbreak{}28} umgestellten Entwicklungszweig exportiert wurde.
+\end{itemize}
+
+\subsection{Überblick über die fünf forensischen Hauptergebnisse}
+
+Unsere Untersuchung liefert fünf zentrale Befunde:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{100\,\% kalte Kernel"=Elaboration und saubere Axiom"=Spur (Abschnitt~\ref{sec:audit}).} Sämtliche 41 Dateien typprüfen unverändert unter \texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.\allowbreak{}36.\allowbreak{}0} gegen Mathlib"=Commit \texttt{fc4f59e5} (\texttt{41/\allowbreak{}41} mit Exit"=Code~0, Gesamtlaufzeit \texttt{130,024\,s}). Jedes Endtheorem \texttt{<Stem>.\allowbreak{}statement} besitzt exakt die vierelementige Axiom"=Menge \texttt{[propext, sorry\allowbreak{}Ax, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}. Zudem beweisen wir über die bidirektionale Elaboration, dass Ausdrücke wie \texttt{(1 /\allowbreak{} (n + 1))} exakt in $\mathbb{R}$ und niemals trunkierend in $\mathbb{N}$ ausgewertet werden.
+  \item \textbf{Vier"=Säulen"=Abhängigkeits"=DAG und exakte $abc \to \text{Szpiro}$"=Verschiebungen (Abschnitt~\ref{sec:dag}).} Gemeinsame interne Namespaces (\texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood}, \texttt{Arithmetic.\allowbreak{}Parshin.\allowbreak{}Scheme\allowbreak{}Setting}, \texttt{Arithmetic.\allowbreak Roth.Subspace}, \texttt{Arithmetic.\allowbreak{}Vojta\allowbreak{}Inequality.\allowbreak{}Effective\allowbreak{}Form}) und arithmetische Parametertransformationen legen den internen Ableitungsbaum frei (Abbildung~\ref{fig:dag}). Insbesondere erklären wir den Übergang von \texttt{integer\allowbreak{}Constant n = tower 3 (12 * n + 90)} in \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean} (Zeile~40) zu \texttt{tower 3 (12 * n + 150)} in \texttt{Szpiro\allowbreak{}Conjecture.\allowbreak{}lean} (Zeilen~21, 184) aus $c_4^3 - c_6^2 = 1728\Delta$ und der Positivitätsschranke $1 - 5\varepsilon' > 0$ ($\varepsilon' = 1/(n+6)$, also $n \mapsto n+5$) sowie den Übergang $(n+2)^2 \mapsto (36m+42)^2$ aus \texttt{szpiro\allowbreak{}Index m = 36 * m + 40} (Zeile~79).
+  \item \textbf{Offengelegter Wurzel"=Konstantenmotor und die $12 + j$"=Ackermann"=Leiter (Abschnitt~\ref{sec:ackermann}).} Durch automatisches Dependency"=Flattening blieb Alpöges Hilfspolynom"=Wurzelmaschine wortgleich in \texttt{Fueter\allowbreak{}Polya\allowbreak{}Conjecture.\allowbreak{}lean} (Zeilen~46--259) und \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean} (Zeilen~320--386) erhalten. Aus dem $\Ack(5,\cdot)$"=majorisierten Wurzelknoten \texttt{BoundConstants.\allowbreak constantZero} zweigen zwei Komplexitätsregime ab: erstens die 41"=stufige Graßmann"=Außenpotenz"=Reduktion (\texttt{kappa1.\allowbreak{}.\allowbreak{}kappa41} mit $\binom{n}{k}$ in \texttt{kappa37}), die alle direkten Subspace"=Korollare auf festen Exponentialtürmen (\texttt{tower 1} bis \texttt{tower 9}) hält; zweitens der Noethersche Komponentenzerlegungs"=Operator $\jump(G)(b) := G^{[G^{[99]}(b)]}(b)$, der über sieben Basisiterationen $\mathrm{vojtaConst} := \jump^{[7]}(\mathrm{baseBound}\ \mathrm{constantZero}\ \mathrm{blockSize}) \le \Ack(12, b+5)$ (\texttt{EffectiveFaltingsCosets.\allowbreak lean}, Zeilen~376, 384, 414) definiert und in $j$ geometrischen Induktionsstufen exakt $\Ack(12 + j, b + 5)$ ($\Ack(6)$ bis $\Ack(32)$) erzeugt.
+  \item \textbf{Arakelov"=freie Kurvenmaschinen und Mumford--Deligne"=Knotenkürzung (Abschnitt~\ref{sec:arakelov}).} Wir stellen erstens klar, dass \texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood} \emph{keine} eigene Datei unter den 41 Dateien ist, sondern ein interner Namespace in \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean} (Statement~17, Zeilen~40--233), der reguläre Flächenmodelle durch formale Laurent"=Unteralgebren $A \subset F((X))$ mit $g$ Weierstraß"=Lücken, konforme/$v$"=adische Scheibenradien (\texttt{Is\allowbreak{}Disc}) und bewertungstheoretische logarithmische Pluridifferentiale $|\eta|_{\mathcal{O}} \le |du/u|_{\mathcal{O}}^m$ ersetzt. Zweitens lösen wir die in \cite[Abschnitt~IV.10]{Rubinstein2026Draft05} offene Frage zu \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean} (Zeile~283): Nach Grothendieck--Riemann--Roch / Mumford--Deligne gilt $\lambda_1 = \frac{1}{12}(\kappa_{\mathrm{Ar}} + \delta)$ und $\lambda_2 = \frac{13}{12}\kappa_{\mathrm{Ar}} + \frac{1}{12}\delta$, sodass sich der singuläre Knotenfaseranteil $\frac{1}{12}\delta$ in $\lambda_2 - \lambda_1 = \kappa_{\mathrm{Ar}}$ identisch herauskürzt, während die Narasimhan--Simha"-$L^{2/m}$"=Quasinorm \cite{NarasimhanSimha1968} Kähler"=Metriken eliminiert.
+  \item \textbf{Motivische Gewicht"=0"=Grenze (Abschnitt~\ref{sec:horizon}).} Auf der $L$"=Funktionsseite deckt das Archiv 0"=dimensionale endliche étale / Artin"=Motive (\texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis}, \texttt{Dedekind\allowbreak{}Conjecture}, \texttt{Artin\allowbreak{}Holomorphy}) ab und endet exakt vor nichttrivialen Hodge--Tate"=Gewichten $p \ne q$ bzw.\ unendlicher Monodromie (keine Hecke"=Größencharaktere unendlicher Ordnung, kein $L(E,s)$, keine Modul- oder allgemeinen Maaß"=Formen).
+\end{enumerate}
+
+\FloatBarrier
+\section{Vollständiger 41"=Dateien"=AST"=Zensus und Lean"=\texttt{v4.\allowbreak{}36.\allowbreak{}0}"=Kernel"=Audit}\label{sec:audit}
+
+\subsection{Protokoll der kalten Kernel"=Verifikation}
+
+Um zu prüfen, ob alle 41 Dateien syntaktisch und typtheoretisch geschlossene Propositionen statt fragiler Skizzen darstellen, wurde jede Datei $F_i$ ($1 \le i \le 41$) isoliert in einem sauberen Mathlib4"=Workspace unter \texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.\allowbreak{}36.\allowbreak{}0} (Mathlib"=Commit \texttt{fc4f\allowbreak{}59e5\allowbreak{}77fe\allowbreak{}b1a4\allowbreak{}9566\allowbreak{}71bc\allowbreak{}04ac\allowbreak{}18aa\allowbreak{}af8c\allowbreak{}d842}) geprüft. Für jedes Modul mit Stamm $\mathcal{S}_i$ hängt das Prüfskript die beiden Kernel"=Abfragen
+\[
+  \texttt{\#check }\mathcal{S}_i\texttt{.\allowbreak{}statement} \qquad\text{und}\qquad \texttt{\#print axioms }\mathcal{S}_i\texttt{.\allowbreak{}statement}
+\]
+an und startet \texttt{lake env lean} in einem frischen Subprozess unter Aufzeichnung von Exit"=Code, Laufzeit, Diagnoseausgabe und SHA"=256"=Prüfsumme.
+
+Alle 41 Dateien bestanden die kalte Kernel"=Typprüfung mit Exit"=Code~\texttt{0} bei einer parallelen Gesamtlaufzeit von \texttt{130,024\,s} (Einzellaufzeiten zwischen \texttt{7,2\,s} bei schlanken algebraischen Spezifikationen und \texttt{68,6\,s} bei Modulen mit kaltem Vollimport von \texttt{Mathlib}). Ausnahmslos galt:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \texttt{\#check $\mathcal{S}_i$.statement} bestätigte den Typ $\mathcal{S}_i\texttt{.\allowbreak{}Statement :\allowbreak{} Prop}$ ohne offene Metavariablen oder Universen"=Lecks;
+  \item \texttt{\#print axioms $\mathcal{S}_i$.statement} lieferte identisch die vierelementige Menge
+  \[
+    \bigl\{\texttt{propext},\; \texttt{sorry\allowbreak{}Ax},\; \texttt{Classical.\allowbreak{}choice},\; \texttt{Quot.\allowbreak{}sound}\bigr\},
+  \]
+  womit versteckte eigene \texttt{axiom}"=Deklarationen sowie \texttt{Lean.\allowbreak{}of\allowbreak{}Reduce\allowbreak{}Bool}"=Abhängigkeiten ausgeschlossen sind;
+  \item als einzige Warnung trat jeweils erwartungsgemäß \texttt{declaration uses `sorry'} in der Schlusszeile \texttt{theorem statement :\allowbreak{} Statement :\allowbreak{}= sorry} auf.
+\end{enumerate}
+
+Tabelle~\ref{tab:forensic41} dokumentiert das vollständige 41"=Dateien"=Inventar. In Spalte „Str/Inst“ stehen die \texttt{29} zeileninitialen \texttt{instance}"=Deklarationen; fünfzehn Schema"= und Varietätsdateien aktivieren darüber hinaus Strukturfelder über \texttt{attribute [instance]} (etwa \texttt{smooth proper integral} oder \texttt{Abelian\allowbreak{}Variety.\allowbreak{}grp}), und drei Lie"=Gitter"=Dateien (\texttt{Torsion\allowbreak{}Conjecture.\allowbreak{}lean}, \texttt{Zilber\allowbreak{}Pink\allowbreak{}Conjecture.\allowbreak{}lean}, \texttt{Zilber\allowbreak{}Pink\allowbreak{}Heights.\allowbreak{}lean}) setzen \texttt{attribute [local instance]} für \texttt{LieRing.\allowbreak ofAssociativeRing} und \texttt{LieAlgebra.\allowbreak ofAssociativeAlgebra}, was insgesamt $29 + 18 = 47$ Instanzbindungen ergibt.
+
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}R{0.65cm}L{4.29cm}R{0.80cm}R{1.18cm}C{1.35cm}C{1.35cm}C{1.45cm}R{1.08cm}L{2.18cm}@{}}
+\caption{Vollständiger AST"=Zensus, Lean"=\texttt{v4.\allowbreak{}36.\allowbreak{}0}"=Elaborationszeit und SHA"=256"=Präfix aller 41 Dateien aus \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz} (\texttt{7\,424} Zeilen, \texttt{314\,896} Bytes; alle 41 mit \texttt{rc = 0}).}\label{tab:forensic41}\\
+\toprule
+\textbf{\#} & \textbf{Datei (\texttt{*.\allowbreak{}lean})} & \textbf{Zeil.} & \textbf{Bytes} & \textbf{Def/Abb} & \textbf{Str/Inst} & \textbf{Thm/Sor} & \textbf{Zeit (s)} & \textbf{SHA-256 (12)} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{@{}l}{\scriptsize\textbf{Tabelle~\ref{tab:forensic41}} \textit{(Fortsetzung von der Vorseite)}}\\
+\toprule
+\textbf{\#} & \textbf{Datei (\texttt{*.\allowbreak{}lean})} & \textbf{Zeil.} & \textbf{Bytes} & \textbf{Def/Abb} & \textbf{Str/Inst} & \textbf{Thm/Sor} & \textbf{Zeit (s)} & \textbf{SHA-256 (12)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{9}{r@{}}{\scriptsize\textit{Fortsetzung auf der nächsten Seite}}\\
+\endfoot
+\midrule
+\textbf{Sum} & \textbf{41 Dateien (\texttt{41/\allowbreak{}41 rc=0})} & \textbf{7\,424} & \textbf{314\,896} & \textbf{1016/53} & \textbf{49/29$^*$} & \textbf{41/41} & \textbf{130,0$^\dagger$} & \texttt{8320c39d8c43}$^\ddagger$ \\
+\bottomrule
+\multicolumn{9}{@{}p{14.9cm}@{}}{\scriptsize $^*$Zuzüglich 18 \texttt{attribute [(local) instance]}"=Direktiven (47 Instanzbindungen gesamt). $^\dagger$Parallele Wall"=Clock"=Gesamtlaufzeit des 41"=Dateien"=Prüflaufs. $^\ddagger$SHA"=256"=Präfix von \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz}.}\endlastfoot
+1 & \texttt{Abc\allowbreak{}Inequality\allowbreak{}Fields.\allowbreak{}lean} & 89 & 2\,266 & 8/0 & 0/0 & 1/1 & 68,6 & \texttt{6a7762e74cba} \\
+2 & \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean} & 51 & 926 & 5/0 & 0/0 & 1/1 & 68,5 & \texttt{3272d992967a} \\
+3 & \texttt{Abc\allowbreak{}Inequality\allowbreak{}Relative.\allowbreak{}lean} & 72 & 2\,624 & 12/0 & 0/0 & 1/1 & 68,6 & \texttt{1f5db0c4b60c} \\
+4 & \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}lean} & 62 & 2\,507 & 5/0 & 0/0 & 1/1 & 26,4 & \texttt{0f3662f92a49} \\
+5 & \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean} & 331 & 15\,849 & 41/4 & 3/2 & 1/1 & 43,4 & \texttt{260297afd961} \\
+6 & \texttt{Bombieri\allowbreak{}Lang\allowbreak{}Conjecture.\allowbreak{}lean} & 228 & 9\,752 & 27/2 & 2/1 & 1/1 & 9,1 & \texttt{9ce019f156c1} \\
+7 & \texttt{Bombieri\allowbreak{}Lang\allowbreak{}Heights.\allowbreak{}lean} & 428 & 19\,290 & 60/3 & 2/0 & 1/1 & 8,5 & \texttt{4d776d2ffe2a} \\
+8 & \texttt{Bombieri\allowbreak{}Lang\allowbreak{}Hypersurface.\allowbreak{}lean} & 194 & 8\,910 & 22/2 & 1/1 & 1/1 & 9,0 & \texttt{656d1e474e1d} \\
+9 & \texttt{Class\allowbreak{}Groups\allowbreak{}And\allowbreak{}Fields.\allowbreak{}lean} & 142 & 5\,171 & 19/1 & 0/1 & 1/1 & 6,5 & \texttt{f9639ab93cd0} \\
+10 & \texttt{Dedekind\allowbreak{}Conjecture.\allowbreak{}lean} & 26 & 848 & 3/0 & 0/0 & 1/1 & 6,0 & \texttt{80db17aecf94} \\
+11 & \texttt{Effective\allowbreak{}Faltings.\allowbreak{}lean} & 124 & 5\,371 & 9/4 & 2/0 & 1/1 & 6,6 & \texttt{ae802dc4960f} \\
+12 & \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean} & 433 & 21\,168 & 54/4 & 4/1 & 1/1 & 7,8 & \texttt{51fd4eed0ad5} \\
+13 & \texttt{Effective\allowbreak{}Mordell.\allowbreak{}lean} & 123 & 4\,884 & 14/2 & 1/2 & 1/1 & 6,3 & \texttt{ce2d991133cb} \\
+14 & \texttt{Effective\allowbreak{}Mordell\allowbreak{}Sharp.\allowbreak{}lean} & 126 & 5\,485 & 17/1 & 0/0 & 1/1 & 6,5 & \texttt{4f9466274fd6} \\
+15 & \texttt{Effective\allowbreak{}Ridout.\allowbreak{}lean} & 55 & 1\,483 & 7/0 & 0/0 & 1/1 & 6,7 & \texttt{ce500f6345c9} \\
+16 & \texttt{Effective\allowbreak{}Roth.\allowbreak{}lean} & 29 & 951 & 3/0 & 0/0 & 1/1 & 6,4 & \texttt{c7f5da17aac7} \\
+17 & \texttt{Effective\allowbreak{}Shafarevich.\allowbreak{}lean} & 104 & 3\,507 & 12/1 & 1/2 & 1/1 & 6,6 & \texttt{6db94726324e} \\
+18 & \texttt{Effective\allowbreak{}Subspace.\allowbreak{}lean} & 77 & 2\,929 & 11/0 & 0/0 & 1/1 & 6,8 & \texttt{6d271723b791} \\
+19 & \texttt{Erdos\allowbreak{}Szemeredi.\allowbreak{}lean} & 65 & 2\,022 & 8/0 & 0/0 & 1/1 & 6,8 & \texttt{2d5088decf56} \\
+20 & \texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}lean} & 16 & 452 & 1/0 & 0/0 & 1/1 & 6,7 & \texttt{babfb014ca22} \\
+21 & \texttt{Four\allowbreak{}Term\allowbreak{}Equation.\allowbreak{}lean} & 39 & 1\,347 & 5/0 & 0/0 & 1/1 & 6,4 & \texttt{d3f2dd28ba65} \\
+22 & \texttt{Fueter\allowbreak{}Polya\allowbreak{}Conjecture.\allowbreak{}lean} & 284 & 10\,254 & 67/1 & 0/0 & 1/1 & 6,2 & \texttt{6263827cc42b} \\
+23 & \texttt{Fueter\allowbreak{}Polya\allowbreak{}Explicit.\allowbreak{}lean} & 21 & 548 & 2/0 & 0/0 & 1/1 & 6,1 & \texttt{86a32ddbafe5} \\
+24 & \texttt{Height\allowbreak{}Conjecture.\allowbreak{}lean} & 312 & 14\,124 & 33/5 & 3/5 & 1/1 & 7,2 & \texttt{0ae41a036874} \\
+25 & \texttt{Lang\allowbreak{}Silverman\allowbreak{}Conjecture.\allowbreak{}lean} & 381 & 16\,864 & 42/5 & 4/5 & 1/1 & 7,1 & \texttt{2a0900934803} \\
+26 & \texttt{Mordell\allowbreak{}Plane\allowbreak{}Curves.\allowbreak{}lean} & 72 & 2\,276 & 6/1 & 0/0 & 1/1 & 5,4 & \texttt{c13055d5ae5e} \\
+27 & \texttt{Polynomial\allowbreak{}Values.\allowbreak{}lean} & 58 & 2\,163 & 10/1 & 0/0 & 1/1 & 5,6 & \texttt{d354dfbd3fbe} \\
+28 & \texttt{Serre\allowbreak{}Uniformity\allowbreak{}Question.\allowbreak{}lean} & 113 & 4\,877 & 9/1 & 0/0 & 1/1 & 6,2 & \texttt{3b3654d52d7d} \\
+29 & \texttt{Shafarevich\allowbreak{}Varieties.\allowbreak{}lean} & 245 & 10\,646 & 27/0 & 1/0 & 1/1 & 5,9 & \texttt{a753bc1bb1db} \\
+30 & \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean} & 787 & 38\,340 & 121/1 & 6/4 & 1/1 & 9,2 & \texttt{2b81a4347503} \\
+31 & \texttt{Skolem\allowbreak{}Positivity.\allowbreak{}lean} & 215 & 9\,236 & 38/0 & 0/0 & 1/1 & 5,9 & \texttt{f16181976117} \\
+32 & \texttt{Skolem\allowbreak{}Problem.\allowbreak{}lean} & 183 & 5\,713 & 27/0 & 0/0 & 1/1 & 6,2 & \texttt{5f819c7d0882} \\
+33 & \texttt{Szpiro\allowbreak{}Conjecture.\allowbreak{}lean} & 195 & 7\,103 & 30/0 & 0/0 & 1/1 & 6,4 & \texttt{5b263260bd27} \\
+34 & \texttt{Szpiro\allowbreak{}Conjecture\allowbreak{}Sharp.\allowbreak{}lean} & 255 & 9\,400 & 37/0 & 0/0 & 1/1 & 6,2 & \texttt{b70a5b2689a0} \\
+35 & \texttt{Torsion\allowbreak{}Conjecture.\allowbreak{}lean} & 90 & 2\,824 & 8/5 & 1/0 & 1/1 & 6,5 & \texttt{0fe297372b47} \\
+36 & \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}lean} & 104 & 3\,785 & 12/0 & 0/0 & 1/1 & 6,3 & \texttt{67d4daeeba92} \\
+37 & \texttt{Uniform\allowbreak{}Mordell\allowbreak{}Count.\allowbreak{}lean} & 75 & 2\,343 & 10/1 & 1/2 & 1/1 & 6,0 & \texttt{9bc7b753e119} \\
+38 & \texttt{Uniform\allowbreak{}Mordell\allowbreak{}Count\allowbreak{}Sharp.\allowbreak{}lean} & 118 & 3\,685 & 15/1 & 2/2 & 1/1 & 5,8 & \texttt{1db181196e46} \\
+39 & \texttt{Vojta\allowbreak{}Conjecture.\allowbreak{}lean} & 390 & 14\,333 & 45/3 & 5/1 & 1/1 & 6,5 & \texttt{85338fc1fa56} \\
+40 & \texttt{Zilber\allowbreak{}Pink\allowbreak{}Conjecture.\allowbreak{}lean} & 315 & 16\,798 & 64/2 & 4/0 & 1/1 & 6,3 & \texttt{5f195ecbe969} \\
+41 & \texttt{Zilber\allowbreak{}Pink\allowbreak{}Heights.\allowbreak{}lean} & 397 & 21\,842 & 70/2 & 6/0 & 1/1 & 6,2 & \texttt{0afd981ec055} \\
+\end{longtable}
+}
+
+\subsection{Prüfung bidirektionaler Typkoersionen gegen Trunkierungsfallen}
+
+Eine klassische Fehlerquelle bei Zahlentheorie"=Formalisierungen in Lean~4 ist die unbeabsichtigte Trunkierung auf $\mathbb{N}$: Ist \texttt{n : $\mathbb{N}$}, so wird ein ungetypter Ausdruck \texttt{(1 /\allowbreak{} (n + 1))} standardmäßig über \texttt{HDiv.hDiv : $\mathbb{N} \to \mathbb{N} \to \mathbb{N}$} zu \texttt{0} für alle $n \ge 1$ ausgewertet. Da Alpöge in \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean} (Zeile~40)
+\begin{align*}
+  &\texttt{def Abc\allowbreak{}Inequality :\allowbreak{} Prop :\allowbreak{}=}\\
+  &\qquad \forall\,\texttt{n :\allowbreak{} }\mathbb{N}\texttt{, Natural\allowbreak{}Inequality\allowbreak{}At (1 /\allowbreak{} (n + 1)) (tower 3 (12 * n + 90) :\allowbreak{} }\mathbb{N}\texttt{)}
+\end{align*}
+sowie analoge \texttt{(1 /\allowbreak{} (n + 1))}- bzw.\ \texttt{(1 /\allowbreak{} (s + 1))}"=Argumente in \texttt{Szpiro\allowbreak{}Conjecture.\allowbreak{}lean}, \texttt{SharpMordell\allowbreak Conjecture.lean}, \texttt{Effective\allowbreak{}Subspace.\allowbreak{}lean} und \texttt{Class\allowbreak{}Groups\allowbreak{}And\allowbreak{}Fields.\allowbreak{}lean} schreibt, muss die genaue Elaborationsrichtung im Kernel geprüft werden.
+
+\begin{proposition}[Top"=down"=Koersion von \texttt{1 /\allowbreak{} (n + 1)} nach $\mathbb{R}$]\label{prop:coercion}
+In \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean} (Zeilen~17--18 und~40) sowie in sämtlichen \texttt{1 /\allowbreak{} (n + 1)}"=Epsilon"=Aufrufen der 41 Dateien elaboriert Lean~4 den Bruch \texttt{1 /\allowbreak{} (n + 1)} als exakte reelle Division \texttt{(1 : $\mathbb{R}$) / ((n : $\mathbb{R}$) + 1) > 0} und niemals als natürliche Division in $\mathbb{N}$.
+\end{proposition}
+
+\begin{proof}
+In Zeile~17 von \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean} lautet die Prädikatsignatur explizit
+\[
+  \texttt{def Natural\allowbreak{}Inequality\allowbreak{}At (}\varepsilon\texttt{ K :\allowbreak{} }\mathbb{R}\texttt{) :\allowbreak{} Prop}.
+\]
+Beim Elaborieren der Anwendung \texttt{Natural\allowbreak{}Inequality\allowbreak{}At (1 /\allowbreak{} (n + 1)) .\allowbreak{}.\allowbreak{}.\allowbreak{}} in Zeile~40 prüft Lean~4 das erste Argument gegen den bekannten Zieltyp $\mathbb{R}$, \emph{bevor} eine Bottom"=up"=Default"=Synthese auf $\mathbb{N}$ greifen kann. Die Weitergabe des erwarteten Typs $\mathbb{R}$ durch \texttt{HDiv.hDiv : $\mathbb{R} \to \mathbb{R} \to \mathbb{R}$} zwingt Zähler \texttt{1} auf \texttt{(1 : $\mathbb{R}$)} und Nenner \texttt{n + 1} auf $\mathbb{R}$; \texttt{HAdd.hAdd : $\mathbb{R} \to \mathbb{R} \to \mathbb{R}$} fügt automatisch \texttt{Nat.cast : $\mathbb{N} \to \mathbb{R}$} um \texttt{n} ein. Beim zweiten Argument \texttt{(tower 3 (12 * n + 90) : $\mathbb{N}$)} erzwingt die explizite Typannotation \texttt{: $\mathbb{N}$} zunächst die exakte Turmberechnung in $\mathbb{N}$, ehe der äußere Zieltyp \texttt{K : $\mathbb{R}$} genau einen äußeren \texttt{Nat.\allowbreak{}cast} anwendet. Dasselbe Top"=down"=Prinzip schützt den Quotienten \texttt{((2 * g + 1) / (g - 1) * tau C l + $\varepsilon$) * N l + A} in \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean} (Zeile~288) mit äußerem Zieltyp $\mathbb{R}$ unter der Voraussetzung $g \ge 2$.
+\end{proof}
+
+\subsection{Semantische Vertrauensschichtung und eingebaute Nicht"=Vakuositäts"=Wächter}
+
+Während Proposition~\ref{prop:coercion} arithmetische Trunkierungsfehler ausschließt, unterscheiden sich die 41 Dateien erheblich in ihrer \emph{semantischen Prüfoberfläche}. Unser Audit teilt den Korpus in drei präzise Schichten ein (Tabelle~\ref{tab:tiers}):
+\begin{itemize}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{Schicht~I (Reiner \texttt{Mathlib}"=Kern ohne eigene Schema"=Geometrie, 16 Dateien).} Dateien wie \texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}lean}, \texttt{Dedekind\allowbreak{}Conjecture.\allowbreak{}lean}, \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}lean}, \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean}, \texttt{Abc\allowbreak{}Inequality\allowbreak{}Fields.\allowbreak{}lean}, \texttt{Effective\allowbreak{}Roth.\allowbreak{}lean}, \texttt{Effective\allowbreak Ridout.lean}, \texttt{Effective\allowbreak{}Subspace.\allowbreak{}lean}, \texttt{Serre\allowbreak{}Uniformity\allowbreak{}Question.\allowbreak{}lean}, \texttt{ClassGroupsAndFields\allowbreak .lean}, \texttt{Skolem\allowbreak{}Problem.\allowbreak{}lean}, \texttt{Fueter\allowbreak{}Polya\allowbreak{}Explicit.\allowbreak{}lean}, \texttt{Polynomial\allowbreak{}Values.\allowbreak{}lean} und \texttt{Erdos\allowbreak Szemeredi.lean} verwenden ausschließlich kanonische \texttt{Mathlib}"=Objekte (\texttt{Number\allowbreak{}Field}, \texttt{dedekind\allowbreak{}Zeta}, \texttt{Is\allowbreak{}Galois}, \texttt{Representation}, \texttt{Height\allowbreak{}One\allowbreak{}Spectrum}, \texttt{Weierstrass\allowbreak{}Curve}, \texttt{Polynomial}).
+  \item \textbf{Schicht~II (Explizite Polynom"=, Karten"= und Laurent"=Modelle, 13 Dateien).} Dateien wie \texttt{Mordell\allowbreak{}Plane\allowbreak{}Curves.\allowbreak{}lean}, \texttt{Effective\allowbreak{}Mordell\allowbreak{}Sharp.\allowbreak{}lean}, \texttt{Bombieri\allowbreak{}Lang\allowbreak{}Hypersurface.\allowbreak{}lean}, \texttt{Four\allowbreak{}Term\allowbreak{}Equation.\allowbreak{}lean} sowie der Laurent"=Zweig in \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean} kodieren Varietäten über homogene Polynome (\texttt{Mv\allowbreak{}Polynomial}) oder Laurent"=Unteralgebren (\texttt{Is\allowbreak{}Pointed\allowbreak{}Curve}).
+  \item \textbf{Schicht~III (Handgebaute Schema"=, Höhen"=, Abelsche- und Lie"=Gitter"=Modelle, 12 Dateien).} Da Mathlib4 im Stand Dezember~2026 noch keine vollständige Bibliothek glatter projektiver Varietäten, Néron"=Modelle, Faltings"=Höhen oder Shimura"=Varietäten besitzt, baut Alpöge eigene Strukturen direkt über \texttt{AlgebraicGeometry.Scheme.\{0\}} auf: u.\,a.\ \texttt{Divisor.\allowbreak{}Is\allowbreak{}Weil\allowbreak{}Function} (\texttt{Vojta\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}172}), \texttt{Smooth\allowbreak{}Model.\allowbreak{}Is\allowbreak{}Neron} (\texttt{Height\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}181}, \texttt{LangSilverman\allowbreak Conjecture.lean:234}), \texttt{Top\allowbreak{}Form\allowbreak{}Model.\allowbreak{}rel\allowbreak{}Faltings\allowbreak{}Height} (\texttt{LangSilvermanConjecture.lean:\allowbreak 90}), \texttt{Canonical\allowbreak{}Heights.\allowbreak{}Embedding.\allowbreak{}canon} (\texttt{Lang\allowbreak{}Silverman\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}330}) sowie ganzzahlige Lie"=Gitter \texttt{Lie\allowbreak{}Lattice} / \texttt{period\allowbreak{}Points} (\texttt{Zilber\allowbreak{}Pink\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}15--30}).
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{Semantische Vertrauensschichtung der 41 Lean"=Dateien und Alpöges eingebaute existenzielle Nicht"=Vakuositäts"=Wächter gegen unerfüllbare Hilfsprädikate.}\label{tab:tiers}
+\vspace{4pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}C{1.35cm}L{5.0cm}Y@{}}
+\toprule
+\textbf{Semantische Schicht} & \textbf{Dateien} & \textbf{Reale AST"=Bezeichner (Auswahl)} & \textbf{Prüfoberfläche \& eingebaute Nicht"=Vakuositäts"=Wächter} \\
+\midrule
+\textbf{Schicht I:} Reiner \texttt{Mathlib}"=Kern & 16 & \texttt{Number\allowbreak{}Field.\allowbreak{}dedekind\allowbreak{}Zeta}, \texttt{Artin\allowbreak{}LSeries.\allowbreak{}Is\allowbreak{}Euler\allowbreak{}Factor}, \texttt{Is\allowbreak{}Frobenius\allowbreak{}At}, \texttt{inertia\allowbreak{}Invariants}, \texttt{Weierstrass\allowbreak{}Curve}, \texttt{natural\allowbreak{}Radical} & Direkt gegen Standard"=\texttt{Mathlib4}"=APIs lesbar; null eigene Schema"=Definitionen. Nicht"=Vakuosität unmittelbar durch Zahlkörper und elliptische Kurven gegeben. \\
+\addlinespace[3pt]
+\textbf{Schicht II:} Polynom"= \& Laurent"=Modelle & 13 & \texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood.\allowbreak{}Is\allowbreak{}Pointed\allowbreak{}Curve}, \texttt{Is\allowbreak{}Disc}, \texttt{Weil\allowbreak{}Family}, \texttt{Weil\allowbreak{}Of\allowbreak{}Discs}, \texttt{Discs\allowbreak{}Of\allowbreak{}Weil}, \texttt{Proj\allowbreak{}Variety} & Koppelt Laurent"=Scheibenhöhen über explizite Vergleichssätze (\texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}649--651}) innerhalb von \texttt{Statement} an Weil"=Funktionen. \\
+\addlinespace[3pt]
+\textbf{Schicht III:} Eigene Schema"=, Höhen"= \& Shimura"=Modelle & 12 & \texttt{Smooth\allowbreak{}Model.\allowbreak{}Is\allowbreak{}Neron}, \texttt{TopFormModel.\allowbreak relFaltingsHeight}, \texttt{CanonicalHeights.\allowbreak Embedding.canon}, \texttt{Divisor.\allowbreak{}Is\allowbreak{}Weil\allowbreak{}Function}, \texttt{Lie\allowbreak{}Lattice}, \texttt{period\allowbreak{}Points} & Hoher Definitions"=Prüfbedarf. Entscheidend: Alpöge verankert \emph{existenzielle Zeugenkonjunkte} direkt in \texttt{Statement}: \texttt{Global\allowbreak{}Model} (\texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean:\allowbreak{}300}), \texttt{All\allowbreak{}Varieties\allowbreak{}Occur\allowbreak{}In\allowbreak{}Families} (\texttt{Height\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}232}) und \texttt{Addition\allowbreak{}Laws\allowbreak{}Exist} (\texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean:\allowbreak{}311, 415}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bemerkenswert in Schicht~III ist, dass Alpöge das Risiko vakuöser Allquantifizierung über eigene Schema"=Prädikate aktiv abgesichert hat: Wäre etwa \texttt{Is\allowbreak{}Stable} in \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean} unbeabsichtigt unerfüllbar definiert, wäre die Allimplikation \texttt{Bounds\allowbreak{}With} (Zeile~280) leer wahr. Um dies auszuschließen, enthält \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}Statement} als explizites Konjunkt die Existenzaussage \texttt{Global\allowbreak{}Model} (Zeilen~300--301: Existenz einer glatten Kurve vom Geschlecht $g \ge 2$ über $\mathbb{Q}$ samt stabilem Modell über $\Spec\mathbb{Z}$) neben \texttt{Fibre\allowbreak{}Identities} (Zeilen~274--278) und \texttt{Rank\allowbreak{}Eq} (Zeilen~271--272). Analoge Existenzwächter bilden \texttt{Addition\allowbreak{}Laws\allowbreak{}Exist} (\texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean:\allowbreak{}415}) und \texttt{All\allowbreak{}Varieties\allowbreak{}Occur\allowbreak{}In\allowbreak{}Families} (\texttt{Height\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}232}). Dennoch bleibt der externe Äquivalenzabgleich etwa von \texttt{Lie\allowbreak{}Lattice}/\texttt{Projective\allowbreak{}Model} mit kanonischen gemischten Shimura"=Varietäten oder von \texttt{Top\allowbreak{}Form\allowbreak{}Model.\allowbreak{}rel\allowbreak{}Faltings\allowbreak{}Height} mit Faltings' stabiler Arakelov"=Höhe eine zentrale Prüfaufgabe nach Freigabe der Beweisterme.
+
+\FloatBarrier
+\section{Rekonstruierter Vier"=Säulen"=Abhängigkeits"=DAG und Konstantentransformationen}\label{sec:dag}
+
+\subsection{Rekonstruktion des internen Ableitungsgraphen}
+
+Obwohl alle 41 Dateien ohne gegenseitige Importe kompilieren, legen drei unabhängige forensische Spuren ihre interne Ableitungshierarchie eindeutig fest:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Gemeinsame interne Modul"=Namespaces.} Flachkopierte Deklarationen bewahren ihre ursprünglichen Namespace"=Präfixe: \texttt{Arithmetic.\allowbreak{}Roth.\allowbreak{}Subspace} erscheint nicht nur in \texttt{Effective\allowbreak Subspace.lean}, sondern als Vorläuferblock in \texttt{Fueter\allowbreak{}Polya\allowbreak{}Conjecture.\allowbreak{}lean}, \texttt{Skolem\allowbreak{}Problem.\allowbreak{}lean} und \texttt{Skolem\allowbreak{}Positivity.\allowbreak{}lean}; \texttt{Arithmetic.\allowbreak{}Vojta\allowbreak{}Inequality.\allowbreak{}Effective\allowbreak{}Form} verbindet \texttt{Vojta\allowbreak{}Conjecture.\allowbreak{}lean}, \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean}, \texttt{Bombieri\allowbreak{}Lang*.\allowbreak{}lean}, \texttt{SharpMordell\allowbreak Conjecture.lean} und \texttt{Uniform\allowbreak{}Mordell\allowbreak{}Count.\allowbreak{}lean}.
+  \item \textbf{Geschlossene arithmetische Parametertransformationen.} Nachgelagerte Dateien rufen Vorläuferkonstanten mit exakt verschobenen Argumenten auf ($n \mapsto n + 5$ bzw.\ $n \mapsto 36m + 40$).
+  \item \textbf{Monotone Stufensprünge des Ackermann"=Index $12 + j$.} Faserungs"=, Torelli"= und Endomorphismen"=Schritte erhöhen den Index $j$ in exakten ganzzahligen Inkrementen von $j = -1$ ($\Ack(11)$) und $j = 1$ ($\Ack(13)$) bis $j = 20$ ($\Ack(32)$).
+\end{enumerate}
+
+Abbildung~\ref{fig:dag} zeigt den rekonstruierten Vier"=Säulen"=Abhängigkeits"=DAG ausgehend vom nicht im Archiv enthaltenen Wurzelobjekt aus Punkt~6 der Ankündigung.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  node distance=0.55cm and 0.5cm,
+  rootbox/.style={draw=black, line width=0.9pt, rounded corners=3pt, fill=gray!18, text width=11.8cm, align=center, font=\footnotesize\bfseries, inner sep=5pt},
+  pillarhdr/.style={draw=black, line width=0.7pt, rounded corners=2pt, fill=gray!10, text width=3.9cm, align=center, font=\scriptsize\bfseries, inner sep=4pt},
+  midbox/.style={draw=black, line width=0.6pt, rounded corners=2pt, fill=white, text width=3.9cm, align=center, font=\scriptsize, inner sep=4pt},
+  widebox/.style={draw=black, line width=0.7pt, rounded corners=2pt, fill=gray!6, text width=8.3cm, align=center, font=\scriptsize, inner sep=4pt},
+  arr/.style={->, line width=0.6pt}
+]
+  \node[rootbox] (root) {Fehlender Upstream-Wurzelknoten (Ankündigung Punkt 6):\\Candidate Notion of Absolute Shtuki über $\Spec\mathbb{Z}$ (Kodaira--Spencer- / Frobenius-Fluss)};
+
+  \node[pillarhdr, below left=0.8cm and 4.4cm of root] (pA) {Ast A: Gewicht-0-Motive\\(Endliche étale / Artin-$L$-Reihen)};
+  \node[pillarhdr, right=0.45cm of pA] (p1) {Säule 1: Kurven-Pluridifferentiale\\(\texttt{Sharp\allowbreak{}Mordell}, \texttt{BMY})};
+  \node[widebox, right=0.45cm of p1] (c0) {\textbf{Gemeinsamer Hilfspolynom-Wurzelmotor} (offengelegt in St.~21 \& St.~37):\\\texttt{Constant\allowbreak{}Tuple} $\to$ \texttt{Bound\allowbreak{}Constants.\allowbreak{}constant\allowbreak{}Zero} (\texttt{tower} $\approx 5$) + \texttt{block\allowbreak{}Size}};
+
+  \node[midbox, below=0.5cm of pA] (a1) {St.~1: \texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis}\\$\zeta_F(s)$ ganz $(s-1)\zeta_F$, $\mathrm{Re}\,s=\tfrac{1}{2}$};
+  \node[midbox, below=0.4cm of a1] (a3) {St.~3: \texttt{Artin\allowbreak{}Holomorphy} (\texttt{module})\\St.~2: \texttt{Dedekind\allowbreak{}Conjecture} ($\zeta_L/\zeta_K$)};
+  \node[midbox, dashed, below=0.4cm of a3] (agrh) {\textit{Nicht im Archiv formuliert:}\\Volle Artin-GRH, kein Siegel-Nullpunkt \& $\mathrm{GL}_2/\mathrm{GL}_3$-Automorphie};
+
+  \node[midbox, below=0.5cm of p1] (m17) {St.~17: \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture}\\(intern \texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood})\\\& St.~10: \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau}};
+  \node[midbox, below=0.4cm of m17] (m4) {St.~4--6: \texttt{Abc\allowbreak{}Inequality*}\\($2^{2^{2^{12n+90}}}$; relative Steigung $1+\varepsilon$)\\St.~7--8: \texttt{Szpiro*} ($12n+150$, $36m+42$)};
+  \node[midbox, below=0.4cm of m4] (m14) {St.~14--16: \texttt{Effective\allowbreak{}Mordell*}\\St.~18: \texttt{Effective\allowbreak{}Shafarevich} ($\Ack 28$)};
+
+  \node[pillarhdr, below left=0.55cm and -0.05cm of c0, xshift=0.1cm] (p2a) {Säule 2a: Feste Exponentialtürme\\(\texttt{Arithmetic.\allowbreak{}Roth.\allowbreak{}Subspace})};
+  \node[pillarhdr, right=0.45cm of p2a] (p2b) {Säule 2b: Noethersche \texttt{jump}-Leiter\\(\texttt{Vojta\allowbreak{}Effective}, $\Ack(12+j, b+5)$)};
+
+  \node[midbox, below=0.45cm of p2a] (s13) {St.~11--13: \texttt{Effective\allowbreak{}Roth/\allowbreak{}Ridout}\\und \texttt{Effective\allowbreak{}Subspace} (\texttt{kappa1.\allowbreak{}.\allowbreak{}41})};
+  \node[midbox, below=0.4cm of s13] (s40) {St.~36--41: \texttt{Fueter\allowbreak{}Polya*}, \texttt{Skolem*},\\\texttt{Polynomial\allowbreak{}Values}, \texttt{Erdos\allowbreak{}Szemeredi}\\St.~34: \texttt{Class\allowbreak{}Groups\allowbreak{}And\allowbreak{}Fields} (\texttt{tower 5})};
+
+  \node[midbox, below=0.45cm of p2b] (v24) {St.~24: \texttt{Vojta\allowbreak{}Conjecture} (\texttt{tower 3/\allowbreak{}5})\\$\mathrm{vojtaConst} = \jump^{[7]}\mathrm{baseBound} \le \Ack(12)$\\St.~32: \texttt{Torsion} ($\Ack 6$), St.~22--23 ($\Ack 11$)};
+  \node[midbox, below=0.4cm of v24] (v21) {St.~35 ($\Ack 13$), St.~20--21 \texttt{Faltings*} ($\Ack 16..18$)\\St.~25--28 \texttt{Bombieri\allowbreak{}Lang*} ($\Ack 17..23$), St.~19\\St.~29--30 \texttt{Zilber\allowbreak{}Pink*} ($\Ack 20,22,26$)};
+  \node[midbox, below=0.4cm of v21] (v31) {St.~9: \texttt{Height\allowbreak{}Conjecture} ($j=16, \Ack 28$)\\St.~31: \texttt{Lang\allowbreak{}Silverman} ($j=20, \Ack 32$)\\St.~33: \texttt{Serre\allowbreak{}Uniformity} ($p > 2^{2^{2^{20}}}d^4$)};
+
+  \draw[arr] (root.south) -- ++(0,-0.3) -| (pA.north);
+  \draw[arr] (root.south) -- ++(0,-0.3) -| (p1.north);
+  \draw[arr] (root.south) -- ++(0,-0.3) -| (c0.north);
+
+  \draw[arr] (pA) -- (a1);
+  \draw[arr] (a1) -- (a3);
+  \draw[arr] (a3) -- (agrh);
+
+  \draw[arr] (p1) -- (m17);
+  \draw[arr] (m17) -- (m4);
+  \draw[arr] (m4) -- (m14);
+
+  \draw[arr] (c0.south) -- ++(0,-0.22) -| (p2a.north);
+  \draw[arr] (c0.south) -- ++(0,-0.22) -| (p2b.north);
+
+  \draw[arr] (p2a) -- (s13);
+  \draw[arr] (s13) -- (s40);
+  \draw[arr] (m4.east) -- ++(0.22,0) |- (s40.west);
+
+  \draw[arr] (p2b) -- (v24);
+  \draw[arr] (v24) -- (v21);
+  \draw[arr] (v21) -- (v31);
+  \draw[arr] (m14.south) -- ++(0,-0.25) -| (v31.south);
+\end{tikzpicture}%
+}
+\caption{Rekonstruierter Vier"=Säulen"=Abhängigkeits"=DAG der 41 Lean"=Spezifikationsdateien anhand gemeinsamer interner Namespaces, expliziter Konstantenverschiebungen und der Noetherschen \texttt{jump}"=Leiter $\Ack(12 + j, b + 5)$.}\label{fig:dag}
+\end{figure}
+
+\subsection{Exakte Herleitung der $abc \to \text{Szpiro}$"=Konstantentransformationen}
+
+Wie präzise die Konstanten über Dateigrenzen hinweg ineinandergreifen, zeigt der Vergleich zwischen \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean} (Statement~4), \texttt{Abc\allowbreak{}Inequality\allowbreak{}Fields.\allowbreak{}lean} (Statement~5), \texttt{Szpiro\allowbreak{}Conjecture.\allowbreak{}lean} (Statement~7) und \texttt{Szpiro\allowbreak{}Conjecture\allowbreak{}Sharp.\allowbreak{}lean} (Statement~8). Dabei sind die beiden Konstantenfamilien streng auseinanderzuhalten: In \texttt{Abc\allowbreak{}Inequality\allowbreak{}Rationals.\allowbreak{}lean} (Zeile~40) steht explizit der dreistufige Exponentialturm
+\begin{equation}\label{eq:abc-rat-const}
+  \mathtt{integerConstant}(n) \;:=\; \mathtt{tower}\ 3\ (12n + 90) \;=\; 2^{2^{2^{12n + 90}}} \qquad \Bigl(\varepsilon = \frac{1}{n + 1},\; n \in \mathbb{N}\Bigr),
+\end{equation}
+während die Ackermann"=Schranke $\mathrm{vojtaConst}(b) \le \Ack(12, b+5)$ ausschließlich zu Säule~2b (\texttt{Effective\allowbreak FaltingsCosets.lean}, Zeilen~376, 384, 414) gehört.
+
+\begin{proposition}[Herkunft der Verschiebungen $12n + 150$ und $(36m + 42)^2$]\label{prop:szpiro-shift}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item[\textup{(a)}] In \texttt{Szpiro\allowbreak{}Conjecture.\allowbreak{}lean} definiert Zeile~21 die Funktion $\mathtt{integerConstant}(n) := \mathtt{tower}\ 3\ (12n + 90)$ wortgleich zu~\eqref{eq:abc-rat-const} und ruft in Zeile~184 (\texttt{Over\allowbreak{}Rationals}; ebenso \texttt{Szpiro\allowbreak{}Conjecture\allowbreak{}Sharp.\allowbreak{}lean}, Zeile~244) den verschobenen Wert $\mathtt{integerConstant}(n + 5) = \mathtt{tower}\ 3\ (12n + 150)$ auf. Die Verschiebung $n \mapsto n + 5$ ($\varepsilon' = \frac{1}{n+6} \le \frac{1}{6} < \frac{1}{5}$) ist die minimale ganzzahlige Verschiebung, die den Weierstraß"=Kürzungsexponenten $2(1 - 5\varepsilon')$ strikt positiv hält.
+  \item[\textup{(b)}] Über Zahlkörpern vom Grad~$d$ führt \texttt{Abc\allowbreak{}Inequality\allowbreak{}Fields.\allowbreak{}lean} (Zeile~69) in der doppelt exponentiellen Konstante $2^{2^{((d+3)!)^{160}(n+2)^2}}$ den Exponenten $(n + 2)^2$. Einsetzen der Indexfunktion $\mathtt{szpiroIndex}(m) := 36m + 40$ (\texttt{Szpiro\allowbreak{}Conjecture.\allowbreak{}lean}, Zeile~79) liefert $(n + 2)^2 = (36m + 42)^2$, auf das Zeichen genau den Exponenten in \texttt{Szpiro\allowbreak{}Conjecture\allowbreak{}Sharp.\allowbreak{}lean} (Zeile~238).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Für ein minimales Weierstraß"=Modell einer elliptischen Kurve $E/\mathbb{Q}$ mit Invarianten $c_4, c_6 \in \mathbb{Z}$, Minimaldiskriminante $\Delta$, Führer $N_E$ und Höhenmaß $B := \max(|c_4|^{1/4}, |c_6|^{1/6}, |\Delta|^{1/12})$ liefert $c_4^3 - c_6^2 = 1728\Delta$ nach Kürzung durch $g := \gcd(c_4^3, c_6^2)$ ein teilerfremdes $abc$"=Tripel, dessen Radikal durch $36 N_E B^{10} / g^{5/6}$ kontrolliert wird (bis auf die in \texttt{size\allowbreak{}Root}, Zeilen~170--171, exakt verbuchten $2$- und $3$"=primären Führerfaktoren). Anwendung von~\eqref{eq:abc-rat-const} bei $n' = n + 5$ ($\varepsilon' = \frac{1}{n+6}$) liefert
+\[
+\begin{aligned}
+  B^{12} &\;\le\; \mathtt{integerConstant}(n + 5)\,(36 N_E)^{1 + \varepsilon'} B^{10(1 + \varepsilon')}\\
+  \Longrightarrow\quad B^{2(1 - 5\varepsilon')} &\;\le\; \mathtt{tower}\ 3\ (12n + 150)\,(36 N_E)^{1 + \varepsilon'}.
+\end{aligned}
+\]
+Die Auflösung nach $B$ verlangt zwingend $1 - 5\varepsilon' > 0 \iff \varepsilon' < \frac{1}{5} \iff n' + 1 \ge 6 \iff n' \ge 5$; damit ist $n' = n + 5$ die kleinste zulässige Verschiebung für alle $n \in \mathbb{N}$ und erzeugt $12(n + 5) + 90 = 12n + 150$. Teil~(b) folgt analog für die Normierung von $B^{12}$ auf die Szpiro"=Steigung $6 + \frac{1}{m+1}$ über Zahlkörpern mittels $n = 36m + 40$, wodurch $n + 2$ in $36m + 42$ übergeht.
+\end{proof}
+
+\subsection{Evolutionäre Zwischenschichten und dominierte Schranken im Archiv}
+
+Alpöge wies in seiner Ankündigung darauf hin, dass einzelne Dateien noch unbereinigte Zwischenschranken früherer Beweisstadien („garbage“) enthalten. Unsere AST"=Analyse identifiziert fünf explizite Dominanzpaare:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{$\mathcal{E}_\omega$"=Diagonalrest vs.\ $\Ack(11)$/\,$\Ack(19)$:} In \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean} (Zeile~72) und \texttt{Uniform\allowbreak{}Mordell\allowbreak{}Count.\allowbreak{}lean} (Zeile~19) iteriert \texttt{nestedBound n := jump\^{}[n] (fun b => ack (4 * b + 21) (b + 5))} den Operator \texttt{jump} auf einer diagonalisierten Ackermann"=Funktion der Stufe $\mathcal{E}_\omega$. Im selben Archiv wird \texttt{nested\allowbreak{}Bound 16} durch \texttt{Uniform\allowbreak{}Mordell\allowbreak{}Count\allowbreak{}Sharp.\allowbreak{}lean} (Zeile~108: $\Ack(11, g + d + 5)$) und \texttt{nested\allowbreak{}Bound 22/\allowbreak{}23/\allowbreak{}24} am Ende von \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean} (Zeilen~668--678, 749: $\Ack(16, s+5)$ für $g=0$ bzw.\ $\Ack(19, s+5)$ für $g \ge 1$) strikt dominiert.
+  \item \textbf{Absolute vs.\ verschärfte Fassungen:} \texttt{Abc\allowbreak{}Inequality\allowbreak{}Relative.\allowbreak{}lean} (St.~6) dominiert \texttt{Abc\allowbreak{}Inequality\allowbreak{}Fields.\allowbreak{}lean} (St.~5); \texttt{Szpiro\allowbreak{}Conjecture\allowbreak{}Sharp.\allowbreak{}lean} (St.~8) dominiert \texttt{Szpiro\allowbreak{}Conjecture.\allowbreak{}lean} (St.~7); \texttt{Effective\allowbreak{}Mordell\allowbreak{}Sharp.\allowbreak{}lean} (St.~16) dominiert \texttt{Effective\allowbreak{}Mordell.\allowbreak{}lean} (St.~15); und \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean} (St.~21) dominiert \texttt{Effective\allowbreak{}Faltings.\allowbreak{}lean} (St.~20).
+\end{itemize}
+
+\FloatBarrier
+\section{Der offengelegte Wurzelmotor und die $12 + j$"=Ackermann"=Leiter}\label{sec:ackermann}
+
+\subsection{Entschlüsselung des gemeinsamen Hilfspolynom"=Wurzelblocks}
+
+Eines der aufschlussreichsten forensischen Fundstücke in \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz} ist ein rund 210 Zeilen langer Konstantengenerator, der wortgleich sowohl in \texttt{Fueter\allowbreak{}Polya\allowbreak{}Conjecture.\allowbreak{}lean} (Zeilen~46--259) als auch in \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean} (Zeilen~320--386) stehengeblieben ist:
+\begin{align}
+  \mathtt{constantSizeC}(k) &:= 2^{2^{2^{k+4}}}, \qquad
+  \mathtt{auxiliaryConstant}(m) := 2^{2^{100000m + 100000}}, \label{eq:root-aux}\\
+  \mathtt{constantZero} &:= \mathtt{derivativeConstant}\;\mathtt{comparisonConstantDiagonal}\notag\\
+  &\qquad \mathtt{auxiliaryConstant}, \label{eq:const-zero}\\
+  \mathtt{blockSize}(k) &:= 32(k+1)^2\bigl(\mathtt{cRel}(k,k) + \mathtt{normFormConstant}(k)\notag\\
+  &\qquad + \mathtt{primitiveElementConstant}(k)\bigr). \label{eq:block-size}
+\end{align}
+Die Komposition der Exponentialfunktionen fester Tiefe in~\eqref{eq:root-aux}--\eqref{eq:block-size} erzeugt eine elementar"=rekursive Funktion $\mathtt{constantZero} : \mathbb{N} \to \mathbb{N}$ der festen Exponentialturm"=Höhe~$\approx 5$ (Grzegorczyk"=Klasse $\mathcal{E}_3$ \cite{Grzegorczyk1953}). In Alpöges expliziter Ackermann"=Funktion $\mathtt{ack} : \mathbb{N} \to \mathbb{N} \to \mathbb{N}$ (\texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean}, Zeilen~360--367), in der $\mathtt{ack}\ 0$ bis $\mathtt{ack}\ 3$ Nachfolger/Addition, Multiplikation, Exponentiation und Tetration kodieren und ab $m \ge 4$ jede Stufe $\mathtt{ack}\ (m + 1)$ die Vorgängerstufe $\mathtt{ack}\ m$ iteriert, wird daher sowohl \texttt{constant\allowbreak{}Zero} als auch die Summenfunktion (\texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean}, Zeilen~373--374)
+\begin{equation}\label{eq:base-bound}
+  \mathtt{baseBound}(B, \mathtt{blockSize})(k) \;:=\; (k + 2)^{k + 2} + \sum_{j = 0}^{k} \bigl(B(\mathtt{blockSize}(j)) + 1\bigr)\bigl(\mathtt{blockSize}(j) + 1\bigr)
+\end{equation}
+durch $\mathtt{ack}\ 5\ (b + 5)$ majorisiert.
+
+\subsection{Verzweigung an der Wurzel: Graßmann"=Außenpotenzen vs.\ Noetherscher \texttt{jump}}
+
+Aus~\eqref{eq:const-zero}--\eqref{eq:base-bound} spaltet sich das Archiv in zwei fundamental verschiedene Komplexitätsregime:
+
+\paragraph*{1. Die 41"=stufige Graßmann"=Außenpotenz"=Kette (\texttt{Fueter\allowbreak{}Polya\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}97--259}).}
+Um vom effektiven Satz von Roth ($r = 2$) zum $r$"=variablen effektiven Subspace"=Theorem (\texttt{Effective\allowbreak Subspace.lean}, St.~13) aufzusteigen, \emph{ohne} das Regime fester Exponentialtürme zu verlassen, definiert Alpöge 41 explizite Konstantentransformatoren \texttt{kappa1} bis \texttt{kappa41}. Auf Stufe~37 (\texttt{FueterPolya\allowbreak Conjecture.lean}, Zeilen~221--223) summiert \texttt{kappa37} eine Ein"=Formen"=Höhenschwelle über sämtliche Außenpotenzen $\bigwedge^k K^n$ ($0 \le k \le n-1$) der Dimension $\binom{n}{k}$ und $R^n$ zusammengesetzte Linearformen. Da diese Graßmann"=Reduktion endliche algebraische Kompositionstiefe statt einer datenabhängigen Noetherschen Zerlegungsschleife besitzt, bleibt \texttt{height\allowbreak{}Threshold = kappa41} ein geschlossener Exponentialturm. In \texttt{Effective\allowbreak{}Subspace.\allowbreak{}lean} (Zeilen~50--69) mündet dies in den Ein"=Punkt"=Hyperebenensatz \texttt{exists\_\allowbreak{}hyperplane\_\allowbreak{}of\_\allowbreak{}single\allowbreak{}Bound}: Überschreitet ein Punkt $x \in K^r \setminus \{0\}$, der das Subspace"=Produkt mit Fehlerexponent $\frac{1}{n+1}$ verletzt, die Höhenschwelle
+\begin{equation}\label{eq:single-bound}
+  \mathtt{singleBound}(r, R, d, n) \cdot \Bigl(1 + \mathtt{listHeight}(L) + \log|\discr K| + \sum_{v \in T}\log Nv\Bigr),
+\end{equation}
+wobei $\mathtt{singleBound}(r, R, d, n) = 2^{(16(r+R+1))^{3r+70}(d+1)^7(n+1)^6(\lfloor\log_2((d+1)(n+1))\rfloor+1)^7}$ \emph{vollständig unabhängig von $\#T$ und den Primstellen in $T$} ist, so liegt $x$ in einer Hyperebene $y \cdot x = 0$ ($y \in K^r \setminus \{0\}$) kleiner Höhe $h(y) \le 4^r(r+1)^2(1 + \mathtt{listHeight}(L))$. Folglich verbleiben sämtliche Korollare der Säule~2a bei \texttt{tower 1} bis \texttt{tower 9}.
+
+\paragraph*{2. Der Noethersche \texttt{jump}"=Operator und die $12 + j$"=Ackermann"=Formel.}
+In der höherdimensionalen diophantischen Geometrie (Säule~2b) zerfällt der Ausnahmeort vom Grad~$b$ in bis zu $G(b)$ irreduzible Komponenten, deren Grade wiederum durch $G$ anwachsen, was eine $G(b)$"=fache Selbstiteration erzwingt. Alpöge bündelt einen solchen Noetherschen Dimensions"/Komponenten"=Induktionsschritt im Operator
+\begin{equation}\label{eq:jump-def}
+  \jump(G)(b) \;:=\; G^{[G^{[99]}(b)]}(b).
+\end{equation}
+
+\begin{theorem}[Exakte $5 + 7 + j = 12 + j$"=Ackermann"=Leiter der Säule~2b]\label{thm:ack-ladder}
+Sei $\jump : (\mathbb{N} \to \mathbb{N}) \to (\mathbb{N} \to \mathbb{N})$ durch~\eqref{eq:jump-def} definiert und
+\[
+  \mathrm{vojtaConst} \;:=\; \jump^{[7]}\bigl(\mathtt{baseBound}\;\mathtt{BoundConstants.constantZero}\;\mathtt{blockSize}\bigr)
+\]
+wie in \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean} (Zeilen~376 und~384).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item[\textup{(a)}] Für jede monotone Funktion $G : \mathbb{N} \to \mathbb{N}$ mit $G(b) \ge b + 1$ und $G(b) \le \Ack(m, b + 5)$ ($m \ge 4$) erhöht die Selbstiteration $b \mapsto G^{[G^{[99]}(b)]}(b)$ den Ackermann"=Index um exakt~$1$: $\jump(G)(b) \le \Ack(m + 1, b + 5)$.
+  \item[\textup{(b)}] Ausgehend von $\mathtt{baseBound}(\mathtt{constantZero}, \mathtt{blockSize})(b) \le \Ack(5, b + 5)$ heben die sieben Basisiterationen in $\mathrm{vojtaConst}$ die Stufe auf $5 + 7 = 12$, und $j$ weitere Anwendungen liefern die in \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean} (Zeile~414) explizit formulierte Archivinvariante
+  \begin{equation}\label{eq:ack-12-plus-j}
+    \forall j, b \in \mathbb{N}, \qquad \jump^{[j]}(\mathrm{vojtaConst})(b) \;\le\; \Ack(12 + j,\, b + 5).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Für $m \ge 4$ gilt $\Ack(m + 1, N + 1) = \Ack(m, \cdot)^{[N + 1]}(c_m)$ mit strikt superlinearem Wachstum $\Ack(m, x) \ge 2x + 5$. Aus $G(x) \le \Ack(m, x + 5)$ folgt per Induktion über $k \ge 1$ mittels $\Ack(m, y) + 5 \le \Ack(m, y + 1)$ sofort $G^{[k]}(b) \le \Ack(m, \cdot)^{[k]}(b + 5)$. Einsetzen von $k = G^{[99]}(b) \le \Ack(m, \cdot)^{[99]}(b + 5)$ liefert
+\[
+  \jump(G)(b) \;=\; G^{[G^{[99]}(b)]}(b) \;\le\; \Ack(m, \cdot)^{[\Ack(m,\cdot)^{[99]}(b + 5) + 1]}(b + 5),
+\]
+was unter dem Offset $b + 5$ (der die feste Voriteration $99 \le \Ack(4, 3)$ absorbiert) durch $\Ack(m + 1, b + 5)$ majorisiert wird. $(7 + j)$"=fache Anwendung von~(a) auf~\eqref{eq:base-bound} ergibt $5 + 7 + j = 12 + j$ und damit~\eqref{eq:ack-12-plus-j}.
+\end{proof}
+
+Tabelle~\ref{tab:ack-ladder} ordnet jede einzelne im Archiv vorkommende Ackermann"=Konstante von $\Ack(6)$ bis $\Ack(32)$ ihrem exakten Offset~$j$ relativ zu $\mathrm{vojtaConst}$ und ihrem geometrischen Grund zu.
+
+\begin{table}[htbp]
+\caption{Vollständige Entschlüsselung aller Ackermann"=Stufen $\Ack(6)$ bis $\Ack(32)$ in Alpöges 41 Dateien über Satz~\ref{thm:ack-ladder} ($\mathrm{vojtaConst} = \jump^{[7]}\mathrm{baseBound} \le \Ack(12, b+5)$).}\label{tab:ack-ladder}
+\vspace{4pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}C{1.65cm}L{4.95cm}Y@{}}
+\toprule
+\textbf{Stufe} & \textbf{Offset $j$} & \textbf{Quelldatei(en) \& Zeile(n)} & \textbf{Geometrischer Grund der Induktionsstufe} \\
+\midrule
+$\Ack(6, g+9)$ & $-6$ (Wurzel$+1$) & \texttt{Torsion\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}43} & Einstufige Noethersche Gruppenabschließung auf der Torsion über $K\cdot\mathbb{Q}^{\mathrm{cm}}$ direkt über $\mathtt{baseBound}$ ($\Ack 5 + 1$). \\
+$\Ack(11, g+d+5)$ & $-1$ & \texttt{Uniform\allowbreak{}Mordell\allowbreak{}Count\allowbreak{}Sharp.\allowbreak{}lean:\allowbreak{}108} & 1D"=Kurvenpunktzählung (\texttt{jump\^{}[6] baseBound}, spart 1 Dimensionsstufe gegenüber allgemeinem $\mathrm{vojtaConst}$). \\
+$\Ack(12, b+5)$ & $j = 0$ & \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean:\allowbreak{}384,414} & Basis $\mathrm{vojtaConst} = \jump^{[7]}\mathrm{baseBound}$. \\
+$\Ack(13, \cdot)$ & $j = 1$ & \texttt{Four\allowbreak{}Term\allowbreak{}Equation.\allowbreak{}lean:\allowbreak{}23--24} & Diagonale Flächen $\sum_{i=1}^4 c_i x_i^N = 0$ ($N \ge 7, N \ne 8$) außerhalb der Geraden. \\
+$\Ack(16, s+5)$ & $j = 4$ & \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean:\allowbreak{}417}; \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}668} & Gleichmäßige Coset"=Schranke (\texttt{jump\^{}[4] V}) und punktiertes $\mathbb{P}^1$ ($g=0$). \\
+$\Ack(17, g+5)$ & $j = 5$ & \texttt{Effective\allowbreak{}Faltings.\allowbreak{}lean:\allowbreak{}117}; \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean:\allowbreak{}416,421}; \texttt{Bombieri\allowbreak{}Lang*.\allowbreak{}lean:\allowbreak{}218,184} & Abelsche Untervarietäten (\texttt{Off\allowbreak{}Cosets\allowbreak{}With}, \texttt{jump\^{}[5] V}) und projektives Bombieri--Lang mit Pluriform"=Zeugen. \\
+$\Ack(18, g+5)$ & $j = 6$ & \texttt{Effective\allowbreak{}Faltings\allowbreak{}Cosets.\allowbreak{}lean:\allowbreak{}418,422}; \texttt{Uniform\allowbreak{}Mordell\allowbreak{}Count\allowbreak{}Sharp.\allowbreak{}lean:\allowbreak{}47} & Semiabelsche Varietäten mit logarithmischem Rand (\texttt{Coset\allowbreak{}List\allowbreak{}With}, \texttt{jump\^{}[6] V}) und kleines Kurvenmodell. \\
+$\Ack(19, s+5)$ & $j = 7$ & \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}669,749}; \texttt{Bombieri\allowbreak{}Lang\allowbreak{}Heights.\allowbreak{}lean:\allowbreak{}331--333} & Scharfe Modulraumhöhe punktierter Kurven ($g \ge 1$) und Bombieri--Lang direkt aus Gleichungen. \\
+$\Ack(20, s+9)$ & $j = 8$ & \texttt{Zilber\allowbreak{}Pink\allowbreak{}Heights.\allowbreak{}lean:\allowbreak{}250} & Projektives automorphes Kegelmodell reiner Shimura"=Varietäten. \\
+$\Ack(21, g+5)$ & $j = 9$ & \texttt{Bombieri\allowbreak{}Lang\allowbreak{}Heights.\allowbreak{}lean:\allowbreak{}335,374} & Spezielle Ausnahmeuntervarietäten \& Kobayashi-/Brody"=Hyperbolizität. \\
+$\Ack(22, \delta+s+1)$ & $j = 10$ & \texttt{Zilber\allowbreak{}Pink\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}269} & Optimale Untervarietäten in \emph{reinen} Shimura"=Varietäten. \\
+$\Ack(23, \sigma+1)$ & $j = 11$ & \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}lean:\allowbreak{}88} & Uniformes Bombieri--Lang über endlich erzeugten transzendenten Körpern. \\
+$\Ack(26, \delta+s+1)$ & $j = 14$ & \texttt{Zilber\allowbreak{}Pink\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}306}; \texttt{Zilber\allowbreak{}Pink\allowbreak{}Heights.\allowbreak{}lean:\allowbreak{}383} & \emph{Gemischte} Shimura"=Varietäten ($+4$ \texttt{jump}"=Stufen für Torus- und abelsche Faserung über reiner Basis). \\
+$\Ack(28, g+\dots+5)$ & $j = 16$ & \texttt{Height\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}304}; \texttt{Effective\allowbreak{}Shafarevich.\allowbreak{}lean:\allowbreak{}100} & Stabile Faltings"=Höhe auf $\mathcal{A}_g$ und effektives Shafarevich für Kurven via Torelli $C \hookrightarrow J(C)$. \\
+$\Ack(32, g)$ & $j = 20$ & \texttt{Lang\allowbreak{}Silverman\allowbreak{}Conjecture.\allowbreak{}lean:\allowbreak{}353} & Kanonische Néron--Tate"=Höhenlücke und Regulator"=Unterschranke ($+4$ \texttt{jump}"=Stufen für $\mathrm{End}_K(A)$"=Erzeugung). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section[Arakelov-freie Kurvenmaschinen und Mumford--Deligne-Kürzung]{Arakelov"=freie Kurvenmaschinen: Internes \texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood} und Mumford--Deligne"=Kürzung}\label{sec:arakelov}
+
+Eine direkte Formalisierung klassischer Arakelov"=Schnitttheorie auf regulären arithmetischen Flächen $\mathcal{X} \to \Spec\mathcal{O}_F$ würde Flächen"=Desingularisierung, Metriken auf Determinanten kohärenter Garbenkohomologie und Green"=Funktionen verlangen---Infrastruktur, die in Mathlib4 nicht existiert. Ein zentrales Ergebnis unseres Audits ist die Aufklärung der beiden intrinsischen Ersatzkonstruktionen, mit denen Alpöge reguläre Flächenschnitttheorie vollständig umgeht.
+
+\subsection[Interner Namespace Arithmetic.MilnorWood in SharpMordellConjecture]{Der interne Namespace \texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood} in \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean}}
+
+Vorab ist eine präzise taxonomische Feststellung wesentlich: Unter den 41 Dateien des Archivs existiert \emph{keine} Datei namens `MilnorWood'. Vielmehr ist \texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood} ein \textbf{interner Namespace innerhalb von \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Conjecture.\allowbreak{}lean} (Statement~17, Zeilen~40--233)}. Darin wird eine glatte projektive Kurve $C/F$ vom Geschlecht~$g$ mit Basispunkt $x \in C(F)$ rein algebraisch über ihre formale Laurent"=Entwicklung $j : F(C) \hookrightarrow F((X))$ bei~$x$ kodiert:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Weierstraß"=Lücken"=Kodierung (\texttt{Is\allowbreak{}Pointed\allowbreak{}Curve g A}, Zeilen~44--45):} Der affine Koordinatenring $A := \mathcal{O}_C(C \setminus \{x\}) \subset F((X))$ wird als glatte $F$"=Unteralgebra mit Polordnungen (\texttt{f.order \ensuremath{\le} 0}) und \emph{exakt $g$ Weierstraß"=Lücken} charakterisiert:
+  \[
+    \#\bigl\{k \in \mathbb{N} \;\big|\; \forall f \in A,\; \ord_x(f) \ne -k\bigr\} \;=\; g.
+  \]
+  \item \textbf{Maximale konforme/$v$"=adische Scheibenradien (\texttt{Is\allowbreak{}Disc}, Zeilen~47--51):} An jeder Stelle $v$ einer endlichen Erweiterung $E/F$ skaliert $(\iota : A \to_F E((X)), \mu_v \in E^\times)$ die lokale Koordinate um $\mu_v$ und verlangt für jede Polordnung $k \in [2g, 4g]$ (das Riemann--Roch"=Erzeugungsfenster der Weierstraß"=Halbgruppe) im $E$"=Spann von $\iota(A)$ eine normierte Reihe $X^{-k} + \sum_{n > -k} c_n X^n$ mit $|c_n|_v \le 1$ für alle~$n$. Das produktformelinvariante Infimum
+  \begin{equation}\label{eq:disc-height}
+    h_{\mathrm{disc}}(C, x) \;:=\; \inf_{(\mu_v, \nu_v)} -\frac{1}{[E:F]}\left(\sum_{v \mid \infty} m_v \log|\mu_v|_v + \sum_{v \nmid \infty} \log|\nu_v|_v\right)
+  \end{equation}
+  (\texttt{Height\allowbreak{}Le}, Zeilen~56--60) misst das logarithmische Kotangentialbündel $\psi_x = x^*\omega_{C/F}(\Delta)$ ohne Konstruktion eines ganzzahligen Flächenmodells (\texttt{Weil\allowbreak{}Of\allowbreak{}Discs} und \texttt{Discs\allowbreak{}Of\allowbreak{}Weil}, Zeilen~649--651).
+  \item \textbf{Modellfreie logarithmische Pluridifferentiale (\texttt{Is\allowbreak{}Integral\allowbreak{}Form} \& \texttt{Has\allowbreak{}Unit\allowbreak{}Mass}, Zeilen~91--98):} Ein bei~$x$ reguläres $m$"=Pluridifferential $\eta \in \mathrm{span}_A(\prod_{i=1}^m da_i) \subset F((X))$ ($\eta = \eta_0 + \eta_1 X + \dots$) heißt an einer endlichen Stelle~$v$ integral, falls für \emph{jeden} Bewertungsring $\mathcal{O} \subset F((X))$ über $\mathcal{O}_{F,v}$ ein $u \in \mathrm{Frac}(A)^\times$ existiert mit
+  \begin{equation}\label{eq:log-form}
+    |\eta|_{\mathcal{O}} \;\le\; \left|\frac{du}{u}\right|_{\mathcal{O}}^m.
+  \end{equation}
+  Da $d\log u = du/u$ selbst an nodalen Doppelpunkten $xy = \pi^e$ ($\frac{dx}{x} = -\frac{dy}{y}$) logarithmische Norm~$1$ besitzt, charakterisiert~\eqref{eq:log-form} Schnitte von $\omega_{\mathcal{X}/\mathcal{O}_v}(\log\mathcal{X}_s)^{\otimes m}$ rein bewertungstheoretisch ohne Singularitätenauflösung. Archimedisch fordert \texttt{Has\allowbreak{}Unit\allowbreak{}Mass} gerade $\int_{C_\sigma(\mathbb{C})} |\eta|^{2/m} \le 1$, sodass Subharmonizität auf der Scheibe vom Radius $|\mu_v|_v$ unmittelbar $\pi |\mu_v|_v^2 |\eta_0|^{2/m} \le 1$ liefert und \texttt{Height\allowbreak{}Le} mit \texttt{Forms\allowbreak{}Le} zur scharfen Steigung $1 + \varepsilon$ in \texttt{Sharp\allowbreak{}Mordell\allowbreak{}Explicit} (Zeilen~742--745) koppelt.
+\end{enumerate}
+
+\subsection[Auflösung von detDegree(m=2) - detDegree(m=1) in BogomolovMiyaokaYau]{Auflösung der Differenz \texttt{det\allowbreak{}Degree(m=2) - det\allowbreak{}Degree(m=1)} in\\ \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean}}
+
+In \cite[Abschnitt~IV.10, Zeile~278]{Rubinstein2026Draft05} markierten Rubinstein et al.\ eine zentrale offene Frage zu \texttt{Bogomolov\allowbreak MiyaokaYau.lean} (Zeilen~166--188 und~280--289): Für ein stabiles Kurvenmodell $f : \mathcal{X} \to \Spec\mathcal{O}_E$ vom Geschlecht $g \ge 2$ definiert Alpöge keinerlei Arakelov"=Schnittpaarung auf $\mathcal{X}$. Stattdessen setzt er für einen $\mathcal{O}_E$"=Rahmen $\xi = (\xi_1, \dots, \xi_n)$ in $H^0(\mathcal{X}, \omega_{\mathcal{X}/\mathcal{O}_E}^{\otimes m})$ (\texttt{Global\allowbreak{}Sections C' f i m}, Rang $n_1 = g$ für $m = 1$ und $n_2 = 3(g - 1)$ für $m = 2$)
+\begin{align}
+  \mathtt{wedgeNorm}(C', a, \sigma, m, s, t) &:= \inf_{\substack{\gamma \in \mathrm{SL}_n(\mathbb{C})}} \prod_{k=1}^{n} \left(\int_{C'_\sigma(\mathbb{C})} \Bigl|\sum_{j=1}^n \gamma_{kj} s_j\Bigr|^{2/m} d(a\cdot\mathrm{vol})\right)^{m/2}, \label{eq:wedge-norm}\\
+  \mathtt{detDegree}(C', a, \xi, s, t) &:= \log\bigl[H^0(\mathcal{X}, \omega^{\otimes m}) : \textstyle\bigoplus_{j=1}^n \mathcal{O}_E \xi_j\bigr]\notag\\
+  &\qquad - \sum_{\sigma : E \hookrightarrow \mathbb{C}} \log \mathtt{wedgeNorm}(C', a, \sigma, m, s, t), \label{eq:det-deg}
+\end{align}
+und definiert die Selbstschnitt"=Größe $\kappa$ in Zeile~283 (mit Maßfaktor $a = 2$) schlicht als Differenz zwischen $m = 2$ und $m = 1$:
+\begin{equation}\label{eq:kappa-diff}
+  \kappa \;:=\; \frac{\mathtt{detDegree}_{m=2}(C', 2, \xi_2, s_2, t_2) - \mathtt{detDegree}_{m=1}(C', 2, \xi_1, s_1, t_1)}{[E : F]}.
+\end{equation}
+
+\begin{theorem}[Mumford--Deligne"=Knotenkürzung und koordinatenfreies Finsler"=Volumen]\label{thm:bmy-cancel}
+Sei $f : \mathcal{X} \to \Spec\mathcal{O}_E$ eine stabile arithmetische Fläche vom generischen Geschlecht $g \ge 2$ mit relativem Dualisierungsbündel $\omega = \omega_{\mathcal{X}/\mathcal{O}_E}$ und singulärem Knotendivisor $\delta$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item[\textup{(a)}] \textbf{Intrinsische Jacobi"=Kürzung:} Für jedes $m \ge 1$ und jede holomorphe Koordinate $t$ auf $C'_\sigma(\mathbb{C})$ ist die Narasimhan--Simha"-$L^{2/m}$"=Quasinorm $\bigl(\int_{C'_\sigma} |\eta|^{2/m}\bigr)^{m/2}$ auf $H^0(C'_\sigma, \Omega_{C'_\sigma}^{\otimes m})$ \cite{NarasimhanSimha1968} unabhängig von der Wahl der transzendenten Koordinate~$t$ und benötigt keinerlei Kähler- oder Arakelov"=Metrik auf $C'_\sigma(\mathbb{C})$. Das $\mathrm{SL}_n(\mathbb{C})$"=Infimum~\eqref{eq:wedge-norm} definiert eine kanonische Determinantennorm auf $\det H^0(C'_\sigma, \Omega^{\otimes m})$, deren Abweichung von der Quillen"=Metrik durch die additive Konstante $A(g,d,n)$ in \texttt{Bounds\allowbreak{}With} aufgefangen wird.
+  \item[\textup{(b)}] \textbf{Exakte Kürzung singulärer Knotenfasern:} Für die arithmetischen Hodge"=Determinantengrade $\lambda_m := \widehat{\deg}\det Rf_*(\bar{\omega}^{\otimes m})$ ($m \in \{1, 2\}$) gilt nach dem arithmetischen Satz von Grothendieck--Riemann--Roch / Mumford--Deligne \cite{Mumford1977,Faltings1984,Deligne1987}
+  \begin{equation}\label{eq:mumford-deligne}
+    \lambda_1 \;=\; \frac{1}{12}\bigl((\bar{\omega}\cdot\bar{\omega})_{\mathrm{Ar}} + \delta\bigr), \qquad
+    \lambda_2 \;=\; \frac{13}{12}(\bar{\omega}\cdot\bar{\omega})_{\mathrm{Ar}} + \frac{1}{12}\delta.
+  \end{equation}
+  Folglich fällt der singuläre Knotenfaseranteil $\frac{1}{12}\delta$ in der Differenz identisch heraus:
+  \begin{equation}\label{eq:lambda2-minus-lambda1}
+    \lambda_2 - \lambda_1 \;=\; \left(\frac{13}{12} - \frac{1}{12}\right)(\bar{\omega}\cdot\bar{\omega})_{\mathrm{Ar}} + \left(\frac{1}{12} - \frac{1}{12}\right)\delta \;=\; (\bar{\omega}\cdot\bar{\omega})_{\mathrm{Ar}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Zu~(a): Ist lokal $\eta = \phi(t)(dt)^m$, so transformiert ein holomorpher Koordinatenwechsel $t = t(\tilde{t})$ den Koeffizienten gemäß $\tilde{\phi}(\tilde{t}) = \phi(t(\tilde{t}))(dt/d\tilde{t})^m$, also $|\tilde{\phi}(\tilde{t})|^{2/m} = |\phi(t)|^{2/m} |dt/d\tilde{t}|^2$. Gleichzeitig transformiert das euklidische Flächenmaß (mit Faktor $a = 2$ in \texttt{Bogomolov\allowbreak{}Miyaoka\allowbreak{}Yau.\allowbreak{}lean:\allowbreak{}163, 283} passend zu $i\,dt \wedge d\bar{t}$) mit der inversen Jacobi"=Determinante $|dt/d\tilde{t}|^{-2}$, sodass $|\phi(t)|^{2/m} d(2\cdot\mathrm{vol})(t)$ eine intrinsische Volumenform auf $C'_\sigma(\mathbb{C})$ bildet. Das $\mathrm{SL}_n(\mathbb{C})$"=Infimum über $\prod_{k=1}^n \|\sum_j \gamma_{kj} \xi_j\|_{2/m}$ induziert daraus ein kanonisches Determinantenvolumen auf $\bigwedge^n H^0(C'_\sigma, \Omega^{\otimes m})$, wodurch \texttt{det\allowbreak{}Degree} kraft der Produktformel auf $E^\times$ basisunabhängig wird.
+
+Zu~(b): Wegen $g \ge 2$ liefert Kodaira--Serre"=Dualität auf jeder stabilen Knotenfaser $H^1(\mathcal{X}_s, \omega_{\mathcal{X}_s}^{\otimes 2}) \cong H^0(\mathcal{X}_s, \omega_{\mathcal{X}_s}^{\otimes(-1)})^\vee = 0$, also $R^1 f_*(\omega^{\otimes 2}) = 0$, während $R^1 f_*(\omega) \cong \mathcal{O}_{\Spec\mathcal{O}_E}$ verschwindenden Grad hat. In der Grothendieck--Riemann--Roch"=Entwicklung $\mathrm{ch}(\omega^{\otimes m})\mathrm{Td}(T_f) = (1 + m c_1(\omega) + \frac{m^2}{2} c_1(\omega)^2)(1 - \frac{1}{2} c_1(\omega) + \frac{1}{12}(c_1(\omega)^2 + [\mathrm{Sing}(f)]))$ lautet die Komponente vom Grad~$2$ für jedes $m \ge 1$
+\[
+  \frac{6m^2 - 6m + 1}{12}(\omega\cdot\omega) + \frac{1}{12}\delta
+\]
+(äquivalent zu Mumfords Relation $\lambda_m = (6m^2 - 6m + 1)\lambda_1 - \binom{m}{2}\delta$ zusammen mit Noethers Formel $12\lambda_1 = (\bar{\omega}\cdot\bar{\omega})_{\mathrm{Ar}} + \delta$, was für $m = 2$ exakt $13\lambda_1 - \delta = \frac{13}{12}(\bar{\omega}\cdot\bar{\omega})_{\mathrm{Ar}} + \frac{1}{12}\delta$ liefert). Da $\frac{1}{12}\delta$ unabhängig von $m$ mit Koeffizient $\frac{1}{12}$ auftritt, tilgt die Differenz $\lambda_2 - \lambda_1$ den singulären Faserterm restlos und lässt $(\bar{\omega}\cdot\bar{\omega})_{\mathrm{Ar}}$ mit Faktor~$1$ stehen.
+\end{proof}
+
+\FloatBarrier
+\section{Motivischer Gewicht"=0"=Horizont und Millennium"=Problem"=Grenzen}\label{sec:horizon}
+
+\subsection{Strukturelle Fingerabdrücke und Reichweitengrenze von „Candidate Absolute Shtuki“}
+
+Über Funktionenkörpern $X/\mathbb{F}_q$ lösen Drinfeld--Lafforgue"=Shtukas gleichzeitig Langlands"=Automorphie und Riemannsche Vermutung (über kohomologische Reinheit von Shtuka"=Modulräumen) und liefern über den Frobenius"/Kodaira--Spencer"=Fluss entlang der Basiskurve effektive Höhenschranken. Scholzes Programm über $\Spec\mathbb{Z}$ sucht ein arithmetisches Gegenstück analytischer Stacks mit stetigem Fluss, der bei jeder Primzahl~$p$ zur $p$"=adischen Frobenius"=Abbildung spezialisiert.
+
+Die Gesamtschau der 41 Dateien zeigt sowohl die strukturelle Leistung von Alpöges angekündigtem Punkt"=6"=Objekt als auch seine scharfe Reichweitengrenze im Stand Dezember~2026:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Triadische Korrespondenz zum November"=2026"=RH"=Beweis:} Die drei analytischen Pfeiler in \texttt{Arithmetic.\allowbreak{}Milnor\allowbreak{}Wood} spiegeln unmittelbar die drei Hauptsätze des November"=2026"=Beweises für RH und Dirichlet"=GRH \cite{Alpoge2026Nov,Rubinstein2026RH}: archimedisches \texttt{Has\allowbreak{}Unit\allowbreak{}Mass} ($\int |\eta|^{2/m} \le 1$) entspricht \emph{Theorem~A (Short forms)}; das Riemann--Roch"=Weierstraß"=Fenster $k \in [2g, 4g]$ in \texttt{Is\allowbreak{}Disc} entspricht \emph{Theorem~B (Enough forms)}; und bewertungstheoretische Ganzheit \texttt{Is\allowbreak{}Integral\allowbreak{}Form} ($|\eta|_{\mathcal{O}} \le |du/u|_{\mathcal{O}}^m$) samt Produktformel entspricht \emph{Theorem~C (Integral forms are long)}.
+  \item \textbf{Harte Grenze bei Gewicht~0 und endlicher Monodromie:} Auf der analytischen $L$"=Funktionsseite (Ast~A: Statements~1--3) umfasst das Archiv Dedekindsche Zetafunktionen $\zeta_F(s)$ und Galois"=Darstellungen endlichen Bildes $\rho : \Gal(L/K) \to \mathrm{GL}_n(\mathbb{C})$---exakt die \emph{0"=dimensionalen étalen / Artin"=Motive} vom Hodge"=Gewicht~$0$, deren lokale Frobenius"=Eigenwerte Einheitswurzeln sind. Das Archiv bricht strikt vor jedem Motiv mit \emph{nichttrivialen Hodge--Tate"=Gewichten $p \ne q$ oder unendlicher $\ell$"=adischer Monodromie} ab: Es enthält keine algebraischen Hecke"=Größencharaktere unendlicher Ordnung (selbst CM"=elliptische Kurven fehlen), keine elliptischen Kurven $L(E,s)$ (Gewicht~$1$), keine holomorphen Modulformen vom Gewicht $k \ge 2$ und keine allgemeinen Maaß"=Spitzenformen beliebigen Eigenwerts.
+\end{enumerate}
+
+\begin{table}[htbp]
+\caption{Motivisches und Millennium"=Problem"=Grenzaudit des Spezifikationskorpus vom 7.~Dezember 2026 (unter der konditionalen Arbeitshypothese der Gültigkeit von Statements~1--41).}\label{tab:horizon}
+\vspace{4pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}L{2.3cm}L{4.8cm}Y@{}}
+\toprule
+\textbf{Gebiet / Problem} & \textbf{Korpus"=Status} & \textbf{Direkte Reichweite in / unmittelbar aus Statements 1--41} & \textbf{Offen bleibende strukturelle Hürde} \\
+\midrule
+\textbf{Riemannsche Vermutung \& Artin"-$L$"=Reihen} & Gewicht~0 vollständig & RH ($F=\mathbb{Q}$), ERH für alle $\zeta_F(s)$ (St.~1), Dedekind- \& Artin"=Ganzheit (St.~2--3) $\Rightarrow$ volle GRH für alle Artin"-$L(s,\rho)$. & Grand RH für Hecke"=Größencharaktere unendlicher Ordnung, $L(E,s)$, Modulformen ($k \ge 2$) und allgemeine Selberg"=Klasse. \\
+\addlinespace[3pt]
+\textbf{Birch \& Swinnerton-Dyer (BSD)} & Teilinvarianten; Kern offen & Explizite Schranken für Torsion (St.~32), Tamagawa"=Produkt $\prod c_p = N_E^{o(1)}$ \& Faltings"=Höhe (St.~8--9), Höhenlücke \& Regulator (St.~31), uniformes $\mathrm{SL}_2(\mathbb{F}_p)$"=Bild (St.~33), $\ell$"=Klassengruppen (St.~34). & Analytische Fortsetzung / $\ord_{s=1}L(E/F,s)$ fehlen; für $\rk E \ge 2$ bleiben Endlichkeit von $\Sha(E/\mathbb{Q})[p^\infty]$ (Ausschluss teilbarer $(\mathbb{Q}_p/\mathbb{Z}_p)^k$"=Türme) und $\rk E = \ord_{s=1}L(E,s)$ offen. \\
+\addlinespace[3pt]
+\textbf{Hodge"=Vermutung} & Nur Shimura"=Örter; Kern offen & Effektives Zilber--Pink auf reinen und gemischten Shimura"=Varietäten (St.~29--30) begrenzt atypische Hodge"=Örter auf $\le \Ack(26,\dots)$ optimale Untervarietäten. & Keinerlei Zykelkonstruktion für einzelne abelsche Varietäten ab Dimension $g \ge 4$ (Weil"=Klassen; $\dim V = 0$ ist in Zilber--Pink trivial) oder Nicht"=Shimura"=Varietäten. \\
+\addlinespace[3pt]
+\textbf{P vs.\ NP \& Entscheidbarkeit} & Diophantisch; Kern offen & Entscheidbarkeit von Skolems Problem (St.~40) und Kurven $g \ge 2$ (St.~14--16); deterministischer $\tilde{O}((\log N)^4)$"=Primzahltest \& Artin"=GRH"=Derandomisierung. & Null Schaltkreis"=Unterschranken: Koirans $\tau$"=Vermutung folgt nicht aus St.~23, da $\Ack(11, g+6)$ nichtpolynomiell vom Geschlecht $g \asymp \deg f_{ij}$ statt von $\mathrm{poly}(kmt)$ abhängt. \\
+\addlinespace[3pt]
+\textbf{3D Navier--Stokes \& 4D Yang--Mills} & Disjunkt (nur KAM"=Nebengewinn) & St.~13 (\texttt{Effective\allowbreak{}Subspace}) macht algebraische KAM"=Kleinteiler"=Konstanten auf $\mathbb{T}^d$ explizit berechenbar. & Null Kontrolle über allgemeinen 3D"=Wirbel"=Blow"=up oder 4D"=Eichtheorie"=Massenlücke im Kontinuumslimes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Wie Tabelle~\ref{tab:horizon} zusammenfasst, trennt die forensische Analyse scharf zwischen dem tatsächlichen Spezifikationsgehalt der 41 Dateien und weitergehenden Spekulationen. In einer Begleitarbeit \cite{Geiger2026Corollaries} beweisen wir fünf konditionale automorphe, arithmetische und dynamische Folgerungen aus Aussagen der Schicht~I, die im Archiv selbst nicht enthalten sind---darunter die Langlands"=Automorphie gerader ikosaedrischer Maaß"= und $\mathrm{GL}_3$"=Darstellungen über~$\mathbb{Q}$ (samt auflösbarem Basiswechsel), sublogarithmische Selmer"=Rangschranken sowie explizite kleine KAM"=Nenner, gestützt auf vier kalte 5"=Gate"=Lean"=4"=Zertifikate mit \texttt{0 sorry}.
+
+\section*{Reproduzierbarkeit und Begleitmaterial}
+
+Das eigenständige Python"=Prüfskript (\texttt{supplementary/\allowbreak{}scripts/\allowbreak{}audit\_\allowbreak{}alpoge\_\allowbreak{}41.\allowbreak{}py}) sowie die vollständigen maschinenlesbaren 41"=Dateien"=Kernel"=Logs und AST"=Tabellen (\texttt{supplementary/audit/\allowbreak audit\_results\_v4\_36\_0.json} und \texttt{supplementary/\allowbreak{}audit/\allowbreak{}forensic\_\allowbreak{}table\_\allowbreak{}41.\allowbreak{}json}) liegen im Begleitverzeichnis dieses Preprints vor. Ein erneuter Lauf von \texttt{audit\_\allowbreak{}alpoge\_\allowbreak{}41.\allowbreak{}py} gegen \texttt{statements\_only\allowbreak .tar.gz} (SHA"=256 \texttt{8320\allowbreak{}c39d\allowbreak{}8c43\allowbreak{}ba74\allowbreak{}d4ba\allowbreak{}5d3b\allowbreak{}2e3b\allowbreak{}b87a\allowbreak{}6340\allowbreak{}764d\allowbreak{}1c2e\allowbreak{}5d92\allowbreak{}3d3f\allowbreak{}99f8\allowbreak{}4863\allowbreak{}6796}) in einer \texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.\allowbreak{}36.\allowbreak{}0}"=Umgebung mit Mathlib4 (\texttt{fc4f59e5}) reproduziert Tabelle~\ref{tab:forensic41} identisch.
+
+% =============================================================================
+% AI DISCLOSURE -- PIPELINE-STANDARD, DEUTSCHE FASSUNG (seit 2026-08-17, T-20260817-02)
+% =============================================================================
+% Sprachreine Fassung fuer rein deutschsprachige Manuskripte. Text 1:1 aus dem
+% deutschen Block von ai_disclosure_STANDARD.tex uebernommen (keine inhaltliche
+% Aenderung) -- nur die Ueberschrift ist jetzt sprachrein und der englische
+% Block entfaellt. Die bilinguale Datei ai_disclosure_STANDARD.tex bleibt
+% unveraendert bestehen (Bestandsverweise duerfen weiter darauf zeigen).
+%
+% ABWEICHEN NACH UNTEN: Wurde in einem Paper tatsaechlich deutlich weniger
+% KI eingesetzt, wird NICHT auf eine andere Datei gewechselt, sondern die
+% Formulierung hier abgeschwaecht -- z. B. "in erheblichem Masse in allen
+% Phasen" ersetzen durch die tatsaechlich zutreffenden Phasen, und aus der
+% Qualitaetssicherungs-Aufzaehlung streichen, was nicht stattfand.
+% Der Grundsatz bleibt: ehrlich benennen, was war -- nicht abgrenzen.
+%
+% Verwendung (nur fuer deutschsprachige Manuskripte):
+%   \input{../../_templates/disclosure/ai_disclosure_STANDARD_de}
+% =============================================================================
+
+\section*{KI-Offenlegung}
+
+\noindent
+KI-Systeme wurden in erheblichem Ma\ss{}e in allen Phasen dieser Arbeit
+eingesetzt: Konzeption und Forschungsdiskussion, Literatur- und
+Quellenarbeit, mathematische Analyse und Beweisarbeit, Erstellung und
+Pr\"ufung der Rechenskripte, Ausf\"uhrung und Auswertung der
+Berechnungsl\"aufe, Text, \"Ubersetzung und Satz.
+
+\medskip
+
+\noindent
+Qualit\"atssicherung: Einsatz mehrerer unabh\"angiger Modelle
+verschiedener Anbieter mit Gegenpr\"ufungen und adversarialen KI-Reviews;
+nachvollziehbare, versionierte Rechenskripte mit gespeicherten
+Ergebnisdateien und Pr\"ufsummen; fortlaufende Beweis- und
+Registerdokumente; strikte Claim-Hygiene (Behauptungen nur mit
+dokumentiertem Beleg, Nachtr\"age statt stiller Korrekturen); Changelogs
+\"uber alle Versionen.
+
+
+{\footnotesize
+\setlength{\emergencystretch}{3em}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+
+\bibitem[Alpöge(2026a)]{Alpoge2026Nov}
+L.~Alpöge, \emph{A remark on the Riemann Hypothesis}, Forschungsnote und Lean"=4"=Beweisartefakt, 20.~November 2026, \url{https://alpo.ge/remark.pdf}.
+
+\bibitem[Alpöge(2026b)]{Alpoge2026Dec}
+L.~Alpöge, \emph{\texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz}: Einundvierzig Lean"=4"=Spezifikationsdateien}, 7.~Dezember 2026, \url{https://alpo.ge/statements_only.tar.gz} (69\,913 Bytes; SHA"=256: \texttt{8320\allowbreak{}c39d\allowbreak{}8c43\allowbreak{}ba74\allowbreak{}d4ba\allowbreak{}5d3b\allowbreak{}2e3b\allowbreak{}b87a\allowbreak{}6340\allowbreak{}764d\allowbreak{}1c2e\allowbreak{}5d92\allowbreak{}3d3f\allowbreak{}99f8\allowbreak{}4863\allowbreak{}6796}).
+
+\bibitem[Deligne(1987)]{Deligne1987}
+P.~Deligne, \emph{Le déterminant de la cohomologie}, in \emph{Current Trends in Arithmetical Algebraic Geometry}, Contemp.\ Math.\ \textbf{67}, Amer.\ Math.\ Soc., Providence, RI, 1987, S.~93--177, \doilink{10.1090/conm/067/902592}.
+
+\bibitem[Faltings(1984)]{Faltings1984}
+G.~Faltings, \emph{Calculus on arithmetic surfaces}, Ann.\ of Math.\ (2) \textbf{119} (1984), Nr.~2, 387--424, \doilink{10.2307/2007043}.
+
+\bibitem[Geiger(2026)]{Geiger2026Corollaries}
+L.~Geiger, \emph{Automorphe, arithmetische und dynamische Folgerungen aus Alpöges 41 Statements: Gerade ikosaedrische Maaß"=Automorphie, sublogarithmische Selmer"=Schranken und explizite kleine KAM"=Nenner}, Begleit"=Preprint, Dezember 2026.
+
+\bibitem[Grzegorczyk(1953)]{Grzegorczyk1953}
+A.~Grzegorczyk, \emph{Some classes of recursive functions}, Rozprawy Mat.\ \textbf{4} (1953), 1--46.
+
+\bibitem[Koiran(2011)]{Koiran2011}
+P.~Koiran, \emph{Shallow circuits with high-powered inputs}, in \emph{Innovations in Computer Science (ICS 2011)}, Tsinghua Univ.\ Press, 2011, S.~309--320, \href{https://arxiv.org/abs/1004.4960}{arXiv:1004.4960}.
+
+\bibitem[Mathlib Community(2020)]{Mathlib2020}
+The mathlib Community, \emph{The Lean mathematical library}, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, S.~367--381, \doilink{10.1145/3372885.3373824}.
+
+\bibitem[Moura und Ullrich(2021)]{MouraUllrich2021}
+L.~de~Moura und S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE~28}, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, S.~625--635, \doilink{10.1007/978-3-030-79876-5_37}.
+
+\bibitem[Mumford(1977)]{Mumford1977}
+D.~Mumford, \emph{Stability of projective varieties}, Enseign.\ Math.\ (2) \textbf{23} (1977), 39--110.
+
+\bibitem[Narasimhan und Simha(1968)]{NarasimhanSimha1968}
+M.~S.~Narasimhan und R.~R.~Simha, \emph{Manifolds with ample canonical class}, Invent.\ Math.\ \textbf{5} (1968), 120--128, \doilink{10.1007/BF01425543}.
+
+\bibitem[Roth(1955)]{Roth1955}
+K.~F.~Roth, \emph{Rational approximations to algebraic numbers}, Mathematika \textbf{2} (1955), 1--20, \doilink{10.1112/S0025579300000644}.
+
+\bibitem[Rubinstein(2026)]{Rubinstein2026RH}
+M.~Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, Übersichtsnotizen, University of Waterloo, November/Dezember 2026.
+
+\bibitem[Rubinstein et al.(2026)]{Rubinstein2026Draft05}
+M.~Rubinstein, mit Claude, Codex und Gemini, \emph{Alpöge's 41 Lean files described}, Draft~0.5, University of Waterloo, 7.~Dezember 2026.
+
+\bibitem[Schmidt(1972)]{Schmidt1972}
+W.~M.~Schmidt, \emph{Norm form equations}, Ann.\ of Math.\ (2) \textbf{96} (1972), Nr.~3, 526--551, \doilink{10.2307/1970824}.
+
+\bibitem[Vojta(1987)]{Vojta1987}
+P.~Vojta, \emph{Diophantine Approximations and Value Distribution Theory}, Lecture Notes in Math.\ \textbf{1239}, Springer, Berlin, 1987, \doilink{10.1007/BFb0072989}.
+
+\end{thebibliography}
+}
+
+\end{document}

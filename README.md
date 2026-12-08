@@ -229,6 +229,13 @@ uniform-gap or thin-localisation heuristics.
 All papers are available in English and German (DE suffix).
 Combined English version: `paper/RH_Complete_Series_EN.pdf` (103 pages).
 
+### December 2026 Companion Preprints & Lean 4 Verification Packages (Alpöge 41 Statements)
+
+| Package | Concept DOI | Latest Record | Scope |
+|---|---|---|---|
+| **[`alpoge-41-lean-forensics/`](alpoge-41-lean-forensics/)** | [10.5281/zenodo.24977938](https://doi.org/10.5281/zenodo.24977938) | [10.5281/zenodo.24977939](https://doi.org/10.5281/zenodo.24977939) (v0.1, EN 19 pp. / DE 19 pp.) | Cold Lean `v4.36.0` kernel audit (`41/41 rc=0`), 4-pillar DAG, `12+j` Ackermann ladder, Mumford–Deligne node cancellation, weight-0 motivic horizon |
+| **[`alpoge-41-automorphic-bsd-kam-corollaries/`](alpoge-41-automorphic-bsd-kam-corollaries/)** | [10.5281/zenodo.24978035](https://doi.org/10.5281/zenodo.24978035) | [10.5281/zenodo.24978036](https://doi.org/10.5281/zenodo.24978036) (v0.1, EN 24 pp. / DE 19 pp.) | Five strictly conditional corollaries (even icosahedral Maass & `GL_3` automorphy, sublogarithmic Selmer bounds & `p`-adic Frattini lift, parameter-uniform KAM small divisors, `m`-factor Goursat–Ribet open image, Büchi `r >= 3`) + 4 cold 5-gate `0 sorry` Lean 4 certificates (`3,427` lines) |
+
 ---
 
 ## Proof Architecture
