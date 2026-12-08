@@ -195,8 +195,10 @@ Plan.txt
 # Bewusst öffentliche Ausnahmen: kuratierte Verifikationslogs & Begleit-PDFs laut README
 !scripts/gemini_verification/prolate_run_N120_P2000_2026-04-11.log
 !scripts/gemini_verification/prolate_run_N200_P10000_2026-04-12.log
-!alpoge-41-lean-forensics/*.pdf
-!alpoge-41-automorphic-bsd-kam-corollaries/*.pdf
+!alpoge-41-lean-forensics/alpoge_41_lean_forensics_v0.1_en.pdf
+!alpoge-41-lean-forensics/alpoge_41_lean_forensics_v0.1_de.pdf
+!alpoge-41-automorphic-bsd-kam-corollaries/alpoge_41_corollaries_v0.1_en.pdf
+!alpoge-41-automorphic-bsd-kam-corollaries/alpoge_41_corollaries_v0.1_de.pdf
 
 # Lokale Ergaenzung (nach verwaltetem Block): aktive-Front-Compute-Skripte privat [C 2026-08-15]
 _scripts/

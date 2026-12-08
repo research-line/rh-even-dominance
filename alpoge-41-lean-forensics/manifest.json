@@ -15,14 +15,24 @@
   },
   "files": [
     {
+      "name": "README.md",
+      "bytes": 2066,
+      "sha256": "9ca2416c6a2b3c38bfab00087a7dfe1920abb5219c522bb7adb5b6c141cd0429"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 1584,
+      "sha256": "6f575d2c74b598f5c68e0a3e45f5858fd11f2faf4b21f16aa6d788438e9cb489"
+    },
+    {
       "name": "alpoge_41_lean_forensics_v0.1_de.pdf",
       "bytes": 882803,
       "sha256": "0325019cffdfdef84e2e804d39985243125905e82be820b0be849715ed8c7ec5"
     },
     {
       "name": "alpoge_41_lean_forensics_v0.1_de.tex",
-      "bytes": 91853,
-      "sha256": "a34ddb93381b9cb815e644a1e961b6baf210b8dcdddd41533f76b5ab0b2abc13"
+      "bytes": 91174,
+      "sha256": "d462a2efe9cee6b2124d5e5396add22c0e3090fb6d34ea49ef5964dd653289b9"
     },
     {
       "name": "alpoge_41_lean_forensics_v0.1_en.pdf",
@@ -31,33 +41,23 @@
     },
     {
       "name": "alpoge_41_lean_forensics_v0.1_en.tex",
-      "bytes": 93940,
-      "sha256": "2e63f7a2a9127af3aebed6cb5def0c0b44b6efc53f7fb6da0aa0c559d446fc6d"
-    },
-    {
-      "name": "README.md",
-      "bytes": 2087,
-      "sha256": "bf21dacccea7ba9bfbd0accbd285fc5349dd012070b313a9461bba1761016f68"
-    },
-    {
-      "name": "README_de.md",
-      "bytes": 1605,
-      "sha256": "81b7693c051d22d5f27a2ef26c106842b645eaba26917ee0bfc542c11381e156"
+      "bytes": 93259,
+      "sha256": "2e098b74161618b7f6004a76101dba73b11d29aa63a520b38d217214d30d9bce"
     },
     {
       "name": "supplementary/audit/audit_results_v4_36_0.json",
-      "bytes": 22352,
-      "sha256": "896360289cc512ea112ab647421180ca3615e5d0f6c684d8fb6284b78125be48"
+      "bytes": 21933,
+      "sha256": "c2f5a0f8057c8186261b6dd77b1ea9cd0a80c20f07e211bcc682ed44682561bc"
     },
     {
       "name": "supplementary/audit/forensic_table_41.json",
-      "bytes": 12102,
-      "sha256": "62a28cd41132abc35cabcb17fda75d63d34004913b830dada7da9d5826674255"
+      "bytes": 11526,
+      "sha256": "077a0e076d8d2b2cafffda64e0e5f8685de95f94f93e60d9900310904fe5e732"
     },
     {
       "name": "supplementary/scripts/audit_alpoge_41.py",
-      "bytes": 4407,
-      "sha256": "f63f8d1ba17bb42ee3442da612dcda5ebdd3c628f328cdc98dea781eeffbe580"
+      "bytes": 4295,
+      "sha256": "5eeb643731e2243b4127f91d0b18783955f08965afabf11d7d73356217d61b7c"
     }
   ]
 }
