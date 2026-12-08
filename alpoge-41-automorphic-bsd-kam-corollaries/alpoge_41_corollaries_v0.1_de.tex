@@ -1,0 +1,640 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand*{\HyperDestNameFilter}[1]{ger.#1}
+
+\hypersetup{
+  pdftitle={Automorphe, arithmetische und dynamische Folgerungen aus Alpöges 41 Statements: Gerade ikosaedrische Maaß-Automorphie, sublogarithmische Selmer-Schranken und explizite kleine KAM-Nenner},
+  pdfauthor={Lukas Geiger},
+  pdfsubject={Zahlentheorie, Automorphe Formen, Arithmetische Geometrie, Dynamische Systeme, Formale Verifikation in Lean 4},
+  pdfkeywords={Langlands-Automorphie, Artin-L-Funktionen, ikosaedrische Maaß-Formen, Selmer-Gruppen, Birch-und-Swinnerton-Dyer-Vermutung, Serre-Uniformität, kleine KAM-Nenner, Subspace-Theorem, Büchi-Problem, Lean 4}
+}
+
+\emergencystretch=3em
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{DOI:\,\nolinkurl{#1}}}
+\newcommand{\ForensicsCitationNoteDE}{Zenodo-Preprint, Dezember 2026, \doilink{10.5281/zenodo.24977938}}
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{mcy}{"58}
+\DeclareMathOperator{\Ack}{Ack}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\ImOp}{Im}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\finrank}{finrank}
+\DeclareMathOperator{\discr}{discr}
+
+\newtheoremstyle{breakthm}{8pt}{8pt}{\itshape}{0pt}{\bfseries}{.}{\newline}{}
+\newtheoremstyle{breakdef}{8pt}{8pt}{\normalfont}{0pt}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{theorem}{Satz}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Korollar}
+\theoremstyle{breakdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\title{\textbf{Automorphe, arithmetische und dynamische Folgerungen aus Alpöges 41 Statements:\\Gerade ikosaedrische Maaß"=Automorphie, sublogarithmische Selmer"=Schranken und explizite kleine KAM"=Nenner}}
+\author{Lukas Geiger\\
+\small Unabhängiger Forscher, Bernau, Deutschland\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Dezember 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Am 7.~Dezember 2026 veröffentlichte Levent Alpöge das Archiv \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz} (\texttt{69\,913} Bytes, SHA"=256 \texttt{8320\allowbreak{}c39d\allowbreak{}8c43\allowbreak{}ba74\allowbreak{}d4ba\allowbreak{}5d3b\allowbreak{}2e3b\allowbreak{}b87a\allowbreak{}6340\allowbreak{}764d\allowbreak{}1c2e\allowbreak{}5d92\allowbreak{}3d3f\allowbreak{}99f8\allowbreak{}4863\allowbreak{}6796}) mit 41 kommentarfreien Lean"=4"=Spezifikationsdateien (\texttt{7\,424} Zeilen), deren Beweisterme jeweils durch \texttt{sorry} zurückgehalten sind. Wie unsere forensische Begleitarbeit \cite{Geiger2026Forensics} belegt, ist eine ausgezeichnete Teilmenge dieser Dateien---insbesondere \texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}lean} (Statement~1), \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}lean} (Statement~3), \texttt{Effective\allowbreak{}Subspace.\allowbreak{}lean} (Statement~13), \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}lean} (Statement~28), \texttt{Serre\allowbreak{}Uniformity\allowbreak{}Question.\allowbreak{}lean} (Statement~33) und \texttt{Class\allowbreak{}Groups\allowbreak{}And\allowbreak{}Fields.\allowbreak{}lean} (Statement~34)---unmittelbar über kanonischen \texttt{Mathlib}"=Typen ohne eigene Schema"=Axiomatik formuliert. Indem wir ausschließlich diese Aussagen als explizite konditionale Prämissen behandeln, beweisen wir fünf neue automorphe, arithmetische und dynamische Folgerungen, die in keiner der 41 Dateien vorkommen, und verifizieren die vier zugrunde liegenden algebraisch"=analytischen Implikationskerne vollständig mit \texttt{0 sorry} in Lean~4 (\texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.\allowbreak{}36.\allowbreak{}0}, \texttt{3\,427} Zeilen, kalte 5"=Gate"=Kernelabnahme via \texttt{leanchecker}):
+(1)~unter Statements~1 und~3 die volle Verallgemeinerte Riemannsche Vermutung (GRH), Nullstellenfreiheit auf $\mathrm{Re}(s)=1$ und den Ausschluss reeller Landau--Siegel"=Nullstellen auf $(1/2,1]$ für sämtliche nichttrivialen irreduziblen Artin"=$L$"=Funktionen über beliebigen Zahlkörpern (\texttt{alpoge\_\allowbreak{}cor1\_\allowbreak{}artin\_\allowbreak{}grh\_\allowbreak{}and\_\allowbreak{}no\_\allowbreak{}siegel\_\allowbreak{}zero}) sowie---allein unter Statement~3---die kuspidale Langlands"=Automorphie \emph{aller} stetigen irreduziblen Darstellungen $\rho : \Gal(\overline{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_n(\mathbb{C})$ für $n \in \{2,3\}$ (einschließlich aller geraden, total reellen ikosaedrischen $A_5$"=Darstellungen zu nicht"=kohomologischen Maaß"=Spitzenformen vom Laplace"=Eigenwert $\lambda = 1/4$ sowie einfacher $\mathrm{GL}_3$"=Bilder wie $\mathrm{PSL}_2(\mathbb{F}_7)$ und $3.A_6$) samt auflösbarem Arthur--Clozel"=Basiswechsel;
+(2)~unter Statement~34 eine sublogarithmische algebraische Rang"= und $2$"=Selmer"=Schranke $\rk_{\mathbb{Z}} E(\mathbb{Q}) + \dim_{\mathbb{F}_2}\Sha(E/\mathbb{Q})[2] \le C_0 (\log N_E)/(\log_{(5)} N_E)^{1/6} = o(\log N_E)$ ohne Annahme von BSD oder GRH für $L(E,s)$, sowie unter Statement~33 die uniforme $p$"=adische Frattini"=Liftung $\ImOp(\rho_{E,p}) \supseteq \mathrm{SL}_2(\mathbb{Z}_p)$ (\texttt{alpoge\_\allowbreak{}cor2\_\allowbreak{}serre\_\allowbreak{}padic\_\allowbreak{}frattini\_\allowbreak{}step\_\allowbreak{}mod\_\allowbreak{}psq}) zum Abbau der Nicht"=Cartan"= und Big"=Image"=Hypothesen in Kolyvagins Vermutung und $p$"=BSD;
+(3)~unter Statement~13 einen effektiven simultanen Satz von Schmidt der parameteruniformen Exponentialturm"=Höhe $\le \min(3, d+1)$ mit explizit berechenbaren kleinen KAM"=Nennern und analytischen Cauchy"=Streifenschranken auf $\mathbb{T}^d$ (\texttt{alpoge\_\allowbreak{}cor3\_\allowbreak{}explicit\_\allowbreak{}kam\_\allowbreak{}small\_\allowbreak{}divisor\_\allowbreak{}step});
+(4)~unter Statement~33 ein projektives $m$"=Faktor"=Goursat--Ribet"=Offenes"=Bild auf $\prod_{i=1}^m T_p E_i$ bei fester Primzahl~$p$ (\texttt{alpoge\_\allowbreak{}cor4\_\allowbreak{}goursat\_\allowbreak{}sl2\_\allowbreak{}product\_\allowbreak{}surjectivity}) sowie mit Statements~26/28 effektive Frey--Mazur"=Rigidität auf Kani--Schanz"=Flächen ($p \ge 17$); und
+(5)~unter Statement~28 eine explizite körperunabhängige $\Ack(23,\cdot)$"=Schwelle $M_{\mathrm{expl}}(r,d)$ für Büchis Problem höherer Potenzen ($r \ge 3$) über allen Zahlkörpern vom Grad $[F:\mathbb{Q}] \le d$.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Einleitung, epistemische Architektur und konditionale Anspruchsgrenze}\label{sec:intro}
+
+\subsection{Ausgangslage und Fragestellung}
+
+Mit der Freigabe des Archivs \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz} am 7.~Dezember 2026 legte Levent Alpöge \cite{Alpoge2026Dec} ein außergewöhnliches Forschungsartefakt vor: 41 isoliert kompilierbare Lean"=4"=Dateien mit effektiven Fassungen zentraler Vermutungen der diophantischen Geometrie und analytischen Zahlentheorie, jedoch ohne Beweisterme (jede Datei endet mit \texttt{theorem statement :\allowbreak{} Statement :\allowbreak{}= sorry}) und ohne begleitende Erläuterungen. Erste Übersichtsnotizen \cite{Rubinstein2026Draft05} stellten fest, dass selbst unmittelbare Folgerungen---wie die Verallgemeinerte Riemannsche Vermutung für Artin"=$L$"=Funktionen---im Archiv nicht formuliert sind.
+
+In unserer forensischen Begleitarbeit \cite{Geiger2026Forensics} haben wir sämtliche 41 Dateien einem kalten Lean"=\texttt{v4.\allowbreak{}36.\allowbreak{}0}"=Kernel"=Audit unterzogen, den Vier"=Säulen"=Abhängigkeitsgraphen samt der $\Ack(12+j, b+5)$"=Induktionsleiter rekonstruiert und die Vertrauensoberfläche in drei semantische Schichten eingeteilt. Entscheidend für die vorliegende Arbeit ist die \emph{Schicht~I}: Ihre Module formulieren ihre Aussagen unmittelbar über den kanonischen Typen der Standardbibliothek \texttt{Mathlib} (\texttt{Number\allowbreak{}Field.\allowbreak{}dedekind\allowbreak{}Zeta}, \texttt{Is\allowbreak{}Galois}, \texttt{Representation}, \texttt{Ideal.\allowbreak{}inertia}, \texttt{Weierstrass\allowbreak{}Curve}, \texttt{Class\allowbreak{}Group}, \texttt{Mv\allowbreak{}Polynomial}) ohne maßgeschneiderte Schema"=Axiomatik. Deduktionen aus Schicht"=I"=Statements unterliegen daher keiner Definitionsdrift: Sobald gültige Beweisterme für diese \texttt{Statement :\allowbreak{} Prop}"=Typen vorliegen, werden alle daraus abgeleiteten Sätze unmittelbar unbedingt gültig.
+
+Die vorliegende Arbeit verfolgt zwei Ziele:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Mathematische Folgerungen jenseits der 41 Dateien.} Wir beweisen fünf substanzielle Konsequenzen in der Langlands"=Automorphie, der Arithmetik elliptischer Kurven und abelscher Varietäten, der quantitativen KAM"=Dynamik, der Galois"=Monodromie abelscher Produkte und bei Büchis Problem höherer Potenzen, die im Archiv fehlen und eine vierteilige Nicht"=Redundanz"=Prüfung bestehen: (a)~Jedes Resultat ist unbedingt offen und bricht ohne die zitierte Alpöge"=Prämisse weg; (b)~keines ist leer erfüllt; (c)~scharfe strukturelle Grenzen (archimedische $S^1$"=Twists über komplexen Stellen, $\mathrm{GL}_2$"=Twists ab $n=4$, teilbare $\Sha[p^\infty]$"=Untergruppen ab Rang $\ge 2$, die Diagonaluntergruppe $\Delta_5 \lneq \mathrm{SL}_2(\mathbb{F}_5)^2$ sowie Xiaos unbedingter Satz für $r=2$ \cite{Xiao2024}) werden exakt ausgewiesen; und (d)~die Herleitung leistet echte mathematische Reduktionsarbeit.
+  \item \textbf{Maschinengeprüfte \texttt{0 sorry}"=Implikationskerne in Lean~4.} Wir haben die vier selbstenthaltenen algebraischen, zahlentheoretischen und komplex"=analytischen Kernimplikationen vollständig in Lean~4 formalisiert (\texttt{Research\allowbreak{}Proofs.\allowbreak{}Projects.\allowbreak{}Alpoge\allowbreak{}Corollaries}, \texttt{3\,427} Zeilen Beweiscode)---ohne ein einziges \texttt{sorry}, ohne Benutzer"=\texttt{axiom} und ohne \texttt{native\_\allowbreak{}decide}, unter wortgleicher Einbettung von Alpöges Schicht"=I"=Definitionen als Implikationsprämissen und kalter 5"=Gate"=Abnahme mittels \texttt{leanchecker}.
+\end{enumerate}
+
+\subsection{Strikte konditionale Anspruchsgrenze und Beweistrennung}
+
+\begin{center}
+\fbox{\parbox{0.93\textwidth}{%
+\textbf{Strikte konditionale Anspruchsgrenze.} Da sämtliche 41 Dateien in \texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz} \cite{Alpoge2026Dec} anstelle ihrer Beweisterme \texttt{sorry} tragen, erhebt diese Arbeit \textbf{keinerlei unbedingten Wahrheitsanspruch für irgendeines der 41 Statements von Alpöge}. Jedes arithmetische, automorphe und dynamische Korollar der Abschnitte~\ref{sec:automorphy}--\ref{sec:buchi} ist als explizite konditionale Implikation bewiesen:
+{\small\[
+  \bigl(\text{Zitierte Alpöge"=Schicht"=I"=Prämisse(n)}\bigr) \;\wedge\; \bigl(\text{Klassische Literatursätze}\bigr) \;\Longrightarrow\; \text{Korollar}.
+\]}
+\textbf{Unbedingt} bewiesen werden in dieser Arbeit:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=3pt]
+  \item die vollständigen mathematischen Implikationsketten der Sätze~\ref{thm:artin-grh}, \ref{thm:langlands}, \ref{thm:selmer}, \ref{thm:frattini-bsd}, \ref{thm:schmidt-simul}, \ref{thm:kam-strip}, \ref{thm:goursat-open}, \ref{thm:kani-schanz} und \ref{thm:buchi}; sowie
+  \item die vier maschinengeprüften Lean"=4"=Implikationssätze in \texttt{Research\allowbreak{}Proofs.\allowbreak{}Projects.\allowbreak{}Alpoge\allowbreak{}Corollaries} (\texttt{Spec.\allowbreak{}lean} SHA"=256 \texttt{e2d0035c6e77.\allowbreak{}.\allowbreak{}.\allowbreak{}}, \texttt{Proof.\allowbreak{}lean} SHA"=256 \texttt{beac4ba0e37f.\allowbreak{}.\allowbreak{}.\allowbreak{}}), die ausschließlich von Leans drei Standardaxiomen \texttt{propext}, \texttt{Classical.\allowbreak{}choice} und \texttt{Quot.\allowbreak{}sound} abhängen.
+\end{enumerate}}}
+\end{center}
+
+Tabelle~\ref{tab:overview} dokumentiert für alle fünf Zielresultate die präzise Aufgabenteilung zwischen Alpöges Spezifikationsprämissen, unseren Lean"=4"=Zertifikaten und klassischen Literatursätzen.
+
+\begin{table}[htbp]
+\centering
+\caption{Epistemische Trennung über die Sätze~\ref{thm:artin-grh}--\ref{thm:buchi}: zitierte Alpöge"=Prämissen, unbedingt verifizierte Lean"=4"=Implikationskerne (\texttt{0 sorry}) und klassische Literaturbrücken.}\label{tab:overview}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{1.5cm}L{2.9cm}L{4.3cm}Y@{}}
+\toprule
+\textbf{Ziel} & \textbf{Alpöge"=Prämisse(n)} & \textbf{Lean"=4"=\texttt{0 sorry}"=Zertifikat} & \textbf{Klassische Literaturbrücke (Paper"=Beweis)} \\
+\midrule
+\textbf{Satz~\ref{thm:artin-grh}} (\texttt{Ü-1\allowbreak{}A}) & St.~1 (\texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis}) + St.~3 (\texttt{Artin\allowbreak{}Holomorphy}) & \texttt{alpoge\_\allowbreak{}cor1\_\allowbreak{}artin\_\allowbreak{}grh\_\allowbreak{}and\_\allowbreak{}no\_\allowbreak{}siegel\_\allowbreak{}zero} (wortgleiche St.~1 \& St.~3 $\Rightarrow$ Eindeutigkeit, Artin"=GRH auf $\mathrm{Re}(s)>0$, $L(1,\rho)\ne 0$, keine Siegel"=Nullstellen) & Galois"=Transitivitätsbeweis der $(Q,\sigma)$"=Unabhängigkeit lokaler Eulerfaktoren; Artin"=Zerlegung der regulären Darstellung auf $\mathrm{Re}(s)>1$ \cite{Artin1930,Neukirch1999}. \\
+\addlinespace[3pt]
+\textbf{Satz~\ref{thm:langlands}} (\texttt{Ü-1\allowbreak{}B}) & St.~3 (\texttt{Artin\allowbreak{}Holomorphy}) \emph{allein} & --- (analytisch"=automorphe Darstellungsbrücke) & Profinitheit von $\mathbb{Q}^\times\backslash\mathbb{A}_{\mathbb{Q}}^1 \cong \widehat{\mathbb{Z}}^\times$; Brauer"=Induktion \cite{Brauer1947} \& Deligne--Langlands"=$\varepsilon$"=Faktoren \cite{Deligne1973}; Umkehrsätze von Weil--Jacquet--Langlands \cite{JacquetLanglands1970} und JPSS \cite{JPSS1979}; Arthur--Clozel"=Basiswechsel \cite{ArthurClozel1989}. \\
+\addlinespace[3pt]
+\textbf{Satz~\ref{thm:selmer}} (\texttt{Ü-2\allowbreak{}A}) & St.~34e (\texttt{Class\allowbreak{}Groups\allowbreak{}And\allowbreak{}Fields}: \texttt{Class\allowbreak{}Group\allowbreak{}Torsion\allowbreak{}With}) & --- (kohomologische Kummer"= / $2$"=Abstiegsbrücke) & Exakter $2$"=Abstieg über kubischer Resolventenalgebra $L=\prod K_i$ \cite{BrumerSilverman1996}; Néron--Ogg--Shafarevich \& wilde Differentenschranke $|D_{K_i}| \le 1944 N_E^2$ \cite{Serre1968}; Kummer"=$\ell$"=Abstieg auf $F(A[\ell])$. \\
+\addlinespace[3pt]
+\textbf{Satz~\ref{thm:frattini-bsd}} (\texttt{Ü-2\allowbreak{}B}) & St.~33a/d (\texttt{Serre\allowbreak{}Uniformity\allowbreak{}Question}) & \texttt{alpoge\_\allowbreak{}cor2\_\allowbreak{}serre\_\allowbreak{}padic\_\allowbreak{}frattini\_\allowbreak{}step\_\allowbreak{}mod\_\allowbreak{}psq} ($\mathfrak{sl}_2(\mathbb{F}_p)$"=Kernbijektion, Mod"=$p^n$"=Frattini"=Turm $\forall n\ge 1$, $\mathrm{GL}_2(\mathbb{Z}/p^n\mathbb{Z})$"=Determinantenlift) & Profinite Kompaktheit von $\ImOp(\rho_{E,p}) \le \mathrm{GL}_2(\mathbb{Z}_p)$ \cite{Serre1968}; Wegfall der Cartan"=/Big"=Image"=Hypothesen bei W.~Zhang \cite{Zhang2014}, Mazur--Rubin \cite{MazurRubin2004} und Skinner--Urban \cite{SkinnerUrban2014}. \\
+\addlinespace[3pt]
+\textbf{Sätze~\ref{thm:schmidt-simul}, \ref{thm:kam-strip}} (\texttt{Ü-3}) & St.~13 (\texttt{Effective\allowbreak{}Subspace}) & \texttt{alpoge\_\allowbreak{}cor3\_\allowbreak{}explicit\_\allowbreak{}kam\_\allowbreak{}small\_\allowbreak{}divisor\_\allowbreak{}step} (Schwelle"=zu"=$\gamma_{\mathrm{expl}}$"=Faltung, trig.\ Kleinteiler, $\mathbb{C}^d$"=Streifen"=Cauchy"= \& UV"=Schranken, $\sqrt{2}$"=Zeuge) & Komplexe Galois"=Einbettungen $L_w$; Nennerideal"= \& Spalten"=HNF"=Rekursion der Turmhöhe $\le \min(3,d+1)$; Dreiecksungleichungs"=Übergang $H_{\mathrm{naive}} \to \|k\|_\infty$. \\
+\addlinespace[3pt]
+\textbf{Sätze~\ref{thm:goursat-open}, \ref{thm:kani-schanz}} (\texttt{Ü-4}) & St.~33 (offenes Bild) + St.~26/28 (\texttt{Bombieri\allowbreak{}Lang*}) & \texttt{alpoge\_\allowbreak{}cor4\_\allowbreak{}goursat\_\allowbreak{}sl2\_\allowbreak{}product\_\allowbreak{}surjectivity} (projektive Graph"=Dichotomie, $m$"=Faktor"=$\mathrm{SL}_2/\mathrm{GL}_2$"=Faserprodukt mod~$p^n$, $\Delta_5$"=Schärfe) & $\Aut(\mathrm{PSL}_2(\mathbb{F}_p)) \cong \mathrm{PGL}_2(\mathbb{F}_p)$"=Äquivarianz auf $E_i[p]$ \cite{Ribet1975}; Allgemeiner"=Typ"=Satz für Kani--Schanz"=Flächen $Z_{p,\varepsilon}$ ($p \ge 17$) \cite{KaniSchanz1998}. \\
+\addlinespace[3pt]
+\textbf{Satz~\ref{thm:buchi}} (\texttt{Ü-5}) & St.~28 (\texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang}, $B=\Ack(23,\sigma+1)$) & --- (projektive Varietäten"=Abstiegsbrücke) & Pasten--Wangs Wronski"=Hyperbolizitäts"= und Dominationssatz auf Büchi"=Varietäten $X_{n,r}$ ($r \ge 3$) \cite{PastenWang2015}; Unentscheidbarkeit nach Pheidas--Vidaux \cite{PheidasVidaux2000}. \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\FloatBarrier
+\section{Globale Artin"=GRH, Ausschluss von Siegel"=Nullstellen und Langlands"=Automorphie für \texorpdfstring{$\mathrm{GL}_2$}{GL2} und \texorpdfstring{$\mathrm{GL}_3$}{GL3}}\label{sec:automorphy}
+
+\subsection{Maschinengeprüfte globale Artin"=GRH und Ausschluss reeller Landau--Siegel"=Nullstellen}
+
+In \texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}lean} (Statement~1, Zeilen~8--12) spezifiziert Alpöge für jeden Zahlkörper~$F$ die Existenz einer ganzen Funktion $Z_F : \mathbb{C} \to \mathbb{C}$, die auf $\mathrm{Re}(s) > 1$ mit $(s-1)\zeta_F(s)$ (\texttt{Number\allowbreak{}Field.\allowbreak{}dedekind\allowbreak{}Zeta F s}) übereinstimmt und deren sämtliche Nullstellen in $\mathrm{Re}(s) > 0$ auf $\mathrm{Re}(s) = 1/2$ liegen. In \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}lean} (Statement~3, Zeilen~27--52) wird für jede endliche Galois"=Erweiterung $L/K$ von Zahlkörpern und jede nichttriviale irreduzible endlichdimensionale komplexe Darstellung $\rho : \Gal(L/K) \to \mathrm{GL}(V)$ das lokale Eulerfaktor"=Prädikat $\mathtt{IsEulerFactor}(\rho, v, P)$ über die Frobenius"=Wirkung auf den Trägheitsinvarianten $V^{I_Q}$ ($Q \mid v$) definiert und gefordert, dass zu jeder zulässigen Familie $v \mapsto P_v$ das reziproke Eulerprodukt $\prod_v P_v(\mathrm{N}(v)^{-s})^{-1}$ auf $\mathrm{Re}(s) > 1$ eine ganze Fortsetzung $f_\rho : \mathbb{C} \to \mathbb{C}$ besitzt. Keine der beiden Dateien koppelt $f_\rho$ an $Z_L$, beweist die Wohldefiniertheit von $P_v$ bzw.\ $f_\rho$ oder leitet die Nullstellenlage von $f_\rho$ her.
+
+\begin{theorem}[Globale Artin"=GRH, Nullstellenfreiheit auf $\mathrm{Re}(s)=1$ und Ausschluss von Landau--Siegel"=Nullstellen]\label{thm:artin-grh}
+Es gelten \texttt{Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}Statement} (Statement~1) und \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}Statement} (Statement~3). Sei $L/K$ eine beliebige endliche Galois"=Erweiterung von Zahlkörpern und $\rho : \Gal(L/K) \to \mathrm{GL}(V)$ eine nichttriviale irreduzible endlichdimensionale komplexe Darstellung.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item[\textup{(a)}] \textbf{Kanonische Wohldefiniertheit und globale Eindeutigkeit:} Für jede endliche Stelle $v$ von~$K$ (Primideal $\mathfrak{p}_v \subset \mathcal{O}_K$ der Höhe~$1$) ist das lokale Polynom $P_{\rho,v}(z) = \det\bigl(1 - z\,\rho(\sigma_Q)|_{V^{I_Q}}\bigr)$ mit $\mathtt{IsEulerFactor}(\rho, v, P_{\rho,v})$ unabhängig von der Wahl des Primideals $Q \mid \mathfrak{p}_v$ in $\mathcal{O}_L$ und des Frobenius"=Elements $\sigma_Q \in \Gal(L/K)$ allein durch die Isomorphieklasse von~$\rho$ eindeutig bestimmt. Ebenso ist die ganze analytische Fortsetzung $L(s, \rho) := f_\rho(s)$ auf ganz~$\mathbb{C}$ eindeutig bestimmt.
+  \item[\textup{(b)}] \textbf{Globale Artin"=Faktorisierung und Artin"=GRH:} Bezeichnet $\mathrm{Irr}^*(L/K)$ ein Repräsentantensystem der nichttrivialen irreduziblen komplexen Darstellungen von $\Gal(L/K)$, so erfüllen die ganzen Funktionen $Z_L, Z_K$ aus Statement~1 auf ganz~$\mathbb{C}$ die Identität
+  \begin{equation}\label{eq:global-artin-fact}
+    Z_L(s) \;=\; Z_K(s) \prod_{\rho \in \mathrm{Irr}^*(L/K)} L(s, \rho)^{\dim_{\mathbb{C}} V_\rho} \qquad \text{für alle } s \in \mathbb{C}.
+  \end{equation}
+  Folglich gilt für jedes $\rho \in \mathrm{Irr}^*(L/K)$ und jedes $s \in \mathbb{C}$ mit $\mathrm{Re}(s) > 0$:
+  \begin{equation}\label{eq:artin-grh}
+    L(s, \rho) = 0 \;\Longrightarrow\; \mathrm{Re}(s) = \frac{1}{2} \quad \bigl(\text{sowie } \mathrm{Re}(1 - s) = \tfrac{1}{2}\bigr).
+  \end{equation}
+  \item[\textup{(c)}] \textbf{Nullstellenfreiheit auf $\mathrm{Re}(s)=1$ und Ausschluss von Landau--Siegel"=Nullstellen:} Für alle $t \in \mathbb{R}$ gilt $L(1 + \mathrm{i}t, \rho) \ne 0$ (insbesondere $L(1, \rho) \ne 0$), und für jedes reelle $\beta \in (1/2, 1]$ gilt $L(\beta, \rho) \ne 0$.
+\end{enumerate}
+Analytische Fortsetzung, globale Eindeutigkeit zu festem~$P$, Nullstellentransfer, $\mathrm{Re}(s)=1$"=Nichtverschwinden und Siegel"=Ausschluss aus den wortgleichen Prämissen \texttt{Alpoge\allowbreak{}ERHStatement} und \texttt{Alpoge\allowbreak{}Artin\allowbreak{}Holomorphy\allowbreak{}Statement} sind mit \texttt{0 sorry} in \texttt{alpoge\_\allowbreak{}cor1\_\allowbreak{}artin\_\allowbreak{}grh\_\allowbreak{}and\_\allowbreak{}no\_\allowbreak{}siegel\_\allowbreak{}zero} maschinengeprüft.
+\end{theorem}
+
+\begin{proof}
+Zu~(a): Seien $(Q, \sigma, A)$ und $(Q', \sigma', A')$ zwei Zeugen für $\mathtt{IsEulerFactor}(\rho, v, P_1)$ bzw.\ $\mathtt{IsEulerFactor}(\rho, v, P_2)$. Wegen der transitiven Wirkung von $\Gal(L/K)$ auf den Primidealen von $\mathcal{O}_L$ über $\mathfrak{p}_v$ \cite[Kap.~I, Satz~9.1]{Neukirch1999} existiert ein $\tau \in \Gal(L/K)$ mit $Q' = \tau(Q)$. Konjugation liefert $I_{Q'} = \tau I_Q \tau^{-1}$, sodass $\Phi_\tau := \rho(\tau)|_{V^{I_Q}} : V^{I_Q} \xrightarrow{\sim} V^{I_{Q'}}$ ein linearer Isomorphismus ist. Für jedes $x \in \mathcal{O}_L$ gilt mit $y := \tau^{-1}(x) \in \mathcal{O}_L$ die Kongruenz $(\tau \sigma \tau^{-1})(x) - x^{\mathrm{N}(\mathfrak{p}_v)} = \tau(\sigma(y) - y^{\mathrm{N}(\mathfrak{p}_v)}) \in \tau(Q) = Q'$, weshalb auch $\tau \sigma \tau^{-1}$ ein Frobenius"=Element bei~$Q'$ ist. Folglich liegt $(\sigma')^{-1}(\tau \sigma \tau^{-1})$ in der Trägheitsgruppe $I_{Q'}$, die auf $V^{I_{Q'}}$ trivial operiert. Damit gilt $A' = \Phi_\tau \circ A \circ \Phi_\tau^{-1}$ und $P_2(z) = \det(1 - z A') = \det(1 - z A) = P_1(z)$ für alle $z \in \mathbb{C}$. Sind weiter $f_\rho, f'_\rho : \mathbb{C} \to \mathbb{C}$ zwei ganze Fortsetzungen desselben konvergenten Eulerprodukts (\texttt{Has\allowbreak{}Prod}) auf $\Omega := \{s \in \mathbb{C} : \mathrm{Re}(s) > 1\}$, so erzwingt die Hausdorff"=Eindeutigkeit in~$\mathbb{C}$ zunächst $f_\rho = f'_\rho$ auf~$\Omega$; da $s = 2 \in \Omega$ innerer Punkt des zusammenhängenden Gebiets~$\mathbb{C}$ ist, folgt $f_\rho(s) = f'_\rho(s)$ für alle $s \in \mathbb{C}$ aus dem Identitätssatz für holomorphe Funktionen.
+
+Zu~(b) und~(c): Zerlegung der regulären Darstellung $\mathbb{C}[\Gal(L/K)] \cong \mathbf{1} \oplus \bigoplus_{\rho \in \mathrm{Irr}^*(L/K)} V_\rho^{\oplus \dim V_\rho}$ und Übergang zu den $I_Q$"=Invarianten liefert Stelle für Stelle $\zeta_L(s) = \zeta_K(s)\prod_{\rho \in \mathrm{Irr}^*(L/K)} L(s,\rho)^{\dim V_\rho}$ auf $\mathrm{Re}(s) > 1$ \cite[Kap.~VII, Satz~10.4(iv)]{Neukirch1999}. Multiplikation mit $(s-1)$ ergibt $Z_L(s) = Z_K(s)\prod_{\rho} L(s,\rho)^{\dim V_\rho}$ auf $\mathrm{Re}(s) > 1$; da beide Seiten nach Statements~1 und~3 auf ganz~$\mathbb{C}$ holomorph sind, gilt~\eqref{eq:global-artin-fact} nach dem Identitätssatz für alle $s \in \mathbb{C}$. Verschwindet nun $L(s_0, \rho_0) = 0$ für ein $\rho_0 \in \mathrm{Irr}^*(L/K)$ bei $\mathrm{Re}(s_0) > 0$, so ist $\dim_{\mathbb{C}} V_{\rho_0} \ge 1$ und kein anderer Faktor besitzt einen Pol, der die Nullstelle kürzen könnte; aus~\eqref{eq:global-artin-fact} folgt $Z_L(s_0) = 0$ und mit Statement~1 sofort $\mathrm{Re}(s_0) = 1/2$ (also auch $\mathrm{Re}(1-s_0) = 1/2$). Insbesondere existieren weder Nullstellen auf $\mathrm{Re}(s)=1$ noch reelle Nullstellen auf $(1/2, 1]$.
+\end{proof}
+
+\subsection{Langlands"=Automorphie gerader ikosaedrischer Maaß"= und \texorpdfstring{$\mathrm{GL}_3$}{GL3}"=Darstellungen}
+
+Wir zeigen nun, dass \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}Statement} (Statement~3) \emph{allein}---ohne Rückgriff auf Statement~1---die starke Langlands"=Reziprozitätsvermutung für \emph{alle} stetigen irreduziblen zwei"= und dreidimensionalen komplexen Galois"=Darstellungen über~$\mathbb{Q}$ impliziert. Dies schließt insbesondere den seit einem halben Jahrhundert offenen Fall \emph{gerader} (total reeller) ikosaedrischer Darstellungen $\rho : \Gal(\overline{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_2(\mathbb{C})$ mit projektivem Bild $A_5$ ein: Während ungerade zweidimensionale Darstellungen über~$\mathbb{Q}$ durch Khare--Wintenberger \cite{KhareWintenberger2009} und Kisin (sowie auflösbare Fälle durch Langlands \cite{Langlands1980} und Tunnell \cite{Tunnell1981}) erledigt wurden, korrespondieren gerade ikosaedrische Darstellungen im archimedischen Langlands"=Wörterbuch mit nicht"=holomorphen Maaß"=Spitzenformen vom Gewicht~$0$ und Laplace"=Eigenwert $\lambda = \frac{1}{4}$, die weder zur kohärenten noch zur Betti"=Kohomologie von Modulkurven beitragen und sich deshalb $p$"=adischen Taylor--Wiles"=Deformationsmethoden entziehen.
+
+\begin{theorem}[Langlands"=Automorphie aller irreduziblen $\mathrm{GL}_2$"= und $\mathrm{GL}_3$"=Darstellungen über~$\mathbb{Q}$ und auflösbarer Basiswechsel]\label{thm:langlands}
+Es gelte \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}Statement} (Statement~3). Sei $n \in \{2, 3\}$ und
+\[
+  \rho : \Gal(\overline{\mathbb{Q}}/\mathbb{Q}) \longrightarrow \mathrm{GL}_n(\mathbb{C})
+\]
+eine beliebige stetige irreduzible Darstellung.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item[\textup{(a)}] \textbf{Kuspidale Automorphie auf $\mathrm{GL}_n(\mathbb{A}_{\mathbb{Q}})$:} Es existiert eine eindeutig bestimmte kuspidale automorphe Darstellung $\pi = \bigotimes'_v \pi_v$ von $\mathrm{GL}_n(\mathbb{A}_{\mathbb{Q}})$ mit $L(s, \pi_v) = L_v(s, \rho)$ und $\varepsilon(s, \pi_v, \psi_v) = \varepsilon_v(s, \rho, \psi_v)$ an allen (endlichen wie unendlichen) Stellen~$v$ von~$\mathbb{Q}$. Gilt zusätzlich Statement~1, so erfüllt $L(s, \pi) = L(s, \rho)$ die GRH.
+  \item[\textup{(b)}] \textbf{Gerade ikosaedrische Maaß"=Spitzenformen ($n = 2$):} Jede total reelle (gerade) Darstellung $\rho : \Gal(\overline{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_2(\mathbb{C})$ mit projektivem Bild $A_5 \subset \mathrm{PGL}_2(\mathbb{C})$ ($\rho(c) = \pm I_2$ für die komplexe Konjugation~$c$) stammt von einer nicht"=holomorphen Hecke--Maaß"=Neuform vom Gewicht~$0$, Führer $N(\rho)$, Nebentypus $\det\rho$ und Laplace"=Eigenwert $\lambda = \frac{1}{4}$ (Spektralparameter $r = 0$).
+  \item[\textup{(c)}] \textbf{Nicht"=auflösbare $\mathrm{GL}_3$"=Galois"=Darstellungen ($n = 3$):} Jede stetige irreduzible Darstellung $\rho : \Gal(\overline{\mathbb{Q}}/\mathbb{Q}) \to \mathrm{GL}_3(\mathbb{C})$---insbesondere mit primitivem projektivem Bild isomorph zur einfachen Kleinschen Gruppe $\mathrm{PSL}_2(\mathbb{F}_7)$ der Ordnung~$168$ oder zur Valentiner"=Überlagerung $3.A_6$---ist kuspidal automorph auf $\mathrm{GL}_3(\mathbb{A}_{\mathbb{Q}})$.
+  \item[\textup{(d)}] \textbf{Auflösbarer Basiswechsel:} Für jeden endlichen auflösbaren Erweiterungsturm $K = K_r \supset \dots \supset K_0 = \mathbb{Q}$ (insbesondere jeden quadratischen, imaginärquadratischen, abelschen oder Radikalkörper $K/\mathbb{Q}$) liefert der Arthur--Clozel"=Basiswechsel $\mathrm{BC}_{K/\mathbb{Q}}(\pi)$ eine automorphe Darstellung von $\mathrm{GL}_n(\mathbb{A}_K)$ zu $\rho|_{\Gal(\overline{\mathbb{Q}}/K)}$ (kuspidal, sofern $\rho|_{\Gal(\overline{\mathbb{Q}}/K)}$ irreduzibel bleibt).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Da $\mathrm{GL}_n(\mathbb{C})$ keine kleinen Untergruppen besitzt und $\Gal(\overline{\mathbb{Q}}/\mathbb{Q})$ profinit ist, ist $\ker\rho$ offen; $\rho$ faktorisiert also über eine endliche Galois"=Erweiterung $\Gal(L/\mathbb{Q})$ mit $n = \dim\rho \in \{2, 3\}$.
+
+\emph{Schritt~1 (Profinite Zerlegung sämtlicher Idelklassencharaktere von~$\mathbb{Q}$).} Sei $\omega : \mathbb{Q}^\times \backslash \mathbb{A}_{\mathbb{Q}}^\times \to \mathbb{C}^\times$ ein beliebiger stetiger Idelklassencharakter. Wegen $\mathbb{R}^1 = \{\pm 1\}$ besitzt die Norm"=1"=Idelklassengruppe $\mathbb{Q}^\times \backslash \mathbb{A}_{\mathbb{Q}}^1 \cong \widehat{\mathbb{Z}}^\times$ nach starker Approximation triviale Zusammenhangskomponente und ist kompakt total unzusammenhängend (profinit), während $\mathbb{Q}^\times \backslash \mathbb{A}_{\mathbb{Q}}^\times \cong \mathbb{R}_{>0} \times \widehat{\mathbb{Z}}^\times$ gilt. Auf $\mathbb{R}_{>0}$ hat $\omega$ die Gestalt $r \mapsto r^t$ ($t \in \mathbb{C}$ eindeutig); der Quotient $\chi(x) := \omega(x)|x|_{\mathbb{A}}^{-t}$ ist stetig auf der profiniten Gruppe $\widehat{\mathbb{Z}}^\times$, besitzt folglich offenen Kern und \emph{endliche Ordnung}. Nach Kronecker--Weber entspricht $\chi$ einem eindimensionalen Galois"=Charakter $\widetilde{\chi} : \Gal(\mathbb{Q}(\zeta_m)/\mathbb{Q}) \to \mathbb{C}^\times$.
+
+\emph{Schritt~2 (Ganzheit, Funktionalgleichung und Streifenbeschränktheit aller $\mathrm{GL}_1$"=Twists).} Auf dem Kompositum $L_\chi := L \cdot \mathbb{Q}(\zeta_m)/\mathbb{Q}$ bleibt $\rho \otimes \widetilde{\chi}$ irreduzibel von Dimension $n \ge 2$, also nichttrivial. Nach \texttt{Artin\allowbreak{}Holomorphy.\allowbreak{}Statement} (Statement~3; die lokalen Eulerfaktoren sind invariant unter Inflation von $\Gal(L/\mathbb{Q})$ auf $\Gal(L_\chi/\mathbb{Q})$) ist $L(s, \rho \otimes \widetilde{\chi})$ ganz auf~$\mathbb{C}$, und damit auch $L(s, \rho \otimes \omega) = L(s + t, \rho \otimes \widetilde{\chi})$. Mit dem archimedischen Gammafaktor $L_\infty(s, \rho \otimes \widetilde{\chi}) = \prod_{j=1}^n \Gamma_{\mathbb{R}}(s + \mu_j)$ ($\mu_j \in \{0, 1\}$) ist auch die vervollständigte Funktion $\Lambda(s, \rho \otimes \widetilde{\chi}) := L_\infty(s, \rho \otimes \widetilde{\chi}) L(s, \rho \otimes \widetilde{\chi})$ ganz auf~$\mathbb{C}$: Nach Brauers Induktionssatz \cite{Brauer1947} und der meromorphen Funktionalgleichung heben sich bei Ganzheit von $L(s, \rho \otimes \widetilde{\chi})$ und $L(s, \rho^\vee \otimes \widetilde{\chi}^{-1})$ alle Pole von $L_\infty$ auf $\mathbb{Z}_{\le 0}$ exakt gegen triviale Nullstellen weg \cite[Prop.~2.1]{Booker2003}. Nach Brauer \cite{Brauer1947} und Deligne--Langlands \cite{Deligne1973} erfüllt $\Lambda(s, \rho \otimes \omega)$ die Funktionalgleichung $\Lambda(s, \rho \otimes \omega) = \varepsilon(s, \rho \otimes \omega)\Lambda(1 - s, \rho^\vee \otimes \omega^{-1})$ mit faktorisierbaren lokalen Wurzelzahlen passend zur lokalen Langlands"=Korrespondenz für $\mathrm{GL}_2$ und $\mathrm{GL}_3$ \cite{Henniart1993}. Da das Eulerprodukt auf $\mathrm{Re}(s) \ge 3/2$ gleichmäßig beschränkt ist, auf $\mathrm{Re}(s) \le -1/2$ nach Stirling höchstens vom Typ $|s|\log(2+|s|)$ wächst und als Brauer"=Quotient ganzer Hecke"=$L$"=Reihen endliche Ordnung~$1$ besitzt, liefert Phragmén--Lindelöf die Beschränktheit von $\Lambda(s, \rho \otimes \omega)$ in jedem vertikalen Streifen $a \le \mathrm{Re}(s) \le b$.
+
+\emph{Schritt~3 ($\mathrm{GL}_2$"= und $\mathrm{GL}_3$"=Umkehrsatz sowie Basiswechsel).} Sowohl der $\mathrm{GL}_2$"=Umkehrsatz von Weil--Jacquet--Langlands \cite[Thm.~11.3]{JacquetLanglands1970} als auch der $\mathrm{GL}_3$"=Umkehrsatz von Jacquet--Piatetski"=Shapiro--Shalika \cite[Teil~II, Thm.~13.6]{JPSS1979} verlangen Ganzheit, Streifenbeschränktheit und Funktionalgleichung \emph{ausschließlich für Twists mit $\mathrm{GL}_1$"=Idelklassencharakteren} ($m \le n - 2 = 1$). Damit ist $\pi(\rho)$ automorph auf $\mathrm{GL}_n(\mathbb{A}_{\mathbb{Q}})$ und wegen der Irreduzibilität von~$\rho$ sowie der Polfreiheit aller Twists kuspidal. Im geraden Fall $n = 2$, $\rho(c) = \pm I_2$, gilt $\mu_1 = \mu_2 \in \{0, 1\}$, sodass $\pi_\infty$ die sphärische Hauptreihendarstellung von $\mathrm{GL}_2(\mathbb{R})$ mit Laplace"=Eigenwert $\lambda = \frac{1}{4}(1 - 0^2) = \frac{1}{4}$ ist und einer Hecke--Maaß"=Neuform der Stufe $N(\rho)$ entspricht \cite{Gelbart1975}. Teil~(d) folgt schließlich induktiv entlang zyklischer Primgrad"=Erweiterungen nach Arthur--Clozel \cite[Kap.~3, Thms.~4.2 und~5.1]{ArthurClozel1989}.
+\end{proof}
+
+\begin{remark}[Scharfe motivische Grenzen an komplexen Stellen und ab $n \ge 4$]\label{rem:langlands-boundary}
+Satz~\ref{thm:langlands} markiert zwei präzise Strukturgrenzen, die exakt dem in \cite[\S6]{Geiger2026Forensics} nachgewiesenen motivischen Gewicht"=0"=Horizont entsprechen:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Komplexe Stellen und $S^1$"=Größencharaktere:} Über einem imaginärquadratischen Körper $K = \mathbb{Q}(\sqrt{-D})$ ist zwar der Einheitenrang $\rk_{\mathbb{Z}}\mathcal{O}_K^\times = 0$, doch die archimedische Norm"=1"=Gruppe lautet $K_\infty^1 = \{z \in \mathbb{C}^\times : |z|=1\} = S^1$. Daher besitzt $K^\times \backslash \mathbb{A}_K^1$ die zusammenhängende Komponente $S^1/\mu(K)$, deren Pontrjagin"=Dual algebraische Hecke"=Größencharaktere $\psi_k$ unendlicher Ordnung vom Unendlichkeitstyp $(z/|z|)^{k w_K}$ ($k \ne 0$, Hodge--Tate"=Gewicht $\ne 0$) enthält; Twists $\rho_K \otimes \psi_k$ intrinsischer Darstellungen über~$K$ haben kein endliches Galois"=Bild und liegen außerhalb von Statement~3. Über $\mathbb{Q}$ hingegen ist $\mathbb{R}^1 = \{\pm 1\}$ endlich und $\mathbb{Q}^\times\backslash\mathbb{A}_{\mathbb{Q}}^1 \cong \widehat{\mathbb{Z}}^\times$ rein profinit.
+  \item \emph{Ab $n \ge 4$:} Für $\mathrm{GL}_4$ verlangt der Umkehrsatz von Cogdell und Piatetski"=Shapiro \cite{CogdellPS1994,CogdellPS1999} Twists mit kuspidalen $\mathrm{GL}_2$"=Darstellungen~$\tau$; die zugehörigen Rankin--Selberg"=Produkte $L(s, \rho \times \tau)$ sind für Modulformen vom Gewicht $k \ge 2$ oder Maaß"=Formen mit $\lambda > 1/4$ keine Artin"=$L$"=Funktionen.
+\end{enumerate}
+\end{remark}
+
+\FloatBarrier
+\section{Sublogarithmische Mordell--Weil"= und Selmer"=Schranken sowie uniforme \texorpdfstring{$p$}{p}"=adische Frattini"=Liftung}\label{sec:bsd}
+
+\subsection{Sublogarithmische algebraische Rang"= und \texorpdfstring{$\ell$}{l}"=Selmer"=Schranken ohne GRH für \texorpdfstring{$L(E,s)$}{L(E,s)}}
+
+Unbedingt liefert klassischer $2$"=Abstieg für elliptische Kurven $E/\mathbb{Q}$ vom Führer $N_E$ selbst mit der Subkonvexitätsschranke $\#\Cl(K)[2] \ll_\varepsilon |D_K|^{0,2784 + \varepsilon}$ für kubische Körper \cite{Bhargava2020} lediglich die lineare Schranke $\rk_{\mathbb{Z}} E(\mathbb{Q}) = O(\log N_E)$; Mestres explizite Formel \cite{Mestre1986} beschränkt unter GRH für $L(E,s)$ (die \emph{nicht} in den 41 Dateien enthalten ist) nur den \emph{analytischen} Rang $\ord_{s=1} L(E,s)$. Wir zeigen, dass Statement~34 (\texttt{Class\allowbreak{}Groups\allowbreak{}And\allowbreak{}Fields.\allowbreak{}lean}) die $O(\log N_E)$"=Mauer rein algebraisch durchbricht.
+
+In \texttt{Class\allowbreak{}Groups\allowbreak{}And\allowbreak{}Fields.\allowbreak{}lean} (Zeilen~118--133) spezifiziert das Teilprädikat \texttt{Counts\allowbreak{}Five\allowbreak{}Exponentials} für jeden Zahlkörper $K$ vom Grad $[K:\mathbb{Q}] = d$, jedes $\ell \ge 1$ und jeden Parameter $g \in \mathbb{N}$ ($\mathtt{tower}(0,x)=x$, $\mathtt{tower}(h+1,x)=2^{\mathtt{tower}(h,x)}$):
+\begin{equation}\label{eq:st34-torsion}
+  \#\Cl(\mathcal{O}_K)[\ell] \;\le\; \mathtt{tower}\!\Bigl(5,\; 2^{7(d+4)^4}(\ell\cdot g + 1)^6\Bigr)\cdot |D_K|^{\frac{1}{g + 1}}.
+\end{equation}
+
+\begin{theorem}[Sublogarithmische algebraische Mordell--Weil"= und Selmer"=Schranken ohne BSD oder $L(E,s)$"=GRH]\label{thm:selmer}
+Es gelte \texttt{Class\allowbreak{}Groups\allowbreak{}And\allowbreak{}Fields.\allowbreak{}Statement} (Statement~34). Es bezeichne $\log_{(1)} x := \max(2, \log x)$ und $\log_{(h+1)} x := \max(2, \log(\log_{(h)} x))$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item[\textup{(a)}] \textbf{Elliptische Kurven über~$\mathbb{Q}$:} Es existiert eine absolute, effektiv berechenbare Konstante $C_0 > 0$, sodass für \emph{jede} elliptische Kurve $E/\mathbb{Q}$ vom Führer $N_E \ge 3$ (ohne jede Zusatzannahme an Minimaldiskriminante, Semistabilität, BSD oder $L(E,s)$"=GRH) gilt:
+  \begin{equation}\label{eq:selmer-sublog}
+  \begin{aligned}
+    \rk_{\mathbb{Z}} E(\mathbb{Q}) + \dim_{\mathbb{F}_2}\Sha(E/\mathbb{Q})[2] &\;=\; \dim_{\mathbb{F}_2}\Sel_2(E/\mathbb{Q}) - \dim_{\mathbb{F}_2} E(\mathbb{Q})[2]\\
+    &\;\le\; C_0\,\frac{\log N_E}{\bigl(\log_{(5)} N_E\bigr)^{1/6}} \;=\; o(\log N_E).
+  \end{aligned}
+  \end{equation}
+  \item[\textup{(b)}] \textbf{Abelsche Varietäten über beliebigen Zahlkörpern:} Für jeden Zahlkörper $F$ vom Grad $[F:\mathbb{Q}] = d$, jede abelsche Varietät $A/F$ der Dimension $g_A \ge 1$ mit guter Reduktion außerhalb einer endlichen Stellenmenge~$S$ und jede Primzahl~$\ell$ gilt
+  \begin{equation}\label{eq:abelian-selmer}
+    \rk_{\mathbb{Z}} A(F) + \dim_{\mathbb{F}_\ell}\Sha(A/F)[\ell] \;\le\; C(d, g_A, \ell)\,\frac{\log|D_F| + \sum_{\mathfrak{p} \in S}\log\mathrm{N}(\mathfrak{p})}{\Bigl(\log_{(5)}\bigl(\log|D_F| + \sum_{\mathfrak{p} \in S}\log\mathrm{N}(\mathfrak{p}) + 3\bigr)\Bigr)^{1/6}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Zu~(a): Die Galois"=Bahnzerlegung auf $E[2](\overline{\mathbb{Q}})\setminus\{O\} = \{P_1, P_2, P_3\}$ zerlegt die kubische étale $2$"=Teilungsalgebra $L = \prod_{i=1}^r K_i$ in $r \in \{1, 2, 3\}$ Zahlkörper vom Grad $d_i := [K_i : \mathbb{Q}] \le 3$ mit $\sum_i d_i = 3$. Entscheidend ist eine Diskriminantenschranke allein in Termen des \emph{Führers} $N_E$ (unabhängig von $\Delta_E$): Nach dem Kriterium von Néron--Ogg--Shafarevich \cite[Thm.~1]{SerreTate1968} ist $E[2]$ außerhalb $\{2\} \cup \{p : p \mid N_E\}$ unverzweigt. Für jedes $p \mid N_E$ mit $p \ge 5$ ist die Verzweigung in $K_i$ wegen $d_i \le 3 < p$ zahm, also $v_p(D_{K_i}) \le d_i - 1 \le 2 \le 2 v_p(N_E)$. Bei $p \in \{2, 3\}$ liefert Hensels Schranke für die wilde Differente $v_p(D_{K_i}) \le d_i(v_p(e) + 1) - 1$ \cite[Kap.~III, \S6]{Serre1979Local} wegen $d_i \le 3$ stets $v_2(D_{K_i}) \le 3$ und $v_3(D_{K_i}) \le 5$, insgesamt also unbedingt
+\begin{equation}\label{eq:cubic-disc}
+  |D_{K_i}| \;\le\; 2^3 \cdot 3^5 \prod_{\substack{p \mid N_E\\ p \ge 5}} p^2 \;\le\; 1944\,\rad(N_E)^2 \;\le\; 1944\,N_E^2 \qquad (1 \le i \le r).
+\end{equation}
+Mit der Stellenmenge $S_i$ von $K_i$ über $\{\infty, 2\} \cup \{p : p \mid N_E\}$ ($\#S_i \le 3\omega(N_E) + 6$) liefert der klassische Kummer"=$2$"=Abstieg $\Sel_2(E/\mathbb{Q}) \hookrightarrow \bigoplus_{i=1}^r K_i(S_i, 2)$ \cite[\S2]{BrumerSilverman1996} samt Dirichlets Einheitensatz
+\begin{equation}\label{eq:sel2-descent}
+  \dim_{\mathbb{F}_2}\Sel_2(E/\mathbb{Q}) \;\le\; \sum_{i=1}^r \log_2 \#\Cl(\mathcal{O}_{K_i})[2] \;+\; 9\,\omega(N_E) + 18.
+\end{equation}
+Da $\omega(N_E) \le (1 + o(1))\frac{\log N_E}{\log_{(2)} N_E}$ bereits deutlich kleiner als die Zielschranke ist, genügt es, in~\eqref{eq:st34-torsion} für $\ell = 2$ und $C_1 := 2^{7 \cdot 7^4} = 2^{16807}$ nach Logarithmieren
+\[
+  \log_2 \#\Cl(\mathcal{O}_{K_i})[2] \;\le\; \mathtt{tower}\bigl(4,\; C_1(2g + 1)^6\bigr) \;+\; \frac{\log_2(1944 N_E^2)}{g + 1}
+\]
+den Parameter $g = g(N_E) := \max\bigl(1, \lfloor c_1(\log_{(5)} N_E)^{1/6}\rfloor\bigr)$ mit $c_1 := (3^6 \cdot 2 C_1)^{-1/6}$ zu wählen: Für hinreichend große $N_E$ folgt $C_1(2g+1)^6 \le \frac{1}{2}\log_{(5)} N_E$, sodass vierfaches Exponieren zur Basis~$2$ ($2^u < \mathrm{e}^u$) $\mathtt{tower}(4, \frac{1}{2}\log_{(5)} N_E) \le (\log N_E)^{1/2}$ ergibt, während der Hauptterm $\frac{\log_2(1944 N_E^2)}{g+1} \ll \frac{\log N_E}{(\log_{(5)} N_E)^{1/6}}$ liefert. Die exakte Abstiegssequenz $0 \to E(\mathbb{Q})/2E(\mathbb{Q}) \to \Sel_2(E/\mathbb{Q}) \to \Sha(E/\mathbb{Q})[2] \to 0$ beweist~\eqref{eq:selmer-sublog}. Teil~(b) folgt völlig analog über Kummer"=Abstieg auf dem $\ell$"=Torsionskörper $L = F(A[\ell])$ vom beschränkten Grad $[L:\mathbb{Q}] \le d\,|\mathrm{GL}_{2g_A}(\mathbb{F}_\ell)| < d\ell^{4g_A^2}$.
+\end{proof}
+
+\subsection{Maschinengeprüfte \texorpdfstring{$p$}{p}"=adische Frattini"=Liftung und Bedingungsabbau in \texorpdfstring{$p$}{p}"=BSD}
+
+In \texttt{Serre\allowbreak{}Uniformity\allowbreak{}Question.\allowbreak{}lean} (Statement~33, Zeilen~75--113) spezifiziert Alpöge für jeden Zahlkörper~$F$ vom Grad~$d$, jede nicht"=CM elliptische Kurve $E/F$ und jede Primzahl $p > 2^{2^{2^{20}}} d^4$ (bzw.\ $p > 2^{2^{161}}$ über $F = \mathbb{Q}$), dass das \emph{Mod"=$p$"=Bild} auf $E[p]$ die Gruppe $\mathrm{SL}_2(\mathbb{F}_p)$ umfasst. Iwasawa"=Hauptsätze und Kolyvagin"=Systeme benötigen jedoch großes Bild auf dem \emph{vollen $p$"=adischen Tate"=Modul} $T_p E = \varprojlim_n E[p^n]$. Über~$\mathbb{Q}$ schließt Mazur \cite{Mazur1978} zwar reduzible Darstellungen ab $p > 163$ aus, \emph{nicht} aber den Normalisator eines nicht"=spaltenden Cartan"=Torus $C_{\mathrm{ns}}^+(p)$; über total reellen Zahlkörpern vom Grad $d \ge 2$ war selbst uniforme Irreduzibilität offen. Den gesamten gruppentheoretischen Frattini"=Liftungsturm über alle Stufen $p^n$ ($n \ge 1$) samt $\mathrm{GL}_2(\mathbb{Z}/p^n\mathbb{Z})$"=Determinanten"=Upgrade haben wir mit \texttt{0 sorry} in \texttt{alpoge\_\allowbreak{}cor2\_\allowbreak{}serre\_\allowbreak{}padic\_\allowbreak{}frattini\_\allowbreak{}step\_\allowbreak{}mod\_\allowbreak{}psq} verifiziert.
+
+\begin{theorem}[Uniformes $\mathrm{SL}_2(\mathbb{Z}_p)$"=Bild und Abbau der Big"=Image"=Hypothesen in $p$"=BSD]\label{thm:frattini-bsd}
+Es gelte \texttt{Serre\allowbreak{}Uniformity\allowbreak{}Question.\allowbreak{}Statement} (Statement~33). Sei $F$ ein Zahlkörper vom Grad $[F:\mathbb{Q}] = d$, $E/F$ eine elliptische Kurve ohne komplexe Multiplikation über~$\overline{F}$ und $p > 2^{2^{2^{20}}} d^4$ (bzw.\ $p > 2^{2^{161}}$ für $F = \mathbb{Q}$) eine Primzahl.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item[\textup{(a)}] \textbf{Volles $p$"=adisches Determinanten"=Faserprodukt:} Für die $p$"=adische Galois"=Darstellung $\rho_{E,p} : \Gal(\overline{F}/F) \to \mathrm{GL}_2(\mathbb{Z}_p)$ auf $T_p E$ mit Determinante $\chi_{\mathrm{cyc},p}$ gilt
+  \begin{equation}\label{eq:sl2-zp}
+    \ImOp(\rho_{E,p}) \;=\; \bigl\{A \in \mathrm{GL}_2(\mathbb{Z}_p) \;\big|\; \det A \in \ImOp(\chi_{\mathrm{cyc},p})\bigr\} \;\supseteq\; \mathrm{SL}_2(\mathbb{Z}_p),
+  \end{equation}
+  und insbesondere $\ImOp(\rho_{E,p}) = \mathrm{GL}_2(\mathbb{Z}_p)$ für alle genannten Primzahlen mit $p \nmid 2 D_F$ (sowie für alle $p > 2^{2^{161}}$ über $F = \mathbb{Q}$).
+  \item[\textup{(b)}] \textbf{Uniformer Wegfall der Nicht"=Cartan"= und Big"=Image"=Voraussetzungen:}
+  \begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+    \item Über $F = \mathbb{Q}$ entfallen für jede nicht"=CM elliptische Kurve $E/\mathbb{Q}$ und jede Primzahl $p > 2^{2^{161}}$ guter gewöhnlicher Reduktion (unter der üblichen Heegner"=Diskriminantenbedingung) sämtliche Big"=Image"= und Nicht"=Cartan"=Hypothesen in Wei Zhangs Beweis der Kolyvagin"=Vermutung und des $p$"=Umkehrsatzes \cite[Thms.~1.1--1.4]{Zhang2014} sowie in Mazur--Rubins Kolyvagin"=System"=Axiomen \texttt{(H.\allowbreak{}1)--(H.\allowbreak{}3)} \cite[\S3.5]{MazurRubin2004}, bei verschwindender Fehlerkohomologie $H^1(\ImOp\rho_{E,p}, E[p^\infty]) = 0$.
+    \item Über jedem total reellen Zahlkörper $F$ vom Grad $d \ge 1$ entfällt für jede modulare nicht"=CM elliptische Kurve $E/F$ (über reell"=quadratischen und total reellen kubischen Körpern gilt Modularität unbedingt \cite{FreitasLeHungSiksek2015,DerickxNajmanSiksek2020}) und jedes $p > 2^{2^{2^{20}}} d^4$ guter gewöhnlicher Reduktion (unter den lokalen Hilfsverzweigungsbedingungen von Skinner--Urban \cite[Thm.~2]{SkinnerUrban2014}) die $\mathrm{GL}_2$"=Big"=Image"=Hypothese in der Iwasawa"=Hauptvermutung und im $p$"=Teil der BSD"=Formel für $\ord_{s=1} L(E/F, s) \in \{0, 1\}$.
+  \end{enumerate}
+\end{enumerate}
+Der gesamte endliche Stufenturm---Lie"=Kern"=Bijektion $\mathfrak{sl}_2(\mathbb{F}_p) \xrightarrow{\sim} \ker(\mathrm{SL}_2(\mathbb{Z}/p^2\mathbb{Z}) \to \mathrm{SL}_2(\mathbb{F}_p))$, Kommutator"= und $p$"=Potenz"=Erzeugung, Mod"=$p^n$"=Frattini"=Induktion für alle $n \ge 1$, projektiver Fadenabschluss und $\mathrm{GL}_2(\mathbb{Z}/p^n\mathbb{Z})$"=Determinanten"=Urbildsatz für alle $p \ge 5$---ist mit \texttt{0 sorry} in \texttt{alpoge\_\allowbreak{}cor2\_\allowbreak{}serre\_\allowbreak{}padic\_\allowbreak{}frattini\_\allowbreak{}step\_\allowbreak{}mod\_\allowbreak{}psq} maschinengeprüft.
+\end{theorem}
+
+\begin{proof}
+Wegen $p > 2^{2^{161}} > 5$ sind $2$ und $2^2 - 1 = 3$ Einheiten in $\mathbb{F}_p$. Für jede Stufe $n \ge 1$ sei $\widetilde{H}_n := \ImOp(\rho_{E,p} \bmod p^n) \le \mathrm{GL}_2(\mathbb{Z}/p^n\mathbb{Z})$ und $H_n := \widetilde{H}_n \cap \mathrm{SL}_2(\mathbb{Z}/p^n\mathbb{Z})$. In \texttt{Proof.\allowbreak{}lean} (Zeilen~1180--2110) greifen drei exakte Schritte ineinander:
+(1)~Wegen $[D(2), T_{12}(a)] = T_{12}(3a)$ und $[D(2^{-1}), T_{21}(b)] = T_{21}(3b)$ gilt $[\mathrm{SL}_2(\mathbb{F}_p), \mathrm{SL}_2(\mathbb{F}_p)] = \mathrm{SL}_2(\mathbb{F}_p)$; Kommutatoren beliebiger Lifts in $\widetilde{H}_n$ haben Determinante~$1$, liegen also in $H_n$ und projizieren surjektiv auf $\mathrm{SL}_2(\mathbb{F}_p)$.
+(2)~Auf Stufe $n = 2$ liefert $\mathtt{lieEmbedModPSq}_p(a, b, c) = I_2 + p\bigl(\begin{smallmatrix} a & b \\ c & -a \end{smallmatrix}\bigr) \pmod{p^2}$ einen Gruppenisomorphismus $(\mathbb{F}_p)^3 \xrightarrow{\sim} K_p := \ker(\mathrm{SL}_2(\mathbb{Z}/p^2\mathbb{Z}) \to \mathrm{SL}_2(\mathbb{F}_p))$. Für jeden Lift $g = T_{12}(1)(I_2 + p M) = I_2 + N \in H_2$ von $T_{12}(1)$ gilt $N^4 \equiv 0 \pmod{p^2}$; da $p \ge 5$ sowohl $\binom{p}{2}$ als auch $\binom{p}{3}$ teilt, kollabiert die Binomialentwicklung zu $g^p = (I_2 + N)^p = I_2 + p N = \mathtt{lieEmbedModPSq}_p(0, 1, 0) \in H_2$ (und analog $(0,0,1) \in H_2$ für $T_{21}(1)$). Konjugation mit Lifts von $D(u)$ und $T_{21}(1)$ erzeugt ganz $K_p \subset H_2$, also $H_2 = \mathrm{SL}_2(\mathbb{Z}/p^2\mathbb{Z})$.
+(3)~Für $n \ge 2$ hebt $h \mapsto h^p$ jedes Kernelement $I_2 + p^{n-1}X$ wegen $2(n-1)+1 \ge n+1$ auf $I_2 + p^n \widetilde{X} \pmod{p^{n+1}}$, woraus induktiv $H_n = \mathrm{SL}_2(\mathbb{Z}/p^n\mathbb{Z}) \le \widetilde{H}_n$ und $\widetilde{H}_n = \{A \in \mathrm{GL}_2(\mathbb{Z}/p^n\mathbb{Z}) : \det A \in \det(\widetilde{H}_n)\}$ für alle $n \ge 1$ folgt. Da $\ImOp(\rho_{E,p})$ als stetiges Bild von $\Gal(\overline{F}/F)$ kompakt und abgeschlossen in $\mathrm{GL}_2(\mathbb{Z}_p)$ ist, liefert der projektive Limes~\eqref{eq:sl2-zp}. Teil~(b) folgt durch Einsetzen in \cite{Zhang2014,MazurRubin2004,SkinnerUrban2014} (wobei $-I_2 \in \mathrm{SL}_2(\mathbb{Z}_p)$ nach Sahs Lemma $H^1(\ImOp\rho_{E,p}, E[p^\infty]) = 0$ erzwingt).
+\end{proof}
+
+\begin{remark}[Offene Grenze ab Rang $\ge 2$]\label{rem:bsd-rank2}
+Die Sätze~\ref{thm:selmer} und~\ref{thm:frattini-bsd} beweisen \emph{nicht} die Endlichkeit von $\Sha(E/\mathbb{Q})$ für $\ord_{s=1} L(E,s) \ge 2$: Eine Schranke für $\dim_{\mathbb{F}_\ell}\Sha(E/\mathbb{Q})[\ell] = o(\log N_E)$ auf der ersten Torsionsschicht schließt teilbare Türme $(\mathbb{Q}_\ell/\mathbb{Z}_\ell)^k \subset \Sha(E/\mathbb{Q})[\ell^\infty]$ nicht aus, wofür weiterhin höherrangige Euler"=Systeme erforderlich bleiben.
+\end{remark}
+
+\FloatBarrier
+\section{Effektiver simultaner Satz von Schmidt, parameteruniformer Turm \texorpdfstring{$\le \min(3, d+1)$}{<= min(3, d+1)} und kleine KAM"=Nenner}\label{sec:kam}
+
+\subsection{Parameteruniforme simultane diophantische Approximation aus Statement~13}
+
+Seit Roth ($d = 1$, 1955 \cite{Roth1955}) und Schmidt ($d \ge 2$, 1972 \cite{Schmidt1972}) bildete die Ineffektivität des Subspace"=Theorems eine fundamentale Mauer zwischen Zahlentheorie und quantitativer Kolmogorov--Arnold--Moser"=Theorie (KAM): Obwohl jedes $\mathbb{Q}$"=linear unabhängige Tupel $(1, \alpha_1, \dots, \alpha_d)$ reeller algebraischer Zahlen einer Ungleichung $|k_0 + k \cdot \alpha| \ge \gamma(\alpha, \varepsilon)\|k\|_\infty^{-d-\varepsilon}$ mit $\gamma(\alpha, \varepsilon) > 0$ genügt, ließ sich $\gamma(\alpha, \varepsilon)$---und damit der kritische Störungsradius $\varepsilon_{\mathrm{KAM}}(\alpha) \propto \gamma(\alpha, \tau)^a$ quasi"=periodischer invarianter Tori---für algebraische Grade $D \ge 3$ bzw.\ Dimensionen $d \ge 2$ nicht explizit berechnen.
+
+In \texttt{Effective\allowbreak{}Subspace.\allowbreak{}lean} (Statement~13, Zeilen~50--88) stellt Alpöge vor den Mehr"=Unterraum"=Satz (\texttt{tower 2}) das Einzelpunkt"=Hyperebenenkriterium \texttt{exists\_\allowbreak{}hyperplane\_\allowbreak{}of\_\allowbreak{}single\allowbreak{}Bound} (Zeilen~50--69): Verletzt ein einzelner Punkt $x \in E^N \setminus \{0\}$ die Subspace"=Produktungleichung bei Spielraum $\frac{1}{n+1}$ oberhalb der einfach exponentiellen Schwellenhöhe
+\begin{equation}\label{eq:alpoge-single}
+  h(x) \;>\; \mathtt{singleBound}(N, R, D, n)\,\Bigl(1 + h(L) + \log|D_E| + \sum_{v \in T}\log\mathrm{N}(v)\Bigr),
+\end{equation}
+mit $\mathtt{singleBound}(N, R, D, n) = 2^{(16(N+R+1))^{3N+70}(D+1)^7(n+1)^6(\lfloor\log_2((D+1)(n+1))\rfloor+1)^7}$ ($\mathtt{tower}\ 1$), so liegt $x$ in einer Hyperebene $y \cdot x = 0$ ($y \in E^N \setminus \{0\}$) \emph{kleiner} logarithmischer Höhe $h(y) \le 4^N (N+1)^2(1 + h(L))$. Kombiniert man dieses Einzelpunkt"=Kriterium mit komplexem Galois"=Transfer, Nennerideal"=Normbereinigung und oberer Dreiecks"=Spalten"=Hermite"=Normalform (HNF), so wächst die logarithmische Basishöhe pro Dimensionsreduktion nur \emph{affin"=linear}, wodurch die Turmhöhe von $\gamma_{\mathrm{expl}}^{-1}$ nicht mit~$d$ wächst, sondern parameteruniform bei $\le 2$ ($d = 1$) bzw.\ $\le 3$ ($d \ge 2$) bleibt.
+
+\begin{theorem}[Effektiver simultaner Satz von Schmidt der parameteruniformen Turmhöhe $\le \min(3, d+1)$]\label{thm:schmidt-simul}
+Es gelte \texttt{Effective\allowbreak{}Subspace.\allowbreak{}Statement} (Statement~13 bzw.\ dessen Einzelpunkt"=Kern \texttt{exists\_\allowbreak{}hyperplane\_\allowbreak{}of\_\allowbreak{}single\allowbreak{}Bound}). Seien $d \ge 1$ und $\alpha_1, \dots, \alpha_d \in \mathbb{R} \cap \overline{\mathbb{Q}}$ reelle algebraische Zahlen, sodass $1, \alpha_1, \dots, \alpha_d$ über~$\mathbb{Q}$ linear unabhängig sind. Sei $E/\mathbb{Q}$ der Galois"=Abschluss von $\mathbb{Q}(\alpha_1, \dots, \alpha_d) \subset \mathbb{R}$ vom Grad $D := [E:\mathbb{Q}]$ mit Diskriminante $D_E$ und Höhenschranke $\max_{1 \le j \le d} h(\alpha_j) \le \log H$ ($H \ge 2$). Dann existieren zu jedem $\varepsilon > 0$ ($\tau := d + \varepsilon$) eine explizit berechenbare ganzzahlige Schwelle $B_{\mathrm{expl}}(d, D, |D_E|, H, \varepsilon) \ge 1$ und die geschlossene positive Konstante
+\begin{equation}\label{eq:gamma-expl-def}
+  \gamma_{\mathrm{expl}}(\alpha, \tau, B_{\mathrm{expl}}) \;:=\; \min\!\Bigl(1,\; \min_{0 < \|k\|_\infty \le B_{\mathrm{expl}}} \|k\|_\infty^{\tau}\,\mathrm{dist}(k \cdot \alpha, \mathbb{Z})\Bigr) \;>\; 0,
+\end{equation}
+sodass für \emph{alle} $(k_0, k) \in \mathbb{Z} \times (\mathbb{Z}^d \setminus \{0\})$ gilt:
+\begin{equation}\label{eq:schmidt-bound}
+  \Bigl|k_0 + \sum_{j=1}^d k_j \alpha_j\Bigr| \;\ge\; \gamma_{\mathrm{expl}}(\alpha, \tau, B_{\mathrm{expl}})\,\|k\|_\infty^{-(d + \varepsilon)}.
+\end{equation}
+Als Funktion von $(d, D, \log|D_E|, \log H, \lceil 1/\varepsilon \rceil)$ werden $B_{\mathrm{expl}}$ und $\gamma_{\mathrm{expl}}^{-1}$ durch einen geschlossenen Exponentialturm der Höhe höchstens~$2$ für $d = 1$ und höchstens~$3$ für alle $d \ge 2$ (gleichmäßig $\le \min(3, d + 1)$) beschränkt.
+\end{theorem}
+
+\begin{proof}
+\emph{Schritt~1 (Komplexer Galois"=Transfer an allen unendlichen Stellen).} Sei $\sigma_1 : E \hookrightarrow \mathbb{C}$ eine komplexe Fortsetzung der reellen Einbettung $\mathbb{Q}(\alpha_1, \dots, \alpha_d) \hookrightarrow \mathbb{R}$ ($\sigma_1(\alpha_j) = \alpha_j \in \mathbb{R}$). Da $\Gal(E/\mathbb{Q})$ bis auf komplexe Konjugation transitiv auf den komplexen Einbettungen $\sigma_w : E \hookrightarrow \mathbb{C}$ ($w \in S_\infty(E)$, Multiplizität $m_w \in \{1, 2\}$, $\sum_w m_w = D$) operiert und $\alpha_j \in \mathbb{R}$ unter Konjugation fest bleibt, existiert zu jedem $w \in S_\infty(E)$ ein $\tau_w \in \Gal(E/\mathbb{Q})$ mit $\sigma_w(\tau_w(\alpha_j)) = \alpha_j$ ($1 \le j \le d$). Auf jedem $\mathbb{Q}$"=Unterraum $U \subseteq \mathbb{Q}^{d+1}$ der Dimension $m \in \{2, \dots, d+1\}$ mit Ganzzahlbasis $b_1, \dots, b_m \in \mathbb{Z}^{d+1}$ sind die Koeffizienten $\beta_r := \Lambda(b_r)$ von $\Lambda(x_0, x) = x_0 + k \cdot \alpha$ wegen der $\mathbb{Q}$"=linearen Unabhängigkeit von $(1, \alpha_1, \dots, \alpha_d)$ wiederum $\mathbb{Q}$"=linear unabhängig. Mit $L_{w,1}(u) := \sum_{r=1}^m \tau_w(\beta_r) u_r$ und $L_{w,s}(u) := u_s$ ($2 \le s \le m$) gilt für jedes ganzzahlige $u \in \mathbb{Z}^m \setminus \{0\}$ an \emph{jeder} unendlichen Stelle $|\sigma_w(L_{w,1}(u))| = |\Lambda_U(u)|$, also $\prod_{w \in S_\infty(E)}\prod_{s=1}^m |\sigma_w(L_{w,s}(u))|^{m_w}/\|u\|_\infty^{m_w} \le |\Lambda_U(u)|^D / \|u\|_\infty^D$.
+
+\emph{Schritt~2 (Affin"=lineare Höhenrekursion via Spur"=Projektion und Spalten"=HNF).} Verletzt $u \in \mathbb{Z}^m \setminus \{0\}$ bei Spielraum $\varepsilon_m = \frac{\varepsilon}{2(d+2-m)}$ oberhalb der Schwelle~\eqref{eq:alpoge-single} ($T = \emptyset$) die Ungleichung $|\Lambda_U(u)| \ge \|u\|_\infty^{-(m-1)-\varepsilon_m}$, so liefert~\eqref{eq:alpoge-single} ein $y \in E^m \setminus \{0\}$ mit $y \cdot u = 0$ und $h(y) \le 4^m(m+1)^2(1 + h(L_U))$. Normierung mit einer Koordinate $y_{r_0} \ne 0$, Multiplikation mit einer Nennerideal"=Norm $\mathcal{N} \in \mathbb{Z}_{\ge 1}$ ($\log\mathcal{N} \le 2 D h(y)$) und Entwicklung $\mathcal{N} y_{r_0}^{-1} y = \sum_{l=1}^D q^{(l)}\omega_l$ in einer Ganzheitsbasis $\omega_1, \dots, \omega_D$ von $\mathcal{O}_E$ erzwingt wegen $u \in \mathbb{Z}^m$ für jeden Koeffizientenvektor $q^{(l)} \cdot u = 0$, liefert also einen primitiven ganzzahligen Kovektor $q \in \mathbb{Z}^m \setminus \{0\}$ mit $q \cdot u = 0$ und $\log\|q\|_\infty \le c_1(m, D)(1 + h(L_U) + \log|D_E|)$. Eine Spalten"=HNF"=Basis von $\ker(q^\top) \cap \mathbb{Z}^m \cong \mathbb{Z}^{m-1}$ erzeugt einen Unterraum $U' \subsetneq U$ der Dimension $m - 1$, dessen logarithmische Formenhöhe der \emph{affinen} Rekursion
+\begin{equation}\label{eq:affine-log-rec}
+  h(L_{U'}) \;\le\; c_2(d, D)\bigl(1 + h(L_U) + \log|D_E|\bigr)
+\end{equation}
+genügt.
+
+\emph{Schritt~3 (Abbruch bei $m = 1$ und Turmhöhen"=Bilanz).} Da jeder im Abstieg auftretende primitive Kovektor~$q$ derselben gleichmäßigen logarithmischen Schranke~\eqref{eq:affine-log-rec} genügt, multipliziert eine Kette von höchstens $d$ Dimensionsabstiegen ($m = d + 1 \to \dots \to 1$) den Ausgangswert $(1 + D\log H + \log|D_E|)$ lediglich mit $c_2(d, D)^d \le 2^{\mathrm{poly}(d, D)}$ ($\mathtt{tower}\ 1$). Für $d = 1$ ($m = 2 \to 1$) ist $\|v\|_\infty$ auf dem Endstrahl $\mathbb{Z}\cdot v$ selbst $\mathtt{tower}\ 1$ in $(D, \log H, \log|D_E|)$, während $\mathtt{singleBound}$ einfach exponentiell ist, sodass $H_0$ und Liouvilles Normschranke $|v_0 + \alpha_1 v_1| \ge (2 H \|v\|_\infty)^{-D}$ auf Turmhöhe~$\le 2$ bleiben; für $d \ge 2$ bleibt $\log H_0$ als Produkt zweier $\mathtt{tower}\ 1$"=Terme auf Stufe $\mathtt{tower}\ 1$, also $H_0$ auf Stufe $\mathtt{tower}\ 2$ und $\gamma_{\mathrm{expl}}^{-1}$ über die Liouville"=Schranke auf dem endlichen Kasten $\|k\|_\infty \le B_{\mathrm{expl}}$ gleichmäßig für alle $d \ge 2$ auf Stufe $\mathtt{tower}\ 3$. Damit gilt $|k_0 + k \cdot \alpha| \ge H_{\mathrm{naive}}(k_0, k)^{-d - \varepsilon/2}$ für alle $(k_0, k) \in \mathbb{Z}^{d+1}$ mit $k \ne 0$ und $H_{\mathrm{naive}}(k_0, k) := \max(|k_0|, \|k\|_\infty) > H_0$.
+
+\emph{Schritt~4 (Übergang von $H_{\mathrm{naive}}(k_0, k)$ zur reinen Modennorm $\|k\|_\infty$).} Mit $M_\alpha := \sum_{j=1}^d |\alpha_j|$, $C_\alpha := M_\alpha + 1 \ge 1$ und
+\begin{equation}\label{eq:b-expl}
+  B_{\mathrm{expl}} \;:=\; \max\!\Bigl(\,H_0,\; \bigl\lceil C_\alpha^{(2d + \varepsilon)/\varepsilon} \bigr\rceil\,\Bigr) \;\ge\; 1
+\end{equation}
+gilt für jedes $k \in \mathbb{Z}^d$ mit $\|k\|_\infty > B_{\mathrm{expl}}$ und jedes $k_0 \in \mathbb{Z}$: Im Fall $|k_0| > C_\alpha \|k\|_\infty$ liefert die umgekehrte Dreiecksungleichung direkt $|k_0 + k \cdot \alpha| \ge |k_0| - M_\alpha\|k\|_\infty > \|k\|_\infty \ge 1 \ge \|k\|_\infty^{-(d+\varepsilon)}$; im Fall $|k_0| \le C_\alpha \|k\|_\infty$ gilt $H_0 < \|k\|_\infty \le H_{\mathrm{naive}}(k_0, k) \le C_\alpha \|k\|_\infty$ und nach Schritt~3 wegen $\|k\|_\infty^{\varepsilon/2} \ge C_\alpha^{d+\varepsilon/2}$ sofort $|k_0 + k \cdot \alpha| \ge (C_\alpha\|k\|_\infty)^{-d-\varepsilon/2} \ge \|k\|_\infty^{-(d+\varepsilon)}$. Verknüpfung mit dem endlichen Minimum~\eqref{eq:gamma-expl-def} über $0 < \|k\|_\infty \le B_{\mathrm{expl}}$ liefert~\eqref{eq:schmidt-bound}, maschinengeprüft in Satz~\ref{thm:kam-strip}(a).
+\end{proof}
+
+\subsection{Maschinengeprüfte trigonometrische Kleinteiler und komplexe KAM"=Streifenschranken}
+
+\begin{theorem}[Maschinengeprüfter KAM"=Kleinteiler"=, Cauchy"=Streifen"= und UV"=Restsatz]\label{thm:kam-strip}
+Die folgenden Aussagen gelten unbedingt und sind mit \texttt{0 sorry} im Lean"=4"=Satz \texttt{alpoge\_\allowbreak{}cor3\_\allowbreak{}explicit\_\allowbreak{}kam\_\allowbreak{}small\_\allowbreak{}divisor\_\allowbreak{}step} formal verifiziert (in Kombination mit Satz~\ref{thm:schmidt-simul} gelten~\textup{(a)}--\textup{(b)} unter Statement~13 für jeden $\mathbb{Q}$"=linear unabhängigen reell"=algebraischen Frequenzvektor $\alpha \in (\mathbb{R}\cap\overline{\mathbb{Q}})^d$ mit $\gamma = \gamma_{\mathrm{expl}}(\alpha, d+\varepsilon, B_{\mathrm{expl}})$ und $\tau = d + \varepsilon$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item[\textup{(a)}] \textbf{Konstruktive Schwelle"=zu"=$\gamma$"=Brücke:} Erfüllt $\alpha \in \mathbb{R}^d$ ($d \ge 1$, $\tau > 0$, $B \ge 1$) für alle $k \ne 0$ die Bedingung $k_0 + k \cdot \alpha \ne 0$ sowie für $\|k\|_\infty > B$ die Schranke $|k_0 + k \cdot \alpha| \ge \|k\|_\infty^{-\tau}$, so gilt $\gamma_{\mathrm{expl}}(\alpha, \tau, B) > 0$ und $|k_0 + k \cdot \alpha| \ge \gamma_{\mathrm{expl}}(\alpha, \tau, B)\|k\|_\infty^{-\tau}$ für alle $(k_0, k) \in \mathbb{Z} \times (\mathbb{Z}^d \setminus \{0\})$.
+  \item[\textup{(b)}] \textbf{Trigonometrischer Kleinteiler und kohomologische Streifenlösung:} Gilt $|k_0 + k \cdot \alpha| \ge \gamma\|k\|_\infty^{-\tau}$ ($\gamma, \tau > 0$) für alle $k \ne 0$, so erfüllt jede Mode $k \in \mathbb{Z}^d \setminus \{0\}$
+  \begin{equation}\label{eq:trig-divisor}
+    \bigl|\mathrm{e}^{2\pi\mathrm{i}(k \cdot \alpha)} - 1\bigr| \;=\; 2\,\bigl|\sin\bigl(\pi(k \cdot \alpha)\bigr)\bigr| \;\ge\; 4\gamma\,\|k\|_\infty^{-\tau} \;>\; 0,
+  \end{equation}
+  und zu jeder endlichen mittelwertfreien Modenmenge $F \subset \mathbb{Z}^d \setminus \{0\}$ ist $u_F(z) := \sum_{k \in F} \frac{\hat{v}(k)}{\mathrm{e}^{2\pi\mathrm{i}(k\cdot\alpha)} - 1}\mathrm{e}^{2\pi\mathrm{i}(k \cdot z)}$ koordinatenweise ganz auf~$\mathbb{C}^d$, löst $u_F(z + \alpha) - u_F(z) = v_F(z)$ identisch auf~$\mathbb{C}^d$ und erfüllt für $0 < \delta \le \sigma$ auf dem komplexen Streifen $\mathcal{S}_{(\sigma - \delta)/(2\pi d)} = \{z \in \mathbb{C}^d : \max_j |\mathrm{Im}(z_j)| \le \frac{\sigma-\delta}{2\pi d}\}$ die Rüssmann--Cauchy"=Schranken
+  \begin{align}
+    \|u_F(z)\|_{\mathbb{C}} \;\le\; \sum_{k \in F} |\hat{u}(k)|\,\mathrm{e}^{(\sigma - \delta)\|k\|_\infty} &\;\le\; \frac{1}{4\gamma}\left(\frac{\tau}{\mathrm{e}\,\delta}\right)^{\!\tau} \sum_{k \in F} |\hat{v}(k)|\,\mathrm{e}^{\sigma\|k\|_\infty}, \label{eq:kam-strip-bound}\\
+    \sum_{\substack{k \in F\\ \|k\|_\infty \ge N}} |\hat{u}(k)|\,\mathrm{e}^{(\sigma - \delta)\|k\|_\infty} &\;\le\; \frac{1}{4\gamma}\left(\frac{2\tau}{\mathrm{e}\,\delta}\right)^{\!\tau} \mathrm{e}^{-(\delta/2)N}\sum_{k \in F} |\hat{v}(k)|\,\mathrm{e}^{\sigma\|k\|_\infty}, \label{eq:kam-uv-tail}
+  \end{align}
+  einschließlich unendlicher Summierbarkeit ($\mathtt{Summable}$) und derselben $\sum'$"=Schranke für abzählbare Modenfolgen.
+  \item[\textup{(c)}] \textbf{Unbedingter quadratisch"=algebraischer Zeuge:} $\sqrt{2}$ ist irrational und erfüllt für $d = 1$ und jedes $n \in \mathbb{N}$ die effektive diophantische Bedingung mit $\gamma = \frac{1}{4}$ und $\tau_n = 1 + \frac{1}{n+1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In \texttt{Proof.\allowbreak{}lean} (Zeilen~2120--2760) minimiert für $0 < \|k\|_\infty \le B$ die nächste ganze Zahl $m_0 := -\lfloor k \cdot \alpha + 1/2 \rfloor$ den Abstand $|k_0 + k \cdot \alpha|$ über alle $k_0 \in \mathbb{Z}$, sodass $\mathtt{fold\ min\ 1}$ über die endliche Box $\mathtt{nonZeroBoundedModes}(d, B)$ strikt positiv bleibt; für $\|k\|_\infty > B$ greift $\gamma_{\mathrm{expl}} \le 1$. Die Kleinteilerschranke~\eqref{eq:trig-divisor} folgt mit $|\theta + m_0| \le 1/2$ ($\theta = k \cdot \alpha$) aus Jordans Ungleichung $|\sin(\pi u)| \ge 2|u|$ für $|u| \le 1/2$. Auf $z \in \mathcal{S}_{(\sigma-\delta)/(2\pi d)}$ gilt $|\mathrm{e}^{2\pi\mathrm{i}(k\cdot z)}| \le \mathrm{e}^{(\sigma-\delta)\|k\|_\infty}$, und die Elementarungleichung $\frac{\delta x}{\tau} \le \exp(\frac{\delta x}{\tau} - 1)$ liefert $x^\tau \mathrm{e}^{-\delta x} \le (\frac{\tau}{\mathrm{e}\delta})^\tau$ für alle $x = \|k\|_\infty > 0$, woraus~\eqref{eq:kam-strip-bound} und nach Abspaltung von $\mathrm{e}^{-(\delta/2)N}$ auch~\eqref{eq:kam-uv-tail} folgen. Für $\alpha = (\sqrt{2})$ liefert $|k_0^2 - 2k^2| \ge 1$ unmittelbar $|k_0 + k\sqrt{2}| \ge \frac{1}{4|k|}$.
+\end{proof}
+
+\begin{remark}[Explizite Störungsradien für algebraische KAM"=Tori und quasi"=periodische PDEs]\label{rem:kam-pde}
+Einsetzen von $\gamma_{\mathrm{expl}}(\alpha, d+1, B_{\mathrm{expl}})$ aus Satz~\ref{thm:schmidt-simul} und der Streifenschranke~\eqref{eq:kam-strip-bound} in Newton--KAM"=Iterationen \cite{Poschel2001,BertiMontalto2020} macht die kritischen Störungsschwellen $\varepsilon_{\mathrm{crit}}(\alpha) = c(d,\sigma)\gamma_{\mathrm{expl}}^2$ für reell"=analytische KAM"=Tori sowie für quasi"=periodische Lösungen nichtlinearer Schrödinger"=, Wellen"= und zeitharmonisch/quasi"=periodisch angeregter Fluidgleichungen auf $\mathbb{T}^d$ mit algebraischen Frequenzen erstmals in beliebiger Dimension $d \ge 2$ und beliebigem Körpergrad $D \ge 3$ explizit berechenbar (ohne Anspruch auf das freie 3D"=Navier--Stokes"=Anfangswertproblem, vgl.\ \cite[\S6]{Geiger2026Forensics}).
+\end{remark}
+
+\FloatBarrier
+\section{Projektives Goursat--Ribet"=Produktbild bei fester Primzahl und effektive Frey--Mazur"=Rigidität}\label{sec:goursat}
+
+\subsection{Maschinengeprüftes \texorpdfstring{$m$}{m}"=Faktor"=Goursat--Ribet"=Offenes"=Bild auf Produkten elliptischer Kurven}
+
+Während Statement~33 das Mod"=$p$"=Bild einer einzelnen nicht"=CM elliptischen Kurve kontrolliert, verlangen diophantische Fragen auf Produkten $E_1 \times \dots \times E_m$ das gemeinsame Bild in $\mathrm{GL}_2(\mathbb{Z}_p)^m$. Wie Ribet \cite[\S3]{Ribet1975} zeigte, ist die exakte Hindernisbedingung projektiv: Quadratische Twists $E_2 = E_1^{(d)}$ besitzen nicht"=isomorphe Torsionsmoduln $E_1[p] \not\cong E_2[p]$, aber isomorphe Projektivierungen $\mathbb{P}E_1[p] \cong \mathbb{P}E_2[p]$. Den vollständigen $m$"=Faktor"=Satz über alle Stufen $p^n$ samt $\Delta_5$"=Schärfenachweis haben wir mit \texttt{0 sorry} in \texttt{alpoge\_\allowbreak{}cor4\_\allowbreak{}goursat\_\allowbreak{}sl2\_\allowbreak{}product\_\allowbreak{}surjectivity} bewiesen.
+
+\begin{theorem}[Projektives $m$"=Faktor"=Goursat--Ribet"=Offenes"=Bild auf $\prod_{i=1}^m T_p E_i$ bei fester Primzahl~$p$]\label{thm:goursat-open}
+Es gelte \texttt{Serre\allowbreak{}Uniformity\allowbreak{}Question.\allowbreak{}Statement} (Statement~33). Sei $F$ ein Zahlkörper vom Grad $[F:\mathbb{Q}] = d$, seien $m \ge 1$ und $E_1, \dots, E_m / F$ elliptische Kurven ohne komplexe Multiplikation über~$\overline{F}$, und sei $p > \max\bigl(5,\; 2^{2^{2^{20}}} d^4\bigr)$ (bzw.\ $p > 2^{2^{161}}$ für $F = \mathbb{Q}$) eine feste Primzahl. Existiert für kein Paar $1 \le i < j \le m$ ein $\Gal(\overline{F}/F)$"=äquivarianter projektiver Isomorphismus $\mathbb{P}(E_i[p]) \xrightarrow{\sim} \mathbb{P}(E_j[p])$, so ist das Bild der gemeinsamen $p$"=adischen Galois"=Darstellung $\rho_{\mathbf{E},p} : \Gal(\overline{F}/F) \to \mathrm{GL}_2(\mathbb{Z}_p)^m$ auf $\prod_{i=1}^m T_p E_i$ gleich dem vollen zyklotomischen Determinanten"=Faserprodukt:
+\begin{equation}\label{eq:goursat-zp}
+  \ImOp(\rho_{\mathbf{E},p}) \;=\; \Bigl\{(A_1, \dots, A_m) \in \mathrm{GL}_2(\mathbb{Z}_p)^m \;\Big|\; \det A_1 = \dots = \det A_m \in \ImOp(\chi_{\mathrm{cyc},p})\Bigr\} \;\supseteq\; \mathrm{SL}_2(\mathbb{Z}_p)^m.
+\end{equation}
+Der gesamte gruppentheoretische Kern---Transvektionserzeugung $\mathtt{sl2ElemSubgroup}(k) = \top$ über beliebigen Körpern, projektive Einfachheit von $\mathrm{SL}_2(\mathbb{F}_p)$ ($p \ge 5$), Goursats projektive Graph"=Dichotomie ($\neg\mathtt{IsProjectiveSL2Graph}(G) \Rightarrow G = \top$), Ribets $m$"=Faktor"=Induktion auf $\mathrm{SL}_2(\mathbb{Z}/p^n\mathbb{Z})^m$, das $\mathrm{GL}_2(\mathbb{Z}/p^n\mathbb{Z})^m$"=Faserprodukt ($\forall m, n \ge 1$) sowie die Schärfe an $\Delta_5 \lneq \mathrm{SL}_2(\mathbb{F}_5)^2$---ist mit \texttt{0 sorry} in \texttt{alpoge\_\allowbreak{}cor4\_\allowbreak{}goursat\_\allowbreak{}sl2\_\allowbreak{}product\_\allowbreak{}surjectivity} maschinengeprüft.
+\end{theorem}
+
+\begin{proof}
+Für $m = 1$ ist dies Satz~\ref{thm:frattini-bsd}(a). Sei $m \ge 2$ und $\overline{G} := \ImOp(\rho_{\mathbf{E},p} \bmod p) \le \{g \in \mathrm{GL}_2(\mathbb{F}_p)^m : \det g_1 = \dots = \det g_m\}$. Für jedes Paar $i < j$ haben Kommutatoren in $G_{ij} := \pi_{ij}(\overline{G})$ Determinante~$1$, sodass $S_{ij} := G_{ij} \cap \mathrm{SL}_2(\mathbb{F}_p)^2$ wegen $\pi_k(G_{ij}) \supseteq \mathrm{SL}_2(\mathbb{F}_p)$ (Statement~33) und $[\mathrm{SL}_2(\mathbb{F}_p), \mathrm{SL}_2(\mathbb{F}_p)] = \mathrm{SL}_2(\mathbb{F}_p)$ in beiden Komponenten surjektiv auf $\mathrm{SL}_2(\mathbb{F}_p)$ projiziert. Wäre $S_{ij}$ ein projektiver Graph, so wäre sein Bild in $\mathrm{PSL}_2(\mathbb{F}_p)^2$ wegen $\Aut(\mathrm{PSL}_2(\mathbb{F}_p)) \cong \mathrm{PGL}_2(\mathbb{F}_p)$ durch Konjugation mit einem eindeutigen $P \in \mathrm{PGL}_2(\mathbb{F}_p)$ gegeben; aus $S_{ij} \trianglelefteq G_{ij}$ und $C_{\mathrm{PGL}_2(\mathbb{F}_p)}(\mathrm{PSL}_2(\mathbb{F}_p)) = \{1\}$ folgte $\bar{g}_j = P\bar{g}_i P^{-1}$ auf ganz $G_{ij}$, also ein $G_F$"=äquivarianter projektiver Isomorphismus $\mathbb{P}(E_i[p]) \xrightarrow{\sim} \mathbb{P}(E_j[p])$ im Widerspruch zur Voraussetzung. Da auf $\overline{G}$ alle $m$ Determinanten übereinstimmen, liegt jeder Lift eines Paares aus $S_{ij}$ in $S := \overline{G} \cap \mathrm{SL}_2(\mathbb{F}_p)^m$, also $\pi_{ij}(S) = S_{ij}$. Nun liefert \texttt{alpoge\_\allowbreak{}cor4\_\allowbreak{}goursat\_\allowbreak{}sl2\_\allowbreak{}product\_\allowbreak{}surjectivity} (\texttt{Proof.\allowbreak{}lean}, Zeilen~2770--3427) nacheinander $S_{ij} = \mathrm{SL}_2(\mathbb{F}_p)^2$, per Ribet"=Kommutatorinduktion $S = \mathrm{SL}_2(\mathbb{F}_p)^m$ und auf jeder Stufe $n \ge 1$ das volle Determinanten"=Faserprodukt in $\mathrm{GL}_2(\mathbb{Z}/p^n\mathbb{Z})^m$, woraus per Kompaktheit im projektiven Limes~\eqref{eq:goursat-zp} bei festem~$p$ folgt.
+\end{proof}
+
+\subsection{Effektive Frey--Mazur"=Rigidität auf Kani--Schanz"=Diagonalquotientenflächen}
+
+Tritt der Ausnahmefall einer (bis auf quadratischen Twist) symplektischen bzw.\ antisymplektischen Mod"=$p$"=Isomorphie $E_1[p] \cong_\varepsilon E_2[p]$ ($\varepsilon \in (\mathbb{F}_p^\times)/(\mathbb{F}_p^\times)^2$) auf, so definiert $(E_1, E_2)$ einen nicht"=kuspidalen Punkt auf der \emph{modularen Diagonalquotientenfläche} $Z_{p,\varepsilon} := (X(p)\times X(p))/\Delta_\varepsilon\mathrm{GL}_2(\mathbb{F}_p)$, die nach Hermann und Kani--Schanz \cite[Thms.~2 und~4]{KaniSchanz1998} für alle Primzahlen $p \ge 17$ von \emph{allgemeinem Typ} ist.
+
+\begin{theorem}[Effektive uniforme Frey--Mazur"=Rigidität auf Kani--Schanz"=Flächen für $p \ge 17$]\label{thm:kani-schanz}
+Es gelte \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}Statement} (Statement~28, Schranke $B(\sigma) = \Ack(23, \sigma+1)$). Für jede Primzahl $p \ge 17$, jede Klasse $\varepsilon \in (\mathbb{F}_p^\times)/(\mathbb{F}_p^\times)^2$ und jeden Körpergrad $d \ge 1$ sei $\sigma(p, d) := \max(d, C_{\mathrm{KS}}\,p^6)$ das projektive Definierbarkeitsgewicht eines $\mathbb{Q}$"=Modells von $Z_{p,\varepsilon}$. Dann wird der nicht"=kuspidale $F$"=rationale Ort $Z_{p,\varepsilon}^{\circ}(F)$ für jeden Zahlkörper $F$ mit $[F:\mathbb{Q}] \le d$ überdeckt durch:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item höchstens $\Ack\bigl(23,\; \sigma(p, d) + 1\bigr)$ irreduzible Kurven $C_\alpha \subsetneq Z_{p,\varepsilon}$ vom geometrischen Geschlecht $g(C_\alpha) \le 1$ und Grad $\le \Ack\bigl(23,\; \sigma(p, d) + 1\bigr)$ (wie modulare Hecke"=Korrespondenzen $T_N$ kleinen Geschlechts); sowie
+  \item außerhalb dieser Kurven höchstens $\Ack\bigl(23,\; \Ack(23, \sigma(p, d) + 1) + 2\bigr)$ isolierte $F$"=rationale Punkte---eine Schranke, die \emph{allein von $p$ und $d$ abhängt} und völlig unabhängig von $|D_F|$ ist (unter Statement~26 zudem mit effektiver Höhenschranke in $(p, d, |D_F|)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Nach Kani--Schanz \cite[Thm.~4]{KaniSchanz1998} ist jede Desingularisierung $\widetilde{Z}_{p,\varepsilon}$ für $p \ge 17$ eine glatte projektive Fläche allgemeinen Typs. Da allgemeiner Typ birational invariant ist, besitzt jede affine Karte $X \subset Z_{p,\varepsilon}$ vom Ausschneidegewicht $\le \sigma(p, d)$ einen Funktionenkörper allgemeinen Typs. Anwendung von \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}Point\allowbreak{}Bounds.\allowbreak{}Lang} (Statement~28, Zeile~92) über $k = \overline{\mathbb{Q}}$, $t = \emptyset$ und $K = F$ ($\mathrm{rank}_{\mathbb{Q}} F \le d \le \sigma(p,d)$) überdeckt $X(F)$ mit höchstens $B_1 := \Ack(23, \sigma(p,d)+1)$ irreduziblen Untervarietäten $Z \in \mathcal{Z}$ vom Gewicht $\le B_1$, für die $\forall e, \neg\mathtt{Dominates}(e, Z)$ gilt---d.\,h.\ $Z$ besitzt kein positiv"=dimensionales rationales Bild allgemeinen Typs (\texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}lean}, Zeilen~70--73). Da $X$ selbst allgemeinen Typs ist, folgt $\dim Z \le 1$ für alle $Z \in \mathcal{Z}$; nulldimensionale $Z$ sind Einzelpunkte, eindimensionale $Z$ müssen geometrisches Geschlecht $g(Z) \le 1$ haben (da Kurven vom Geschlecht $\ge 2$ selbst von allgemeinem Typ sind). Summation über endlich viele affine Karten liefert beide Behauptungen.
+\end{proof}
+
+\FloatBarrier
+\section{Explizite körperunabhängige Ackermann"=Schwelle für Büchis Problem höherer Potenzen (\texorpdfstring{$r \ge 3$}{r >= 3})}\label{sec:buchi}
+
+Während Stanley Yao Xiao \cite{Xiao2024} Büchis klassisches Quadratproblem ($r = 2$ über~$\mathbb{Z}$) Ende 2024 für $M = 5$ unbedingt gelöst hat, war für \emph{höhere Potenzen $r \ge 3$} über Zahlkörpern $F$ vom Grad $[F:\mathbb{Q}] \le d$ bisher selbst unter Bombieri--Lang (Pasten--Wang \cite{PastenWang2015}) keine explizite oder körperunabhängige Längenschranke $M(r, d)$ bekannt.
+
+\begin{theorem}[Explizite körperunabhängige Ackermann"=Schwelle für Büchis Problem ($r \ge 3$)]\label{thm:buchi}
+Es gelte \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}Statement} (Statement~28). Für jeden ganzzahligen Exponenten $r \ge 3$ und jede Körpergradschranke $d \ge 1$ existiert eine explizit berechenbare natürliche Zahl
+\begin{equation}\label{eq:m-expl}
+  M_{\mathrm{expl}}(r, d) \;:=\; n_1(r) + \Ack\bigl(23,\; \max(d, n_1(r), r) + 1\bigr) + 1
+\end{equation}
+(abhängig \emph{nur von $r$ und~$d$, nicht vom Zahlkörper~$F$}), sodass für jeden Zahlkörper $F$ mit $[F:\mathbb{Q}] \le d$ und jede Folge $x_1, \dots, x_M \in F$ der Länge $M \ge M_{\mathrm{expl}}(r, d)$ mit konstanter $r$"=ter Differenz
+\begin{equation}\label{eq:buchi-diff}
+  \Delta^r(x_\bullet^r)_k \;:=\; \sum_{j=0}^r (-1)^{r-j}\binom{r}{j} x_{k+j}^r \;=\; r! \qquad (1 \le k \le M - r)
+\end{equation}
+ein $x_0 \in \overline{F}$ mit $(x_0 + k)^r = x_k^r \in F$ für alle $1 \le k \le M$ existiert (sodass $x_k = \zeta_k(x_0 + k)$ mit $\zeta_k \in \mu_r(\overline{F})$ trivial ist).
+\end{theorem}
+
+\begin{proof}
+Homogenisierung von~\eqref{eq:buchi-diff} bettet jede Lösung der Länge~$n$ in die affine Karte $\{X_0 = 1\}$ des projektiven Büchi"=Durchschnitts $X_{n,r} \subset \mathbb{P}^n$ ($\dim X_{n,r} = r$) ein, der die $r^n$ trivialen Geraden $L_{\boldsymbol{\zeta}} : X_k = \zeta_k(X_1 + (k-1)X_0)$ ($\zeta_k^r = 1$) enthält. Nach Pasten--Wangs Wronski"=Hyperbolizitäts"= und Dominationssatz für Büchi"=Varietäten \cite[Thms.~1.3, 3.4 und~4.3]{PastenWang2015} (charakteristik~$0$, $r \ge 3$) existiert ein explizites $n_1(r) \ge 2r^2 + 3r + 3$, sodass \emph{jede} positiv"=dimensionale irreduzible Untervarietät $Z \subset X_{n_1(r), r}$, die nicht in $\bigcup_{\boldsymbol{\zeta}} L_{\boldsymbol{\zeta}}$ liegt, eine dominante rationale Abbildung auf eine positiv"=dimensionale Varietät allgemeinen Typs besitzt---exakt Alpöges Prädikat $\exists e, \mathtt{Dominates}(e, Z)$ in \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}lean} (Zeilen~70--73). Anwendung von \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}Point\allowbreak{}Bounds.\allowbreak{}Lang} (Statement~28, Zeile~92) auf $X_{n_1(r), r}^{\mathrm{aff}}$ beim Gewicht $\sigma_0(r, d) := \max(d, n_1(r), r)$ liefert höchstens $B_1(r, d) := \Ack(23, \sigma_0(r, d) + 1)$ irreduzible Untervarietäten $Z \in \mathcal{Z}$ mit $\forall e, \neg\mathtt{Dominates}(e, Z)$, die $X_{n_1(r), r}^{\mathrm{aff}}(F)$ überdecken. Da kein positiv"=dimensionales $Z \in \mathcal{Z}$ außerhalb $\bigcup_{\boldsymbol{\zeta}} L_{\boldsymbol{\zeta}}$ liegen kann, enthält $X_{n_1(r), r}^{\mathrm{aff}}(F) \setminus \bigcup_{\boldsymbol{\zeta}} L_{\boldsymbol{\zeta}}$ höchstens $B_1(r, d)$ nichttriviale $F$"=rationale Tupel der Länge $n_1(r)$.
+
+Für eine Lösung $x_1, \dots, x_M \in F$ der Länge $M \ge M_{\mathrm{expl}}(r, d)$ betrachten wir die $M - n_1(r) + 1 \ge B_1(r, d) + 2$ aufeinanderfolgenden Fenster $w_t := (x_{t+1}, \dots, x_{t+n_1(r)})$ ($0 \le t \le M - n_1(r)$). Liegt ein Fenster $w_{t_0}$ auf einer trivialen Geraden ($x_{t_0+j}^r = (y_0 + j)^r$ für $1 \le j \le n_1(r)$), so setzt die lineare Rekursion~\eqref{eq:buchi-diff} wegen $n_1(r) \ge r$ die Identität $x_k^r = (y_0 - t_0 + k)^r$ eindeutig vorwärts wie rückwärts auf alle $1 \le k \le M$ fort. Andernfalls wären alle $B_1(r, d) + 2$ Fenster nichttrivial; nach dem Schubfachprinzip müssten zwei Fenster $w_{t_1} = w_{t_2}$ ($t_1 < t_2$) übereinstimmen, woraus Periodizität von $(x_k^r)$ der Periode $P = t_2 - t_1 \ge 1$ folgte---im Widerspruch zu $0 = \sum_{k=1}^P \Delta^r(x_\bullet^r)_k = P \cdot r! > 0$.
+\end{proof}
+
+\begin{corollary}[Unentscheidbarkeit diagonaler Grad"=$r$"=Gleichungssysteme über $\mathcal{O}_F$]\label{cor:buchi-h10}
+Unter \texttt{Uniform\allowbreak{}Bombieri\allowbreak{}Lang.\allowbreak{}Statement} (Statement~28) ist für jedes $r \ge 3$ und jeden Zahlkörper~$F$ die Multiplikation $r$"=ter Potenzen in $\mathcal{O}_F$ in der rein diagonalen Potenzsprache $\langle \mathcal{O}_F;\; 0, 1, +, (x \mapsto x^r) \rangle$ mit Systemen aus höchstens $M_{\mathrm{expl}}(r, [F:\mathbb{Q}])$ Variablen positiv existenziell definierbar; die Lösbarkeit endlicher Systeme diagonaler Gleichungen $\sum_{j=1}^N a_{ij} X_j^r = b_i$ über $\mathcal{O}_F$ ist damit algorithmisch unentscheidbar \cite{PheidasVidaux2000,PastenWang2015}.
+\end{corollary}
+
+\FloatBarrier
+\section{Kalte 5"=Gate"=Lean"=4"=Verifikationsarchitektur und Reproduzierbarkeit}\label{sec:lean}
+
+\subsection{Schutz gegen Specification Gaming und eingefrorener Spezifikationsvertrag}
+
+Bei der formalen Verifikation konditionaler Implikationen besteht das Hauptrisiko im \emph{Specification Gaming}: einer unbemerkten Abschwächung der Konklusion, versteckten Zusatzprämissen oder stillen Trunkierungen in $\mathbb{N}$. Unsere Lean"=4"=Entwicklung \texttt{Research\allowbreak{}Proofs.\allowbreak{}Projects.\allowbreak{}Alpoge\allowbreak{}Corollaries} unter \texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.\allowbreak{}36.\allowbreak{}0} (Mathlib4 \texttt{fc4f\allowbreak{}59e5\allowbreak{}77fe\allowbreak{}b1a4\allowbreak{}9566\allowbreak{}71bc\allowbreak{}04ac\allowbreak{}18aa\allowbreak{}af8c\allowbreak{}d842}) setzte daher eine strikte Trennung zwischen \texttt{Spec.\allowbreak{}lean} und \texttt{Proof.\allowbreak{}lean} samt achtstufigem adversarialem Cross"=Provider"=Spec"=Review durch:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Wortgleiche Prämisseneinbettung:} \texttt{Alpoge\allowbreak{}ERHStatement} und \texttt{Alpoge\allowbreak{}Artin\allowbreak{}Holomorphy\allowbreak{}Statement} sind Zeichen für Zeichen aus Alpöges Originaldateien übernommen; globale Eindeutigkeit der ganzen Fortsetzung $f_i$ bei gegebenem~$P_i$, Artin"=GRH, $\mathrm{Re}(s)=1$"=Nichtverschwinden und Siegel"=Ausschluss werden ohne jede Symmetrie"= oder Funktionalgleichungs"=Zusatzhypothese bewiesen.
+  \item \textbf{Volle Stufeninduktion und Nicht"=Vakuositäts"=Zeugen:} Alle Sätze beweisen die volle Induktion über alle Primzahlpotenz"=Stufen $n \ge 1$ und Faktorzahlen $m \ge 1$ sowie explizite Zeugen ($D_0$ mit Nullstellen $\frac{1}{2} \pm \mathrm{i}$ in Satz~1; $p=5$"=Kernelement in Satz~2; Irrationalität und $\gamma = 1/4$ für $\sqrt{2}$ in Satz~3; Diagonaluntergruppe $\Delta_5 \lneq \mathrm{SL}_2(\mathbb{F}_5)^2$ in Satz~4).
+  \item \textbf{Kalte 5"=Gate"=C++"=Kernelabnahme:} Nach dem Einfrieren von \texttt{Spec.\allowbreak{}lean} bei SHA"=256
+  \[
+    \texttt{e2d0\allowbreak{}035c\allowbreak{}6e77\allowbreak{}18ab\allowbreak{}1044\allowbreak{}f717\allowbreak{}812d\allowbreak{}663e\allowbreak{}a9f6\allowbreak{}83c5\allowbreak{}7e08\allowbreak{}9b2e\allowbreak{}3dc2\allowbreak{}4db5\allowbreak{}16d5\allowbreak{}b1d1}
+  \]
+  und Abschluss des \texttt{3\,427} Zeilen langen Beweismoduls \texttt{Proof.\allowbreak{}lean} (SHA"=256 \texttt{beac\allowbreak{}4ba0\allowbreak{}e37f\allowbreak{}d53f\allowbreak{}68ba\allowbreak{}53c9\allowbreak{}6132\allowbreak{}def9\allowbreak{}efb7\allowbreak{}0475\allowbreak{}c90d\allowbreak{}7347\allowbreak{}e7dc\allowbreak{}9e8a\allowbreak{}48b4\allowbreak{}7d46}) durchlief jeder der vier Hauptsätze fünf kalte Prüftore: Gate~1 (\texttt{lake build}, \texttt{7\,455} Jobs, \texttt{rc = 0}), Gate~2 (\texttt{0 sorry}/\texttt{admit}/\texttt{axiom}), Gate~3 (Axiom"=Whitelist \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]} ohne \texttt{sorry\allowbreak{}Ax} oder \texttt{Lean.\allowbreak{}of\allowbreak{}Reduce\allowbreak{}Bool}), Gate~4 (exakter SHA"=256"=Abgleich gegen \texttt{Spec.\allowbreak{}lean}) und Gate~5 (aktives C++"=Kernel"=Replay aller \texttt{.\allowbreak{}olean}"=Beweisterme mittels \texttt{lake env leanchecker}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Übersicht der vier kalten 5"=Gate"=Lean"=4"=Zertifikate (\texttt{0 sorry}) in \texttt{Research\allowbreak{}Proofs.\allowbreak{}Projects.\allowbreak{}Alpoge\allowbreak{}Corollaries} (\texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.\allowbreak{}36.\allowbreak{}0}, Mathlib4 \texttt{fc4f59e5}; \texttt{Spec.\allowbreak{}lean} SHA"=256"=Präfix \texttt{e2d0035c6e77}, \texttt{Proof.\allowbreak{}lean} \texttt{3\,427} Zeilen, SHA"=256"=Präfix \texttt{beac4ba0e37f}).}\label{tab:lean-certs}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{4.8cm}L{2.1cm}L{3.5cm}C{1.4cm}L{2.7cm}@{}}
+\toprule
+\textbf{Lean"=4"=Theorembezeichner} & \textbf{Paper"=Ziel} & \textbf{Axiom"=Footprint} & \textbf{Gates 1--5} & \textbf{Zert.\ SHA"=256 (12)} \\
+\midrule
+\texttt{alpoge\_\allowbreak{}cor1\_\allowbreak{}artin\_\allowbreak{}grh\_\allowbreak{}and\_\allowbreak{}no\_\allowbreak{}siegel\_\allowbreak{}zero} & Satz~\ref{thm:artin-grh} (\texttt{Ü-1\allowbreak{}A}) & \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, \texttt{Quot.\allowbreak{}sound} & \textbf{PASS} (\texttt{rc=0}) & \texttt{799e5d3c24ab} \\
+\addlinespace[2pt]
+\texttt{alpoge\_\allowbreak{}cor2\_\allowbreak{}serre\_\allowbreak{}padic\_\allowbreak{}frattini\_\allowbreak{}step\_\allowbreak{}mod\_\allowbreak{}psq} & Satz~\ref{thm:frattini-bsd} (\texttt{Ü-2\allowbreak{}B}) & \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, \texttt{Quot.\allowbreak{}sound} & \textbf{PASS} (\texttt{rc=0}) & \texttt{f75a90c20c2e} \\
+\addlinespace[2pt]
+\texttt{alpoge\_\allowbreak{}cor3\_\allowbreak{}explicit\_\allowbreak{}kam\_\allowbreak{}small\_\allowbreak{}divisor\_\allowbreak{}step} & Sätze~\ref{thm:schmidt-simul}, \ref{thm:kam-strip} (\texttt{Ü-3}) & \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, \texttt{Quot.\allowbreak{}sound} & \textbf{PASS} (\texttt{rc=0}) & \texttt{2e0f3f6d922d} \\
+\addlinespace[2pt]
+\texttt{alpoge\_\allowbreak{}cor4\_\allowbreak{}goursat\_\allowbreak{}sl2\_\allowbreak{}product\_\allowbreak{}surjectivity} & Satz~\ref{thm:goursat-open} (\texttt{Ü-4\allowbreak{}A}) & \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, \texttt{Quot.\allowbreak{}sound} & \textbf{PASS} (\texttt{rc=0}) & \texttt{30ba760c91fa} \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection*{Reproduzierbarkeit und Begleitmaterial}
+
+Die eingefrorene Spezifikation \texttt{Spec.\allowbreak{}lean}, das vollständige \texttt{3\,427}"=zeilige Beweismodul \texttt{Proof.\allowbreak{}lean} sowie alle vier maschinenlesbaren 5"=Gate"=Zertifikate (\texttt{*.\allowbreak{}cert.\allowbreak{}json}) aus Tabelle~\ref{tab:lean-certs} liegen unter \texttt{supplementary/\allowbreak{}lean-certificates/\allowbreak{}} im Begleitrepository vor und lassen sich in jedem Mathlib4"=\texttt{fc4f59e5}"=Workspace unter \texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.\allowbreak{}36.\allowbreak{}0} mittels \texttt{lake build} und \texttt{lake env leanchecker} offline reproduzieren.
+
+% =============================================================================
+% AI DISCLOSURE -- PIPELINE-STANDARD, DEUTSCHE FASSUNG (seit 2026-08-17, T-20260817-02)
+% =============================================================================
+% Sprachreine Fassung fuer rein deutschsprachige Manuskripte. Text 1:1 aus dem
+% deutschen Block von ai_disclosure_STANDARD.tex uebernommen (keine inhaltliche
+% Aenderung) -- nur die Ueberschrift ist jetzt sprachrein und der englische
+% Block entfaellt. Die bilinguale Datei ai_disclosure_STANDARD.tex bleibt
+% unveraendert bestehen (Bestandsverweise duerfen weiter darauf zeigen).
+%
+% ABWEICHEN NACH UNTEN: Wurde in einem Paper tatsaechlich deutlich weniger
+% KI eingesetzt, wird NICHT auf eine andere Datei gewechselt, sondern die
+% Formulierung hier abgeschwaecht -- z. B. "in erheblichem Masse in allen
+% Phasen" ersetzen durch die tatsaechlich zutreffenden Phasen, und aus der
+% Qualitaetssicherungs-Aufzaehlung streichen, was nicht stattfand.
+% Der Grundsatz bleibt: ehrlich benennen, was war -- nicht abgrenzen.
+%
+% Verwendung (nur fuer deutschsprachige Manuskripte):
+%   \input{../../_templates/disclosure/ai_disclosure_STANDARD_de}
+% =============================================================================
+
+\section*{KI-Offenlegung}
+
+\noindent
+KI-Systeme wurden in erheblichem Ma\ss{}e in allen Phasen dieser Arbeit
+eingesetzt: Konzeption und Forschungsdiskussion, Literatur- und
+Quellenarbeit, mathematische Analyse und Beweisarbeit, Erstellung und
+Pr\"ufung der Rechenskripte, Ausf\"uhrung und Auswertung der
+Berechnungsl\"aufe, Text, \"Ubersetzung und Satz.
+
+\medskip
+
+\noindent
+Qualit\"atssicherung: Einsatz mehrerer unabh\"angiger Modelle
+verschiedener Anbieter mit Gegenpr\"ufungen und adversarialen KI-Reviews;
+nachvollziehbare, versionierte Rechenskripte mit gespeicherten
+Ergebnisdateien und Pr\"ufsummen; fortlaufende Beweis- und
+Registerdokumente; strikte Claim-Hygiene (Behauptungen nur mit
+dokumentiertem Beleg, Nachtr\"age statt stiller Korrekturen); Changelogs
+\"uber alle Versionen.
+
+
+{\footnotesize
+\setlength{\emergencystretch}{3em}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+
+\bibitem[Alpöge(2026)]{Alpoge2026Dec}
+L.~Alpöge, \emph{\texttt{statements\_\allowbreak{}only.\allowbreak{}tar.\allowbreak{}gz}: Einundvierzig Lean"=4"=Spezifikationsdateien}, 7.~Dezember 2026, \url{https://alpo.ge/statements_only.tar.gz} (69\,913 Bytes; SHA"=256: \texttt{8320\allowbreak{}c39d\allowbreak{}8c43\allowbreak{}ba74\allowbreak{}d4ba\allowbreak{}5d3b\allowbreak{}2e3b\allowbreak{}b87a\allowbreak{}6340\allowbreak{}764d\allowbreak{}1c2e\allowbreak{}5d92\allowbreak{}3d3f\allowbreak{}99f8\allowbreak{}4863\allowbreak{}6796}).
+
+\bibitem[Arthur und Clozel(1989)]{ArthurClozel1989}
+J.~Arthur und L.~Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Ann.\ of Math.\ Stud.\ \textbf{120}, Princeton Univ.\ Press, Princeton, NJ, 1989, \doilink{10.1515/9781400882403}.
+
+\bibitem[Artin(1930)]{Artin1930}
+E.~Artin, \emph{Zur Theorie der $L$"=Reihen mit allgemeinen Gruppencharakteren}, Abh.\ Math.\ Semin.\ Univ.\ Hambg.\ \textbf{8} (1930), 292--306, \doilink{10.1007/BF02941010}.
+
+\bibitem[Berti und Montalto(2020)]{BertiMontalto2020}
+M.~Berti und R.~Montalto, \emph{Quasi-periodic Standing Wave Solutions of Gravity-Capillary Water Waves}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{263} (2020), Nr.~1273, \doilink{10.1090/memo/1273}.
+
+\bibitem[Bhargava et al.(2020)]{Bhargava2020}
+M.~Bhargava, A.~Shankar, T.~Taniguchi, F.~Thorne, J.~Tsimerman und Y.~Zhao, \emph{Bounds on $2$-torsion in class groups of number fields and integral points on elliptic curves}, J.\ Amer.\ Math.\ Soc.\ \textbf{33} (2020), Nr.~4, 1087--1099, \doilink{10.1090/jams/945}.
+
+\bibitem[Booker(2003)]{Booker2003}
+A.~R.~Booker, \emph{Poles of Artin $L$-functions and the strong Artin conjecture}, Ann.\ of Math.\ (2) \textbf{158} (2003), Nr.~3, 1089--1098, \doilink{10.4007/annals.2003.158.1089}.
+
+\bibitem[Brauer(1947)]{Brauer1947}
+R.~Brauer, \emph{On Artin's $L$-series with general group characters}, Ann.\ of Math.\ (2) \textbf{48} (1947), Nr.~2, 502--514, \doilink{10.2307/1969182}.
+
+\bibitem[Brumer und Silverman(1996)]{BrumerSilverman1996}
+A.~Brumer und J.~H.~Silverman, \emph{The number of elliptic curves over $\mathbb{Q}$ with conductor $N$}, Manuscripta Math.\ \textbf{91} (1996), 95--102, \doilink{10.1007/BF02567942}.
+
+\bibitem[Cogdell und Piatetski-Shapiro(1994)]{CogdellPS1994}
+J.~W.~Cogdell und I.~I.~Piatetski"=Shapiro, \emph{Converse theorems for $\mathrm{GL}_n$}, Publ.\ Math.\ Inst.\ Hautes Études Sci.\ \textbf{79} (1994), 157--214, \doilink{10.1007/BF02698889}.
+
+\bibitem[Cogdell und Piatetski-Shapiro(1999)]{CogdellPS1999}
+J.~W.~Cogdell und I.~I.~Piatetski"=Shapiro, \emph{Converse theorems for $\mathrm{GL}_n$, II}, J.\ Reine Angew.\ Math.\ \textbf{507} (1999), 165--188, \doilink{10.1515/crll.1999.507.165}.
+
+\bibitem[Deligne(1973)]{Deligne1973}
+P.~Deligne, \emph{Les constantes des équations fonctionnelles des fonctions $L$}, in \emph{Modular Functions of One Variable~II}, Lecture Notes in Math.\ \textbf{349}, Springer, Berlin, 1973, S.~501--597, \doilink{10.1007/978-3-540-37855-6_7}.
+
+\bibitem[Derickx et al.(2020)]{DerickxNajmanSiksek2020}
+M.~Derickx, F.~Najman und S.~Siksek, \emph{Elliptic curves over totally real cubic fields are modular}, Algebra Number Theory \textbf{14} (2020), Nr.~7, 1791--1800, \doilink{10.2140/ant.2020.14.1791}.
+
+\bibitem[Freitas et al.(2015)]{FreitasLeHungSiksek2015}
+N.~Freitas, B.~V.~Le~Hung und S.~Siksek, \emph{Elliptic curves over real quadratic fields are modular}, Invent.\ Math.\ \textbf{201} (2015), Nr.~1, 159--206, \doilink{10.1007/s00222-014-0550-z}.
+
+\bibitem[Geiger(2026)]{Geiger2026Forensics}
+L.~Geiger, \emph{Forensische Architektur, Kernel"=Typprüfungs"=Audit und die $12 + j$"=Ackermann"=Induktionsleiter von Alpöges 41 Lean"=Statements}, \ForensicsCitationNoteDE.
+
+\bibitem[Gelbart(1975)]{Gelbart1975}
+S.~S.~Gelbart, \emph{Automorphic Forms on Adele Groups}, Ann.\ of Math.\ Stud.\ \textbf{83}, Princeton Univ.\ Press, Princeton, NJ, 1975, \doilink{10.1515/9781400881611}.
+
+\bibitem[Henniart(1993)]{Henniart1993}
+G.~Henniart, \emph{Caractérisation de la correspondance de Langlands locale par les facteurs $\varepsilon$ de paires}, Invent.\ Math.\ \textbf{113} (1993), 339--350, \doilink{10.1007/BF01244309}.
+
+\bibitem[Jacquet und Langlands(1970)]{JacquetLanglands1970}
+H.~Jacquet und R.~P.~Langlands, \emph{Automorphic Forms on $\mathrm{GL}(2)$}, Lecture Notes in Math.\ \textbf{114}, Springer, Berlin, 1970, \doilink{10.1007/BFb0058988}.
+
+\bibitem[Jacquet et al.(1979)]{JPSS1979}
+H.~Jacquet, I.~I.~Piatetski"=Shapiro und J.~Shalika, \emph{Automorphic forms on $\mathrm{GL}(3)$, I \& II}, Ann.\ of Math.\ (2) \textbf{109} (1979), Nr.~1--2, 169--258, \doilink{10.2307/1971201}.
+
+\bibitem[Kani und Schanz(1998)]{KaniSchanz1998}
+E.~Kani und W.~Schanz, \emph{Modular diagonal quotient surfaces}, Math.\ Z.\ \textbf{227} (1998), 337--366, \doilink{10.1007/PL00004380}.
+
+\bibitem[Khare und Wintenberger(2009)]{KhareWintenberger2009}
+C.~Khare und J.-P.~Wintenberger, \emph{Serre's modularity conjecture (I)}, Invent.\ Math.\ \textbf{178} (2009), Nr.~3, 485--504, \doilink{10.1007/s00222-009-0205-7}.
+
+\bibitem[Langlands(1980)]{Langlands1980}
+R.~P.~Langlands, \emph{Base Change for $\mathrm{GL}(2)$}, Ann.\ of Math.\ Stud.\ \textbf{96}, Princeton Univ.\ Press, Princeton, NJ, 1980.
+
+\bibitem[Mazur(1978)]{Mazur1978}
+B.~Mazur, \emph{Rational isogenies of prime degree}, Invent.\ Math.\ \textbf{44} (1978), 129--162, \doilink{10.1007/BF01390348}.
+
+\bibitem[Mazur und Rubin(2004)]{MazurRubin2004}
+B.~Mazur und K.~Rubin, \emph{Kolyvagin systems}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{168} (2004), Nr.~799, \doilink{10.1090/memo/0799}.
+
+\bibitem[Mestre(1986)]{Mestre1986}
+J.-F.~Mestre, \emph{Formules explicites et minorations de conducteurs de variétés algébriques}, Compos.\ Math.\ \textbf{58} (1986), Nr.~2, 209--232.
+
+\bibitem[Neukirch(1999)]{Neukirch1999}
+J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren Math.\ Wiss.\ \textbf{322}, Springer, Berlin, 1999, \doilink{10.1007/978-3-662-03983-0}.
+
+\bibitem[Pasten und Wang(2015)]{PastenWang2015}
+H.~Pasten und J.~T.-Y.~Wang, \emph{Extensions of Büchi's higher powers problem to positive characteristic}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2015} (2015), Nr.~11, 3263--3297, \doilink{10.1093/imrn/rnu035}.
+
+\bibitem[Pheidas und Vidaux(2000)]{PheidasVidaux2000}
+T.~Pheidas und X.~Vidaux, \emph{The analogue of Büchi's problem for cubes in rings of polynomials}, Pac.\ J.\ Math.\ \textbf{196} (2000), Nr.~2, 415--432, \doilink{10.2140/pjm.2000.196.415}.
+
+\bibitem[Pöschel(2001)]{Poschel2001}
+J.~Pöschel, \emph{A lecture on the classical KAM theorem}, in \emph{Smooth Ergodic Theory and Its Applications}, Proc.\ Sympos.\ Pure Math.\ \textbf{69}, Amer.\ Math.\ Soc., Providence, RI, 2001, S.~707--732, \doilink{10.1090/pspum/069/1858551}.
+
+\bibitem[Ribet(1975)]{Ribet1975}
+K.~A.~Ribet, \emph{On $\ell$-adic representations attached to modular forms}, Invent.\ Math.\ \textbf{28} (1975), 245--275, \doilink{10.1007/BF01425561}.
+
+\bibitem[Roth(1955)]{Roth1955}
+K.~F.~Roth, \emph{Rational approximations to algebraic numbers}, Mathematika \textbf{2} (1955), 1--20, \doilink{10.1112/S0025579300000644}.
+
+\bibitem[Rubinstein et al.(2026)]{Rubinstein2026Draft05}
+M.~Rubinstein, mit Claude, Codex und Gemini, \emph{Alpöge's 41 Lean files described}, Draft~0.5, University of Waterloo, 7.~Dezember 2026.
+
+\bibitem[Schmidt(1972)]{Schmidt1972}
+W.~M.~Schmidt, \emph{Norm form equations}, Ann.\ of Math.\ (2) \textbf{96} (1972), Nr.~3, 526--551, \doilink{10.2307/1970824}.
+
+\bibitem[Serre(1968)]{Serre1968}
+J.-P.~Serre, \emph{Abelian $\ell$-Adic Representations and Elliptic Curves}, W.~A.~Benjamin, New York, 1968.
+
+\bibitem[Serre(1979)]{Serre1979Local}
+J.-P.~Serre, \emph{Local Fields}, Grad.\ Texts in Math.\ \textbf{67}, Springer, New York, 1979, \doilink{10.1007/978-1-4757-5673-9}.
+
+\bibitem[Serre und Tate(1968)]{SerreTate1968}
+J.-P.~Serre und J.~Tate, \emph{Good reduction of abelian varieties}, Ann.\ of Math.\ (2) \textbf{88} (1968), Nr.~3, 492--517, \doilink{10.2307/1970722}.
+
+\bibitem[Skinner und Urban(2014)]{SkinnerUrban2014}
+C.~Skinner und E.~Urban, \emph{The Iwasawa Main Conjectures for $\mathrm{GL}_2$}, Invent.\ Math.\ \textbf{195} (2014), Nr.~1, 1--277, \doilink{10.1007/s00222-013-0448-1}.
+
+\bibitem[Tunnell(1981)]{Tunnell1981}
+J.~B.~Tunnell, \emph{Artin's conjecture for representations of octahedral type}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{5} (1981), Nr.~2, 173--175, \doilink{10.1090/S0273-0979-1981-14936-3}.
+
+\bibitem[Vojta(2000)]{Vojta2000}
+P.~Vojta, \emph{Diagonal quadratic forms and Hilbert's Tenth Problem}, in \emph{Hilbert's Tenth Problem: Relations with Arithmetic and Algebraic Geometry}, Contemp.\ Math.\ \textbf{270}, Amer.\ Math.\ Soc., Providence, RI, 2000, S.~261--274, \doilink{10.1090/conm/270/04378}.
+
+\bibitem[Xiao(2024)]{Xiao2024}
+S.~Y.~Xiao, \emph{Hilbert's tenth problem for systems of diagonal quadratic forms, and Büchi's problem}, Preprint, 2024, \href{https://arxiv.org/abs/2411.12922}{arXiv:2411.12922}.
+
+\bibitem[Zhang(2014)]{Zhang2014}
+W.~Zhang, \emph{Selmer groups and the indivisibility of Heegner points}, Camb.\ J.\ Math.\ \textbf{2} (2014), Nr.~2, 191--253, \doilink{10.4310/CJM.2014.v2.n2.a2}.
+
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,85 @@
+{
+  "title_en": "Automorphic, Arithmetic, and Dynamical Corollaries of Alpöge's 41 Statements: Even Icosahedral Maass Automorphy, Sublogarithmic Selmer Bounds, and Explicit KAM Small Divisors",
+  "title_de": "Automorphe, arithmetische und dynamische Folgerungen aus Alpöges 41 Statements: Gerade ikosaedrische Maaß-Automorphie, sublogarithmische Selmer-Schranken und explizite kleine KAM-Nenner",
+  "manuscript_version": "0.1",
+  "date": "2026-12-08",
+  "license": "CC-BY-4.0",
+  "state": "PUBLISHED",
+  "doi": "10.5281/zenodo.24978036",
+  "concept_doi": "10.5281/zenodo.24978035",
+  "zenodo_record": "24978036",
+  "companion_to": "10.5281/zenodo.24977938",
+  "scientific_scope": "Five strictly conditional automorphic, arithmetic, and dynamical corollaries of Tier-I statements in statements_only.tar.gz, backed by four unconditional cold 5-gate 0-sorry Lean 4 implication certificates (3,427 lines).",
+  "verification": {
+    "en_pages": 24,
+    "de_pages": 19,
+    "lean_certificates": 4
+  },
+  "files": [
+    {
+      "name": "alpoge_41_corollaries_v0.1_de.pdf",
+      "bytes": 895003,
+      "sha256": "ef5946abeb49a31e32acb051b7452357ee210f4abc466f90b7b31635bc0a5b93"
+    },
+    {
+      "name": "alpoge_41_corollaries_v0.1_de.tex",
+      "bytes": 95762,
+      "sha256": "6eb7234f3360c7b67e914094da3b338891cd0d75fac9213252e103102a384b04"
+    },
+    {
+      "name": "alpoge_41_corollaries_v0.1_en.pdf",
+      "bytes": 953049,
+      "sha256": "6aa18514425df54b9308aa77862e63bf8bbf061f011221ad9395092d018e5377"
+    },
+    {
+      "name": "alpoge_41_corollaries_v0.1_en.tex",
+      "bytes": 123366,
+      "sha256": "bc5095760e627135cc0095fe0708a4aca139064a2e81eb7279f8ab827a7e8a72"
+    },
+    {
+      "name": "README.md",
+      "bytes": 3110,
+      "sha256": "0f303cb5472a542a1b0af55ee93f533c66b30f06d4fddc0f6d409d1615a2fc93"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 1878,
+      "sha256": "81a67ffb119fcb652e10e7c84eedbc0e64110790a91c621f6395e797a60bae0a"
+    },
+    {
+      "name": "supplementary/lean-certificates/alpoge-corollaries_ResearchProofs.Projects.AlpogeCorollaries.alpoge_cor1_artin_grh_and_no_siegel_zero_2026-12-08.cert.json",
+      "bytes": 3202,
+      "sha256": "5056fde275d5b2844bc02496ade63c5655e53b86a5cb7aa345c344753ee05e3b"
+    },
+    {
+      "name": "supplementary/lean-certificates/alpoge-corollaries_ResearchProofs.Projects.AlpogeCorollaries.alpoge_cor2_serre_padic_frattini_step_mod_psq_2026-12-08.cert.json",
+      "bytes": 3212,
+      "sha256": "912fc4ba40ea26cd87a341f523a814d579c3c184e59a468814fa67177622eeef"
+    },
+    {
+      "name": "supplementary/lean-certificates/alpoge-corollaries_ResearchProofs.Projects.AlpogeCorollaries.alpoge_cor3_explicit_kam_small_divisor_step_2026-12-08.cert.json",
+      "bytes": 3208,
+      "sha256": "360614928d26baf1e7733cd323f33435608faf2ee7cd151abd3633e3553767b9"
+    },
+    {
+      "name": "supplementary/lean-certificates/alpoge-corollaries_ResearchProofs.Projects.AlpogeCorollaries.alpoge_cor4_goursat_sl2_product_surjectivity_2026-12-08.cert.json",
+      "bytes": 3210,
+      "sha256": "940c24692d75c2b16ce664e7e952dfc8773dd635d8bdbdbf0f9118107b695ae5"
+    },
+    {
+      "name": "supplementary/lean-certificates/Proof.lean",
+      "bytes": 174716,
+      "sha256": "beac4ba0e37fd53f68ba53c96132def9efb70475c90d7347e7dc9e8a48b47d46"
+    },
+    {
+      "name": "supplementary/lean-certificates/README.md",
+      "bytes": 2122,
+      "sha256": "4e0cf56c7af8bb830f3d2c7207833bd9fcec27d5ab86e583d5a7471bf14a88f4"
+    },
+    {
+      "name": "supplementary/lean-certificates/Spec.lean",
+      "bytes": 39713,
+      "sha256": "e2d0035c6e7718ab1044f717812d663ea9f683c57e089b2e3dc24db516d5b1d1"
+    }
+  ]
+}

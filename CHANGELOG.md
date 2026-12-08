@@ -5,6 +5,14 @@ All notable changes to the `rh-even-dominance` (From Landscape to Atlas) reposit
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added (2026-12-08)
+- **Forensic Audit Package (`alpoge-41-lean-forensics/`, v0.1, Zenodo `10.5281/zenodo.24977939`, Concept DOI `10.5281/zenodo.24977938`):** Bilingual English/German manuscripts and PDFs (19 pp. each), reproducible Lean `v4.36.0` kernel audit script (`audit_alpoge_41.py`), machine-readable AST census tables, and SHA-256 manifest.
+- **Conditional Corollaries & Cold 5-Gate Lean 4 Package (`alpoge-41-automorphic-bsd-kam-corollaries/`, v0.1, Zenodo `10.5281/zenodo.24978036`, Concept DOI `10.5281/zenodo.24978035`):** Bilingual English (24 pp.) and German (19 pp.) manuscripts and PDFs, frozen `Spec.lean`, `3,427`-line `0 sorry` `Proof.lean`, four `leanchecker`-verified 5-gate certificates (`alpoge_cor1..4`), and SHA-256 manifest.
+
+---
+
 ## [3.1.2] - 2026-08-23
 
 ### Added

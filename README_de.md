@@ -204,6 +204,13 @@ Die Teile III-IV behandeln das Spektralprogramm explizit: Teil III dokumentiert 
 Alle Paper sind auf Englisch und Deutsch verfügbar (DE-Suffix).
 Kombinierte englische Gesamtfassung: `paper/RH_Complete_Series_EN.pdf` (103 Seiten).
 
+### Begleit-Preprints & Lean-4-Verifikationspakete Dezember 2026 (Alpöges 41 Statements)
+
+| Paket | Konzept-DOI | Aktueller Record | Umfang |
+|---|---|---|---|
+| **[`alpoge-41-lean-forensics/`](alpoge-41-lean-forensics/)** | [10.5281/zenodo.24977938](https://doi.org/10.5281/zenodo.24977938) | [10.5281/zenodo.24977939](https://doi.org/10.5281/zenodo.24977939) (v0.1, EN 19 S. / DE 19 S.) | Kaltes Lean-`v4.36.0`-Kernel-Audit (`41/41 rc=0`), 4-Säulen-DAG, `12+j`-Ackermann-Leiter, Mumford–Deligne-Knotenkürzung, Gewicht-0-Horizont |
+| **[`alpoge-41-automorphic-bsd-kam-corollaries/`](alpoge-41-automorphic-bsd-kam-corollaries/)** | [10.5281/zenodo.24978035](https://doi.org/10.5281/zenodo.24978035) | [10.5281/zenodo.24978036](https://doi.org/10.5281/zenodo.24978036) (v0.1, EN 24 S. / DE 19 S.) | Fünf strikt konditionale Korollare (gerade ikosaedrische Maaß- & `GL_3`-Automorphie, sublogarithmische Selmer-Schranken & `p`-adischer Frattini-Lift, parameteruniforme kleine KAM-Nenner, `m`-Faktor-Goursat–Ribet-Bild, Büchi `r >= 3`) + 4 kalte 5-Gate-`0 sorry`-Lean-4-Zertifikate (`3.427` Zeilen) |
+
 ---
 
 ## Beweisarchitektur
