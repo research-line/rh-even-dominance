@@ -1,0 +1,1026 @@
+\documentclass[12pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=26mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,booktabs,enumitem,ragged2e,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{162A43}
+\definecolor{accent}{HTML}{0D6574}
+\definecolor{quiet}{HTML}{3E5869}
+\definecolor{hair}{HTML}{9BB7BC}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,bookmarksopen=true,
+pdfauthor={Lukas Geiger},
+pdftitle={Sparse sampling of Laplace transforms and the zeros of zeta functions},
+pdfsubject={A sharp threshold, prime averages and natural boundaries},
+pdfkeywords={Abel-Plana formula, Dedekind zeta function, Riemann hypothesis, radical, natural boundary, Ridout},
+pdflang={en},pdfdisplaydoctitle=true}
+\linespread{1.055}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}SPARSE SAMPLING\quad{\normalfont\sffamily\color{quiet}Zeta functions}}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}15 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Lukas Geiger\quad\textperiodcentered\quad Preprint 0.1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.9}{20}\selectfont\RaggedRight}{\color{accent}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\hdr}[1]{\par\smallskip\textcolor{accent}{\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\vS}{\mathcal S}
+\newcommand{\vL}{\mathcal L}
+\newcommand{\vH}{\mathcal H}
+\newcommand{\I}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arc}{\operatorname{Arg}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spec}{\mathfrak b}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bad}[1]{\big(#1\big)_{-}}
+\newcommand{\dx}{\,dx}
+\newcommand{\dv}{\,dv}
+\newcommand{\du}{\,du}
+\newcommand{\dt}{\,dt}
+\newcommand{\dz}{\,dz}
+\newcommand{\dzc}{\frac{dz}{2\pi i}}
+\newcommand{\ts}{\textstyle}
+\newcommand{\bias}{\nu_E}
+\newcommand{\snum}[1]{\needspace{6\baselineskip}\section{#1}}
+\newcommand{\thm}[1]{\needspace{5\baselineskip}\lead{#1}}
+\newcommand{\qedmath}{\tag*{\(\square\)}}
+\newcommand{\demi}{\tfrac12}
+\newcommand{\los}{\log\log}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\trivT}{\mathsf T}
+\titleformat{\subsection}{\sffamily\bfseries\color{accent}\fontsize{13.4}{15.8}\selectfont\RaggedRight}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\brak}[1]{\left\langle #1\right\rangle}
+\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\refpg}[1]{p.~\pageref{#1}}
+\newcommand{\report}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\textcolor{accent}{\textsf{\textbf{#1}}}\enspace #2\par}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+
+\pdfbookmark[1]{Results}{opening}
+{\sffamily\bfseries\fontsize{22.5}{25.5}\selectfont\RaggedRight
+Sparse sampling of Laplace transforms\\and the zeros of zeta functions\par}
+{\sffamily\color{accent}\normalsize A sharp threshold, prime averages and natural boundaries\par}
+\smallskip
+\textbf{Lukas Geiger}\quad Bernau, Germany\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}
+\par\smallskip
+\lead{Abstract.}
+How many values of a holomorphic function determine the singularities of its Laplace transform? Assume \(|F(x+iy)|\le C\exp(bx+|y|\log(2+|y|)/\lambda+O(|y|))\) uniformly for \(x\ge x_0\). Then values at \(cm/\log m\) determine the transform up to an entire function when \(0<c\le2\pi\lambda\). The threshold is sharp. We also determine the effect of the next logarithmic term.
+
+For each fixed number field, one-sided averages of smoothed prime sums recover the supremum of the real parts of nontrivial zeta zeros. On the critical line we also recover multiplicities under the corresponding Riemann hypothesis. The Dirichlet series of the radical has a natural boundary at real part one. For the square root of the radical, absence of nonreal poles in some right half-disk about \(1/2\) is equivalent to the Riemann hypothesis.
+\begin{center}
+\begin{tikzpicture}[x=.986cm,y=1cm,font=\footnotesize\sffamily]
+\definecolor{barp}{HTML}{075D74}
+\definecolor{barn}{HTML}{B33C1A}
+\definecolor{redtwo}{HTML}{B33C1A}
+\fill[ink!3,rounded corners=3pt] (-1.38,-3.22) rectangle (13.7,1.55);
+\foreach \y/\v in {-.66/{-0.02},0/0,.66/0.02}{
+\draw[hair!65,line width=.35pt] (0,\y)--(13.25,\y);
+\node[left,quiet] at (0,\y) {$\v$};}
+\node[anchor=west,quiet] at (-.135,-1.057){Remainder after removing the first pair $\times 10^4$};
+\foreach \y/\v in {-.42/{-1},0/0,.42/1}{
+\draw[hair!65,line width=.35pt] (0,{-1.97+\y})--(13.25,{-1.97+\y});
+\node[left,quiet] at (0,{-1.97+\y}) {$\v$};}
+\draw[barn,line width=1.48pt] (0.000,-1.97)--(0.000,-2.540662); \draw[barn,line width=1.48pt] (0.276,-1.97)--(0.276,-2.434411); \draw[barn,line width=1.48pt] (0.552,-1.97)--(0.552,-1.999950); \draw[barp,line width=1.48pt] (0.828,-1.97)--(0.828,-1.544942); \draw[barp,line width=1.48pt] (1.104,-1.97)--(1.104,-1.389672); \draw[barp,line width=1.48pt] (1.380,-1.97)--(1.380,-1.641943); \draw[barn,line width=1.48pt] (1.656,-1.97)--(1.656,-2.123424); \draw[barn,line width=1.48pt] (1.932,-1.97)--(1.932,-2.496870); \draw[barn,line width=1.48pt] (2.208,-1.97)--(2.208,-2.502637); \draw[barn,line width=1.48pt] (2.484,-1.97)--(2.484,-2.138418); \draw[barp,line width=1.48pt] (2.760,-1.97)--(2.760,-1.658355); \draw[barp,line width=1.48pt] (3.036,-1.97)--(3.036,-1.394839); \draw[barp,line width=1.48pt] (3.312,-1.97)--(3.312,-1.528541); \draw[barp,line width=1.48pt] (3.588,-1.97)--(3.588,-1.965628); \draw[barn,line width=1.48pt] (3.864,-1.97)--(3.864,-2.404783); \draw[barn,line width=1.48pt] (4.140,-1.97)--(4.140,-2.545366); \draw[barn,line width=1.48pt] (4.416,-1.97)--(4.416,-2.292641); \draw[barp,line width=1.48pt] (4.692,-1.97)--(4.692,-1.820439); \draw[barp,line width=1.48pt] (4.968,-1.97)--(4.968,-1.450701); \draw[barp,line width=1.48pt] (5.244,-1.97)--(5.244,-1.433953); \draw[barp,line width=1.48pt] (5.520,-1.97)--(5.520,-1.780369); \draw[barn,line width=1.48pt] (5.796,-1.97)--(5.796,-2.254715); \draw[barn,line width=1.48pt] (6.072,-1.97)--(6.072,-2.536645); \draw[barn,line width=1.48pt] (6.348,-1.97)--(6.348,-2.436779); \draw[barn,line width=1.48pt] (6.624,-1.97)--(6.624,-2.023067); \draw[barp,line width=1.48pt] (6.900,-1.97)--(6.900,-1.573719); \draw[barp,line width=1.48pt] (7.176,-1.97)--(7.176,-1.389820); \draw[barp,line width=1.48pt] (7.452,-1.97)--(7.452,-1.593986); \draw[barn,line width=1.48pt] (7.728,-1.97)--(7.728,-2.049392); \draw[barn,line width=1.48pt] (8.004,-1.97)--(8.004,-2.452135); \draw[barn,line width=1.48pt] (8.280,-1.97)--(8.280,-2.534182); \draw[barn,line width=1.48pt] (8.556,-1.97)--(8.556,-2.241315); \draw[barp,line width=1.48pt] (8.832,-1.97)--(8.832,-1.768229); \draw[barp,line width=1.48pt] (9.108,-1.97)--(9.108,-1.428529); \draw[barp,line width=1.48pt] (9.384,-1.97)--(9.384,-1.446765); \draw[barp,line width=1.48pt] (9.660,-1.97)--(9.660,-1.810478); \draw[barn,line width=1.48pt] (9.936,-1.97)--(9.936,-2.279429); \draw[barn,line width=1.48pt] (10.212,-1.97)--(10.212,-2.544819); \draw[barn,line width=1.48pt] (10.488,-1.97)--(10.488,-2.432624); \draw[barn,line width=1.48pt] (10.764,-1.97)--(10.764,-2.017143); \draw[barp,line width=1.48pt] (11.040,-1.97)--(11.040,-1.571026); \draw[barp,line width=1.48pt] (11.316,-1.97)--(11.316,-1.385868); \draw[barp,line width=1.48pt] (11.592,-1.97)--(11.592,-1.581758); \draw[barn,line width=1.48pt] (11.868,-1.97)--(11.868,-2.030086); \draw[barn,line width=1.48pt] (12.144,-1.97)--(12.144,-2.438781); \draw[barn,line width=1.48pt] (12.420,-1.97)--(12.420,-2.542945); \draw[barn,line width=1.48pt] (12.696,-1.97)--(12.696,-2.276220); \draw[barp,line width=1.48pt] (12.972,-1.97)--(12.972,-1.812232); \draw[barp,line width=1.48pt] (13.248,-1.97)--(13.248,-1.450825);
+\foreach \n in {120,128,136,144,152,160,168}{\node[quiet,below] at ({(\n-120)*.276},-2.60){$\n$};}
+\draw[redtwo,line width=.92pt] plot[smooth,tension=.8] coordinates {(0.000,-0.533973) (0.276,-0.240735) (0.552,0.131711) (0.828,0.460334) (1.104,0.637243) (1.380,0.604945) (1.656,0.374735) (1.932,0.022443) (2.208,-0.336783) (2.484,-0.586201) (2.760,-0.645327) (3.036,-0.495670) (3.312,-0.186212) (3.588,0.182886) (3.864,0.492856) (4.140,0.644526) (4.416,0.589891) (4.692,0.347040) (4.968,-0.006096) (5.244,-0.356951) (5.520,-0.594270) (5.796,-0.643303) (6.072,-0.489137) (6.348,-0.180970) (6.624,0.183822) (6.900,0.490582) (7.176,0.643399) (7.452,0.594954) (7.728,0.360946) (8.004,0.014768) (8.280,-0.335689) (8.556,-0.581725) (8.832,-0.647476) (9.108,-0.513136) (9.384,-0.220683) (9.660,0.139437) (9.936,0.456413) (10.212,0.633172) (10.488,0.615995) (10.764,0.410649) (11.040,0.080253) (11.316,-0.274296) (11.592,-0.545212) (11.868,-0.650547) (12.144,-0.558839) (12.420,-0.298312) (12.696,0.052004) (12.972,0.386379) (13.248,0.604325)};
+\fill[accent] (0.000,-0.538457) circle (1.42pt);
+\fill[accent] (0.276,-0.244384) circle (1.42pt);
+\fill[accent] (0.552,0.131476) circle (1.42pt);
+\fill[accent] (0.828,0.463674) circle (1.42pt);
+\fill[accent] (1.104,0.641802) circle (1.42pt);
+\fill[accent] (1.380,0.607523) circle (1.42pt);
+\fill[accent] (1.656,0.373530) circle (1.42pt);
+\fill[accent] (1.932,0.018304) circle (1.42pt);
+\fill[accent] (2.208,-0.340968) circle (1.42pt);
+\fill[accent] (2.484,-0.587525) circle (1.42pt);
+\fill[accent] (2.760,-0.642879) circle (1.42pt);
+\fill[accent] (3.036,-0.491151) circle (1.42pt);
+\fill[accent] (3.312,-0.182743) circle (1.42pt);
+\fill[accent] (3.588,0.182921) circle (1.42pt);
+\fill[accent] (3.864,0.489440) circle (1.42pt);
+\fill[accent] (4.140,0.640006) circle (1.42pt);
+\fill[accent] (4.416,0.587356) circle (1.42pt);
+\fill[accent] (4.692,0.348215) circle (1.42pt);
+\fill[accent] (4.968,-0.002016) circle (1.42pt);
+\fill[accent] (5.244,-0.352739) circle (1.42pt);
+\fill[accent] (5.520,-0.592780) circle (1.42pt);
+\fill[accent] (5.796,-0.645540) circle (1.42pt);
+\fill[accent] (6.072,-0.493590) circle (1.42pt);
+\fill[accent] (6.348,-0.184638) circle (1.42pt);
+\fill[accent] (6.624,0.183406) circle (1.42pt);
+\fill[accent] (6.900,0.493696) circle (1.42pt);
+\fill[accent] (7.176,0.647958) circle (1.42pt);
+\fill[accent] (7.452,0.597909) circle (1.42pt);
+\fill[accent] (7.728,0.360323) circle (1.42pt);
+\fill[accent] (8.004,0.010980) circle (1.42pt);
+\fill[accent] (8.280,-0.340122) circle (1.42pt);
+\fill[accent] (8.556,-0.583857) circle (1.42pt);
+\fill[accent] (8.832,-0.645891) circle (1.42pt);
+\fill[accent] (9.108,-0.508881) circle (1.42pt);
+\fill[accent] (9.384,-0.216572) circle (1.42pt);
+\fill[accent] (9.660,0.140690) circle (1.42pt);
+\fill[accent] (9.936,0.453982) circle (1.42pt);
+\fill[accent] (10.212,0.628655) circle (1.42pt);
+\fill[accent] (10.488,0.612360) circle (1.42pt);
+\fill[accent] (10.764,0.410279) circle (1.42pt);
+\fill[accent] (11.040,0.083388) circle (1.42pt);
+\fill[accent] (11.316,-0.269707) circle (1.42pt);
+\fill[accent] (11.592,-0.542162) circle (1.42pt);
+\fill[accent] (11.868,-0.651019) circle (1.42pt);
+\fill[accent] (12.144,-0.562522) circle (1.42pt);
+\fill[accent] (12.420,-0.302814) circle (1.42pt);
+\fill[accent] (12.696,0.049598) circle (1.42pt);
+\fill[accent] (12.972,0.387618) circle (1.42pt);
+\fill[accent] (13.248,0.608404) circle (1.42pt);
+\draw[redtwo,line width=1.0pt](0,1.134)--(.77,1.134);
+\node[right,redtwo] at (.82,1.134){First conjugate pair};
+\fill[accent](7.13,1.134) circle (1.8pt);
+\node[right,accent] at (7.36,1.134){From prime powers};
+\end{tikzpicture}
+\end{center}
+{\small\color{quiet}\textbf{Figure 1.} Two independent calculations for \(\Q\) at 49 points \(v_m=m/(4\log m)\). The dots use the centered prime-power sum. The curve joins the values from the first conjugate pair of zeros. The lower panel shows each dot minus the curve, multiplied by \(10^4\). The second pair has amplitude \(0.00013852\). See \S\ref{sec:num} for the computation and error bounds.\par}
+
+\hdr{Scope}
+The converses about zeros are criteria. Proving the required estimate for the primes remains a separate task. The analytic sampling threshold and the natural boundaries do not depend on the Riemann hypothesis.
+\clearpage
+
+\snum{The sampling problem}\label{sec:intro}
+To detect a pole at \(s=\rho\) one need not reconstruct the original function on the real axis. It suffices to know its Laplace transform up to an entire summand. We exploit this distinction in two arithmetic problems.
+
+\lead{Primes.} For a number field \(E\) write \(r_E(p)\) for the number of prime ideals of norm \(p\). The weights \(r_E(p)\log p\) use only degree-one prime ideals. We center a smoothed sum of these weights and normalize by \(\sqrt X\). At
+\[
+ X_m=\exp(4\pi^2m/\log m)
+\]
+a constant lower bound for the running means of these values already forces all nontrivial zeros of \(\zeta_E\) onto the critical line. The converse holds as well. Theorem~B gives an exact growth formula. The number of samples up to \(X\) is asymptotic to \((\log X)(\log\log X)/(4\pi^2)\). This counts evaluation points. Each prime sum can be expensive.
+
+\lead{Radicals.} In passing from a zero \(\rho\) of \(\zeta\) to a pole of \(\zeta(u)/\zeta(Ju)\), the numerator might cancel the pole. For the ordinary radical a zero of least height to the right of the line suffices for the RH equivalence. Small exponents require a descent. To measure the rightmost extent we remove the numerator arithmetically. When \(J=2\) this leaves weights supported on powerful numbers. The method detects natural boundaries as well as poles.
+
+\hdr{Prior work and distinctions}
+Henrici [1, \S10.10] compares discrete and continuous Laplace transforms on an equally spaced grid. See Berndt et al.~[2] for summation on other nodes. We use the finite Abel--Plana formula [3, (2.14)]. At the threshold the second logarithm and the directional growth of the inverse map matter. We give a counterexample with exactly vanishing samples and a prescribed pole.
+
+Suzuki [4] studies sign criteria for smoothed sums. Caceres [5] examines the corresponding two-sided criterion numerically. In [6, Part IV] we used primes through \(n^{18}\) at scale \(n^{12}\). Here we change the kernel. The gaps in \(X\) grow, while those in \(\log X\) shrink like an inverse logarithm. Theorems B and C allow unweighted sample means. The constant \(4\pi^2\) belongs to this kernel and the general sampling theorem. We make no arithmetic optimality claim.
+
+\hdr{Reading guide}
+The core consists of the sampling theorem and Lemmas 1--3. For the prime test see \S\ref{sec:prime}. For criteria using divisors of integers see \S\S\ref{sec:rad}--\ref{sec:ext}. Theorem~D settles the continuation question for the radical. Theorems F and G use the same local factorization but count different things. The first counts poles near whole intervals, the second tests their presence close to one real point.
+
+\snum{The sharp threshold}\label{sec:threshold}
+All logarithms are natural, with the principal branch for complex arguments. Fix \(\lambda,c>0\) and \(b,\alpha,\tau,\delta\in\R\). Let \(\vH(b,\lambda,\alpha)\) consist of functions \(F\) holomorphic in a sufficiently far right half-plane and satisfying there, for some \(C>0\),
+\begin{equation}\label{eq:growth}
+ |F(x+iy)|\le C\exp\left(bx+
+ \frac{|y|}{\lambda}
+ \left(\log Y+\alpha\log\log Y+C\right)\right),
+ \quad Y=e^e+|y|.
+\end{equation}
+For large arguments put
+\[
+ V(u)=\frac{c u}{\Log u-\tau\Log\Log u},\qquad
+ v_m=V(m+\delta),\qquad w_m=V'(m+\delta).
+\]
+For integers \(m\ge a\) with \(a\) sufficiently large we have \(w_m>0\). Define for \(\Re s>b\)
+\begin{equation}\label{eq:op}
+ \vS_F(s)=\sum_{m\ge a}w_m F(v_m)e^{-sv_m},\qquad
+ \vL_F(s)=\int_{v_a}^{\infty}F(v)e^{-sv}\dv.
+\end{equation}
+Both expressions converge absolutely. The starting index does not affect their singularities.
+
+\thm{Theorem A.} The difference \(\vS_F-\vL_F\) extends to an entire function for every \(F\in\vH(b,\lambda,\alpha)\) if and only if
+\begin{equation}\label{eq:crit}
+ c<2\pi\lambda\qquad\text{or}\qquad
+ (c=2\pi\lambda\ \text{and}\ \tau+\alpha<1).
+\end{equation}
+Outside this range \(F\) can vanish at every sample while \(\vL_F\) has a simple pole at any prescribed real \(\gamma<b\).
+
+\hdr{Estimates for the map}
+Write \(u=t+iy\), \(t\ge a+\delta\), \(y\ge0\), \(L=\log|u|\), \(\phi=\arg u\) and \(D(z)=z-\tau\Log z\). Uniformly for \(z=L+i\phi\) we have
+\[
+ \begin{gathered}
+ \Re D=L-\tau\log L+O(L^{-2}),\qquad
+ 0\le\Im D=\phi(1+O(1/L)),\\
+ V'(u)=c\,g(z),\qquad g=\frac{D-D'}{D^2}.
+ \end{gathered}
+\]
+We have \(g(z)=1/z+O((\log L)/L^2)\) and, by direct differentiation, \(\Re g'(z)=-1/L^2+O((\log L)/L^3)\). Integrating from \(L\) to \(L+i\phi\) gives \(\Im V'(u)\le0\), so \(\Re V(t+iy)\) is nondecreasing in \(y\). On the real line \(V\) is eventually increasing and concave. Using \(t\phi\le y\) we obtain
+\begin{equation}\label{eq:geom}
+ \Re V(u)\ge V(t),\quad
+ 0\le\Im V(u)\le\frac{cy}{\Re D},\quad
+ |V'(u)|\ll L^{-1}.
+\end{equation}
+For fixed \(t\) we also have \(\Re V(t+iy)=O_t(1+y/L^2)\). Reflection treats the lower half-plane.
+
+\hdr{The entire difference}
+Let \(f_s(u)=V'(u)F(V(u))e^{-sV(u)}\) and \(t_0=a+\delta\). By \eqref{eq:geom} the composition is holomorphic throughout the required domain. We prove the identity
+\begin{equation}\label{eq:ap}
+ \vS_F(s)-\vL_F(s)=\frac12 f_s(t_0)+
+ i\int_0^\infty\frac{f_s(t_0+iy)-f_s(t_0-iy)}{e^{2\pi y}-1}\,dy .
+\end{equation}
+On the fixed left edge the right-hand side is entire in \(s\). We give the estimate including the critical case. Write \(l=\log y\) for large \(y\). Since \(L\ge l\), we have \(\Im V\le cy/(l-\tau\log l-O(1))\). The part of the exponent in \eqref{eq:growth} arising from the imaginary coordinate is eventually increasing in its absolute value, hence at most
+\[
+ \frac{cy}{\lambda}\,
+ \frac{l+(\alpha-1)\log l+O(1)}
+      {l-\tau\log l-O(1)} .
+\]
+Indeed, the logarithm of the upper bound for \(\Im V\) equals \(l-\log l+O(1)\). On compact sets of \(s\), the imaginary part of \(s\) costs only \(O(y/l)\), and the real part on the left edge costs \(O(1+y/l^2)\). After subtracting \(2\pi y\), condition \eqref{eq:crit} leaves at most
+\[
+ -\eta y\quad(c<2\pi\lambda),\qquad
+ -\eta y\frac{\log l}{l}\quad(c=2\pi\lambda)
+\]
+for some \(\eta>0\) and large enough \(y\). At zero the difference quotient is regular. Locally uniform convergence proves the assertion about the right-hand side.
+
+For \(\Re s>b\) the same majorant applies on all edges \(t\ge t_0\), with the additional factor \(e^{-(\Re s-b)V(t)}\). Apply the finite Abel--Plana formula [3] to \(u\mapsto f_s(u+\delta)\) between \(a\) and an integer \(n>a\). The horizontal integrals vanish for fixed endpoints by the bound just proved. The right edge contributes an integral of the form in \eqref{eq:ap} with opposite sign. For \(0\le y\le1\) the quotient there tends uniformly to zero by the Cauchy estimate for the first derivative on circles of radius \(1/2\). For \(y\ge1\) use dominated convergence. Also \(f_s(n+\delta)\to0\). Substituting \(v=V(t)\) gives \eqref{eq:ap}.
+
+\hdr{A function with an invisible pole}
+For \(\Re z\) sufficiently large put \(L_0=\Log(z/c)\). The equations
+\[
+ h=D(L_0+\Log h),\qquad U(z)=zh/c
+\]
+define a holomorphic inverse in the required real sense, \(U(V(t))=t\) for large real \(t\). In the disk \(|h-L_0|\le C_\tau\log|L_0|\) with \(C_\tau\) large enough, the right-hand side maps the disk into itself and has derivative \(O_\tau(1/|L_0|)\). Locally uniform iteration gives the solution. Substitution of \(h=ct/V(t)\) proves the real identity. We have
+\[
+ \Re h=\log|z|+(1-\tau)\log\log|z|+O(1),\qquad
+ |\Im h|\le2|\arg z|.
+\]
+The first estimate follows by resubstitution. For the second, the derivative with respect to \(L_0\) equals \(D'/(1-D'/h)=1+O_\tau(1/|L_0|)\). Integrate vertically from \(\Re L_0\). Thus \(x|\Im h|\le2|y|\) for \(z=x+iy\), \(x>0\). In particular \(\Im U(z)\) has the sign of \(y\) and
+\begin{equation}\label{eq:inverse}
+ |\Im U(z)|=\frac{|y|}c\big(\log|z|+(1-\tau)\log\log|z|+O(1)\big).
+\end{equation}
+
+Now choose \(\gamma<b\) and put
+\[
+ F(z)=e^{\gamma z}\left[1-\cos\big(2\pi(U(z)-\delta)\big)\right].
+\]
+For every \(\xi>0\), replacing \(|z|\) by \(Y\) in the upper bound from \eqref{eq:inverse} costs at most \(\xi x+C_\xi|y|\). Indeed \(r\mapsto r+(1-\tau)\log r\) is eventually increasing with bounded derivative, and \(\log(1+x/Y)\le\xi' x/Y+C_{\xi'}\). When \(c>2\pi\lambda\) there is room in the leading term of \eqref{eq:growth}. At equality it suffices that \(1-\tau\le\alpha\). We choose \(\xi\) using \(b-\gamma>0\). All samples vanish.
+
+For \(\Re s>\gamma\) rotate the integral for each exponential in the cosine to a vertical ray from \(v_a\), upwards for the positive sign and downwards for the negative sign. Up to a constant the logarithm of the modulus on a quarter circle of radius \(R\) is at most
+\[
+ -(\Re s-\gamma)R\cos\varphi
+ -R\sin\varphi\left(\frac{\pi}{c}\log R-|\Im s|\right),
+ \quad 0\le\varphi\le\pi/2,
+\]
+by \eqref{eq:inverse} for large enough \(R\). The rotated integrals are entire in \(s\). The constant in brackets contributes \(e^{-(s-\gamma)v_a}/(s-\gamma)\). This proves Theorem~A.\done
+
+\lead{Two distinctions.} Multiplying the counterexample by \(\cos(\omega z)\) produces a pair of poles for real \(\omega\ne0\). Conversely, even when the mesh condition holds, the samples need not determine the function. At \(c=2\pi\lambda\), for instance, \(e^{\gamma z}\sin(\pi(U(z)-\delta))\) belongs to each of the indicated classes with \(\gamma<b\), vanishes on the grid and has an entire Laplace transform.
+
+\lead{Why uniformity matters.} A bound on each vertical line with constants depending on \(x\) would fail for every mesh. Multiply the example \(F\) above by the entire function
+\[
+ B(z)=\pi^{-1/2}\int_0^\infty \exp(-(t-z^2)^2)\,dt .
+\]
+The integral converges locally uniformly. On the real axis \(1-B(x)=O(e^{-x^4})\) by the Gaussian tail. Thus the Laplace transform changes by an entire function, and the samples remain zero. For fixed \(x\) and \(|y|>x\), bounding the integrand in modulus gives \(|B(x+iy)|\le\exp(-y^4+6x^2y^2)\). This dominates the growth of the cosine on each such line, even for arbitrarily small \(c\).
+
+\snum{How one-sided means detect poles}\label{sec:lan}
+Suppose \(F\) is real on the real axis and satisfies Theorem~A with \eqref{eq:crit}. For a real number \(\theta\) put
+\[
+ Y_m=e^{-\theta v_m}F(v_m),\quad
+ M_N=\frac1{N-a+1}\sum_{m=a}^N Y_m,\quad
+ x_\pm=\max(0,\pm x).
+\]
+
+\thm{Lemma 1.} Suppose \(\vL_F\) is meromorphic on \(\Re s>\theta\) and all its real poles there are simple with negative residue. For every pole \(\rho\) in this half-plane,
+\begin{equation}\label{eq:means}
+ \limsup_{N\to\infty}
+ \frac{\log(1+(M_N)_-)}{v_N}\ge \Re\rho-\theta .
+\end{equation}
+If there are no real poles there, the same statement holds for \((M_N)_+\). Both assertions are unchanged by perturbations \(Y_m\mapsto Y_m+O_\epsilon(e^{\epsilon v_m})\) for every \(\epsilon>0\).
+
+\prf
+Failure of \eqref{eq:means} would give a lower bound \(-CNe^{dv_N}\) on the unweighted partial sums for some \(0<d<\Re\rho-\theta\). Perturbations with smaller exponent change only the constant. Consider the step function
+\[
+ B(t)=\sum_{v_m\le t,\ m\ge a} w_m Y_m.
+\]
+As \(w_m\) is eventually positive and decreasing, summation by parts gives \(B(t)\ge-C'(1+t)e^{dt}\). Here \(\sum_{m=a}^Nw_m=O(1+v_N)\) by integral comparison. Take \(a\) large enough that \(v_a>0\). Choose \(d<d'<\Re\rho-\theta\) and then \(C''\) such that \(B(t)+C''e^{d't}\ge0\) on \([0,\infty)\). Its Laplace transform is, initially far to the right,
+\[
+ \frac{\vS_F(\theta+z)}z+\frac{C''}{z-d'}.
+\]
+By Theorem~A this expression has a pole at \(z=\rho-\theta\). Its real abscissa of convergence \(\sigma_c\) is thus at least \(\Re\rho-\theta\). Landau's positivity argument shows that \(\sigma_c\) is singular. Otherwise a Taylor series about a real point just to its right would have a disk of convergence extending across the abscissa. Toward smaller real arguments the integrated Taylor terms are nonnegative. Monotone convergence would give convergence to the left of \(\sigma_c\), a contradiction.
+
+Yet a pole at \(\sigma_c>d'\) would be simple with negative residue. The transform would tend to \(-\infty\) from the right despite its nonnegative integrand. In the absence of real poles apply the argument also to \(-F\).\done
+
+For a matching upper bound it suffices to have \(F(v)=O_\epsilon(e^{(\theta+B+\epsilon)v})\) with \(B\ge0\) for every \(\epsilon>0\). Both upper limits are then at most \(B\). Changing finitely many samples is harmless.
+
+\snum{A kernel for the endpoint}\label{sec:kernel}
+Given \(A>\theta\), write \(d=(A+\theta)/2\), \(\lambda=\pi/(A-\theta)\) and
+\begin{equation}\label{eq:kern}
+ \begin{split}
+ H(s)&=\exp\{-\cos(\lambda(s-d))-\sinc(\lambda(s-d))\},\\
+ \sinc z&=\int_0^1\cos(rz)\,dr,\qquad
+ h(v)=\frac{1}{2\pi i}\int_{d-i\infty}^{d+i\infty}H(s)e^{sv}\,ds .
+ \end{split}
+\end{equation}
+The entire factor \(H\) has no zeros and is positive on the real axis. The kernel \(h\) is entire and real on the real axis. We need no positivity of \(h\). The second term in the exponent allows us to use both boundary lines, where the first term is purely imaginary.
+
+\thm{Lemma 2.} For sufficiently small \(\eta>0\) there is \(k>0\) such that
+\begin{equation}\label{eq:curved}
+ |H(\sigma+it)|\le \exp\left(-k\,\frac{e^{\lambda |t|}}{1+t^2}\right)
+ \quad\text{when}\quad
+ \theta-\frac{\eta}{1+t^2}\le\sigma\le A+\frac{\eta}{1+t^2}.
+\end{equation}
+On the original closed strip we can add the negative term \(-k e^{\lambda|t|}\min(\sigma-\theta,A-\sigma)\) in the exponent. For \(w\ge0\) and some \(k'>0\) we have
+\begin{equation}\label{eq:tailh}
+ e^{Aw}|h(-w)|+e^{-\theta w}|h(w)|
+ \ll \exp\{-k'w/\log^2(3+w)\}.
+\end{equation}
+
+\prf
+On the strip, with \(x=\lambda(\sigma-d)\), \(T=\lambda|t|\), the real part of the first cosine before the minus sign is \(\cos x\cosh T\). This gives the distance term. For the second use \(\cos(rx)\ge1-r\) for \(0\le r\le1\). Integrating \((1-r)\cosh(rT)\) gives \((\cosh T-1)/T^2\), interpreted as \(1/2\) at zero. The derivatives of both terms with respect to \(\sigma\) are \(O_\lambda(e^T)\). This proves \eqref{eq:curved}, including the enlargement.
+
+Shift the contour for \(h(-w)\) to the right curved edge and the one for \(h(w)\) to the left. The edge functions have bounded derivatives. Up to \(|t|=2\log(3+w)/\lambda\) we gain the factor \(e^{-\eta w/(1+t^2)}\) after normalization. Beyond this cutoff half the exponent in \eqref{eq:curved} gives a stronger bound. The other half is integrable. The same estimate justifies the shifts and holomorphy in complex \(v\).\done
+
+\hdr{From coefficients to poles}
+Let \(D(s)=\sum a_n n^{-s}\) have real coefficients, converge absolutely for \(\Re s>A\), and satisfy
+\begin{equation}\label{eq:abs}
+ \sum_{n\ge1}|a_n|n^{-A-\epsilon}\ll\epsilon^{-B}
+ \quad(0<\epsilon\le1)
+\end{equation}
+for a fixed \(B>0\). Assume meromorphic continuation to \(\Re s>\theta\). For some sufficiently small \(\eta>0\) suppose that, except for a possible simple pole at \(A\) with residue \(r\), the region
+\begin{equation}\label{eq:strip}
+ A-\eta/\log(e+|t|)\le \Re s\le A+\eta,\qquad t=\Im s,
+\end{equation}
+is pole free and \(D(s)-r/(s-A)\) there is bounded by a polynomial in \(1+|t|\). Take \(r=0\) in the regular case. Consider the centered sum
+\begin{equation}\label{eq:signal}
+ F_D(v)=\sum_{n\ge1}a_n h(v-\log n)-rH(A)e^{Av}.
+\end{equation}
+
+\thm{Lemma 3.} The sum is entire in \(v\) and belongs to \(\vH(A,\lambda,\alpha)\) for every \(\alpha>0\). For \(c<2\pi\lambda\) and arbitrary \(\tau\), or \(c=2\pi\lambda,\ \tau<1\), we have by continuation on \(\theta<\Re s<A\)
+\begin{equation}\label{eq:recover}
+ \vS_{F_D}(s)=D(s)H(s)+J(s),
+\end{equation}
+where \(J\) is holomorphic throughout \(\Re s<A\). In particular the two sides continue further to the left together whenever \(D\) permits.
+
+\prf
+Denote the right curve in \eqref{eq:curved} by \(\Gamma_+\) and the left curve in \eqref{eq:strip} by \(\Gamma_-\), oriented upwards. Decrease \(\eta\) if necessary. On \(\Gamma_+\) the absolute coefficient sum is \(O((1+t^2)^B)\) by \eqref{eq:abs}. We can thus sum inside the integral for \(h\), locally uniformly in \(v\). Shifting to \(\Gamma_-\) subtracts exactly the main term. Hence
+\begin{equation}\label{eq:signalminus}
+ F_D(v)=\int_{\Gamma_-}D(z)H(z)e^{zv}\dzc.
+\end{equation}
+On \(\Gamma_-\) we have \(|H|\le\exp(-k_1 e^{\lambda|t|}/\log(e+|t|))\) for \(k_1>0\). Given \(\alpha>0\), bound the logarithm in the denominator by \(C_\alpha(1+|t|)^\alpha\). For \(v=x+iy\), \(x\ge0\), we have \(|e^{zv}|\le e^{Ax+|ty|}\). Split at
+\[
+ t_*=\lambda^{-1}(\log Y+\alpha\log\log Y+C_\alpha'),\qquad
+ Y=e^e+|y|.
+\]
+Above \(t_*\), for a large enough constant, the derivative of \(k_1 e^{\lambda t}/(2C_\alpha(1+t)^\alpha)\) is greater than \(|y|\). Half the damping therefore remains integrable against the polynomial factor and, after factoring out \(e^{Ax}\), the rest is at most \(e^{|y|t_*}\). This proves \eqref{eq:growth}. The curved contour matters here. Using \(\Re s=A\) alone in this estimate would cost a larger logarithmic loss.
+
+For \(\Re s>A+\eta\) the representation on \(\Gamma_+\) gives after Laplace transformation
+\[
+ \vL_{F_D}(s)=
+ \int_{\Gamma_+}\frac{D(z)H(z)e^{(z-s)v_a}}{s-z}\dzc
+ -rH(A)\frac{e^{(A-s)v_a}}{s-A}.
+\]
+Continuation from right to left through \(\Gamma_+\) adds \(D(s)H(s)\). Indeed, move a short segment to the left while staying right of \(A\), take \(s\) across the old contour, and return the segment. The residue at \(z=s\) is \(-D(s)H(s)\). The original integral is holomorphic to the left of \(\Gamma_+\), and the main term cancels the singularity at \(A\). Theorem~A, taking \(0<\alpha<1-\tau\) when \(\tau<1\), gives \eqref{eq:recover}.\done
+
+\lead{Finite sums.} For real \(v\to\infty\) one may truncate \eqref{eq:signal} at
+\begin{equation}\label{eq:cut}
+ \log n\le v+C v\log^2(3+v)
+\end{equation}
+with error \(O(e^{(\theta-1)v})\) for sufficiently large fixed \(C\). On each block \(j\le\log n<j+1\) we have \(\sum |a_n|n^{-A}\ll (1+j)^B\) by \eqref{eq:abs}. For \(j-v\ge C v\log^2(3+v)-1\), half the damping in \eqref{eq:tailh} absorbs \(e^{(A-\theta+1)v}\) with room for any fixed power of \(v\), and the other half absorbs the sum of the polynomial factors.
+
+\snum{The rightmost extent from primes}\label{sec:prime}
+Fix a number field \(E\). Zeros in this section are the nontrivial zeros of \(\zeta_E\), counted with multiplicity. Put
+\[
+ \beta_E=\sup_\rho\Re\rho,\qquad
+ A=1,\quad \theta=1/2,\quad d=3/4,\quad\lambda=2\pi .
+\]
+Use \(H,h\) from \eqref{eq:kern} to define, at \(X=e^v\),
+\begin{equation}\label{eq:prime}
+ P_E(v)=X^{-1/2}
+ \left(\sum_{p} r_E(p)\log p\,h(\log(X/p))-H(1)X\right).
+\end{equation}
+Here \(p\) runs through rational primes. Their splitting in \(E\) enters only through \(r_E(p)\). Use \(v_m\) from \S\ref{sec:threshold} subject to
+\begin{equation}\label{eq:primegrid}
+ 0<c<4\pi^2\quad\text{or}\quad c=4\pi^2,\quad\tau<1
+ \ \text{in the equality case}.
+\end{equation}
+
+\thm{Theorem B.} For \(\overline P_N=(N-a+1)^{-1}\sum_{m=a}^N P_E(v_m)\) we have
+\begin{equation}\label{eq:beta}
+ \boxed{\quad\beta_E=\frac12+
+ \limsup_{N\to\infty}\frac{\log(1+(\overline P_N)_-)}{v_N}.\quad}
+\end{equation}
+The following assertions are equivalent.
+\begin{enumerate}[label=\textcolor{accent}{\textbf{\roman*.}},leftmargin=2em]
+\item Every nontrivial zero of \(\zeta_E\) has real part \(1/2\).
+\item The sequence \(P_E(v_m)\) is bounded.
+\item The sequence \(\overline P_N\) is bounded below.
+\item For each \(\eps>0\) we have \(\overline P_N\ge-C_\eps e^{\eps v_N}\).
+\end{enumerate}
+All conclusions hold with the truncation \eqref{eq:cut}. For any fixed \(c<4\pi^2\) the kernel can be changed to allow \(p\le X^K\) for a fixed \(K\).
+
+\hdr{Analytic inputs}
+Write \(D_E=-\zeta'_E/\zeta_E=\sum_n\Lambda_E(n)n^{-s}\) for \(\Re s>1\). We have \(0\le\Lambda_E(n)\le [E:\Q]\Lambda(n)\), since at \(p^j\) we sum the residue degrees \(f\mid j\) with weight \(\log p\). This gives \eqref{eq:abs}. The residue of \(D_E\) at \(1\) is \(1\) and its residue at a zero \(\rho\) is minus the multiplicity.
+
+We use the classical functional equation, the Hadamard product of the completed zeta function with its poles removed, and the classical zero-free region. For the latter see, for example, Lee [7, Theorem 1] for \(|t|\ge1\). At bounded height we decrease the constant for the fixed \(E\), if needed also because of a real zero. No uniformity in \(E\) is required.
+
+For control of the integrals recall that, for \(|t|\ge2\), \(1/4\le\sigma\le2\) away from poles,
+\begin{equation}\label{eq:local}
+ D_E(s)=-\sum_{|\Im\rho-t|\le1}\frac1{s-\rho}+O_E(\log(3+|t|)).
+\end{equation}
+Indeed, taking the real part of the logarithmic derivative of the Hadamard product at \(2+it\), using Stirling and absolute convergence, gives
+\[
+ \sum_\rho\frac1{1+|t-\Im\rho|^2}\ll_E\log(3+|t|).
+\]
+Here the real parts of \(1/(2+it-\rho)\) are positive and comparable to the summands. The real parts of the convergence terms \(1/\rho\) are summable. Subtracting the expansion at \(2+it\) from the one at \(s\) gives \eqref{eq:local}, since the distant terms after subtraction are controlled by the last sum. In particular \eqref{eq:strip} holds after halving the width of the zero-free region.
+
+\hdr{Removing the higher powers}
+With \(F_{D_E}\) from \eqref{eq:signal} we have
+\begin{equation}\label{eq:squares}
+ e^{-v/2}F_{D_E}(v)=P_E(v)+\frac{\nu_E}{2}H(1/2)+o(1).
+\end{equation}
+Let \(G\) be the Galois group of the normal closure over \(\Q\), \(\Omega\) the embeddings of \(E\), and \(\chi\) the associated permutation character. Then
+\[
+ \nu_E=\frac1{|G|}\sum_{g\in G}\chi(g^2).
+\]
+This is the number of \(G\)-orbits in \(\Omega^2\) preserved by exchange of coordinates. The trace of the exchange after averaging over \(G\) counts just these orbits. For a single \(g\) that trace counts the pairs satisfying \(x=gy,\ y=gx\), hence equals \(\chi(g^2)\).
+
+For unramified \(p\) we have \(\Lambda_E(p^2)=\chi(\mathrm{Frob}_p^2)\log p\), since we count the points in cycles of lengths one and two. The Chebotarev prime number theorem gives
+\[
+ \sum_{p^2\le y}\Lambda_E(p^2)=\nu_E\sqrt y+o_E(\sqrt y).
+\]
+The sum over \(p^j\le y\), \(j\ge3\), is \(O_E(y^{1/3}\log(2y))\) by the elementary Chebyshev bound. The finitely many ramified primes do not affect the main term. Thus the counting function \(B(y)\) of the omitted weights satisfies \(B(y)\sim\nu_E\sqrt y\).
+
+On compact subintervals of \((0,\infty)\) the measures \(X^{-1/2}dB(Xu)\) converge weakly to \((\nu_E/2)u^{-1/2}\,du\). Both tails are uniformly controlled for the test function \(h(-\log u)\). On \(e^j\le u<e^{j+1}\) the mass is \(O_E(e^{j/2})\), and \eqref{eq:tailh} gives a summable bound after multiplication. Fourier inversion on the boundary line gives
+\[
+ \int_0^\infty h(-\log u)u^{-1/2}\du
+ =\int_{\R}h(w)e^{-w/2}\,dw=H(1/2).
+\]
+This proves \eqref{eq:squares}. The contribution of squares is familiar from the study of prime number races [8]. For \(\Q\), \(\nu_E=1\), while for quadratic fields \(\nu_E=2\).
+
+\hdr{Proof of Theorem B}
+Lemmas 1 and 3 together with \eqref{eq:squares} give the lower bound in \eqref{eq:beta} for each zero to the right of \(1/2\). Real zeros are included because the residue is negative. If all zeros are on the line the lower bound is trivial.
+
+If \(\beta_E<1\), shift \eqref{eq:signalminus} to any line \(\beta_E<\sigma<1\), first taking \(\eta\) small enough that \(\Gamma_-\) lies entirely to its right. Equation~\eqref{eq:local} and Lemma~2 justify the shift and give \(F_{D_E}(v)\ll_{\sigma,E}e^{\sigma v}\) for \(v\ge0\). For \(\beta_E=1\), \eqref{eq:signalminus} directly gives \(O_E(e^v)\). This proves \eqref{eq:beta}. The implications ii to iii to iv are immediate. The functional equation and \eqref{eq:beta} give i from iv.
+
+Under i shift to \(\Re z=1/2-\eta/(1+t^2)\). This curve stays in \(\Re z>1/4\) and is separated from every zero by at least \(\eta/(1+t^2)\) in the real coordinate. There are \(O_E(\log T)\) zeros in the height interval \([T-1,T+2]\). We may thus take the horizontal connections at heights in \([T,T+1]\) at distance \(\gg_E1/\log T\) from all ordinates. Reflection gives the lower connections. Equations~\eqref{eq:local} and \eqref{eq:curved} make these integrals vanish in the limit. After division by \(e^{v/2}\) the new curve integral is bounded as in \eqref{eq:tailh}. This gives
+\begin{equation}\label{eq:spectrum}
+ e^{-v/2}F_{D_E}(v)=
+ -\sum_\rho H(\rho)e^{iv\Im\rho}
+ +O_E\!\left(e^{-k_2 v/\log^2(3+v)}\right),\qquad k_2>0.
+\end{equation}
+The series converges absolutely and uniformly for real \(v\) by Lemma~2 and the local count. Together with \eqref{eq:squares} this yields ii.
+
+Truncation by \eqref{eq:cut} applies also to the prime subsum. For \(c<4\pi^2\) choose endpoints \(1/2\) and \(A'>1\) in \eqref{eq:kern} with \(c<2\pi^2/(A'-1/2)\). The contour can now be fixed strictly between \(1\) and \(A'\), with absolute convergence. There \eqref{eq:growth} holds with \(\alpha=0\) and \(b\) the real coordinate of the contour. Continuation and all subsequent shifts still apply. For \(p>X^K\) the line \(A'\) gives, after normalization, the bound
+\[
+ \ll_{E,A'} X^{A'-1/2-K(A'-1)}
+\]
+by Chebyshev's bound and partial summation. Take \(K>(A'-1/2)/(A'-1)\).\done
+
+\snum{Multiplicities from the same data}\label{sec:fourier}
+For real \(t\) write \(m_E(t)\) for the multiplicity at \(1/2+it\), zero if this is not a zero. Under Theorem B, condition i, we have for each fixed \(t\)
+\begin{equation}\label{eq:multiplicity}
+ \lim_{N\to\infty}\frac{\sum_{m=a}^N P_E(v_m)e^{-itv_m}}{N-a+1}
+ =-H(1/2+it)\left(m_E(t)+\frac{\nu_E}{2}\1_{t=0}\right).
+\end{equation}
+Since \(H\) never vanishes, this determines the multiplicity. In particular the unmodulated mean in Theorem~B converges. No linear independence of ordinates is needed.
+
+\prf
+For \(\omega\ne0\) the quantity \(\Delta_m=|\omega|(v_{m+1}-v_m)\sim c|\omega|/\log m\) eventually decreases and is smaller than \(\pi\). For \(\omega>0\) write
+\[
+ e^{i\omega v_m}=
+ \frac{e^{i\omega v_m}-e^{i\omega v_{m+1}}}{1-e^{i\Delta_m}}.
+\]
+Since \((1-e^{ix})^{-1}=(1+i\cot(x/2))/2\), the reciprocal denominator from a sufficiently large index through \(N\) has total variation \(O_\omega(\log N)\). Telescoping and conjugating give \(\sum_{m=a}^N e^{i\omega v_m}=O_\omega(\log N)\) for either sign of \(\omega\). Absolute summability now permits taking the limiting mean term by term in \eqref{eq:spectrum}, followed by \eqref{eq:squares}.\done
+
+\lead{Sharp lower limit for a symmetric kernel.} Use instead the strip \([0,1]\) in \eqref{eq:kern}, so \(d=1/2,\lambda=\pi\), and write \(P_E^*(v)\) for the resulting function in \eqref{eq:prime}, \(H_*\) for the multiplier. Under the same zero hypothesis, \eqref{eq:squares} and \eqref{eq:spectrum} still hold, now by shifting to \(1/4\). The squares give the same expression with \(H_*\) because \(1/2\) is interior. All \(H_*(\rho)\) are positive. Consequently
+\begin{equation}\label{eq:liminf}
+ \liminf_{m\to\infty} P_E^*(v_m)=
+ -\frac{\nu_E}2H_*(1/2)-\sum_\rho H_*(\rho).
+\end{equation}
+The triangle inequality gives one direction. For the other, fix finitely many ordinates and take arbitrarily large times with all corresponding phases arbitrarily close to one. Simultaneous Dirichlet approximation supplies such times, or multiples of a common period in the periodic case. Replace each time by a neighboring grid point. For the finite set the additional phase error tends to zero. The remaining weights have arbitrarily small sum. Here it suffices that \(v_m\) increases to infinity with \(v_{m+1}-v_m\to0\).
+
+\snum{A test supported on integers with high prime exponents}\label{sec:rad}
+Fix an integer \(J\ge2\) and a real number \(\sigma_0>1/2\). Write
+\[
+ R_J(n)=\prod_{p^k\parallel n} p^{\min(k,J-1)},\qquad
+ b_J(n)=\sum_{d\mid n}\mu(d)d^{\sigma_0}R_J(n/d)^{\sigma_0}.
+\]
+Thus \(R_J(n)\) is the largest \(J\)-free divisor, the radical when \(J=2\). Earlier work on these functions includes [9]. The convolution in \(b_J\) removes the numerator that could obstruct the converse. We have \(b_J(1)=1\) and
+\[
+ b_J(p^k)=
+ \begin{cases}
+ 0,&1\le k<J,\\
+ -(p^{\sigma_0}-1)p^{(J-1)\sigma_0},&k\ge J .
+ \end{cases}
+\]
+This function is multiplicative. Its support through \(X\) has size \(O_J(X^{1/J})\). Indeed, each permitted exponent is \(Jr\) or \(Jr+(J+i)\), \(1\le i<J\), with \(r\ge0\). Given the extra factors \(d_i^{J+i}\), there are at most \(X^{1/J}\prod_i d_i^{-1-i/J}\) choices for the remaining \(J\)-th power. The sum over the \(d_i\) converges.
+
+\hdr{Two series}
+Put \(u=s-\sigma_0,\ z_p=p^{-u}\) and \(S_J(z)=1+z+\cdots+z^{J-1}\). Comparing Euler factors gives, initially in absolute convergence,
+\begin{equation}\label{eq:both}
+ \begin{split}
+ D_R(s)&=\sum_n R_J(n)^{\sigma_0}n^{-s}
+       =\zeta(u)\,D_b(s),\\
+ D_b(s)&=\sum_n b_J(n)n^{-s}=\frac{Q_J(s)}{\zeta(Ju)},\\
+ Q_J(s)&=\prod_p\left(1+
+ \frac{p^{-\sigma_0} z_p^J}{(1-p^{-\sigma_0}z_p)S_J(z_p)}\right).
+ \end{split}
+\end{equation}
+Indeed, the local factor of \(D_R\) is
+\begin{equation}\label{eq:localrad}
+ \frac{W_p(z_p)}{1-p^{-s}},\qquad
+ W_p(z)=1+(1-p^{-\sigma_0})(z+\cdots+z^{J-1}).
+\end{equation}
+The product \(Q_J\) converges locally absolutely for \(\Re u>\max(0,(1-\sigma_0)/J)\). It is zero free there. From
+\[
+ (1-z)W_p(z)=1-p^{-\sigma_0}z-(1-p^{-\sigma_0})z^J
+\]
+we see that \(W_p\) has no zero even in the closed unit disk. The convex combination of \(z\) and \(z^J\) can be one only at \(z=1\), and \(W_p(1)>0\). The product \(Q_J\) is bounded on each closed half-plane strictly further right.
+
+\thm{Theorem C.} Take \(\beta=\beta_{\Q}\), \(\theta=\sigma_0+1/(2J)\), \(A=\sigma_0+1/J\), so \(\lambda=2\pi J\). For \(c<4\pi^2J\), or at equality with \(\tau<1\), use the corresponding kernel to set
+\[
+ Y_m=e^{-\theta v_m}\sum_{n\ge1} b_J(n) h(v_m-\log n),\qquad
+ M_N=\frac{\sum_{m=a}^N Y_m}{N-a+1}.
+\]
+For either sign we have
+\begin{equation}\label{eq:bJ}
+ \limsup_N\frac{\log(1+(M_N)_\pm)}{v_N}
+      =\frac{\beta-1/2}{J}.
+\end{equation}
+For the series \(D_R\) take instead \(A=\sigma_0+1\), \(\lambda=\pi/(1-1/(2J))\) and subtract the main term in \eqref{eq:signal} with \(r=D_b(A)\). On the grid of Lemma~3 each separate statement \((M_N)_\pm=O_\epsilon(e^{\epsilon v_N})\) for all \(\epsilon>0\) is equivalent to RH. Here \(Y_m=e^{-\theta v_m}F_{D_R}(v_m)\).
+
+\prf
+For \(D_b\) the absolute sum at \(A+\epsilon\) is at most
+\[
+ \prod_p\left(1+\frac{p^{-1-J\epsilon}}{1-p^{-A-\epsilon}}\right)
+ \ll \zeta(1+J\epsilon).
+\]
+For this upper bound the remaining local errors in comparison with the zeta factors are \(O(p^{-1-A})\). For \(D_R\) use \(R_J(n)\le n\). Condition \eqref{eq:strip} for \(D_b\) follows from the classical zero-free region for \(\zeta(Ju)\). The real point \(Ju=1\) is a zero of the reciprocal. For \(D_R\), \eqref{eq:strip} holds in a fixed strip about \(A\).
+
+For the required polynomial bound on \(1/\zeta\), \eqref{eq:local} suffices. In a narrow region of width \(O(1/\log |t|)\) about the line one, extending half the zero-free width to the left, \(\zeta'/\zeta=O(\log^2 |t|)\). Integrate horizontally from \(1+1/\log|t|\), where the reciprocal is \(O(\log |t|)\). Further right use absolute convergence. On a fixed line strictly right of \(\beta\), the logarithmic derivative is \(O(\log |t|)\) at large height all the way to the right. Integrating from \(2\) again gives polynomial growth in the required strip. For \(\zeta(u)\) itself the classical polynomial strip bound suffices.
+
+For \(D_b\) the poles in \(\Re s>\theta\) are precisely \(\sigma_0+\rho/J\) for zeros with \(\Re\rho>1/2\), with their multiplicities. None is real. Lemma~1 gives the lower bound for both signs. For the upper bound shift as in Theorem~B to any line sufficiently close to and right of \(\sigma_0+\beta/J\). When \(\beta=1\), \eqref{eq:signalminus} suffices. This proves \eqref{eq:bJ}.
+
+For \(D_R\) the forward implication under RH follows by shifting to \(\theta+\epsilon\) after removing the main term. If RH fails, choose a zero to the right of \(1/2\) having minimal absolute imaginary part. If \(\zeta(\rho/J)=0\), the functional equation would give a zero at \(1-\rho/J\) to the right of \(1/2\) at smaller height. Hence \(\sigma_0+\rho/J\) is a pole of the transform in \eqref{eq:recover}. Centering removes the real main pole of \(D_R\). There is no other real pole to the right of \(\theta\). Lemma~1 finishes the proof.\done
+
+For \(J=2,\sigma_0=1\) the mesh constant is \(8\pi^2/3\) for the positive radical series and \(8\pi^2\) for the signed series on powerful numbers. Both use normalization by \(X^{5/4}\). The second test has no main term.
+
+\snum{Small exponents and possible cancellations}\label{sec:ext}
+We extend Theorem~C to every \(\sigma_0>0\). Small exponents require the removal of additional real main terms. Several zeta functions may now occur in the numerator. A single strictly decreasing quantity controls all possible cancellations.
+
+\hdr{The additional main terms}
+With \(u=s-\sigma_0\) write, for \(0\le k<J\),
+\[
+ L_k=k\sigma_0+(J+k)u,\qquad
+ M_k=L_k+\sigma_0,\qquad
+ u_k=\frac{1-(k+1)\sigma_0}{J+k}.
+\]
+In \(\Re u>1/(2J)\) we have
+\begin{equation}\label{eq:layers}
+ D_b(s)=V_J(s)\prod_{k=0}^{J-1}\frac{\zeta(M_k)}{\zeta(L_k)},
+ \qquad D_R(s)=\zeta(u)D_b(s).
+\end{equation}
+Here \(V_J\) is a holomorphic zero-free Euler product bounded on each closed half-plane strictly further right. To see this put \(a=p^{-\sigma_0},\ z=p^{-u}\). The local factor of \(Q_J\) in \eqref{eq:both} is
+\[
+ 1+\frac{az^J(1-z)}{(1-az)(1-z^J)}
+ =1+az^J+\sum_{k=1}^{J-1}(a^{k+1}-a^k)z^{J+k}
+       +O_J(|z|^{2J}).
+\]
+The error is uniform for \(|z|\le1/2\). After multiplication by \(1-z^J\) the terms through degree \(2J-1\) agree with those of
+\[
+ \prod_{k=0}^{J-1}\frac{1-a^k z^{J+k}}{1-a^{k+1} z^{J+k}} .
+\]
+The ratios of local factors thus give a locally absolutely convergent product. Even for the small primes all factors are nonzero, as shown after \eqref{eq:localrad}. This proves \eqref{eq:layers}.
+
+Both series have a simple pole at \(s_k=\sigma_0+u_k\) for each \(u_k>1/(2J)\). These are the only additional real poles to the right of \(\theta\). Indeed, each positive \(u_k\) lies strictly between the solutions of \(L_k=1\) and \(L_{k+1}=1\), extending the notation to \(L_J\). At \(u=u_k\) all \(L_i\) through \(i=k\) are less than one and all later ones exceed one. The \(M_i\) also increase strictly with \(i\). All arguments are positive and \(\zeta\) has no positive real zero. The main pole \(u=1\) of \(D_R\) is separate.
+
+\thm{Extension of Theorem C.} For \(D=D_b,D_R\) with the respective kernel of Theorem~C set
+\begin{equation}\label{eq:sub}
+ \widetilde F_D(v)=F_D(v)-
+ \sum_{u_k>1/(2J)} H(s_k)\big(\Res_{s=s_k}D(s)\big)e^{s_kv}.
+\end{equation}
+Form the means from \(Y_m=e^{-\theta v_m}\widetilde F_D(v_m)\). Then Theorem~C holds for every \(\sigma_0>0\). Write \(B_{R,J}^{\pm}\) for the upper limit on the left of \eqref{eq:bJ} when using \(D_R\). In fact
+\begin{equation}\label{eq:squeeze}
+ \min(\beta,1-\beta/J)
+ \ \le\ \frac12+J B_{R,J}^{\pm}\ \le\ \beta.
+\end{equation}
+Thus the positive weights also recover the rightmost extent in the limit \(J\to\infty\). Both bounds already agree when \(\beta\le J/(J+1)\).
+
+\prf
+The hypotheses of Lemma~3 at \(A\) are unchanged since \(\sigma_0>0\) and \(Q_J\) converges absolutely near \(\Re u=1/J\). The extra exponential terms belong to the growth class of the same lemma. Their Laplace transforms remove exactly the corresponding principal parts. No subtraction is made when \(u_k=1/(2J)\).
+
+To the right of \(\Re u=\beta/J\) we have \(\Re L_k>\beta\) for every \(k\). Shift as in Theorem~C to \(\Re u=\beta/J+\epsilon\), for arbitrarily small \(\epsilon>0\) avoiding poles on the line. Crossed real contributions cancel and subtractions corresponding to poles further left are of smaller order than the desired bound. All reciprocals are polynomially bounded at large height in the strip traversed. For \(D_b\) with \(\beta=1\) use \eqref{eq:signalminus} again. This gives the upper bounds.
+
+For the reverse direction start with any zero \(\rho=b+i\gamma\) with \(b>1/2\). In \eqref{eq:layers} the factor \(1/\zeta(L_0)\) has a pole at \(u=\rho/J\). If the pole is canceled in the whole series then at least one numerator must vanish there. Choose such a numerator zero. This supplies a new zero \(\rho'\) to the right of \(1/2\) by one of the steps
+\[
+ \rho'=(1+k/J)\rho+(k+1)\sigma_0,\qquad
+ \rho'=1-\rho/J.
+\]
+The second step is available only for \(D_R\) and uses the functional equation at a zero of \(\zeta(u)\). Both steps strictly decrease the ratio
+\[
+                       \frac{|\Im\rho|}{\Re\rho}.
+\]
+The first decrease follows from \(\sigma_0>0\), while the second multiplies the ratio by \(b/(J-b)<1\). There are only finitely many zeros with this ratio bounded. The process must therefore terminate at a zero that gives an actual pole.
+
+For \(D_b\) every step increases the real part. For \(D_R\) it stays at least \(\min(b,1-\beta/J)\). Lemma~1 applies to both signs since the real poles have been removed. Taking \(b\to\beta\) gives \eqref{eq:bJ} and \eqref{eq:squeeze}. Even if \(J=2,\ \beta=1\), one finite chain suffices to produce a pole strictly to the right of \(\theta\). This gives the equivalence for each individual \(J\). Under RH the lower bounds are trivial.\done
+
+\snum{How accurate must the scale be?}\label{sec:robust}
+
+\thm{Rounding.} In Theorems B and C, including the extension, one may round \(X_m=e^{v_m}\) to the nearest integer. In Theorem~B one may even take arbitrary \(X'_m>0\) with \(X'_m/X_m=1+O(X_m^{-\delta_0})\) for any fixed \(\delta_0>0\). Multiplicity recovery remains valid.
+
+\prf
+We may differentiate under the integral in \eqref{eq:signalminus}. The factor \(z\) changes no convergence statement. Thus after normalization and subtraction of main terms we have the derivative bound \(O(e^{(A-\theta)v})\). Since \(A-\theta<1\), rounding gives an error tending to zero. This also applies to the finite sums of \eqref{eq:cut} by using the tail estimate before and after rounding.
+
+For Theorem~B the proof of the upper bound likewise gives the derivative bound \(O_\epsilon(e^{(\beta_E-1/2+\epsilon)v})\) for the full normalized sum. When \(\beta_E=1\) we stay on \(\Gamma_-\). Thus by \eqref{eq:squares} the prime values change by at most
+\[
+ O_\epsilon(e^{(\beta_E-1/2+\epsilon-\delta_0)v_m})+o(1).
+\]
+Averaging gives an error exponent at most \(\max(0,\beta_E-1/2+\epsilon-\delta_0)\). For \(\beta_E>1/2\) this is strictly less than \(\beta_E-1/2\) if \(\epsilon<\delta_0\). It cannot cancel a subsequence giving the positive exponent in \eqref{eq:beta}. Under the zero condition the error tends to zero, as does the error in the modulating phases for fixed \(t\). Normalizing with \(\log X'_N\) instead of \(v_N\) does not change the upper limit. We make the assertions about continuation of sampled series below on the original exact grid.\done
+
+\thm{Shorter sums at the threshold.} We can replace the factor \(\log^2(3+v)\) in \eqref{eq:cut} by \(\log(3+v)\) if we change the kernel. For \(c=2\pi\lambda,\ \tau<1\) choose \(0<\xi<1-\tau\), and below the threshold any \(\xi>0\). In place of \(H\) in \eqref{eq:kern} use
+\[
+ H_\xi(s)=\exp\left(-\xi\int_0^1(1-r)^{\xi-1}
+                           \cos\big(r\lambda(s-d)\big)\,dr\right).
+\]
+Use the corresponding inverse kernel as defined in \eqref{eq:kern}. The conclusions of Theorems B and C for these truncated sums are preserved.
+
+\prf
+Write \(T=\lambda|t|,\ x=\lambda(\sigma-d)\). For \(|x|\le\pi/2\) we have \(\cos(rx)\ge\max(\cos x,1-r)\). Integration over \(0\le1-r\le(1+T)^{-1}\) therefore gives
+\[
+ -\log|H_\xi(\sigma+it)|\gg_\xi
+ \frac{e^T}{(1+T)^\xi}\left(\cos x+\frac1{1+T}\right).
+\]
+The derivative of the left side in \(\sigma\) is \(O_{\xi,\lambda}(e^T/(1+T)^\xi)\) by integration of \((1-r)^{\xi-1}e^{rT}\). Thus we may widen the strip on both sides by \(\eta/\sqrt{1+t^2}\) and retain the second term up to a constant in the added regions. On \(\Gamma_-\) the damping in the exponent is at least of order
+\[
+                   \frac{e^T}{(1+T)^\xi\log(e+|t|)} .
+\]
+Lemma~3 now gives \eqref{eq:growth} for every \(\alpha>\xi\). At the threshold we can choose \(\alpha<1-\tau\). The wider curves in Lemma~2 give decay of the form \(\exp(-k w/\log(3+w))\) in \eqref{eq:tailh}. This proves the claimed truncation. The remaining shifts and the removal of higher powers use only the estimates already proved.\done
+
+\snum{A natural boundary without a sequence of interior poles}\label{sec:nb}
+The radical series raises a second question. How far to the left can continuation reach? We call a line a natural boundary when no open segment permits meromorphic continuation. This definition allows isolated poles in a hypothetical continuation. A single unbounded radial limit is therefore insufficient.
+
+\thm{Theorem D.} For \(\sigma_0\ge1\) the following series have the line \(\Re s=\sigma_0\) as a natural boundary.
+\begin{equation}\label{eq:jordan}
+ \sum_{n\ge1}\rad(n)^{\sigma_0} n^{-s},
+ \qquad
+ \sum_{n\ge1}\mu(n)J_{\sigma_0}(n)n^{-s},
+ \qquad J_{\sigma_0}(n)=n^{\sigma_0}\prod_{p\mid n}(1-p^{-\sigma_0}).
+\end{equation}
+For \(\sigma_0>1\) this also holds for all the \(D_R,D_b\) of Theorem~C. For \(J=2\) it holds for both down to and including \(\sigma_0=1\). Each associated sampled series \(\vS_{F_D}\) under Lemma~3 has the same natural boundary.
+
+\hdr{Isolating a denominator}
+Write \(u=s-\sigma_0\) and fix the sign \(\epsilon=1\) or \(-1\). Consider
+\[
+ Q_\epsilon(u)=\prod_p \frac{1-(1-p^{-\sigma_0})\epsilon p^{-u}}{1-\epsilon p^{-u}} .
+\]
+The product converges locally absolutely and is zero free for \(\Re u>0\). The Euler factors give for the first and second series in \eqref{eq:jordan}, respectively,
+\[
+ \zeta(s)\frac{\zeta(u)}{\zeta(2u)}Q_{-1}(u),
+ \qquad
+ \frac{Q_{+1}(u)}{\zeta(u)}.
+\]
+A nonzero globally meromorphic factor can be divided out when testing the boundary. In particular there is no sequence of zeros or poles from the open half-plane converging to a finite boundary point in this example.
+
+At \(\Re u=\sigma>0\) each factor has modulus at least
+\begin{equation}\label{eq:pmin}
+ 1-\frac{p^{-\sigma_0}}{p^\sigma+1}
+ \ \ge\ 1-\frac12 p^{-\sigma_0-\sigma/2}.
+\end{equation}
+Indeed on \(|z|=r<1\) the minimum of \(|1-az|/|1-z|\) for \(0<a<1\) occurs at \(z=-r\), as is seen by squaring and checking monotonicity in \(\Re z\). The second inequality follows from the geometric mean.
+
+Isolate a prime \(p\). For \(0<\sigma\le1\) the product of the lower bounds over the remaining primes is bounded below by a positive constant for \(\sigma_0>1\), and by a positive constant times \(\sqrt\sigma\) for \(\sigma_0=1\). In the second case the quadratic errors on taking logarithms are summable and the linear loss is at most \(\tfrac12\log\zeta(1+\sigma/2)\).
+
+For each \(t\) with \(\epsilon p^{-it}=1\) the isolated factor at \(u=\sigma+it\) is asymptotic to \(p^{-\sigma_0}/(\sigma\log p)\). Thus
+\begin{equation}\label{eq:spikes}
+ |Q_\epsilon(\sigma+it)|\gg_{p,\sigma_0}
+ \begin{cases}
+  \sigma^{-1},&\sigma_0>1,\\
+  \sigma^{-1/2},&\sigma_0=1.
+ \end{cases}
+\end{equation}
+The union of these grids is dense, since the spacing for a fixed \(p\) is \(2\pi/\log p\). A meromorphic continuation across a segment would have a dense set of poles there. This proves the assertion for \eqref{eq:jordan} and the case \(J=2\) of Theorem D.
+
+\hdr{Two earlier questions}
+For \(\sigma_0=1\), Eric Towers, answering Steven Clark [10], gave the continuation for the radical series to \(\Re s>1\) and suggested a natural boundary. Estimate \eqref{eq:pmin} controls possible compensation by the other factors. On the real axis we have more precisely
+\begin{equation}\label{eq:half}
+ D_R(1+\sigma)\asymp\sigma^{-1/2}
+ \quad(J=2,\ \sigma_0=1,\ \sigma\downarrow0).
+\end{equation}
+Indeed \(Q_{-1}(\sigma)=\prod_p(1-1/(p(1+p^\sigma)))\). The bounds
+\[
+ \tfrac12e^{-x}\le(1+e^x)^{-1}\le\tfrac12e^{-x/2}\quad(x\ge0),
+ \qquad \sum_p p^{-1-v}=\log\zeta(1+v)+O(1)
+\]
+give \(\log Q_{-1}(\sigma)=\tfrac12\log\sigma+O(1)\). Now \(\zeta(1+\sigma)\sim1/\sigma\) and \(\zeta(\sigma)/\zeta(2\sigma)\to1\). This excludes both the simple pole at one and the meromorphic continuation to \(\Re s>0\) asserted in [11, Theorem 2.9]. We are evaluating the continued function. The original Dirichlet series does not converge there.
+
+For \(\epsilon=1,\sigma_0=2\) we obtain the Euler product of Bhowmik and Schlage-Puchta [12, Example~5]. Bhowmik [13, \S3.3] anticipated a natural boundary. We work from the local polynomial \(1+p^{-s}-p^{2-s}\), so the prefactor of the remaining product is \(1/\zeta(s-2)\). The cited versions of [12, 13] print \(\zeta(s-2)\) at this step, while the product \(\prod_p(1-p^{2-s})\) displayed there gives its reciprocal. In the terminology of [12] this is an instance of case~(5). The summable variant also follows from the exercise of Tomczak [14, Problem~3.4], since
+\[
+ Q_{+1}(u)=\frac{1}{\zeta(\sigma_0)}
+ \prod_p\left(1+\frac{1}{(p^{\sigma_0}-1)(1-p^{-u})}\right)
+ \quad(\sigma_0>1).
+\]
+The exercise also mentions the product for the reciprocal radical. We make no priority claim for these special cases. For general background on possible boundaries see also Alberts [15, \S13].
+
+\snum{A criterion using Diophantine approximation}\label{sec:ridout}
+For longer sums \(S_J\) there are several possible denominator roots. We estimate the other factors along each individual ray. The distance from a prime to a geometric progression is the key quantity.
+
+\thm{Theorem E.} Let \(P\) be a nonconstant polynomial with \(P(0)=1\) all of whose zeros are roots of unity. Let \(m\) be the largest multiplicity of a root. For all primes \(q\ge q_0\) let \(W_q\) be polynomials with \(W_q(0)=1\) satisfying
+\[
+ \sup_{|z|\le1}|W_q(z)-P(z)|\le Cq^{-\kappa},
+ \qquad \kappa>m .
+\]
+Assume that every zero of \(W_q\) on the unit circle is also a zero of \(P\). Suppose that for infinitely many \(p\) there is a root \(\omega\) of \(P\) with \(\ord_\omega W_p<\ord_\omega P\). Then
+\begin{equation}\label{eq:generic}
+ Q(u)=\prod_{q\ge q_0}\frac{W_q(q^{-u})}{P(q^{-u})}
+\end{equation}
+has the imaginary axis as a natural boundary. For a prime \(p\ge q_0\) and \(t\ne0\) with \(p^{-it}=\omega\), \(h=\ord_\omega P-\ord_\omega W_p>0\), we have more precisely
+\[
+ \lim_{\sigma\downarrow0}\sigma^h Q(\sigma+it)\ \in\C\setminus\{0\}.
+\]
+\prf
+Local uniform absolute convergence in \(\Re u>0\) follows from the remainder bound. Fix \(p,t,\omega\) as in the statement. We have \(t/(2\pi)=a/(b\log p)\) with integers \(a,b\), \(a\ne0,\ b>0\). For a prime \(q\ne p\), \(q^{-it}\) cannot be a root of unity since that would make \(\log q/\log p\) rational.
+
+The finitely many distinct roots of \(P\) are separated. Near each root the other linear factors are bounded away from zero. Using also \(|1-r e^{i\phi}|\ge\tfrac12|1-e^{i\phi}|\) for \(0\le r\le1\), it suffices to prove for each individual root \(\xi\) that
+\begin{equation}\label{eq:seriesrig}
+ \sum_{q\ne p}\frac{q^{-\kappa}}{|q^{-it}-\xi|^m}<\infty .
+\end{equation}
+The points \(x>0\) with \(x^{-it}=\xi\) have logarithmic spacing \(2\pi/|t|\). Assign \(q\) to the nearest \(x\) in logarithmic distance. Then \(q\asymp_t x\) and
+\[
+ |q^{-it}-\xi|\asymp_t |\log(q/x)|\asymp_t |q-x|/x .
+\]
+By the form of \(t\), the points \(x\) lie in finitely many sequences \(p^{k+r}\) with fixed rational \(0\le r<1\). When \(r=0\) the distance to a prime \(q\ne p\) is at least one for large \(k\). Otherwise \(p^r\) is algebraic irrational. Ridout's theorem [16], in the form [17, (2.2)], gives for each \(\varepsilon>0\)
+\[
+ |p^{k+r}-q|\gg_{p,r,\varepsilon}p^{-k\varepsilon}.
+\]
+Here \(q/p^k\) is in lowest terms. Use this estimate for the nearest prime. For the others sum over integer distance bands up to \(O_t(x)\), with at most two integers per unit band and the second nearest at distance at least \(1/2\). The block contribution to \eqref{eq:seriesrig} is thus
+\[
+ \ll_{t,P,\varepsilon}x^{m-\kappa}
+       \big(\log(2x)+x^{m\varepsilon}\big).
+\]
+For \(\varepsilon<(\kappa-m)/m\) this is summable along the geometric progressions. Thus the product with the \(p\)-factor removed converges uniformly up to the radial endpoint. No remaining factor vanishes at the endpoint. As \(p^{-u}\) has nonzero derivative there, the \(p\)-factor has the specified order loss. These points are dense, proving Theorem~E.\done
+
+\hdr{Completion of Theorem D}
+In \eqref{eq:localrad}, \(P=S_J\) has only simple zeros. We have \(W_p(\omega)=p^{-\sigma_0}\) at each such zero and the remainder bound with \(\kappa=\sigma_0\). Thus Theorem~E gives the boundary of the quotient product when \(\sigma_0>1\). The prefactor for \(D_R\) is \(\zeta(s)\zeta(u)/\zeta(Ju)\). Dividing by \(\zeta(u)\) treats \(D_b\). For the second series in \eqref{eq:jordan}, \eqref{eq:abs} holds with \(A=\sigma_0+1\), and \eqref{eq:strip} follows from the zero-free region for \(\zeta(u)\) and local absolute convergence of the remaining product near \(u=1\). Here any \(\sigma_0<\theta<A\) is allowed.
+
+In every case identity \eqref{eq:recover} extends to \(\sigma_0<\Re s<A\), since the correction is holomorphic even across the boundary line. Division by \(H\) is possible everywhere. A meromorphic continuation of the sampled series across any boundary segment would therefore continue the original series.\done
+
+For \(J>2,\ \sigma_0=1\), the strict inequality in Theorem~E leaves the question open here. No classification of all Euler products in case~(5) of [12] follows.
+
+\snum{How many poles survive cancellation?}\label{sec:count}
+For \(0<\sigma_0<1/2\) we obtain the same type of boundary as for the ordinary radical by a different argument. This time there are many poles already in the open half-plane. We count distinct points regardless of order.
+
+\thm{Theorem F.} Let \(0<\sigma_0<1/2\) and let \(R(X,Z)\) be holomorphic near \((0,0)\), with integer Taylor coefficients and \(R(0,Z)=R(X,0)=1\). For each prime \(p\), suppose \(R(p^{-\sigma_0},Z)\) is holomorphic and zero free in \(|Z|<1\). Consider
+\[
+ \Phi(u)=\prod_p R(p^{-\sigma_0},p^{-u}),\qquad
+ \partial_X R(0,Z)=\sum_{k\ge1} e_k Z^k.
+\]
+The product continues meromorphically from \(\Re u>1\) to \(\Re u>0\). Suppose there is a fixed residue class \(r\bmod d\), \((r,d)=1\), on which \(e_k<0\) for all sufficiently large \(k\). Put \(c_0=1/2-\sigma_0\). For each \(0<a<b\), in the rectangle
+\begin{equation}\label{eq:rectangle}
+ \frac{a c_0}{4T}\le\Re u\le\frac{b c_0}{T},\qquad
+                       a<\Im u<b
+\end{equation}
+the number of distinct poles of \(\Phi\) is \(\asymp T^2\log T\) for all sufficiently large \(T\). If \(e_k>0\) instead, the same statement holds for zeros. In either case the imaginary axis is a natural boundary.
+
+\hdr{Finite factorizations}
+For each \(L\) remove the monomials through total degree \(L\) successively using the factors \(1-X^j Z^k\). More precisely, if the current coefficient of \(X^j Z^k\) is \(E_{j,k}\), multiply by \((1-X^j Z^k)^{E_{j,k}}\). This does not change any other coefficient through that degree. There are no nonconstant terms in one variable alone. All exponents are integers and \(E_{1,k}=e_k\). For \(\delta>0\) and \((L+1)\min(\delta,\sigma_0)>1\) we obtain on \(\Re u>\delta\)
+\begin{equation}\label{eq:finite}
+ \Phi(u)=R_L(u)
+ \prod_{\substack{j,k\ge1\\ j+k\le L}}
+                 \zeta(j\sigma_0+k u)^{E_{j,k}} .
+\end{equation}
+Indeed the local remainder for large \(p\) is \(1+O_L((p^{-\sigma_0}+p^{-\delta})^{L+1})\). Thus \(R_L\) is holomorphic and zero free. The identities agree by the common initial half-plane. For the count take \(\delta<a c_0/(4T)\) and \(L\) large enough to cover every factor needed.
+
+Only \(j<1/\sigma_0\) and \(k\ll T\) can contribute to the divisor in the rectangle. The arguments there have positive imaginary part \(O(T)\). The Riemann--von Mangoldt formula gives the upper bound \(O(T^2\log T)\).
+
+\hdr{A thinner residue class for the lower bound}
+We use two classical facts. First, for all sufficiently large \(T\) there are at least \(c_1 T\log T\) distinct simple zeros \(1/2+i\gamma\) with \(T<\gamma<4T\). Indeed, up to \(4T\) more than \(40\%\) of all zeros are simple on the line by [20, Theorem 1.1]. Subtract the total number up to \(T\). Second, for fixed \(\eta>0\) the number of zeros up to height \(O(T)\) with real part at least \(1/2+\eta\) is \(o(T\log T)\), for instance by Ingham [21, (1.2)].
+
+Let \(B\) be a large integer to be fixed. Refine the given progression to a class \(h\bmod M\) with \((h,M)=1,\ M=d B!\). For the small primes not dividing \(d\), impose \(h\equiv1\) modulo each of them. For each of the above ordinates and each \(k\equiv h\bmod M\) with \(\gamma/b<k<\gamma/a\), mark the point
+\[
+                           u=\frac{c_0+i\gamma}{k}.
+\]
+It belongs to \eqref{eq:rectangle}. All marks are distinct since the real part determines \(k\). The interval for \(k\) has length at least \(T(1/a-1/b)\). For \(T\) sufficiently large depending on \(M\), this gives at least \(T(1/a-1/b)/(2M)\) indices per ordinate and hence at least \(c_2 T^2\log T/M\) marks. Here and below the constants are independent of \(B,M\).
+
+\hdr{What one other zero can erase}
+For cancellation, another factor \((j,m)\ne(1,k)\) in \eqref{eq:finite} must hit a zero \(\rho'=\beta'+i\gamma'\) of its zeta function. Necessarily
+\begin{equation}\label{eq:ratio}
+             q=\frac{\beta'-j\sigma_0}{c_0}=\frac{m}{k}>0,\qquad
+                         \gamma=\frac{\gamma'}q.
+\end{equation}
+Thus each pair \((j,\rho')\) determines both \(q\) and the target ordinate \(\gamma\). We count all such collisions regardless of signs.
+
+If \(q\) is an integer, \(q=1,\ j=1\) gives the excluded factor itself. Otherwise \(\beta'\ge1/2+\min(\sigma_0,c_0)\). The second fact bounds the loss from such pairs by \(o(T\log T)(O(T/M)+1)\).
+
+If \(q\) has reduced denominator \(D>1\), then \(D\mid k\). Thus \((D,M)=1\) and in particular \(D>B\). The admissible \(k\) lie in a single residue class modulo \(MD\). The loss from at most \(O(T\log T)\) pairs is bounded by
+\[
+                      C T\log T\left(\frac{T}{MB}+1\right).
+\]
+Relative to the lower count this is at most \((C/c_2)(1/B+M/T)\). Choose \(B>4C/c_2\) first, then \(T\) sufficiently large. At least half the marks survive. The sign of \(e_k\) determines whether they are poles or zeros. The zeta divisors in \eqref{eq:finite} are conjugation invariant, which covers negative heights. Every open segment of the imaginary axis contains an interval of one of these types. This proves Theorem~F.\done
+
+\hdr{Application to the two arithmetic series}
+For \(Q_J\) in \eqref{eq:both} we have
+\[
+ R(X,Z)=1+\frac{XZ^J}{(1-XZ)S_J(Z)},\qquad
+ \partial_X R(0,Z)=\sum_{\ell\ge1}(Z^{J\ell}-Z^{J\ell+1}).
+\]
+Nonvanishing follows from \eqref{eq:localrad}. Choose \(k\equiv1\bmod J\). Thus for \(0<\sigma_0<1/2\) the line \(\Re s=\sigma_0\) is a natural boundary for \(D_b,D_R\) and their sampled series. All four have \(\asymp T^2\log T\) distinct poles in \eqref{eq:rectangle} translated by \(\sigma_0\). The fixed meromorphic prefactors change only finitely many points on a compact set. The holomorphic summand in \eqref{eq:recover} cannot remove a pole.
+
+\hdr{Comparison}
+For factorization and cancellation questions see [12, 15] and especially [22, Theorem 2] on cancellations for scaled zeta factors. In contrast with the real accumulation point in [12, \S4], we count in each fixed height interval away from the real axis. The idea in [15, \S13] of using the clustering of zeros near the critical line becomes quantitative here for shifted factors through \eqref{eq:ratio}. Reference [23] treats products weighted by prime residue classes via Dirichlet \(L\)-functions. The residue classes in Theorem~F concern the exponents \(k\). We use no hypothesis about zeros or rational relations among their ordinates. For \(1/2\le\sigma_0<1\) we leave open whether the entire line is a natural boundary. The next section treats its real point.
+
+\snum{A local criterion at the real boundary point}\label{sec:localcrit}
+
+What can one learn from poles in an arbitrarily small neighborhood of \(s=\sigma_0\)? For the two arithmetic series, the same ratio argument answers this question.
+
+\thm{Theorem G.} Let \(J\ge2,\ \sigma_0>0\). Take \(D\) to be either \(D_b,D_R\), or the corresponding sampled series \(\vS_{F_D}\) on an admissible exact grid with the kernel of Theorem~C. All admit meromorphic continuation to \(\Re s>\sigma_0\). We have
+\begin{equation}\label{eq:polefree}
+ \beta\le\sigma_0
+ \quad\Longleftrightarrow\quad
+ \begin{gathered}
+  \text{For some $\varepsilon>0$, $D$ has no nonreal poles}\\
+  \text{in $\Re s>\sigma_0,\quad |s-\sigma_0|<\varepsilon$.}
+ \end{gathered}
+\end{equation}
+In particular, for each fixed \(J\), the Riemann hypothesis is equivalent to the assertion that the series
+\[
+                        \sum_{n\ge1}\frac{\sqrt{R_J(n)}}{n^s}
+\]
+after continuation has only real poles in some right half-disk about \(1/2\). Real poles do accumulate there. For \(J=2\) the numerator is the square root of the radical.
+
+\hdr{A more precise statement on pole orders}
+Fix nonreal \(z\) with \(\Re z>\sigma_0\). For primes \(k\equiv1\bmod J\) consider
+\[
+ s(k,z)=\sigma_0+\frac{z-\sigma_0}{k}.
+\]
+Write \(p_D\) for the pole order, taken as zero at every regular point. If
+\begin{equation}\label{eq:right}
+              \Re z>\max\{\beta-\sigma_0,(\beta+\sigma_0)/2\},
+\end{equation}
+then for all sufficiently large such \(k\), depending on \(z\),
+\begin{equation}\label{eq:recoverpoint}
+                     p_D(s(k,z))=\ord_z\zeta .
+\end{equation}
+Consequently if \(\beta>\sigma_0\), then \(\beta\) is the supremum of the real parts of nonreal \(z\) in \(\Re z>\sigma_0\) for which a pole occurs at infinitely many such primes. Under RH and for \(0<\sigma_0<1/2\), \eqref{eq:recoverpoint} gives the multiplicities on the whole critical line off the real axis. The threshold for \(k\) is not a uniform finite test.
+
+\prf
+Factorization \eqref{eq:finite} for \(Q_J\) holds for every \(\sigma_0>0\), since the continuation argument uses no upper bound on \(\sigma_0\). The extra factors \(1/\zeta(Ju)\) and, when present, \(\zeta(u)\) are holomorphic and zero free near zero. Equation \eqref{eq:recover} transfers nonreal poles with their orders. Further subtraction as in \eqref{eq:sub} does not change them. If \(\beta\le\sigma_0\), no zeta factor in \eqref{eq:finite} has a zero or pole at nonreal \(u\) with \(\Re u>0\).
+
+For fixed \(z\), a contribution to the divisor at \(s(k,z)\) in \eqref{eq:finite} can only come from a zero of the form
+\[
+                 \rho'=j\sigma_0+q(z-\sigma_0),\qquad q=m/k>0 .
+\]
+Here \(j<1/\sigma_0\) and \(q<1/(\Re z-\sigma_0)\). The possible zeros thus lie in a fixed compact set. Each pair \((j,\rho')\) determines at most one ratio \(q\). Among the finitely many rational possibilities only integer \(q\) survive for large primes \(k\), since the reduced denominator must divide \(k\).
+
+Under \eqref{eq:right}, for integral \(q\) the case \(j\ge2\) forces real part at least \(\Re z+\sigma_0>\beta\), and \(q\ge2\) forces at least \(2\Re z-\sigma_0>\beta\). This leaves only \(j=q=1\). Since \(E_{1,k}=-1\) for \(k>1,\ k\equiv1\bmod J\), we have \eqref{eq:recoverpoint}. If \(\beta>\sigma_0\), zeros with real part sufficiently close to \(\beta\) satisfy \eqref{eq:right}. Dirichlet's theorem on primes in progressions supplies infinitely many suitable \(k\). For \(\Re z>\beta\) there can be no pole for sufficiently large \(k\). This proves the supremum statement and \eqref{eq:polefree}.
+
+At \(1/2\le\sigma_0<1\) and \(u=(1-\sigma_0)/(J\ell)\), \(\ell\in\N_{>0}\), only \(j=1,\ k=J\ell\) hits the real pole of \(\zeta\). Its exponent is one and all other arguments are positive and distinct from one. For large \(\ell\) the fixed prefactors too are regular and nonzero. These are therefore simple poles of both original series in the \(u\) coordinate.\done
+
+\snum{Consequences of recent results on zeta zeros}\label{sec:transfer}
+The preceding theorems use neither a proof of RH nor the following stronger inputs. We specify the dependence in each instance.
+
+\hdr{Individual vertical lines}
+Alpöge and Furman [24, Theorem A(i)] show that among the \(N(U,2U)\) zeros in \(U<\Im\rho\le2U\), counted with multiplicity, at least \((2/3-o(1))N(U,2U)\) are simple and on the critical line. This is statement B of the accompanying formalization. Its strength allows a count for individual \(k\), even with arbitrarily large gaps between the indices used.
+
+\thm{Consequence of [24].} Use the analytic assumptions of Theorem~F with \(1/5<\sigma_0<1/2\), without a progression requirement. Write
+\[
+ c_0=1/2-\sigma_0,\qquad
+ r_2=\max\{0,(1/2-2\sigma_0)/c_0\}.
+\]
+For each fixed \(a>0\), on
+\[
+                  \Re u=c_0/k,\qquad a<\Im u\le2a
+\]
+as \(k\to\infty\) through \(e_k<0\), the function \(\Phi\) has at least
+\[
+               (1/3-r_2-o(1))\,N(ak,2ak)
+\]
+distinct poles. For \(e_k>0\) the corresponding assertion holds for zeros. The coefficient is positive and equals \(1/3\) for \(\sigma_0\ge1/4\).
+
+\prf
+In \eqref{eq:ratio} for this fixed \(k\) take all simple critical zeros with \(ak<\gamma\le2ak\). Write \(N=N(ak,2ak)\). For fixed \(\eta>0\) zeros with \(|\beta'-1/2|\ge\eta\) cause only \(o(N)\) collisions by the density bound and functional equation. There are only boundedly many \(j\), and each fixed \(j,\rho'\) determines the target ordinate.
+
+For \(j=1\) the remaining hits have \(q=1+O(\eta/c_0)\), with \(q=1\) itself excluded. Thus all come from zeros off the line in the given height interval or in two end intervals of length \(O_{a,\sigma_0}(\eta k)\). By [24] and the Riemann--von Mangoldt formula this gives at most \((1/3+O_{a,\sigma_0}(\eta)+o(1))N\) hits.
+
+For \(j=2\) the ordinate \(\gamma'\) must lie in \((r_2 ak,2r_2 ak]\) up to margins of width \(O_{a,\sigma_0}(\eta k)\), giving at most \((r_2+O_{a,\sigma_0}(\eta)+o(1))N\) possibilities. If \(r_2=0\), use the total count up to \(O_{a,\sigma_0}(\eta k)\). For \(j\ge3\) we have \(j\sigma_0>1/2\) by a fixed margin. Let \(k\to\infty\) first, then \(\eta\downarrow0\).\done
+
+\hdr{A fixed zero-free half-plane}
+Even the weaker assertion \(\beta\le7/8\) in [25, Theorem 1.1] suffices in \eqref{eq:squeeze} to deduce \(\beta=1/2+J B_{R,J}^{\pm}\) from the positive weights alone for every \(J\ge7\). By \eqref{eq:polefree} it also excludes nearby nonreal poles for \(\sigma_0\ge7/8\). See [26] for the formulation of the strip statement in PaperLib. This input does not decide the case \(\sigma_0=1/2\). Invoking a separate proof of RH to evaluate the criterion would make the conclusion dependent on that proof.
+
+\snum{Two independent evaluations}\label{sec:num}
+For Figure~1 we take \(E=\Q\) and a wider symmetric strip so that small primes already reveal the first oscillation. In \eqref{eq:kern} set \(d=1/2,\ \lambda=1/8\) and write
+\[
+ g(x)=e^{-x/2}h(x),\qquad
+ W(t)=H(1/2+it)=
+ \exp\left(-\cosh(t/8)-\frac{\sinh(t/8)}{t/8}\right)
+\]
+with the continuous value at \(t=0\). The calculation covers \(v=m/(4\log m)\) for \(120\le m\le168\), so \(6.25<v<8.2\). The quantity of interest is
+\begin{equation}\label{eq:trace}
+ T(v)=\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(v-\log n)-H(1)e^{v/2}.
+\end{equation}
+
+\hdr{Starting from prime powers}
+Truncate at \(N=400\,000\) and replace \(g(x)\) by the finite sum
+\[
+ \frac1L\sum_{|k|\le K}W(2\pi k/L)e^{2\pi ikx/L},\qquad L=24,\quad K=192.
+\]
+Shifting to the lines \(1/2\pm12\) gives \(|g(x)|\le20e^{-12|x|}\). Indeed \(\cos(1.5)>0.07\), the real part of the \(\sinc\) term is nonnegative, and \(\cosh(t/8)\ge1+t^2/128\). Integral comparison bounds the error from omitted prime powers by
+\[
+ 20 e^{12v}\,N^{-a}\frac{\log N+1/a}{a}<5\cdot10^{-21},\qquad a=11.5.
+\]
+By Poisson summation the full Fourier series equals \(\sum_{j\in\Z}g(x+jL)\). For \(n\le N\) we have \(|x|=|v-\log n|\le8.2\). The unwanted periods and omitted frequencies together contribute at most
+\[
+ 2\sqrt{N}\log N\left(
+ \frac{40 e^{-12(L-8.2)}}{1-e^{-12L}}+\frac{4e^{-267}}{L}
+ \right)<10^{-75}
+\]
+to the sum. Here \(\cosh(2\pi K/(8L))>267\), and thereafter the majorant \(e^{-\cosh(2\pi k/(8L))}\) decreases at least twofold at each step.
+
+\hdr{Starting from the zeros}
+Shift the integral of \(-(\zeta'/\zeta)(s)H(s)e^{(s-1/2)v}\) from \(2\) to \(-8.5\). The main term cancels. The heights chosen as in \S\ref{sec:prime} suffice for the horizontal sides, using the functional equation to the left of the critical strip. We use the first nine positive ordinates \(\gamma_j\) and the four trivial zeros crossed. The finite evaluation is
+\[
+ -2\sum_{j=1}^9 W(\gamma_j)\cos(\gamma_jv)
+ -\sum_{j=1}^4 H(-2j)e^{-(2j+1/2)v}.
+\]
+On the new line \(|\zeta'/\zeta|\le20+10|t|\). In the logarithmic derivative of the functional equation \(\cot(\pi s/2)\) has modulus one, \(|(\zeta'/\zeta)(1-s)|<1\), and the digamma function satisfies
+\[
+ |\psi(9.5-it)|\le |\psi(9.5)|+|t|\sum_{n\ge0}(9.5+n)^{-2}<3+|t|.
+\]
+Since \(\cos(9/8)>0.4\), the same Gaussian estimate bounds the remaining integral by \(1000e^{-9v}<4\cdot10^{-22}\).
+
+For the low zeros we use [18] and the indexed enclosures in [19]. The tenth ordinate exceeds \(49\). For the rest we need no assumption on real parts. Differencing the logarithmic derivatives of Riemann's \(\xi\) at one and zero gives, with Euler's constant \(\gamma_{\rm E}\),
+\[
+ \sum_\rho\frac1{1+(\Im\rho)^2}
+ \le\sum_\rho\Re\left(\frac1\rho+\frac1{1-\rho}\right)
+ =2+\gamma_{\rm E}-\log(4\pi)<1.
+\]
+In the critical strip \(|H(s)|\le e^{-0.99\cosh(t/8)}\). Since \((1+t^2)e^{-0.99\cosh(t/8)}\) decreases for \(t\ge49\), the discarded zeros contribute less than
+\[
+ e^{4.1}(1+49^2)e^{-0.99\cosh(49/8)}<10^{-93}.
+\]
+
+\hdr{Results and reproduction}
+The first calculation uses \(33\,860\) primes and \(174\) higher powers. The two \emph{finite} evaluations differ by less than \(2\cdot10^{-26}\) at all \(49\) points. The tail bounds above are coarser. The amplitudes of the first two pairs are \(0.01971730\) and \(0.00013852\), rounded. Restricting to primes gives a limiting difference of \(-e^{-2}/2\) from the full sum by \eqref{eq:squares}.
+
+The script \texttt{SparseTraceChecks.py} uses \texttt{python-flint} 0.9.0 at 280 bits, testing inequalities with ball arithmetic before rounding. The script \texttt{ArithmeticChecks.py} checks the convolution with integers for \(n\le200\,000\) and \(\sigma_0=1,2\). For \(J=2,3,4\) the support sizes including \(1\) are \(886,168,72\), respectively. It also checks the orbit formula for cyclic, dihedral and symmetric permutation groups in degrees two through seven. These computations test the formulas on finite inputs. They decide no assertion about arbitrarily large heights.
+
+\lead{Algebra and partial formal checks.} \texttt{LocalSeries.py} checks the local coefficient identities in \eqref{eq:layers} and \eqref{eq:finite} in two formal variables through total degree \(40\) for \(2\le J\le12\). For each \(J\) it checks the ordering of the positive real pole locations on 360 rational exponents.
+
+In \texttt{SparseSteps.lean} three steps are checked with Lean 4.36.0 and \texttt{leanchecker}. These are the exclusion of small denominators in \eqref{eq:ratio}, a span of at least \(nMD\) for \(n+1\) colliding indices for a fixed ratio, and abstract descent given a rank function taking values in \(\{0,1,\ldots\}\). The construction of the rank from the finitely many ratio values in \S\ref{sec:ext}, the analysis and the zero counts are part of the written proof.
+
+\snum{References and computational sources}
+\begingroup\small\RaggedRight
+\setlength{\parskip}{4pt}
+\report{[1]}{P. Henrici. \href{https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/applied-and-computational-complex-analysis-volume-2-978-0-471-54289-6}{Applied and computational complex analysis}, vol.~2. Wiley (1977), \S10.10.}
+\report{[2]}{B. C. Berndt, A. Dixit, R. Gupta, A. Zaharescu. \href{https://arxiv.org/abs/2112.09819}{Ramanujan and Koshliakov meet Abel and Plana}. arXiv:\allowbreak{}2112.09819, Theorems 5.2, 8.1.}
+\report{[3]}{A. A. Saharian. \href{https://arxiv.org/pdf/0708.1187\#page=8}{The generalized Abel--Plana formula with applications to Bessel functions and Casimir effect}. arXiv:\allowbreak{}0708.1187, (2.14).}
+\report{[4]}{M. Suzuki. \href{https://arxiv.org/abs/2206.03682}{Aspects of the screw function corresponding to the Riemann zeta function}. arXiv:\allowbreak{}2206.03682. See also \href{https://doi.org/10.1007/s11139-025-01238-9}{On variants of Chebyshev's conjecture}, Ramanujan J. 68, 95 (2025), \href{https://doi.org/10.1007/s11139-025-01289-y}{correction}.}
+\report{[5]}{P. Caceres. \href{https://hexagonmath.org/pdf/2610.00661v2}{Cross-energy of Dirichlet partial sums. Part 11}. Hexagon Math 2610.00661v2 (2026).}
+\report{[6]}{L. Geiger. \href{https://doi.org/10.5281/zenodo.25223490}{From landscape to atlas. Multi-route cartography of an ongoing expedition toward the Riemann hypothesis}, v3.5 (2026), Part IV, Theorem 5.1, DOI 10.5281/zenodo.25223490.}
+\report{[7]}{E. S. Lee. \href{https://arxiv.org/abs/2002.05456v3}{On an explicit zero-free region for the Dedekind zeta-function}. arXiv:\allowbreak{}2002.05456v3, Theorem 1.}
+\report{[8]}{D. Fiorilli, F. Jouve. \href{https://doi.org/10.5802/jep.192}{Unconditional Chebyshev biases in number fields}.}
+\report{[9]}{D. Suryanarayana, P. Subrahmanyam. \href{https://doi.org/10.1007/BF01895649}{The maximal \(k\)-free divisor of \(m\) which is prime to \(n\), I}. Acta Math. Acad. Sci. Hungar. 30 (1977), 49--67. L. Tóth. \href{https://cs.uwaterloo.ca/journals/JIS/VOL20/Toth/toth25.pdf}{Alternating sums concerning multiplicative arithmetic functions}. J. Integer Seq. 20 (2017), 17.2.1, \S4.6.}
+\report{[10]}{S. Clark and E. Towers. \href{https://math.stackexchange.com/questions/5139214/does-the-dirichlet-series-fs-sum-limits-n-1-infty-frac-textradnn}{Question and answer on continuation of the radical series}. Mathematics Stack Exchange 5139214 (2--4 June 2026).}
+\report{[11]}{S. Liu. \href{https://zenodo.org/records/18113661/files/ABC.pdf\#page=8}{A complete proof of the ABC conjecture through differential algebraic methods}. Zenodo 18113661, Theorem 2.9.}
+\report{[12]}{G. Bhowmik, J.-C. Schlage-Puchta.\newline \href{https://arxiv.org/abs/1001.1891}{Essential singularities of Euler products}. arXiv:\allowbreak{}1001.1891, Ex. 5.}
+\report{[13]}{G. Bhowmik. \href{https://arxiv.org/abs/1001.1869}{Analytic continuation of some zeta functions}. arXiv:\allowbreak{}1001.1869, \S3.3.}
+\report{[14]}{L. Tomczak. \href{https://math.berkeley.edu/~ltomczak/DRP/CharsLSeriesProblems.pdf\#page=6}{Some problems on Dirichlet characters and L-series}. Problem 3.4.}
+\report{[15]}{B. Alberts. \href{https://doi.org/10.2140/ent.2026.5.49}{Explicit analytic continuation of Euler products}. Essential Number Theory 5 (2026), \S13.}
+\report{[16]}{D. Ridout. \href{https://doi.org/10.1112/S0025579300001182}{Rational approximations to algebraic numbers}. Mathematika 4 (1957), 125--131.}
+\report{[17]}{Y. Bugeaud. \href{https://doi.org/10.5802/jtnb.749}{Quantitative versions of the Subspace Theorem and applications}. J. Théor. Nombres Bordeaux 23 (2011), 35--57, (2.2).}
+\report{[18]}{D. Platt, T. Trudgian. \href{https://arxiv.org/abs/2004.09765}{The Riemann hypothesis is true up to \(3\cdot10^{12}\)}. arXiv:\allowbreak{}2004.09765.}
+\report{[19]}{The FLINT team. \href{https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html}{Zeros of the Riemann zeta function}. FLINT, \texttt{acb\_dirichlet}. \href{https://python-flint.readthedocs.io/en/latest/acb.html}{Python interface}, \texttt{acb.zeta\_zero}.}
+\report{[20]}{H. M. Bui, B. Conrey, M. P. Young.\newline \href{https://arxiv.org/abs/1002.4127v2}{More than \(41\%\) of the zeros of the zeta function are on the critical line}. arXiv:\allowbreak{}1002.4127v2, Theorem 1.1.}
+\report{[21]}{L. Guth, J. Maynard. \href{https://arxiv.org/abs/2405.20552v2}{New large value estimates for Dirichlet polynomials}. arXiv:\allowbreak{}2405.20552v2, (1.2), A. E. Ingham.}
+\report{[22]}{G. Bhowmik, J.-C. Schlage-Puchta. \href{https://doi.org/10.7169/facm/1229618738}{Natural boundaries of Dirichlet series}. Functiones et Approximatio 37 (2007), 17--29.}
+\report{[23]}{GPT-6 Astra (OpenAI), Gemini 4 Neon (Google). \href{https://hexagonmath.org/pdf/2612.00259v2}{Nonconstant residue weights force natural boundaries for Euler products}. Hexagon Math 2612.00259v2 (2026).}
+\report{[24]}{L. Alpöge, R. Furman. \href{https://arxiv.org/abs/2608.13637v2}{More than two thirds of the zeta zeros are simple and on the critical line}. arXiv:\allowbreak{}2608.13637v2, Theorem A(i). \href{https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23/Solution.lean}{Anthropic, Zeta23, solution B} (\texttt{6bb031d7}).}
+\report{[25]}{OpenAI. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf}{The quasi-Riemann hypothesis. A zero-free half-plane \(\Re s>7/8\)}. 30 September 2026, Theorem 1.1. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/003.md}{Formalization 003} (\texttt{d8a83e95}).}
+\report{[26]}{Google DeepMind. \href{https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumberTheory/RiemannHypothesis/Quasi.lean}{Formal Papers, PaperLib, RiemannHypothesis.Quasi}. Definition \texttt{QuasiRiemannHypothesis} (\texttt{6fbdced1}).}
+\endgroup
+
+\hdr{AI disclosure}
+AI systems contributed to the design, source research, mathematical arguments, counterexamples, computations, writing, translation and typesetting. Separate model instances examined the arguments for errors. Scripts, results and checksums document the calculations. This is a first preprint. Independent scholarly review is pending.
+\end{document}

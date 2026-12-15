@@ -22,6 +22,8 @@ Language / Sprache: **English** | **[Deutsch](README_de.md)**
 
 [Ten PDFs on Zenodo](https://doi.org/10.5281/zenodo.25223490) · [Sources and evidence](paper/v3.5/) · [Literature index](paper/v3.5/Literatur/) · [Checksums](paper/v3.5/SHA256.tsv)
 
+**Companion paper.** [Sparse sampling of Laplace transforms and the zeros of zeta functions](paper/sparse-sampling/) gives a sharp sampling theorem and a local criterion in terms of nonreal poles of a series weighted by the square root of the radical. [Zenodo 0.1](https://doi.org/10.5281/zenodo.25239350) · [Reproduce the checks](paper/sparse-sampling/Calculations/README.md).
+
 For an overview start with Part V. To check a specific route, use the arguments in Part IV and the primary sources linked from the literature index. The software version remains 3.1.2.
 
 ---

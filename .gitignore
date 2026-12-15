@@ -225,3 +225,7 @@ _scripts/
 # Published Even Dominance 2.3 PDFs, Zenodo 24449282
 !/paper/even-dominance-2.3/RH_Even_Dominance_Proof_en.pdf
 !/paper/even-dominance-2.3/RH_Even_Dominance_Proof_ger.pdf
+
+# Two published PDFs of the separate sparse-sampling preprint
+!/paper/sparse-sampling/SparseSampling_en.pdf
+!/paper/sparse-sampling/SparseSampling_ger.pdf

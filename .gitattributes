@@ -15,3 +15,4 @@
 
 # Preserve the bytes recorded in the edition manifest on all platforms.
 paper/v3.5/** -text
+paper/sparse-sampling/** -text

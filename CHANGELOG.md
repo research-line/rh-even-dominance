@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added on 15 December 2026
 
+- [Sparse sampling of Laplace transforms and the zeros of zeta functions](paper/sparse-sampling/) is a separate [preprint 0.1](https://doi.org/10.5281/zenodo.25239350) with English and German sources, the published PDFs, three Python calculations, discrete Lean proofs and a replay tool. The new criteria do not supply an independent proof of RH.
+
 - [Atlas 3.5](paper/v3.5/) with all five parts in English and German. The [Zenodo edition](https://doi.org/10.5281/zenodo.25223490) contains the same ten PDFs. The repository adds TeX sources, a literature index, computations, Lean evidence and a SHA-256 manifest.
 - The [open-route companion 2.3](paper/even-dominance-2.3/) has two verified PDFs. Embedding the published disclosure in each TeX file makes it possible to rebuild the papers without an external template. Rebuilt page text matches all 47 published pages.
 - Tests verify the archive, the twelve published file hashes and citation consistency on both operating systems.
