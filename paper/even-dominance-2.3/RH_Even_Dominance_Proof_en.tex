@@ -1,0 +1,1520 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{aliascnt}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{geometry}
+\usepackage{makecell}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\geometry{margin=1in}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\HyperDestNameFilter#1{en.#1}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\theoremstyle{plain}
+\newaliascnt{conjecture}{theorem}
+\newtheorem{conjecture}[conjecture]{Conjecture}
+\aliascntresetthe{conjecture}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\AtBeginEnvironment{thebibliography}{%
+  \footnotesize
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\parsep}{0pt}%
+}
+
+\newcommand{\QW}{\mathrm{QW}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\projectrepo}{\href{https://github.com/research-line/rh-even-dominance}{\path{research-line/rh-even-dominance}}}
+\DeclareMathOperator{\Tr}{Tr}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Even Dominance of the Weil Quadratic Form as an Open Route toward the Riemann Hypothesis}
+\author{Lukas Geiger\\Independent Researcher, Bernau\\ORCID: 0009-0005-7296-1534}
+\date{Version 2.3, November 2026}
+
+\hypersetup{
+  unicode=true,
+  pdftitle={Even Dominance of the Weil Quadratic Form as an Open Route toward the Riemann Hypothesis},
+  pdfauthor={Lukas Geiger},
+  pdfsubject={Open route, diagnostic programme, and numerical evidence toward the Riemann Hypothesis},
+  pdfkeywords={Riemann Hypothesis, Weil quadratic form, even dominance, open route, Connes program}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper documents an open route toward the Riemann Hypothesis, extracted from the Landscape programme. The external Connes--van Suijlekom real-zero criterion is distinguished from its unproved applicability to the particular form used here. The complete regularised distribution, form domain and operator realisation, simplicity and isolation of the even minimum, and the identification of the real-zero eigenfunction transforms with a sequence converging to $\Xi$ remain obligations.
+The 33 finite-grid Galerkin gaps are numerical diagnostics: the odd lower bound uses run-specific heuristic tail estimates (a geometric extrapolation of the decay of the last off-block column norms in the production run, a heuristic based on the square of the mean of the last three off-block column norms in the extended and gap-closure runs). The legacy frontier argument does not establish its claimed universal $-\Theta(\sqrt\lambda)$ statement or an effective threshold. A negative difference-Rayleigh value does not order separate sector minima.
+We retain the local Fourier overlap identities and the independently checked fixed mode-1 \emph{prime} diagonal asymptotic, with cutoff $p^m\leq\lambda$ and the order sine minus cosine. Neither identifies the full $S_1$, a complete matrix or sector minima. The universal Shift Parity claim is RH-independent but lacks a complete interval certificate. AVG remains a conjectural quantitative comparison; it does not alone supply simplicity, isolation or the convergence-object identification. No completed conditional RH theorem is asserted for the present operator. Earlier claims of equal legacy overlaps and spectra are withdrawn; real versus complex bases or centred intervals are not their cause.
+\emph{Note added (22 November 2026):} on 20 November 2026 Levent Alpöge announced a Lean-formalized proof of the Riemann Hypothesis, developed with AI assistance; its formal verification has been reported, and peer review is pending. The results of this paper do not depend on that announcement; the route is documented for its methodological interest (Section~1).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Riemann Hypothesis, Weil quadratic form, even dominance, Connes program, Shift Parity, computer-assisted evidence.
+
+\newpage
+\section{Purpose and Relation to the Landscape Series}
+
+This extraction records the spectral route and its unresolved bridges; it is not a completed proof chain. The Landscape papers~\cite{GeigerLandscapeI,GeigerLandscapeII,GeigerLandscapeIII} provide the research history.
+
+\paragraph{Note added (22 November 2026).}
+On 20 November 2026 Levent Alpöge (Anthropic) announced a proof of the
+Riemann Hypothesis and of the Generalized Riemann Hypothesis for Dirichlet
+$L$-functions, developed with AI assistance and released as a Lean
+formalization (\href{https://alpo.ge/remark.pdf}{announcement}). Andrew
+Sutherland's verification report records that the five formalized target
+statements, stated against Mathlib's definitions, pass kernel replay and
+independent proof checkers, while further kernel runs were still in progress
+(\href{https://math.mit.edu/~drew/grh/}{report, state of 22 November 2026,
+16:20 UTC}). On 21 November 2026 the Lean and Mathlib communities, in a joint statement endorsed by the Lean FRO and the Mathlib Initiative, declared full confidence in the formally verified proof of the Riemann Hypothesis
+(\href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{statement}); see
+also the news report in
+\href{https://www.nature.com/articles/d41586-026-03812-7}{Nature}. A
+human-readable account and peer review of the argument are still pending.
+This paper neither uses nor assesses that proof. Its local, finite and
+conditional results keep the status stated here, and the even-dominance
+route is documented for its methodological interest, independently of the
+announced proof; where a step is called open below, this refers to the
+route itself.
+
+
+The current distinction is:
+\begin{enumerate}[leftmargin=*]
+\item local matrix and overlap algebra;
+\item finite numerical diagnostics without a validated odd-sector lower bound;
+\item an unclosed legacy frontier and tail argument;
+\item a sufficient comparison $\lambda_1^+\leq U^+<L^-\leq\lambda_1^-$ in the \emph{same} fully defined operator;
+\item additional simplicity, isolation and a precisely matched convergence bridge for a real-zero application.
+\end{enumerate}
+The last two items are obligations, not consequences of the first three. In particular, neither Shift Parity nor AVG alone establishes the complete RH route.
+
+\section{The Connes--van Suijlekom Setting (v1.5 Reformulation)}
+
+\paragraph{Reformulation and scope.}
+We use the Fourier realisation on $[0,L]$ below as a specified local setting. The earlier claim that real cosine/sine bases on a centred interval force equal shifted overlaps or spectra was false. Zero extension shortens the overlap interval, so full-interval orthogonality cannot be reused after a shift. A real basis change or translation is not itself an error. The local $U_n$ identities do not establish the full regularised Weil-form contract or a transfer from the legacy model.
+
+\paragraph{Hilbert space and basis.}  Let $L=\log\lambda$.  Following
+\cite[Section~4]{ConnesvS2025}, take the Hilbert space
+\[
+  \mathcal{H} \;=\; L^2([0,L],\,dx),
+\]
+with orthonormal Fourier basis
+\[
+  U_n(x) \;:=\; \frac{1}{\sqrt L}\,\exp\!\Big(\tfrac{2\pi i n x}{L}\Big),
+  \qquad x\in[0,L],\ n\in\mathbb{Z},
+\]
+extended by $0$ outside $[0,L]$.  The involution and convolution are
+\[
+  f^*(x) \;:=\; \overline{f(-x)},
+  \qquad
+  (f * g)(y) \;:=\; \int_{\mathbb{R}} f(x)\,g(y-x)\,dx.
+\]
+For $U_n$ as above, $U_n^*$ is supported on $[-L,0]$ and
+$U_n^*(x)=L^{-1/2}\exp(2\pi i n x/L)$ on that interval.
+
+\paragraph{Weil distribution.}  Let $D$ be the Weil distribution on
+$[0,L]$,
+\begin{equation}
+\label{eq:weil-distribution}
+  D \;=\; (\log 4\pi + \gamma)\,\delta_0
+     \;+\; \frac{e^{y/2}}{2\sinh y}\,\chi_{(0,L]}(y)\,dy
+     \;-\; \sum_{p,\,m\geq 1}
+           \frac{\log p}{p^{m/2}}\,\delta_{m\log p},
+\end{equation}
+where $\delta_a$ is the Dirac mass at $a$ and the prime sum runs over
+those pairs $(p,m)$ with $m\log p\in[0,L]$, i.e.\ $p^m\le\lambda$.
+The following density-plus-atom notation is formal until its complete distributional action is specified. The primary survey contains an archimedean subtraction~\cite[Section~4.1]{Connes2026}; it is not missing from the literature. Its normalised transfer to our convolution test, origin constant, prefactor, integration cutoff and test/form domain remain unspecified here. The density alone is not locally integrable at zero.
+
+\paragraph{Conditional form notation.} For trigonometric polynomials, write the proposed pairing formally as
+\begin{equation}
+\label{eq:quad-form-connesvs}
+  \langle f \,|\, g\rangle_Q
+  \;:=\; \int_0^L \bigl[(f^* * g)(y) + (f^* * g)(-y)\bigr]\,dD(y).
+\end{equation}
+The symmetric-shift identity is a local convolution identity. The displayed pairing defines an actual form only after the regularised action of $D$ on these tests has been fixed. We do not infer lower boundedness, closability, a closed form domain, or a Friedrichs realisation from the notation. Whenever $A_\lambda$ is used below, those properties and the matching external operator are explicit additional hypotheses.
+
+\paragraph{Local convolution identity.} Direct integration gives, independently of a choice of $D$, the formulas of \cite[Section~4.1, equations~(8)--(9)]{ConnesvS2025} (identical in arXiv:2511.23257v1 and in the journal version). For $y\in[0,L]$,
+\begin{equation}
+\label{eq:matrix-elements-Q}
+  (U_m^* * U_n)(y) + (U_m^* * U_n)(-y)
+  \;=\;
+  \begin{cases}
+    2(1-y/L)\cos(2\pi n y/L), & m=n,\\[2pt]
+    \displaystyle\frac{\sin(2\pi m y/L) - \sin(2\pi n y/L)}{\pi(n-m)}, & m\neq n.
+  \end{cases}
+\end{equation}
+Only conditionally on a defined regularised pairing, these local tests give the matrix entries
+\begin{equation}
+\label{eq:matrix-of-Q}
+  \langle U_m \,|\, U_n\rangle_Q
+  \;=\;
+  \int_0^L
+  \bigl[(U_m^* * U_n)(y) + (U_m^* * U_n)(-y)\bigr]\,dD(y).
+\end{equation}
+
+\paragraph{Diagonal and pair-symmetric off-diagonals.}  Introduce
+\begin{equation}
+\label{eq:Dn-Sn}
+  D_n \;:=\; \int_0^L 2(1 - y/L)\cos\!\Big(\tfrac{2\pi n y}{L}\Big)\,dD(y),
+  \qquad
+  S_n \;:=\; \frac{1}{\pi n}\int_0^L \sin\!\Big(\tfrac{2\pi n y}{L}\Big)\,dD(y),
+\end{equation}
+for $n\neq 0$, and $D_0:=\int_0^L 2(1-y/L)\,dD(y)$, $S_0:=0$.  Then
+\begin{equation}
+\label{eq:U-diag-and-pair}
+  \langle U_n\,|\,U_n\rangle_Q \;=\; D_n,
+  \qquad
+  \langle U_n\,|\,U_{-n}\rangle_Q
+  \;=\; \langle U_{-n}\,|\,U_n\rangle_Q
+  \;=\; -S_n.
+\end{equation}
+These are algebraic identities conditional on that pairing. A symmetric $2\times2$ compression is not an invariant subspace of the full matrix: couplings to other modes need not vanish. Frequency reflection on finite Fourier polynomials does not by itself prove invariance of an eventual closed form domain or reduction of its operator.
+
+\paragraph{Cosine--sine sector decomposition.}  Define the real
+orthonormal basis
+\[
+  \cos_n \;:=\; \tfrac{1}{\sqrt 2}(U_n + U_{-n}),
+  \qquad
+  \sin_n \;:=\; \tfrac{1}{i\sqrt 2}(U_n - U_{-n})
+  \qquad (n\geq 1),
+\]
+together with $U_0$ for $n=0$.  Using \eqref{eq:U-diag-and-pair},
+\begin{equation}
+\label{eq:cos-sin-diagonals}
+  \langle \cos_n\,|\,\cos_n\rangle_Q \;=\; D_n - S_n,
+  \qquad
+  \langle \sin_n\,|\,\sin_n\rangle_Q \;=\; D_n + S_n,
+\end{equation}
+The two displayed diagonal values differ by $2S_n$. This is a statement about two fixed normalised tests, not an ordering of the sector minima. A proof of parity reduction on the regularised closed form domain and control of all off-diagonal and complementary contributions are separate obligations.
+
+\begin{definition}[Even dominance, Connes--van Suijlekom form]
+\label{def:even-dominance}
+Assume a fully specified regularised closed form and its self-adjoint operator are reduced by the frequency-reflection involution, including invariance of the form domain. Only under these hypotheses let $A_\lambda^{\cos}$ and $A_\lambda^{\sin}$ denote the sector operators. The following is a target definition, not a proved property.
+We say that $\QW_\lambda$ has \emph{even dominance} if
+\[
+  \lambda_1^{\cos}(\lambda) \;<\; \lambda_1^{\sin}(\lambda)
+  \quad\text{with simple, isolated cosine minimum},
+\]
+where $\lambda_1^{\bullet}(\lambda):=\inf\sigma(A_\lambda^{\bullet})$ is the spectral infimum. ``Simple, isolated cosine minimum'' means that $\lambda_1^{\cos}(\lambda)$ is an eigenvalue with one-dimensional eigenspace and positive distance to the rest of $\sigma(A_\lambda^{\cos})$.
+We retain the earlier notation $\lambda_1^\pm=\lambda_1^{\cos/\sin}$
+for compatibility with later sections.
+\end{definition}
+
+\begin{remark}[Reported diagonal diagnostics]
+\label{rem:Sn-numerics}
+Earlier scripts reported $D_1\approx11.89$ and $S_1\approx8.63$ at $\lambda=1000$. These are historical numerical outputs, not validation of the full regularised pairing, a finite positivity threshold, or even dominance. Positive fixed diagonal differences do not order the two sector minima. The prime-only asymptotic retained in \Cref{sec:frontier} has a narrower, explicit scope.
+\end{remark}
+
+\paragraph{Downstream migration.}
+The legacy difference matrices and the chosen $U_n$ representation are not identified by changing the basis notation. The full operator transfer, signs, cutoffs, regularisation and parity-domain reduction remain open. The universal Shift Parity assertion has its own missing certification and is not declared unaffected or proved by this reformulation. The later material records diagnostics and open obligations.
+
+\begin{theorem}[Connes--van Suijlekom real-zero criterion]
+\label{thm:connes}
+Let $L>0$ and let $\mathcal D$ be a real distribution on $[0,L]$. Let $Q$ be the quadratic form defined on trigonometric polynomials by the convolution formula~(6) of arXiv:2511.23257v1. Assume that $Q$ defines a lower-bounded operator that is essentially self-adjoint on the trigonometric polynomials, and that the minimum of its spectrum is a simple, isolated eigenvalue whose eigenfunction $\eta$ is even under $x\mapsto L-x$. Then all zeros of the entire function $\widehat\eta$ lie on the real line~\cite[Theorem~6.1]{ConnesvS2025}. This is a statement at fixed $L$; the limit $\lambda_n\to\infty$ in \Cref{cor:sequence-suffices} is a separate step of this manuscript.
+\end{theorem}
+
+\begin{proof}
+This is an external input attributed to \cite{ConnesvS2025}. The concrete application requires the exact hypotheses of that source and an identified form operator; those matching obligations are not discharged here.
+\end{proof}
+
+\begin{corollary}[Sufficient sequence criterion with explicit extra hypotheses]
+\label{cor:sequence-suffices}
+Suppose that along a sequence $\lambda_n\to\infty$ the precisely identified form operators satisfy \Cref{thm:connes}, with simple isolated even ground states. Suppose additionally that their centred, normalised Fourier transforms $F_n$ are the very functions covered by a locally uniform convergence theorem to $\Xi\not\equiv0$ on a domain sufficient for the desired zero conclusion. Then the corresponding Hurwitz conclusion follows. For RH, the domain and identification must cover all relevant $\Xi$ zeros.
+\end{corollary}
+\begin{proof}
+Under these additional hypotheses the same $F_n$ have real zeros and converge locally uniformly to $\Xi$. Hurwitz then excludes non-real zeros of the limit in that domain. The hypotheses are not proved here: no identification of $F_n$ with an educated guess $k_{\lambda_n}$ or a truncated kernel is implicit. Even dominance alone is not asserted to imply RH.
+\end{proof}
+
+\begin{remark}[Open analytical convergence bridge]
+\label{rem:hurwitz-analytical}
+The transform of a compactly supported function has an individual Paley--Wiener bound. The factor $e^{LR}$ depends on $L=\log\lambda$ and gives no uniform local boundedness as $\lambda\to\infty$. Thus the previous inference from individual Paley--Wiener membership and $L^2$ convergence to a Montel argument is withdrawn. Entire order one is not a hypothesis of Hurwitz's theorem.
+A replacement requires a uniform estimate on a stated complex domain for the actual normalised ground-state transforms. A reported convergence statement for another approximant, whether on substrips or on all of $\mathbb C$, cannot be substituted without the function identification and a domain adequate for the zero conclusion. These analytical and approximation obligations remain open; they are not silently added to the external Connes result.
+\end{remark}
+
+\begin{remark}[Open operator and spectral hypotheses]
+\label{rem:conditioning}
+The density $\rho(y)=e^{y/2}/(2\sinh y)$ behaves as $1/(2y)$ at zero and is not integrable there by itself. It therefore does not prove lower boundedness or a Friedrichs realisation. A complete regularised distributional action, admissible form domain, closure and identified operator remain required. Simplicity and isolation of the minimum, and locally uniform convergence of the \emph{same} normalised eigenfunction transforms, are further obligations. The publication status of an external result does not replace these mathematical matching conditions.
+\end{remark}
+
+\section{The Parity Matrix of a Single Shift}
+\label{sec:parity-matrix}
+
+\paragraph{v1.5 reformulation note.}  This section, originally written
+in the legacy $L^2([-L,L])$ cosine/sine framework, has been retained
+in its legacy form below (Subsection~\ref{subsec:parity-legacy}) and
+augmented with the Connes--van Suijlekom analog
+(Subsection~\ref{subsec:parity-cvs}).  In the legacy framework the
+matrix $D_3(r)$ encodes the cos--sin parity difference at a single
+shift directly; in the Connes--van Suijlekom framework the analog is
+the single-shift contribution to the asymmetry coefficient $S_n$
+introduced in \eqref{eq:Dn-Sn}.  Both detect a difference of fixed test values in their respective
+models: a single prime shift, after symmetrisation in the Weil
+form, contributes \emph{differently} to fixed cosine and sine
+test values, with the difference quantified by a single trigonometric
+expression in the normalised shift $r=u/L$.  The legacy formulation
+is preserved for continuity of notation in
+Sections~\ref{sec:finite-certificates}--\ref{sec:tail}, which still
+read in legacy form; the migration of those sections is recorded as
+an open task in \cref{sec:k0-strengthened}.
+
+\subsection{Connes--van Suijlekom single-shift asymmetry}
+\label{subsec:parity-cvs}
+
+In the corrected setup of Section~2, a single Dirac mass at $y\in(0,L)$
+with weight $w$ in the Weil distribution $D$ contributes to the
+diagonal matrix elements as
+\[
+  \Delta D_n \;=\; w\cdot 2(1-y/L)\cos(2\pi n y/L),
+  \qquad
+  \Delta S_n \;=\; \frac{w}{\pi n}\sin(2\pi n y/L)
+  \quad (n\geq 1).
+\]
+The Cos- and Sin-sector diagonal contributions are therefore
+$\Delta D_n - \Delta S_n$ and $\Delta D_n + \Delta S_n$ respectively
+(cf.~\eqref{eq:cos-sin-diagonals}), and the parity asymmetry from this
+single shift at mode $n$ is
+\begin{equation}
+\label{eq:single-shift-asymmetry}
+  -2\Delta S_n \;=\; -\frac{2w}{\pi n}\sin(2\pi n y/L)
+  \quad
+  (\text{cosine-minus-sine diagonal contribution}).
+\end{equation}
+
+\begin{lemma}[Single-shift asymmetry; v1.5 analogue of Shift Parity]
+\label{lem:shift-parity-cvs}
+Let $r:=y/L\in(0,1]$ be the normalised shift.  For a single Dirac mass
+$\delta_y$ with the Weil prime-sign weight $w=-(\log p)/p^{m/2}$
+(i.e.\ $w<0$), the single-shift cosine-minus-sine asymmetry at mode
+$n\geq 1$ is
+\[
+  -2\Delta S_n \;=\; \frac{2\log p}{\pi n\cdot p^{m/2}}\,
+  \sin(2\pi n r).
+\]
+This is \emph{strictly negative} (i.e.\ favours the cosine sector) iff
+$\sin(2\pi n r)<0$, which holds on the union of intervals
+\[
+  r \;\in\; \bigcup_{k=0}^{n-1}\Bigl(\tfrac{k}{n}+\tfrac{1}{2n},\,
+                                       \tfrac{k+1}{n}\Bigr).
+\]
+In particular, for $n=1$ the favourable range is
+$r\in(\tfrac{1}{2},1)$, i.e.\ $\sqrt\lambda<p^m<\lambda$; this is
+the analogue of the legacy ``Frontier'' regime, except that the
+favourable range is the half-frontier $r>1/2$ rather than the
+neighbourhood of $r=1$.
+\end{lemma}
+
+\begin{proof}
+Direct substitution of $w=-(\log p)/p^{m/2}$ into
+\eqref{eq:single-shift-asymmetry} gives the displayed formula.  The
+sign condition $-2w\sin(2\pi n r)<0$ becomes $\sin(2\pi nr)<0$ since
+$w<0$, whose solution set on $r\in(0,1]$ is the union of intervals
+displayed.  The frontier identification follows from
+$y=m\log p$ and $r=y/L=m\log p/\log\lambda$.
+\end{proof}
+
+\begin{remark}[Multi-mode coverage]
+\label{rem:multi-mode-coverage}
+For any irrational $r\in(0,1)$ there are infinitely many integers
+$n\geq1$ with $\sin(2\pi n r)<0$; in particular, for every $r$ outside a measure-zero set, the single
+shift contributes favourably to infinitely many modes.
+This single-shift statement does not add separate mode minima or
+prove a uniformly prime-weighted sum, let alone guarantee cosine
+sector ordering for all sufficiently large $\lambda$.
+The earlier, unproved averaging idea that Cesaro-style averaging of $-2\Delta S_n$
+matches Walfisz-type Mertens estimates in a v1.5 reformulation of
+Sections~\ref{sec:frontier}--\ref{sec:tail} is not established here;
+averaging and remainder control remain additional open duties.
+The fixed $U_1$ prime slot with $p^m\le\lambda$ and its
+sin-minus-cosine sign is separate from the legacy cutoff
+$p^m<\lambda^2$; it controls neither $\lambda<p<\lambda^2$ nor the
+open obligations of \Cref{lem:nonfrontier,prop:frontier-dominance}.
+\end{remark}
+
+\begin{lemma}[$L$-independence of single-shift asymmetry]
+\label{lem:L-independence-cvs}
+The quantity $-2\Delta S_n$ depends on the normalised shift $r=y/L$
+and the mode $n$, but not on $L$ separately, up to the overall
+prime-weight factor $\log p/p^{m/2}$ which is determined by the
+shift location $y=m\log p$ and the choice of $L=\log\lambda$.
+\end{lemma}
+
+\begin{proof}
+Immediate from \eqref{eq:single-shift-asymmetry}: the factor
+$\sin(2\pi n r)$ depends only on $r$.
+\end{proof}
+
+\subsection{Legacy parity matrix (retained for continuity)}
+\label{subsec:parity-legacy}
+
+\paragraph{Note.}  The remainder of this section is the original
+$L^2([-L,L])$ Cos/Sin-basis formulation that supplied the technical
+content of Sections~\ref{sec:finite-certificates}--\ref{sec:tail}.
+It is retained here in legacy form for backward reference;
+see~\Cref{subsec:parity-cvs} for the Connes--van Suijlekom analog.
+Translating downstream sections to the Connes--van Suijlekom basis
+is recorded as an open task in \cref{sec:k0-strengthened}.
+
+The legacy construction begins with a finite algebraic fact. Let
+\[
+  \varphi_0(t)=\frac{1}{\sqrt{2L}},
+  \qquad
+  \varphi_n(t)=\frac{\cos(n\pi t/L)}{\sqrt L}\;(n\geq 1),
+  \qquad
+  \psi_n(t)=\frac{\sin((n+1)\pi t/L)}{\sqrt L}
+\]
+denote the $L^2([-L,L])$-normalised even and odd basis functions. For a normalised shift $r=s/L$ define
+the $N\times N$ difference matrix
+\[
+  D_{nm}(r)=
+  \langle\varphi_n,(S_{rL}+S_{-rL})\varphi_m\rangle
+  -
+  \langle\psi_n,(S_{rL}+S_{-rL})\psi_m\rangle .
+\]
+
+\begin{lemma}[$L$-independence (legacy)]
+\label{lem:L-independence}
+$D_N(r)$ depends only on $r$, not on $L$ separately.
+\end{lemma}
+
+\begin{proof}
+Substitute $x=t/L$ in each overlap integral. The normalization factors cancel
+the scale factor from $dt=L\,dx$, leaving integrals over fixed intervals with
+argument $r$ only.
+\end{proof}
+
+\begin{proposition}[Closed diagonal entries]
+\label{prop:diagonal}
+For $L=1$ the diagonal entries satisfy, for $n\geq 1$:
+\[
+  D_{nn}(r)
+  =(2-r)\bigl[\cos(n\pi r)-\cos((n+1)\pi r)\bigr]
+  -\frac{\sin(n\pi r)}{n\pi}
+  -\frac{\sin((n+1)\pi r)}{(n+1)\pi}.
+\]
+For $n=0$, a direct overlap-length computation gives
+\[
+  D_{00}(r)=(2-r)(1-\cos\pi r)-\frac{\sin\pi r}{\pi}.
+\]
+\end{proposition}
+
+\begin{remark}[Universal Shift Parity claim: certification open]
+\label{thm:shift-parity}
+The legacy assertion is $\lambda_{\min}(D_N(r))<0$ for every $N\geq3$ and $r\in(0,2)$. RH-independence is not a proof of this assertion. The local trace formula from \Cref{prop:diagonal} is retained:
+\[
+  \Tr(D_3(r))=(2-r)(1-\cos 3\pi r)
+  -\frac{2\sin\pi r}{\pi}
+  -\frac{\sin 2\pi r}{\pi}
+  -\frac{\sin 3\pi r}{3\pi}.
+\]
+Interlacing gives $\lambda_{\min}(D_{N+1})\leq\lambda_{\min}(D_N)$ for these nested symmetric matrices. These reductions do not certify the complete entry/determinant chain, endpoints, determinant-root count or global signs.
+Earlier computations reported determinant-root intervals $[0.59651,0.59653]$, $[0.72928,0.72930]$ and trace-root intervals $[0.58760,0.58762]$, $[0.73023,0.73025]$. These are reported data, not a complete interval certificate. The last guaranteed separation of these quoted intervals is $0.73023-0.72930=0.00093$, not greater than $0.008$ for every adjacent pair.
+For a real symmetric $3\times3$ matrix, $\det D_3<0$ implies at least one negative eigenvalue, not necessarily mixed signs. Negative trace also implies at least one negative eigenvalue. The missing task is verified complete coverage by the appropriate sign regions, including boundaries and exclusion of other roots. The universal assertion remains unproved, not thereby refuted.
+\end{remark}
+
+\begin{remark}
+RH-independence does not certify the universal matrix assertion or its prime-weighted consequences.
+\end{remark}
+
+\section{Finite Certificates}
+\label{sec:finite-certificates}
+
+\paragraph{Status of the finite diagnostics.}
+The 33 legacy cosine/sine Galerkin computations are reported numerical evidence. Their odd lower bound uses run-specific heuristic tail estimates (a geometric extrapolation of the decay of the last off-block column norms in the production run, a heuristic based on the square of the mean of the last three off-block column norms in the extended and gap-closure runs). Galerkin provides an upper bound; an unproved subtracted tail is not a validated lower bound. This criticism is independent of the withdrawn legacy spectral-equality argument. The $U_n$ replay, regularised form identification and valid odd-sector lower-bound construction remain open. No numerical gap becomes a theorem merely by changing the basis notation.
+
+
+\bigskip
+
+Let
+\[
+  \Delta(\lambda)=\lambda_1^+(\lambda)-\lambda_1^-(\lambda).
+\]
+The Landscape computation reports interval-arithmetic diagnostic files for
+$33$ values of $\lambda$ in the interval
+\[
+  100\leq\lambda\leq 1{,}300{,}000.
+\]
+\begin{sloppypar}
+Certificates were computed with Python's \texttt{mpmath} library. The scripts set
+\texttt{mp.dps} to $50$ in the production run and to $40$ in the extended and
+gap-closure runs; the separate interval context \texttt{iv.dps} is not set in the
+scripts, so the archive does not document the working precision of the interval
+evaluations. The even sector uses a $4\times 4$ Galerkin matrix ($N_{\cos}=4$) with
+interval entries. The odd sector is a float64 sine block with core and comparison
+sizes $40/60$ in the production run, $50/70$, $60/80$ or $70/90$ in the seven
+additional extended runs and $80/100$ in the gap-closure runs (see
+\Cref{rem:galerkin-asymmetry} below); its archimedean term is evaluated by a separate
+float64 quadrature on a truncated grid. In the production run the archimedean kernel
+integral of the even block is evaluated by composite Gauss--Legendre quadrature in
+interval arithmetic at the nodes, with nodes and weights as point intervals; the even
+blocks of the seven additional extended runs and of the three gap-closure runs omit
+the archimedean term. (The separate simplicity script also uses Gauss--Legendre
+quadrature for the smaller simplicity computations; the restriction to the production
+even block refers to the $33$ gap diagnostics.) The archived values are therefore
+diagnostics of these matrix variants. No enclosure of the quadrature remainder and no width bound for the matrix
+entries are derived here.
+A validated full comparison chain for the same fully identified operator,
+including all tails and rounding errors, would first imply only strict
+sector ordering as in \Cref{thm:even-finite}. Attainment of the minimum,
+intra-even simplicity and isolation require additional validation; they
+remain open here. The reported gap is diagnostic numerical evidence.
+\end{sloppypar}
+
+\begin{remark}[Galerkin-asymmetry justification]
+\label{rem:galerkin-asymmetry}
+The choices $N_{\cos}=4$ and the sine core sizes $N_{\sin}=40$--$80$ (comparison sizes $60$--$100$) are reported numerical truncations of the legacy model~\cite[Section~2.4]{GeigerLandscapeII}. The reported stability of finite eigenvalues and the endpoint auto-overlap value $h_1(1)=-1/4$ do not prove the formerly quoted complete-model diagonal asymptotic, an equivalent enclosure of the two full sector minima, or absence of truncation artefacts. The observed finite-matrix inequality is diagnostic; the lower-bound and transfer obligations remain open.
+\end{remark}
+
+\begin{remark}[Reported truncation diagnostics]
+\label{rem:truncation-safety}
+For the legacy computation at $\lambda=100$ the Landscape certifier reported a Frobenius
+interval radius $\leq 0.0025$ in the even block and a tail-model output $\leq 0.059$ for the
+odd sector (via Cauchy interlacing plus a float64 rounding margin); the rounded reported
+components sum to $0.0615$, the archived components to about $0.0611$. The tail-model output is heuristic: it is neither a maximal
+error nor a certified odd lower bound. In the archived series (\path{certificates_extended.json}) the quotient of
+$|\mathrm{cert\_gap}|$ and the sum of Frobenius radius and tail-model output is about
+$34.6$ at $\lambda=100$ ($|\mathrm{cert\_gap}|=2.11$) and about $51.0$ at
+$\lambda=200$, but about $0.46$ at $\lambda=288$, where the tail-model output
+($3.61$) exceeds $|\mathrm{cert\_gap}|=1.68$. Of the ratios printed in
+version~2.2~\cite[Section~2.9]{GeigerLandscapeII}, $\geq 34\times$ holds at
+$\lambda=100$ for the archived quotient, but the gap value
+$|\mathrm{cert\_gap}|=2.25$ given there does not occur in the archived series; the
+bound $\geq 65\times$ for $\lambda\geq 200$ fails at $\lambda=200$ and $\lambda=288$.
+No monotonicity beyond the samples is asserted.
+\end{remark}
+
+\begin{proposition}[Finite certificate diagnostic]
+\label{prop:finite-certificates}
+For every sampled grid point $\lambda_k$ of the legacy computation in the Landscape table,
+\[
+  \mathrm{cert\_gap}(\lambda_k)<0.
+\]
+Moreover, the archived gap $\lambda_2^+-\lambda_1^+$ of the finite $4\times4$
+even section is positive at the $29$ grid points $\lambda\leq 320{,}000$ of
+\path{simplicity_certificates.json} (for the respective computed matrices; at
+$40{,}000$, $80{,}000$, $160{,}000$ and $320{,}000$ these omit the archimedean term);
+for $640{,}000$, $700{,}000$,
+$1{,}050{,}000$ and $1{,}300{,}000$ no such gap is archived. These data are
+numerical evidence. A rigorous finite bridge would additionally require the
+identification of the operator, an enclosure of the quadrature remainder, a
+validated full comparison chain and a validated or replaced sine-block lower
+bound in the corrected Connes--van Suijlekom framework; none of these is
+supplied here.
+\end{proposition}
+
+\begin{proof}
+This is a computer-assisted diagnostic output from the Landscape project
+\cite{GeigerLandscapeII}. The relevant certificate files are stored in the Landscape
+repository under \texttt{results/certificates/}. The file \path{certificates_extended.json} repeats the $23$ production records of
+\path{certificates.json} field by field and adds seven points up to $640{,}000$;
+\path{certificates_gap_closure.json} adds three points. Representative values from
+\path{certificates_extended.json} and \path{certificates_gap_closure.json} are:
+\[
+\begin{array}{r|r|r|r}
+\lambda & \#\{p\leq\lambda\} & \text{archived field \texttt{upper\_cos}} &
+\mathrm{cert\_gap}\\\hline
+100 & 25 & -11.18 & -2.11\\
+498 & 94 & -34.06 & -7.22\\
+10{,}000 & 1{,}229 & -195.96 & -42.37\\
+320{,}000 & 27{,}608 & -1220.97 & -241.75\\
+1{,}300{,}000 & 100{,}021 & -2503.78 & -475.83
+\end{array}
+\]
+Version~2.2 printed $-11.07$ and $-2.25$ for $\lambda=100$, a row
+$\lambda=500$ with $-34.13$ and $-7.72$, and $-216.22$ for
+$\lambda=10{,}000$; these values are not traceable to the archived files and
+are replaced here by the archived values. All $33$ archived values of
+$\mathrm{cert\_gap}$ are negative. The positive intra-even gaps of
+\path{simplicity_certificates.json} support the absence of even-sector
+level crossing in the finite section at its $29$ points.
+\end{proof}
+
+\begin{remark}[Certificate structure]
+\label{rem:cert-structure}
+The archived result files store diagnostic fields and metadata; the matrices
+themselves are built in the scripts and are not archived. The computation for a
+given $\lambda_k$ uses:
+(a)~the $N_{\cos}\times N_{\cos}$ even-sector Galerkin matrix with interval-arithmetic
+entries;
+(b)~the $N_{\sin}\times N_{\sin}$ odd-sector Galerkin matrix;
+(c)~a reported eigenvalue enclosure for the finite compression, not by itself for the full operator,
+$[\underline\lambda_1^+,\overline\lambda_1^+]$ for its minimum even eigenvalue;
+(d)~a candidate lower bound $\underline\lambda_1^-$ for the minimum odd eigenvalue,
+currently relying on the heuristic tail estimate described above;
+(e)~the reported gap $\overline\lambda_1^+-\underline\lambda_1^-<0$.
+For instance, at $\lambda=100$ the archived field \texttt{upper\_cos} $\approx-11.181012$ (rounded) is the
+output of the approximate computation for the $4\times 4$ even matrix: the sum of the
+midpoint $\approx-11.183510$, the Frobenius radius $\approx0.002498$ and a float64 margin of
+about $2.5\times10^{-14}$ (all rounded), without a
+bound for the quadrature remainder. The archived files further give the odd
+diagnostic lower-bound output
+$-9.07$ and the reported gap $-2.11$. All certificates, including the interval-arithmetic evaluation scripts,
+are archived in~\cite{GeigerLandscapeII}.
+\end{remark}
+
+\section{Frontier Dominance}
+\label{sec:frontier}
+
+\paragraph{Accepted fixed prime-diagonal result.}
+Let $D_{\mathrm{prime}}$ contain exactly the negative prime masses in \eqref{eq:weil-distribution}, with all $p^m\leq\lambda$ and $L=\log\lambda$. The independently checked mode-1 calculation, using \cite[Theorem~5.2, arXiv version~1]{Dusart2010}, gives
+\begin{equation}\label{eq:S1-asymptotic-cvs}
+ S_{1,\mathrm{prime}}:=-\frac1\pi
+ \sum_{p^m\leq\lambda}\frac{\log p}{p^{m/2}}
+ \sin\!\left(\frac{2\pi m\log p}{L}\right)
+ =\frac{8\sqrt\lambda}{L}+O(\sqrt\lambda/L^3).
+\end{equation}
+The fixed \emph{sine-minus-cosine prime-only} diagonal slot is therefore
+\[
+ \langle\sin_1|Q_{\mathrm{prime}}|\sin_1\rangle-
+ \langle\cos_1|Q_{\mathrm{prime}}|\cos_1\rangle
+ =2S_{1,\mathrm{prime}}=\frac{16\sqrt\lambda}{L}
+ +O(\sqrt\lambda/L^3)>0
+\]
+for all sufficiently large $\lambda$. The cutoff includes $p^m=\lambda$, whose sine factor is zero. This is not the full $S_1$, a finite positivity certificate, a complete matrix or a sector-minimum comparison. Archimedean and regularised contributions and their operator transfer remain open. The legacy model below is not rescued by silently changing its cutoff.
+
+\paragraph{Derivation of the remainder.}
+Write $b=2\pi/L$ and $\theta(t)=t+E(t)$. Partial summation of the terms with $m=1$ against
+$\theta$ gives the main term
+\[
+ -\frac1\pi\int_1^\lambda t^{-1/2}\sin(b\log t)\,dt
+ =\frac{8(\sqrt\lambda-1)}{L(1+16\pi^2/L^2)}
+ =\frac{8\sqrt\lambda}{L}+O(\sqrt\lambda/L^3).
+\]
+Below $\sqrt\lambda$, primes and main integral contribute $O(\lambda^{1/4}\log\lambda)$.
+Above $\sqrt\lambda$, \cite[Theorem~5.2, arXiv version~1]{Dusart2010} gives in particular
+$E(t)=O(t/L^2)$. The boundary term at $\lambda$ vanishes because $\sin(2\pi)=0$. In the
+derivative integral, $|\sin(b\log t)|\leq b\log(\lambda/t)$, so this integral is
+$O\bigl(L^{-3}\int_{\sqrt\lambda}^{\lambda}t^{-1/2}(1+\log(\lambda/t))\,dt\bigr)
+=O(\sqrt\lambda/L^3)$. Prime squares contribute $O(\log\lambda)$ and higher powers $O(1)$.
+
+\bigskip
+
+The historical legacy argument used an unproved premise that primes near
+$p\sim\lambda$ dominate the parity sum. For the literal cutoff $p^m<\lambda^2$
+below, this premise is not established: the range $\lambda<p<\lambda^2$
+remains uncontrolled, as stated in \Cref{lem:nonfrontier}. The accepted
+fixed prime mode-1 result above has a different cutoff and does not settle
+this legacy obligation.
+
+Define the low-mode cumulative difference matrix
+\[
+  D_{\mathrm{tot}}(\lambda)=
+  \sum_{\substack{p,m\geq1\\0<m\log p/\log\lambda<2}}
+  \frac{\log p}{p^{m/2}}\,
+  D_3\!\left(\frac{m\log p}{\log\lambda}\right).
+\]
+Split it into
+\[
+  D_{\mathrm{tot}}(\lambda)=D_f(\lambda)+D_n(\lambda),
+\]
+where $D_f$ contains the first-order shifts with
+$p\in[\lambda^{0.7},\lambda]$ and $D_n$ contains the remaining terms.
+
+\begin{remark}[Common-vector method and unvalidated constant]
+\label{lem:common-vector}
+A common normalised vector permits summing Rayleigh values without adding separate eigenvalue minima. The reported frontier constant $C_f=0.4685$ on $[0.7,1]$ is not certified here; its complete interval and normalisation certificate is required before quantitative use.
+\end{remark}
+\begin{remark}[Frontier weight: corrected scope]
+\label{lem:frontier}
+The earlier $O(1)$ prime-sum remainder is withdrawn. PNT alone gives the non-effective frontier weight $2(\sqrt\lambda-\lambda^{0.35})+o(\sqrt\lambda)$, not a certified effective remainder. A negative common-vector bound would still require a validated constant for this exact model.
+\end{remark}
+
+\begin{remark}[Missing non-frontier contribution]
+\label{lem:nonfrontier}
+In the displayed legacy definition, $p^m<\lambda^2$. Thus the complement contains the entire first-order range $\lambda<p<\lambda^2$, omitted by the previous norm estimate. The claimed bound $C_n(2\lambda^{0.35}+O(\log\lambda))$ is not retained for this complement. Nor does PNT supply the stated $O(1)$ small-prime remainder. Higher-power estimates must keep their finite prime cutoff; the unbounded prime sum used previously is not convergent. Neither the full norm estimate nor both directions of a $\Theta$ statement are proved here.
+\end{remark}
+
+\begin{remark}[Frontier proposition withdrawn pending model and remainder control]
+\label{prop:frontier-dominance}
+The universal legacy asymptotic proposition and its effective threshold are not established by the given decomposition. The model, prime cutoff, sector identification and prime sign must be fixed consistently; the omitted range and all remainders must then be controlled, including both bounds of any claimed $\Theta$ statement. The accepted fixed $U_1$ prime result above is a separate partial result, not a silent repair of this model or a proof about sector minima.
+\end{remark}
+\begin{remark}[No effective threshold certificate]
+\label{rem:lambda-star-improved}
+The previously quoted thresholds $175000$ and $1300000$ are not retained as proved thresholds. Integer enumeration, coarse scans and a finite list of CAP points do not cover every real parameter or an unbounded asymptotic interval. Complete error and interval certificates remain required.
+\end{remark}
+
+\section{Tail Control and Lifting to the Weil Form}
+\label{sec:tail}
+
+\paragraph{Open tail transfer.}
+The legacy three-mode variational proposition is not established, and its migration to the complete $U_n$ form is not a change of overlap notation. Off-block operator norms, the complementary spectral gap, form-domain compatibility and the regularised archimedean expression must be supplied. The accepted fixed prime mode-1 diagonal result has no such full-operator content. The tail claims below are therefore recorded as open obligations, not as estimates already available for a Galerkin transfer.
+
+\begin{remark}[Archimedean contribution]
+\label{rem:archimedean}
+Let
+\[
+  \rho(u):=\frac{e^{u/2}}{2\sinh u}.
+\]
+The density \(\rho\) is not integrable by itself near \(u=0\), since
+\(\rho(u)\sim (2u)^{-1}\). A bound for an archimedean contribution must
+therefore use the vanishing of its overlap factor at the origin, or an
+explicitly stated regularisation.
+
+For the fixed legacy three-mode parity matrix \(D_3(r)\) defined from the
+symmetric-shift overlaps, the finite overlap formulas give a continuous extension with \(D_3(0)=0\). After rescaling to \([-1,1]\), each entry is Lipschitz with constant at most \(4(1+6\pi)\); hence, for \(0\le r\le 1\),
+\[
+  \|D_3(r)\|_{\mathrm{op}}\le K r,
+  \qquad K:=12+72\pi.
+\]
+Consequently, if the legacy finite-block matrix contribution is exactly
+\[
+  c_{\mathrm{arch}}\int_0^L \rho(u)D_3(u/L)\,du,
+\]
+with a fixed coefficient \(c_{\mathrm{arch}}\) independent of \(L\), then
+\[
+  \left\|c_{\mathrm{arch}}\int_0^L
+      \rho(u)D_3(u/L)\,du\right\|_{\mathrm{op}}
+  \le |c_{\mathrm{arch}}|\,K\,M_1/L,
+  \qquad
+  M_1:=\int_0^\infty u\rho(u)\,du<\infty.
+\]
+Its finiteness follows because \(u\rho(u)\to 1/2\) as \(u\downarrow0\) and \(\rho(u)=O(e^{-u/2})\) as \(u\to\infty\).
+
+The present text does not specify an identity identifying the corrected
+Weil-form contribution \(\Delta_{\mathrm{arch}}\) with this legacy matrix
+integral, nor does it give the corresponding coefficient or the diagonal
+regularisation at \(u=0\). Accordingly, this conditional legacy estimate
+is not asserted as a bound for the corrected \(U_n\) form operator. The
+regularised archimedean matrix expression and its estimate remain to be
+specified.
+\end{remark}
+
+\begin{definition}[Auto-overlap profile]
+\label{def:auto-overlap}
+For the even basis function $\varphi_n$ and normalised shift $u=\delta/L\in[0,2]$,
+define $h_n(u):=\tfrac14\langle\varphi_n,(S_{uL}+S_{-uL})\varphi_n\rangle$.
+The overlap integral evaluates via the substitution $x=t/L$ and the
+product-to-sum identity
+$\cos\alpha\cos\beta=\tfrac12[\cos(\alpha-\beta)+\cos(\alpha+\beta)]$:
+\begin{align*}
+  \langle\varphi_n,(S_{uL}+S_{-uL})\varphi_n\rangle
+  &= 2\int_{u-1}^{1}\cos(n\pi x)\cos(n\pi(x-u))\,dx \\
+  &= \cos(n\pi u)(2-u)
+    + \frac{\sin(n\pi(2-u))-\sin(n\pi(u-2))}{2n\pi} \\
+  &= (2-u)\cos(n\pi u) - \frac{\sin(n\pi u)}{n\pi},
+\end{align*}
+where the last step uses $\sin(n\pi(2-u))=-\sin(n\pi u)$ for integer~$n$.
+Dividing by~$4$:
+\[
+  h_n(u) = \tfrac{1}{2}(1-\tfrac{u}{2})\cos(n\pi u)
+           - \frac{\sin(n\pi u)}{4n\pi},
+  \qquad n\geq 1,
+\]
+with $h_0(u)=(1-u/2)/2$ (from $\langle\varphi_0,(S_{uL}+S_{-uL})\varphi_0\rangle
+=2-u$ by direct overlap-length computation).
+At the Laplace endpoint $u=1$: $h_n(1)=(-1)^n/4$ for all $n\geq 0$.
+The normalization factor~$\tfrac14$ is chosen so that the prime-weighted diagonal
+satisfies $(W_{\mathrm{prime}})_{nn}=\sum_p(\log p)\,p^{-1/2}\cdot 4h_n(\log p/L)$,
+as a legacy finite-model convention. Identification with the regularised Weil form~\eqref{eq:quad-form-connesvs}, including its sign and cutoff, is not supplied by this formula.
+\end{definition}
+
+\begin{lemma}[Leading-mode cancellation]
+\label{lem:leading-cancel}
+Define the symmetrized off-diagonal overlap profiles
+$F_j(u):=S^-_{\mathrm{sym}}(0,j;u)$ (odd sector) and
+$G_j(u):=S^+_{\mathrm{sym}}(1,j';u)$ (even sector) for the leading modes.
+Their closed forms are:
+\begin{align}
+  S^+_{\mathrm{sym}}(1,0;u)
+    &= \frac{\sqrt{2}\sin(\pi u)}{\pi}, \label{eq:Scos10} \\
+  S^+_{\mathrm{sym}}(1,2;u)
+    &= \frac{2(4\cos\pi u - 1)\sin\pi u}{3\pi}, \label{eq:Scos12} \\
+  S^-_{\mathrm{sym}}(0,1;u)
+    &= \frac{2(-2\sin\pi u + \sin 2\pi u)}{3\pi}, \label{eq:Ssin01} \\
+  S^-_{\mathrm{sym}}(0,2;u)
+    &= \frac{3\sin\pi u - \sin 3\pi u}{4\pi}. \label{eq:Ssin02}
+\end{align}
+The overlap differences $\Delta_j(u):=F_j(u)-G_j(u)$ satisfy:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item For the first two energy slots, the individual differences are $O(1)$,
+  but their sum satisfies
+  $\Delta_{\mathrm{slot\,1}}(u) + \Delta_{\mathrm{slot\,2}}(u)
+   = -(2+\sqrt{2})\,u + O(u^2)$.
+  \item For $j\geq 2$: $\Delta_j(u)=O(u)$ individually.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The profiles are definite integrals of smooth functions over
+$[u-1,1]$, hence smooth in~$u$. For example,
+$S^+_{\mathrm{sym}}(1,0;u)=\langle\varphi_1,\varphi_0(\cdot-uL)+\varphi_0(\cdot+uL)\rangle$
+evaluates to $\frac{1}{L\sqrt{2}}\int_{(u-1)L}^{L}\cos(\pi t/L)\,dt + (\text{symmetric})
+=\frac{\sqrt{2}\sin\pi u}{\pi}$
+by direct integration; formulas~\eqref{eq:Scos12}--\eqref{eq:Ssin02} are obtained
+similarly. At $u=0$, Fourier orthogonality gives $F_j(0)=G_j(0)=0$.
+Differentiating~\eqref{eq:Ssin01}--\eqref{eq:Ssin02} at $u=0$: both sine
+overlaps have zero derivative (the displayed sine profiles start cubically).
+For~\eqref{eq:Ssin01}: rewrite as
+$-2\sin\pi u+\sin 2\pi u = 2\sin\pi u(\cos\pi u-1)$, vanishing to third order.
+For~\eqref{eq:Ssin02}: rewrite as
+$3\sin\pi u-\sin 3\pi u = 4\sin^3\pi u$, vanishing to third order.
+The cosine derivatives are
+$G_0'(0)=\sqrt{2}$ from~\eqref{eq:Scos10}
+and $G_2'(0)=2$ from~\eqref{eq:Scos12}.
+Therefore
+$\sum_{\mathrm{slots}}\Delta_j'(0)=(0-\sqrt{2})+(0-2)=-(2+\sqrt{2})$.
+Part~(b) follows from the mean value theorem applied to
+$\Delta_j(u)=\Delta_j(u)-\Delta_j(0)$.
+\end{proof}
+
+\begin{remark}[Higher-mode estimates not established]
+\label{lem:higher-mode}
+The earlier uniform coupling, gap and sector-difference bounds are withdrawn. In the displayed prime-sum argument PNT gives
+$\sum_{p\leq\lambda}(\log p)^2/\sqrt p\sim2\sqrt\lambda\log\lambda$,
+so the previous estimate lost a logarithmic factor. Fixed-index diagonal asymptotics do not imply a bound uniform in all modes or a spectral gap of a coupled block. The local profiles of \Cref{lem:leading-cancel} at $u=0$ do not control prime weights concentrated near $u=1$.
+Different positive denominators, unpaired modes, degenerate blocks, uniform complementary tails and a remainder small relative to a validated positive comparison scale remain to be controlled. No $o(D)$ estimate or full-operator PT2 transfer follows from these local formulas.
+\end{remark}
+
+\begin{remark}[Local profiles do not control the frontier]
+\label{rem:leading-cancellation-region}
+The local Taylor statement concerns $u\downarrow0$ at fixed indices. It supplies no uniform frontier cancellation at $u\approx1$ and no bound on a difference of resolvent-weighted squared prime sums. The former claim that averaging closes this gap is withdrawn.
+\end{remark}
+
+\begin{remark}[Galerkin transfer remains open]
+\label{lem:galerkin}
+A Schur-complement comparison requires a validated complementary spectral lower bound and an off-block operator norm, with a strictly positive denominator. The preceding unproved entry/gap estimates cannot be substituted for them. The claimed uniform truncation error is not retained. Galerkin minima are upper bounds; subtracting an unproved extrapolated tail does not create a certified lower bound. Finite numerical safety factors are diagnostics, not an infinite-dimensional transfer certificate.
+\end{remark}
+
+\section{Sufficient Comparison and Open Conjecture}
+
+\paragraph{Status of the route and external inputs.}
+The external real-zero criterion and reported convergence results in \cite{ConnesvS2025,Connes2026} must be used with their exact hypotheses and their actual functions. A convergence claim for an educated-guess approximant does not establish convergence of the corresponding ground-state transform. The centring, normalisation, function identification, approximation transfer and adequate convergence domain remain open here. Simplicity and isolation are additional to strict sector ordering. Thus the former assertion that only AVG remains, or that the approximation question is irrelevant to the RH conclusion, is withdrawn.
+
+\subsection{Finite Diagnostics and Sufficient Comparison}
+
+\begin{proposition}[Finite comparison conditional on all required validations]
+\label{thm:even-finite}
+At a grid point, assume the same fully defined operator has validated bounds
+$\lambda_1^+\leq U^+<L^-\leq\lambda_1^-$, including all tails and rounding errors. Then its sector infima are strictly ordered at that point. A simple isolated even ground state additionally requires a validated intra-even separation and attainment of the minimum. None of these validations is inferred merely from the listed finite matrices or extrapolated tails.
+\end{proposition}
+\begin{proof}
+The ordering is the comparison chain in the hypothesis. The extra simplicity and isolation are separate hypotheses; they do not follow from the sector inequality. No interpolation between the 33 grid points is claimed.
+\end{proof}
+
+\subsection{Asymptotic Regime: Variational Statement and Open Conjecture}
+
+The former universal legacy claim
+\begin{equation}\label{eq:variational-result}
+ \lambda_{\min}(W^+_{\mathrm{prime}}-W^-_{\mathrm{prime}})
+ =-\Theta(\sqrt\lambda)\qquad\text{(not established here)}
+\end{equation}
+and its effective threshold are withdrawn. The fixed prime mode-1 result \eqref{eq:S1-asymptotic-cvs} is a different, narrower statement.
+
+\paragraph{The variational direction gap.}
+Statement~\eqref{eq:variational-result} is \emph{not} the same as
+$\lambda_1^+(\lambda)<\lambda_1^-(\lambda)$. The Rayleigh inequality
+$\lambda_{\min}(W^+-W^-)\leq v^T(W^+-W^-)v$ gives an \emph{upper} bound on the
+minimum of the difference. A \emph{negative} Rayleigh value, equivalently
+$\lambda_{\min}(W^+-W^-)<0$, shows the existence of a unit vector $v$
+with $v^TW^+v<v^TW^-v$. For even dominance one needs, in addition, a
+quantitative \emph{lower} bound on $\lambda_1^-(\lambda)$ that places the odd
+minimum above the certified upper bound for $\lambda_1^+$. The simple
+$2\times2$ example
+\[
+  A=\begin{pmatrix}0&0\\0&10\end{pmatrix},\quad
+  B=\begin{pmatrix}5&0\\0&-5\end{pmatrix}
+\]
+shows that $\lambda_{\min}(A-B)=-5<0$ does not imply
+$\lambda_{\min}(A)<\lambda_{\min}(B)$; in fact $\lambda_{\min}(A)=0>-5=\lambda_{\min}(B)$.
+The finite-range data support this picture but do not close the gap at
+theorem level until the odd-sector lower bound is validated; asymptotically a
+separate argument is required.
+
+\begin{conjecture}[Asymptotic Variational Gap Conjecture]
+\label{conj:avg}
+There exist constants $\Lambda^\dagger>0$, $c_+>c_->0$ and an exponent
+$\beta\in(0,1)$ such that for all $\lambda\geq\Lambda^\dagger$,
+\[
+  \lambda_1^+(\lambda) \;\leq\; -\,c_+\sqrt\lambda,
+  \qquad
+  \lambda_1^-(\lambda) \;\geq\; -\,c_+\sqrt\lambda \,+\, c_-\sqrt\lambda\,L^{-\beta},
+\]
+where $L=\log\lambda$. In particular, $\lambda_1^+(\lambda)<\lambda_1^-(\lambda)$
+for all $\lambda\geq\Lambda^\dagger$.
+\end{conjecture}
+
+\Cref{sec:asymptotic-lower-bound} discusses what would be required to establish
+\Cref{conj:avg}, sketches a proposed approach via degenerate perturbation
+theory on the asymmetric three-mode diagonal structure, and explains why the
+naive variational argument cannot be lifted directly.
+
+\subsection{Open Hypotheses for the RH Route}
+
+\begin{remark}[RH route: unresolved additional hypotheses]
+\label{thm:rh}
+The former conditional theorem with only AVG and an unspecified Connes programme as premises is not retained. Even if \Cref{conj:avg} yields strict sector ordering for a specified operator, it does not prove simplicity or isolation, the full regularised realisation, or the identification of the normalised eigenfunction transforms with the functions of the convergence theorem. These are additional open obligations. Only under the complete, precisely matched hypotheses of \Cref{cor:sequence-suffices} would the stated real-zero/Hurwitz implication apply. This manuscript does not establish those hypotheses or RH, conditionally on AVG alone.
+\end{remark}
+
+\section{Status of the Asymptotic Lower Bound for \texorpdfstring{$\lambda_1^-$}{lambda\_1\^{}-}}
+\label{sec:asymptotic-lower-bound}
+This section records missing comparisons, not a proof of \Cref{thm:rh}. The legacy assertion in \Cref{prop:frontier-dominance} is not established.
+
+\subsection{Why a Difference-Rayleigh Value Is Insufficient}
+Even if a specified finite difference matrix had a negative Rayleigh value at a unit vector $v$, this would give $v^TW^+v<v^TW^-v$, not an ordering of the two minima. Both Rayleigh inequalities give upper bounds. The required comparison is a validated chain $\lambda_1^+\leq U^+<L^-\leq\lambda_1^-$ for the same fully identified operator.
+
+\subsection{Legacy Diagonal and Degenerate-Block Heuristics: Scope Withdrawn}
+The previously quoted $\sqrt\lambda(+1,-1,+1)$ and $\sqrt\lambda(-1,+1,-1)$ diagonal patterns, their claimed spectral isolation/degeneracy, and the claimed second-order versus first-order shifts are not retained as proved asymptotics for the displayed complete prime model or for the Weil operator. Endpoint overlap values alone do not control an entire weighted prime sum, its missing ranges, or a coupled block's spectrum. In particular, neither the asserted anti-even ordering nor its supposed contradiction with the 33 diagnostic gaps is a proved spectral statement.
+The fixed unshifted-interval identity
+\[
+ I_-(1)=-\int_0^1\sin(\pi x)\sin(3\pi x)\,dx=0
+\]
+is only a local identity. An overlap with a shortened zero-extension interval must be evaluated on that actual interval. No bound for the actual $b_{02}$, no uniform spectral gap, and no restoration of AVG is inferred from this displayed identity.
+
+\subsection{Quantitative Obligations for AVG}
+The following are necessary tasks for the proposed comparison, not a sufficient proof programme supplied here.
+\paragraph{Step 1 (model and diagonal bookkeeping).}
+Identify the same complete regularised operator in both sectors, its cutoffs, domains, signs and normalisations. Obtain bounds with explicit remainders for that model; the legacy endpoint patterns are not substitutes.
+\paragraph{Step 2 (coupling and degenerate blocks).}
+Control the actual overlap intervals, all relevant couplings, degenerate blocks, unpaired modes and separate strictly positive resolvent denominators. Fixed-index Taylor identities and entrywise bounds do not give a uniform off-block operator norm.
+\paragraph{Step 3 (separated comparison).}
+Construct $U^+$ and $L^-$ with $U^+<L^-$, including all errors. Any perturbative remainder must be small relative to the validated positive comparison scale. No $O(\sqrt\lambda/L)$ sector-gap law or quantitative AVG bound is claimed from the reported data.
+\paragraph{Step 4 (open Galerkin transfer).}
+A transfer to the full operator requires a valid complementary spectral lower bound, off-block operator norm and uniform remainder analysis compatible with its form domain. \Cref{lem:higher-mode,lem:galerkin} do not supply them. The assertion that this transfer is already in place is withdrawn.
+
+\subsection{Correction of the legacy spectral-equivalence claim}
+\label{sec:k0-strengthened}
+The earlier claim of identical cosine/sine symmetric-shift auto-overlaps, vanishing shifted off-diagonals, and hence equal sector spectra is withdrawn. With zero extension the integration interval is shortened. For the normalised nonconstant modes on $[-L,L]$ the symmetric-shift diagonals at $r=u/L$ are
+\[
+ C_n(r)=(2-r)\cos(n\pi r)-\frac{\sin(n\pi r)}{n\pi},
+ \qquad S_n(r)=(2-r)\cos(n\pi r)+\frac{\sin(n\pi r)}{n\pi}.
+\]
+They are generally different, and full-interval orthogonality does not eliminate shifted off-diagonals. These are zero-extended shifts, not periodic wrap-around shifts. The legacy interval $[-L,L]$ and its $n\pi/L$ modes differ from the chosen $[0,L]$ Fourier realisation; neither the interval nor the basis parameters may be silently identified. This corrects the stated calculation without proving an alternative spectrum or refuting every legacy realisation. Real/complex bases and centred/uncentred intervals are not by themselves the issue.
+Independently, the proposed odd lower bound remains heuristic: Galerkin gives an upper bound, and subtraction of an unproved heuristic tail does not reverse that direction. This critique needs no false spectral equality. The universal Shift Parity claim and full frontier/tail transfer remain unproved; no theorem-level even dominance is asserted.
+
+
+\subsection{Chosen Fourier realisation and unresolved operator identification}
+\label{sec:k0-cvs-resolution}
+The local $U_n$ algebra permits diagonal values $D_n-S_n$ and $D_n+S_n$, conditionally on a defined regularised pairing. It does not establish invariance of a closed form domain, the exact full Weil operator, the sign of the full $S_n$ or sector ordering. The earlier claim that switching to this basis resolves a legacy spectral obstruction was based on the false equality corrected in \Cref{sec:k0-strengthened}. The accepted prime-only result is precisely \eqref{eq:S1-asymptotic-cvs}; numerical tests do not supply a finite positivity threshold or complete CAP closure.
+The remaining task is a \emph{rigorous} computer-assisted-proof closure
+of $\lambda_1^{\cos}(\lambda) < \lambda_1^{\sin}(\lambda)$ in this
+form.  The rigorous lower-bound techniques examined in the project's
+working notes lead to the following requirements:
+
+\begin{itemize}[leftmargin=*]
+  \item For a self-adjoint operator $A$ with isolated lowest eigenvalue
+    $\lambda_1$, Temple's inequality $\lambda_1\geq\mu-\eta^2/(\rho-\mu)$
+    holds for a normalised trial vector $u$ in the operator domain, with
+    $\mu=\langle Au,u\rangle$, $\eta=\|(A-\mu)u\|$ and a bound $\rho$ with
+    $\mu<\rho\leq\inf\bigl(\sigma(A)\setminus\{\lambda_1\}\bigr)$ (in a discrete
+    model $\rho\leq\lambda_2$) — an \emph{a priori lower bound} $\rho$ on the
+    rest of the spectrum, which the Galerkin variational principle does not
+    provide.  The naive substitution $\rho=\mu_2$
+    \emph{is not rigorous}: $\mu_2\geq\lambda_2$ by Cauchy
+    interlacing, hence using $\mu_2$ in the denominator underestimates
+    the correction.
+
+  \item Lehmann--Maehly's generalised inequality requires
+    $\sigma\leq\lambda_{N+1}$, again an a priori lower bound on a
+    higher eigenvalue.
+
+  \item For a diagonalisable reference matrix $A_0=V\Lambda V^{-1}$ and a
+    perturbation $E$, Bauer--Fike places every eigenvalue of $A_0+E$
+    within distance $\kappa_2(V)\|E\|_2$ of some eigenvalue of $A_0$, with the
+    induced $2$-norm and $\kappa_2(V)=\|V\|_2\|V^{-1}\|_2$. Reference
+    matrix, perturbation and norm bound would have to be specified for the
+    operator in question; even then the theorem does not identify the
+    lowest eigenvalue without additional gap information.
+
+  \item A norm estimate for a finite prime-shift compression is not a bound for the complete, potentially unbounded form operator $A_\lambda$. The formerly quoted $4\sqrt\lambda+O(\log\lambda)$ bound is not asserted for that full operator; a separately identified bounded component and its exact cutoff would be needed.
+
+  \item Schur-complement bounds require, for a comparison threshold $t$, a
+    validated lower bound $C\geq(t+\delta)I$ with $\delta>0$ on the
+    complementary block $C$, and control of the coupling block.
+
+  \item For a finite Hermitian matrix, Gerschgorin's theorem encloses the
+    spectrum in discs and gives the lower bound
+    $\min_i\bigl(a_{ii}-\sum_{j\neq i}|a_{ij}|\bigr)$; for the desired
+    comparison this bound would have to exceed the threshold. For the
+    infinite block considered here no verified row sums or other operator
+    estimate are available. The cross-overlap $\sin/(\pi(n-m))$ has an entrywise
+    upper bound with only $1/|n-m|$ decay. A non-summable upper bound
+    alone does not prove divergence of the actual row sums, and without
+    further summability it gives no off-block operator norm.
+\end{itemize}
+
+The Temple, Lehmann--Maehly and Schur approaches examined here lack an
+\emph{a priori lower bound} on $\lambda_2$, on a higher eigenvalue or on the
+complementary block, and Gerschgorin and Bauer--Fike lack their own verified
+data; these open
+prerequisites do not exclude all possible CAP methods.  Three possible
+research directions are: (i) mollification of the Weil distribution to
+discrete spectrum, followed by stability of the $\epsilon\to 0$ limit;
+(ii) Toeplitz approximation and symbol-based perturbation theory, under
+the unproved possibility that the Connes--van Suijlekom Galerkin matrix
+is close to a Toeplitz matrix in a quantified sense; (iii) a study of
+the proof technique of Connes--vS 2025, which works at fixed $L$ under
+lower boundedness and an isolated simple bottom of the spectrum and
+does not by itself supply the missing odd or complement lower bound.
+
+\paragraph{Current position.}
+The fixed prime mode-1 asymptotic is retained, but the full regularised form, operator identification, eigenvalue ordering and uniform tail transfer remain open. A rigorous comparison requires a certified odd lower bound strictly above a certified even upper bound for the same operator. Simplicity, isolation and the transformation/convergence-object bridge are further obligations. No structural or numerical observation listed here closes them.
+
+
+\subsection{Update (May 2026): Parallel Route via Connes-vS Err-Collapse and I-1 Normal-Family Reframe}
+\label{sec:route-b-parallel}
+
+Route B is a historical, unfinished programme of the project's
+unpublished working notes, not a
+second established conditional closure of RH. Its proposed wall (ii)
+concerns $k_\Lambda\approx\xi_\Lambda$ (MS2); delegation to Zookeeper
+does not establish this condition. The proposed Montel--Vitali split
+into a strip bound (ii-a) and limit identification (ii-c) is not proved
+here; (ii-c) is not rigorously absorbed by (ii-a) and (Z).
+The historically printed note expression
+$\hat\xi(z)=(2/\sqrt L)\sin(zL/2)\cdot F(z)$ is retained as such.
+Its $F$, centring, parity, normalization and relation to actual
+eigenfunction transforms require a consistent definition and proof.
+This notation identifies neither the $F_n$ of
+\Cref{cor:sequence-suffices} nor a substitute criterion object.
+All gates of \Cref{thm:rh,cor:sequence-suffices} remain open:
+the precisely identified full regularised form and operator, their
+normalization, admissible domain, closure and lower boundedness;
+attainment, inner-even simplicity and isolation in addition to sector
+ordering; and identification of the centred, normalized eigenfunction
+transforms with exactly the same $F_n$ in the real-zero and convergence
+statements. These $F_n$ must have real zeros and converge locally
+uniformly to $\Xi\not\equiv0$ on a domain covering all relevant
+$\Xi$ zeros for the desired RH conclusion.
+Only under these complete matched hypotheses does the usual Hurwitz
+conclusion apply; no such bridge is proved here. Neither (ii-a),
+(ii-c) and (Z) alone nor parity and Hadamard order identify the limit
+as $\Xi$. For two entire functions of order at most one, equality of the
+full zero divisors first leaves a factor $e^{a+bz}$; established evenness
+of both functions forces $b=0$, and a common normalisation value at a point
+where it is non-zero fixes the remaining constant. The route does not currently supply these hypotheses.
+The unchanged seven-parameter data below report note objects only,
+not certified operator bounds or an identification with $F_n$.
+A diagnostic strip at $\delta=0.4$ supplies neither the required
+domain nor the global transfer by itself.
+
+Numerically stable repeated measurements on the note objects of \S{}E.18 (Mac Studio,
+$\mathrm{dps} \approx 30\text{--}50\cdot\lambda$, $\lambda \in
+\{3,5,7,9,11,13,15\}$, \S{}E.18 of the notes; values at $\lambda=11,13$
+bit-identical across two independent dps-runs, and $\lambda=15$
+bit-identical at $\mathrm{dps}=640$ and $\mathrm{dps}=800$) yield
+$A_\lambda(0.4) \approx 1.003\text{--}1.004$ at the
+seven sampled $\lambda$-values
+(the SUP-observable
+$A_\lambda(\delta) :=
+\sup_{|\Im z|\leq \delta}|\hat\xi_\lambda(z)|/
+\sup_{x\in\mathbb{R}}|\hat\xi_\lambda(x)|$, the global
+strip-amplification ratio used in the scripts and in \S{}E.18) and
+$B_\lambda(0.4)/\lambda^{0.4}
+\approx 0.68$ plateau (the $L^2$-observable, sub-generic growth):
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|c|c|c|c}
+$\lambda$ & $\sup|\hat\xi|_{\mathbb{R}}$ & $A_\lambda(0.4)$ & $B_\lambda(0.4)$ & $B_\lambda/\lambda^{0.4}$ \\\hline
+ 3 & 0.858 & 1.0033 & 1.151 & 0.74 \\
+ 5 & 0.879 & 1.0037 & 1.340 & 0.70 \\
+ 7 & 0.886 & 1.0038 & 1.505 & 0.69 \\
+ 9 & 0.890 & 1.0039 & 1.649 & 0.68 \\
+11 & 0.890 & 1.0039 & 1.778 & 0.68 \\
+13 & 0.891 & 1.0039 & 1.895 & 0.68 \\
+15 & 0.892 & 1.00394 & 2.003 & 0.68
+\end{tabular}
+\end{center}
+
+These seven samples at the single value $\delta=0.4$ do not support
+uniformity in $\lambda$ or $\delta$, and they do not constitute a proof
+of~(ii-a).  The earlier real-axis
+polynomial-weight formula attached to this table was a transcription
+error; the table values are strip-amplification diagnostics.  The
+bias comparison with $A_\Xi$ used in the proof notes is a
+project-internal diagnostic and falsification test, not a
+theorem-level equivalence to RH and not a substitute for proving
+the a-priori strip bound.  Earlier measurements reported in
+\S{}E.16--E.17 of the notes were retracted due to insufficient
+precision ($\mathrm{dps}=30$) near cluster near-degeneracy of the
+minimal even eigenvalue; the \S{}E.18 values are the numerically
+stable repetitions reported here.
+
+\paragraph{26 May 2026 guardrail.}
+Two subsequent audits sharpen the status without strengthening the
+theorem claims. First, the $\lambda=20$ strip run gives
+$\kappa(20)=1.527\times10^{-3}$; however, a dedicated $N$-convergence
+study (four-point exponential fit at $\lambda=11$, $N\in\{137,160,200,220\}$,
+7~June~2026) shows that the earlier six-point refit conflated transient
+$\kappa(N)$ with the asymptotic limit: the corrected magnitude is
+$|\kappa_\infty(11)|\lesssim 10^{-4}$, approximately $15\times$ smaller
+than the preliminary range $[1.6,1.8]\times10^{-3}$.
+The earlier strip-bound figure $A_\lambda(\delta)\leq 1.0063$ of the
+notes is retained only as a historical note value. Its range of validity
+and the exact uniform curvature premise are neither stated nor derived
+here, and the four-point fit at $\lambda=11$ does not establish such a
+premise. It is not a strip theorem. Second, the GF1 Chebyshev-ladder audit is two-regime:
+for $\lambda=5,7$ the converged data support the boundary-moment
+benchmark $\mathrm{sLI}\sim(64\pi^2/3)\lambda/(NL)$, whereas
+$\lambda=3$ is a low-bandwidth outlier whose older $C_m$ normalisation
+approaches approximately~$7$ rather than the $\lambda=5,7$ plateau
+near $1.5$--$2.0$. The 27~May audit adds a second guardrail: the
+single $\lambda=11,N=200$ point gives
+$C_{\mathrm{eff}}\approx168$, about $20\%$ below $64\pi^2/3$, so
+$\lambda=11$ remains a discriminator until the larger-$N$ runs finish.
+Consequently GF1 is a conservative diagnostic target, not a uniform
+all-$\lambda$ theorem and not a DZT2/MS2/RH closure. Both diagnostics
+are sensitive to Galerkin order: at $\xi = NL/\lambda \lesssim 50$,
+measured $\mathrm{sLI}$ overshoots the asymptotic $C^*/\xi$ law in the
+$\lambda=5,7$ sweeps, while the $\lambda=11$ point shows that the
+threshold may be $\lambda$-dependent. The simple endpoint-kernel
+factorisation has also been falsified; the exact collar kernel is
+$K(t)=e^t\cosh(t)/(2\sinh^2t)$ and the missing input is the
+eigenmode asymptotics. The b1 curvature coefficients $\kappa(\lambda)$
+use different $N$ per~$\lambda$ without separate $N$-convergence
+verification. Converged GF1 diagnostics require at minimum a validated
+$\xi$-window, currently supported for $\lambda \in \{5,7\}$; the
+$\lambda = 11$ sweep is pending.
+
+\paragraph{29 May 2026 GF1 kernel update.}
+The GF1 audit has since separated a closed analytic identity from the
+remaining eigenmode problem.  The following proposition is used only as a
+structural normalisation of the Chebyshev-ladder observable; it is not a
+proof of DZT2, MS2, even dominance, or RH.
+
+\begin{proposition}[GF1 Cauchy ladder kernel and the \(C^*\) moment]
+\label{prop:gf1-collar-kernel-cstar}
+For \(p,\gamma>0\) let
+\[
+  K_\gamma(p):=\frac{2(\gamma^2+p^2)}{(\gamma^2-p^2)^2}
+\]
+be the paired Cauchy weight appearing in the GF1 far-ladder
+diagnostics.  Put \(G(s):=(1+s)/(1-s)^2=\sum_{r\ge0}(2r+1)s^r\) for
+\(0\le s<1\), and use the signed collar variable \(t=\log(\gamma/p)\),
+\(p\neq\gamma\).  On the inner side \(p<\gamma\) (\(t>0\),
+\(s=(p/\gamma)^2=e^{-2t}\)) one has
+\[
+  \frac{\gamma^2}{2}K_\gamma(p)=G(s);
+\]
+on the outer side \(p>\gamma\) (\(t<0\), \(s=(\gamma/p)^2=e^{2t}\)) one has
+\[
+  \frac{\gamma^2}{2}K_\gamma(p)=s\,G(s),
+  \qquad
+  \frac{p^2}{2}K_\gamma(p)=G(s).
+\]
+In both cases \(\frac{\gamma^2}{2}K_\gamma(p)\) is the exact collar kernel
+in the signed variable,
+\[
+  K_{\rm collar}(t)
+  =\frac{e^t\cosh t}{2\sinh^2t}
+  =\frac12\coth^2t+\frac12\coth t
+  =\Bigl(\frac12+\frac12\operatorname{csch}^2t\Bigr)
+    +\frac12\coth t .
+\]
+In particular the even singular part is
+\(\frac12\operatorname{csch}^2t\), the odd singular part is
+\(\frac12\coth t\), and
+\[
+  K_{\rm collar}(t)
+  =\frac{1}{2t^2}+\frac{1}{2t}+\frac13+\frac{t}{6}
+    +\frac{t^2}{30}+O(t^3).
+\]
+With \(u=2t\), the phenomenological GF1 benchmark kernel is precisely
+the \(2u^2\)-weighted pullback of the even singular component:
+\[
+  \varphi(u):=\frac{u^2}{\sinh^2(u/2)}
+  =2u^2\Bigl(\frac12\operatorname{csch}^2(u/2)\Bigr).
+\]
+Consequently
+\[
+  C^*:=16\int_0^\infty \varphi(u)\,du
+  =\frac{64\pi^2}{3}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first identities are algebraic.  With \(s=(p/\gamma)^2\) on the
+inner side,
+\(\frac{\gamma^2}{2}K_\gamma(p)=\frac{1+s}{(1-s)^2}=G(s)\); with
+\(s=(\gamma/p)^2\) on the outer side,
+\(\frac{\gamma^2}{2}K_\gamma(p)=\frac{\gamma^2(\gamma^2+p^2)}{(p^2-\gamma^2)^2}=s\,G(s)\)
+and \(\frac{p^2}{2}K_\gamma(p)=G(s)\).  The Taylor series follows
+from \((1+s)/(1-s)^2=\sum_{r\ge0}(2r+1)s^r\).  For every real \(t\neq0\),
+\[
+  \frac{e^t\cosh t}{2\sinh^2t}=\frac{1+e^{-2t}}{(1-e^{-2t})^2},
+\]
+which equals \(G(e^{-2t})\) for \(t>0\) and, with \(s=e^{2t}\),
+equals \(s\,G(s)\) for \(t<0\).
+The displayed decomposition follows from
+\(e^t=\cosh t+\sinh t\) and \(\coth^2t=1+\operatorname{csch}^2t\);
+the Laurent expansion is the standard expansion of \(\coth\) and
+\(\operatorname{csch}^2\) at the origin.  Finally,
+\[
+  \frac{1}{\sinh^2(u/2)}
+  =4\sum_{n\ge1}n e^{-nu}
+\]
+for \(u>0\), hence
+\[
+  \int_0^\infty \frac{u^2}{\sinh^2(u/2)}\,du
+  =4\sum_{n\ge1}n\int_0^\infty u^2e^{-nu}\,du
+  =8\sum_{n\ge1}\frac1{n^2}
+  =\frac{4\pi^2}{3}.
+\]
+Multiplication by the GF1 normalisation factor \(16\) gives
+\(C^*=64\pi^2/3\).
+\end{proof}
+
+\begin{lemma}[GF1 collar-channel annihilation under \(q\)-orthogonality]
+\label{lem:gf1-q-orthogonality-annihilation}
+Let \(I\) be a finite index set, let
+\(t_i\in\mathbb{R}\setminus\{0\}\) (with the limiting value
+\(t_i=+\infty\) allowed, read as \(\coth t_i=1\),
+\(\operatorname{csch}^2t_i=0\) and \(\varphi(+\infty)=0\)), and let \(c_i\in\mathbb{R}\).  Put
+\[
+  E_{\rm sing}(t):=\frac12\operatorname{csch}^2t,
+  \qquad
+  E_{\rm const}:=\frac12,
+  \qquad
+  O(t):=\frac12\coth t .
+\]
+Then \(K_{\rm collar}=E_{\rm const}+E_{\rm sing}+O\).  If the
+coefficient vector is orthogonal to the constant and odd collar
+channels,
+\[
+  \sum_{i\in I}c_i=0,
+  \qquad
+  \sum_{i\in I}c_i\,\coth t_i=0,
+\]
+then the signed collar sum contains only the even singular channel:
+\[
+  \sum_{i\in I}c_i K_{\rm collar}(t_i)
+  =\frac12\sum_{i\in I}c_i\,\operatorname{csch}^2t_i .
+\]
+Moreover, for \(u_i=2t_i\),
+\[
+  \varphi(u_i)
+  =\frac{u_i^2}{\sinh^2(u_i/2)}
+  =2u_i^2 E_{\rm sing}(t_i),
+\]
+so the \(\varphi\)-observable is precisely the \(u^2\)-regularised
+version of the surviving even singular channel.
+\end{lemma}
+
+\begin{proof}
+The decomposition of \(K_{\rm collar}\) is
+\[
+  K_{\rm collar}(t)
+  =\frac12+\frac12\operatorname{csch}^2t+\frac12\coth t
+\]
+by \Cref{prop:gf1-collar-kernel-cstar}.  Therefore
+\[
+  \sum_{i\in I}c_iK_{\rm collar}(t_i)
+  =
+  \frac12\sum_{i\in I}c_i
+  +\frac12\sum_{i\in I}c_i\,\operatorname{csch}^2t_i
+  +\frac12\sum_{i\in I}c_i\,\coth t_i .
+\]
+The first and third terms vanish by the two stated orthogonality
+relations.  Finally, \(u_i=2t_i\) gives
+\(\sinh^2(u_i/2)=\sinh^2t_i\), hence
+\(\varphi(u_i)=u_i^2\operatorname{csch}^2t_i
+=2u_i^2E_{\rm sing}(t_i)\).
+\end{proof}
+
+\begin{proposition}[Production splitting modes and the \(q_a\)-orthogonality test]
+\label{prop:gf1-production-q-orthogonality-status}
+In the project's unpublished GF1-ECL audit scripts (odd-constant
+annihilation audit and \(\varphi\)-norm audit), the coefficients
+\(q_a(k)\) are not abstract test coefficients.  For fixed
+\((\lambda,N)\), the scripts construct
+\[
+  M_{\rm even},U_{\rm even}
+  =\texttt{project\_to\_parity}(
+      \texttt{build\_QW\_mp}(N,\lambda,\ldots),N,\texttt{even}),
+\]
+diagonalise \(M_{\rm even}\), and set, for \(a=1,2\),
+\[
+  q_a(k)
+  =
+  \texttt{half\_vector}(
+    \texttt{embed}(Q,U_{\rm even},a,2N+1,N+1),N)[k],
+  \qquad 0\leq k\leq N,
+\]
+with the sign convention implemented in \(\texttt{half\_vector}\).
+For a zero \(\gamma_j\), put \(p_k=2\pi k/L\) and let
+\[
+  \mathcal{F}_j
+  :=\{0\}\cup\{1\leq k\leq N:\ |p_k/\gamma_j-1|>\eta\},
+  \qquad \eta=0.12,
+\]
+the far index set used by the audits.  For \(k\geq1\) write
+\(t_k=\log(\gamma_j/p_k)\); for \(k=0\) use the limiting convention
+\(\coth t_0=1\), \(\operatorname{csch}^2t_0=0\), \(K_{\rm collar}(t_0)=1\).
+
+Applying \Cref{lem:gf1-q-orthogonality-annihilation} to the production
+mode with \(c_k=-q_a(k)\) is therefore equivalent to the two concrete
+finite identities
+\[
+  \mathcal{E}^{(0)}_{a,j}
+  :=\sum_{k\in\mathcal{F}_j}q_a(k)=0,
+  \qquad
+  \mathcal{E}^{(1)}_{a,j}
+  :=\sum_{k\in\mathcal{F}_j}q_a(k)\coth t_k=0 .
+\]
+The script computes these defects exactly as the two smooth collar
+channels:
+\[
+  S_{\rm const}=-\frac12\mathcal{E}^{(0)}_{a,j},
+  \qquad
+  S_{\rm odd}=-\frac12\mathcal{E}^{(1)}_{a,j}.
+\]
+Thus the lemma gives a clean production-level annihilation of the
+constant and odd channels if and only if these two displayed defects
+vanish, or vanish in the normalised limit in which the audit observable
+is used.
+
+The current smoke data do not prove those two relations for the raw
+production modes.  On the contrary, the \(\lambda=3,N=40\) and
+\(\lambda=5,N=55\) runs recorded in
+the project's unpublished working notes
+show the smooth channels \(S_{\rm const}\) and \(S_{\rm odd}\) surviving
+while the raw \(S_{\rm csch}\) channel is driven toward zero for higher
+zeros and the \(u^2\)-weighted \(S_\varphi\) channel survives.  The
+strongest present statement for the raw \(q_a\) is therefore an exact
+obstruction and test criterion: the two quantities
+\(\mathcal{E}^{(0)}_{a,j}\) and \(\mathcal{E}^{(1)}_{a,j}\) are precisely
+what must be shown small before \Cref{lem:gf1-q-orthogonality-annihilation}
+can be used as a production proof.
+\end{proposition}
+
+\begin{proof}
+The displayed definition of \(q_a(k)\) is the literal construction in the
+audit scripts: \(\texttt{embed}\) maps the \(a\)-th eigenvector of the
+even-parity Galerkin matrix back to the full \((-N,\ldots,N)\) coordinate
+vector, and \(\texttt{half\_vector}\) keeps the non-negative frequencies
+with a fixed sign convention.  The decomposition routine then sets
+\(c_k=-q_a(k)\) and accumulates
+\[
+\begin{aligned}
+  S_{\rm total}
+    &= \sum_{k\in\mathcal{F}_j} c_k K_{\rm collar}(t_k),\\
+  S_{\rm csch}
+    &= \frac12\sum_{k\in\mathcal{F}_j} c_k \operatorname{csch}^2 t_k,\\
+  S_{\rm const}
+    &= \frac12\sum_{k\in\mathcal{F}_j} c_k,\\
+  S_{\rm odd}
+    &= \frac12\sum_{k\in\mathcal{F}_j} c_k \coth t_k.
+\end{aligned}
+\]
+Substituting \(c_k=-q_a(k)\) gives the two defect identities above.
+The conditional implication is exactly
+\Cref{lem:gf1-q-orthogonality-annihilation}; the final assertion is the
+documented outcome of the cited smoke tests and is not a theorem-level
+limit statement.
+\end{proof}
+
+\begin{remark}[What remains open after the kernel identity]
+\label{rem:gf1-phi-cheb-ladder-open}
+The identity in \Cref{prop:gf1-collar-kernel-cstar} fixes the exact
+kernel and the normalising benchmark.  \Cref{lem:gf1-q-orthogonality-annihilation}
+records the abstract algebraic cancellation, while
+\Cref{prop:gf1-production-q-orthogonality-status} identifies the concrete
+production \(q_a\) and the exact finite defects that obstruct its direct
+use.  The 29 May 2026 phi-norm smoke test shows
+that the raw quotient built from
+\[
+  S_\varphi=\sum_k(-q_a(k))\,
+      \frac{u_k^2}{\sinh^2(u_k/2)}
+\]
+does \emph{not} reproduce \(C^*\) after the naive
+mode-2/mode-1 normalisation: at \(\lambda=3,N=40\) it gives
+\(C_{\rm eff}^{\varphi}\approx1.022\), far below
+\(64\pi^2/3\).  Thus \(S_\varphi\) remains the structurally correct
+\(u^2\)-weighted carrier of the even singular channel, but the open
+slot is the production-matched
+\[
+  \texttt{GF1\_PHI\_CHEBYSHEV\_LADDER\_MATCH}.
+\]
+It must use the genuine Chebyshev ladder coefficients
+\[
+  P_a(d)=\sum_{n\le d}\bigl(b_n^{\rm in}M_{a,n}^{\rm in}
+        +b_n^{\rm out}M_{a,n}^{\rm out}\bigr)
+\]
+and the same ladder imbalance normalisation as the production audit,
+rather than the naked \(S_\varphi\)-over-\(L^1\) quotient.  Until that
+match is proved or falsified, \(C^*\) is a sharp structural benchmark
+for GF1, not a forward derivation of DZT2, MS2, even dominance, or RH.
+\end{remark}
+
+\subsection{Update (31 May 2026): Cross-Route Diagnostic Phase --- Two Reported RH-Independent Results, the \texorpdfstring{$\Lambda=0$}{Lambda=0} Lens, and Why the Route Lives}
+
+A 2026 cross-route diagnostic phase (consolidated in the Landscape series, Part~IV)
+produced three things bearing on the even-dominance route. None closes the route,
+and none supplies the open hypotheses for the RH route.
+
+\medskip\noindent\textbf{Two reported RH-independent results.}
+\begin{itemize}[leftmargin=*]
+  \item \emph{Concentration lemma.} For a fixed mode window, no fixed finite set of
+    $K$ prime atoms controls a positive share of the absolute prime mass
+    ($\mathrm{Top}\text{-}K/A_\lambda(W)\to 0$). Thus no fixed few-prime set carries a positive share of this absolute
+    prime mass in a fixed mode window; this does not exclude local proof keys of
+    other kinds. Unconditional; no RH.
+  \item \emph{Finite Sylvester inertia $\nu_-=0$.} Interval-arithmetic
+    $\mathrm{LDL}^\top$ inertia ($\lambda=100$, $N\le 40$) certifies a
+    finite-section inertia statement for the computed truncated matrix. This
+    improves the finite-stage diagnostic beyond the earlier heuristic tail
+    extrapolation, but it does not yet certify the infinite operator or the full
+    finite range; a tail, Feshbach, or Schur coercivity step remains open.
+\end{itemize}
+
+\medskip\noindent\textbf{One sub-method ruled out, one re-typed.}
+The lower-bound sub-method based on an exact \emph{Toeplitz symbol} is ruled out
+for the concrete matrix: $A_{\sin}$ is not
+Toeplitz ($m$-dependent oscillating diagonals, hence it has no exact Toeplitz
+symbol $f(\theta)$ of its own). Approximate or asymptotic symbol models are not
+excluded; they would need a separate, quantified approximation argument. The successor is the finite Sylvester-inertia bound above plus
+GLT/outlier control. The \emph{monotone-continuation} bridge (finite $\to$
+asymptotic) is not a structural defect but is A7-equivalent (it re-encodes the
+open problem) --- re-typed, not closed.
+
+\begin{remark}[The $\Lambda=0$ lens is heuristic, not an impossibility theorem --- the route lives]
+Since $\mathrm{RH}\Leftrightarrow\Lambda=0$ (de~Bruijn--Newman; Rodgers--Tao
+$\Lambda\ge 0$), RH --- if true --- sits exactly at criticality with no margin.
+This \emph{suggests} that a margin-seeking closure (the asymptotic variational gap
+$\lambda_1^+<\lambda_1^-$ of the preceding section) is the less promising
+\emph{type} of mechanism, and that exact-structural routes
+(Bost--Connes\,$\leftrightarrow$\,Meyer; the global adelic trace route) deserve
+additional strategic weight. \textbf{This is a strategic lens, not a theorem:} the
+even-dominance margin is \emph{not} shown to equal a de~Bruijn--Newman statement
+(``a margin would force $\Lambda<0$'' is an analogy). Consequently the route is
+\emph{not} refuted --- the asymptotic variational gap remains a well-posed open
+problem, the available local computations (single-shift parity identities and the
+local convolution formulas) remain useful building blocks, and the route \emph{lives}. It is strategically deprioritised
+relative to the exact-structural routes, \emph{not} closed. We have \emph{not}
+shown that even dominance cannot lead to a proof.
+\end{remark}
+
+\paragraph{17 June 2026 far-ring ledger.}
+A later diagnostic splits the far contribution into dyadic rings relative to
+the collar edge and records signed load, $L^1$ mass, imbalance, first-ring
+share, and scaled mode ratios. This sharpens the open slot from a generic
+signed far-tail cancellation claim to
+\texttt{QA2\_FAR\_RING\_IMBALANCE\_BOUND}. It is diagnostic only and gives no
+DZT2, MS2, even-dominance, or RH claim upgrade.
+
+
+\section{What Is Not Used}
+
+This manuscript does not use the following Landscape material:
+\begin{itemize}[leftmargin=*]
+  \item the original gauge-thermodynamic route and its obstructions;
+  \item an absolute $\mathrm{PF}_\infty$ or total-positivity claim for the full prime operator;
+  \item a universal commuting Sturm--Liouville operator;
+  \item Hellmann--Feynman monotonicity between certificate points;
+  \item the narrative Dungeon/Memorial presentation of excluded routes.
+\end{itemize}
+Those results remain valuable as route classification and audit history, but
+they are not used in the local computations and the open-route analysis above.
+
+\appendix
+
+\section{Constants Audit Table}
+\label{sec:constants-audit}
+
+Reported numerical constants and diagnostic parameters, with
+their source, role, and verification mechanism. Earlier IA labels report computations rather than a new certification (\texttt{mpmath}; \texttt{mp.dps} set to $50$ or $40$ in the scripts);
+``legacy CAP diagnostic'' refers to the $33$ Landscape computer-assisted
+certificate computations as numerical diagnostics, not as a theorem-level CAP
+closure; PNT/Mertens labels do not certify effective remainder bounds here.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{2.6cm}|L{2.0cm}|L{6.2cm}|L{2.6cm}}
+\textbf{Constant} & \textbf{Value} & \textbf{Role / Source} & \textbf{Verification} \\\hline
+$C_f$ & $0.4685$ (reported candidate) & Formerly claimed frontier inequality $-d_{11}(r)\geq C_f$ on $r\in[0.7,1]$ (\Cref{lem:common-vector}) & Certificate not supplied\\
+$C_n$ & $2.2847$ (reported candidate) & Formerly claimed operator-norm inequality $\sup_{r\in(0,2)}\norm{D_3(r)}_{\mathrm{op}}\leq C_n$ (\Cref{lem:nonfrontier}) & Certificate not supplied\\
+$c_{\mathrm{gap}}$ & Not validated & Uniform spectral-gap claim withdrawn (\Cref{lem:higher-mode}) & Open\\
+$C^*$ & $64\pi^2/3$ & GF1 Cauchy-ladder moment benchmark from the \(u^2\)-weighted even singular collar component (\Cref{prop:gf1-collar-kernel-cstar}); diagnostic normalisation only & Closed-form identity\\
+$N_{\cos}$ & $4$ & Even-block Galerkin truncation (\Cref{rem:galerkin-asymmetry}) & Stability check $k=3,4,5$\\
+$N_{\sin}$ & $40$--$80$ (comparison $60$--$100$) & Odd-block Galerkin truncation (\Cref{rem:galerkin-asymmetry}) & Diagnostic Cauchy-tail estimate\\
+$\Lambda_*$ & Not validated & Earlier numerical threshold claims withdrawn (\Cref{rem:lambda-star-improved}) & Open\\
+$|\theta(x)-x|$ & $<x/\log^3x$ & Effective Chebyshev bound for $x>89{,}967{,}803$ (Dusart 2010, Theorem~5.2 of arXiv version~1, \cite{Dusart2010}) & Unconditional\\
+$|\mathrm{cert\_gap}|$ at $\lambda{=}100$ & $\approx 2.11$ (archived) & First legacy CAP diagnostic (\Cref{prop:finite-certificates}) & Legacy CAP diagnostic\\
+$|\mathrm{cert\_gap}|$ at $\lambda{=}1.3{\cdot}10^6$ & $\approx 475.83$ (archived) & Last legacy CAP diagnostic & Legacy CAP diagnostic\\
+Diagnostic ratio at $\lambda{=}100$ & $\approx 34.6\times$ & Archived $|\mathrm{cert\_gap}|$ vs.\ Frobenius radius plus tail-model output (\Cref{rem:truncation-safety}) & Legacy report; tail model heuristic\\
+Diagnostic ratio at $\lambda{=}200$ and $\lambda{=}288$ & $\approx 51\times$ and $\approx 0.46\times$ & Same; the former claim $\geq 65\times$ for $\lambda\geq 200$ is not supported (\Cref{rem:truncation-safety}) & Legacy data; tail model heuristic\\
+$c$ (slot cancellation) & $2+\sqrt 2$ & Closed-form constant (\Cref{lem:leading-cancel}(a)) & Symbolic (sympy)
+\end{tabular}
+\end{center}
+
+The Landscape companion repository archives the verification scripts. The most
+relevant entries are:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \texttt{shift\_parity\_cert\_v3\_targeted.py} -- partial interval checks of the shift-parity assertion;
+  \item \path{certifier_production.py}, \path{certifier_extended.py} and
+    \path{certifier_gap_closure.py} -- historical diagnostic scripts for the $23$
+    production, $30$ extended ($7$ of them new) and $3$ gap-closure computations
+    (\path{certificates.json}, \path{certificates_extended.json},
+    \path{certificates_gap_closure.json}; $33$ distinct values of $\lambda$);
+  \item \path{certifier_simplicity.py} -- intra-even gaps of the finite section at
+    $29$ points (\path{simplicity_certificates.json});
+  \item \texttt{partA\_proof\_sketch.py} -- historical frontier diagnostic;
+  \item \texttt{euler\_maclaurin\_certifier.py} -- legacy threshold scan;
+\end{itemize}
+see~\cite[\path{scripts/}]{GeigerLandscapeII}. A dedicated companion repository
+for the present extraction is mirrored at \projectrepo.
+
+\section*{AI Disclosure}
+
+\noindent
+AI systems were used extensively in all phases of this work: conception
+and research discussion, literature and source work, mathematical analysis
+and proof development, creation and checking of the computational scripts,
+execution and evaluation of the computational runs, text, translation, and
+typesetting.
+
+\medskip
+
+\noindent
+Quality assurance: use of several independent models from different
+providers with counter-checks and adversarial AI reviews; traceable,
+versioned computational scripts with stored result files and checksums;
+continuously maintained proof and register documents; strict claim hygiene
+(assertions only with documented evidence, addenda instead of silent
+corrections); changelogs across all versions.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,160 @@
+{
+  "project": "ktynski/apollonian-wave",
+  "commit": "1d41ebc00abd1ba6769d79b3b7150e8b8707b14c",
+  "check_day_UTC": "2026-12-14",
+  "toolchain_repo": "leanprover/lean4:v4.30.0-rc2",
+  "toolchain_tested": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "mathlib_tested": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "results": [
+    {
+      "module": "EchoRH.Basic",
+      "source": "EchoRH/Basic.lean",
+      "git_blob_sha1": "535b6540a640a5f61c71c79119ab1dabe721a160",
+      "source_sha256": "1e08264b1664247afba8c4f3be08f8a7db9111b90bb8cfd2ebd0c309a93e0bcb",
+      "bytes": 2016,
+      "lean_output": "",
+      "lean_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoRH.GradeDecomposition",
+      "source": "EchoRH/GradeDecomposition.lean",
+      "git_blob_sha1": "e7afe9fbd11252ffca8737883233e8935deef35f",
+      "source_sha256": "81e1af7fc3777b850e0cdc32a5fa026e856d427180842b407dac0f0ef3a3093d",
+      "bytes": 2883,
+      "lean_output": "EchoRH/GradeDecomposition.lean:23:0: warning: \n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n",
+      "lean_output_sha256": "f1e0cabe9c7e07b69e3dbbb4deff70429d620ae818dad99c3fbc5b31b8488e24",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoRH.PoleShift",
+      "source": "EchoRH/PoleShift.lean",
+      "git_blob_sha1": "33f41e2538a53e7e8a929eab109a04e1d6729c89",
+      "source_sha256": "ec83d31f084e873e895319be9425dcceaf0e0958a3ddde1f85257b75cc70ade4",
+      "bytes": 2663,
+      "lean_output": "",
+      "lean_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoRH.ACBridge",
+      "source": "EchoRH/ACBridge.lean",
+      "git_blob_sha1": "7b348bc233d6be76f81d9dffa74e5af637ff0a5f",
+      "source_sha256": "a797788304d938dab8081c7fcbeef89be2774689aade08459b5348ca577fcc25",
+      "bytes": 3650,
+      "lean_output": "EchoRH/ACBridge.lean:34:0: warning: \n'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Complex.Basic\n",
+      "lean_output_sha256": "bae4f51260760d333085f56ac7769eee879c58fd3367403232b443fbe10698d1",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoRH.PropagatedIdentity",
+      "source": "EchoRH/PropagatedIdentity.lean",
+      "git_blob_sha1": "2b9888945488072da5689ce585154aec9a8de216",
+      "source_sha256": "0f3af54591f00250080f336cf6641c9b6b2a6c693f97388f7c7a0f54b678fcf6",
+      "bytes": 8708,
+      "lean_output": "",
+      "lean_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoRH.Main",
+      "source": "EchoRH/Main.lean",
+      "git_blob_sha1": "03f52851fe013aad1e9b716ba1d2efe05f8c1e4d",
+      "source_sha256": "879ad326eddf9c4036091ff082f0762dd87245da6a7cdd74563a94c71f235efd",
+      "bytes": 2931,
+      "lean_output": "'EchoRH.spectral_self_consistency' depends on axioms: [propext,\n Classical.choice,\n EchoRH.propagated_identity_residue_classical,\n Quot.sound]\n'EchoRH.riemann_hypothesis' depends on axioms: [propext,\n Classical.choice,\n EchoRH.nontrivialZero_im_ne_zero_classical,\n EchoRH.propagated_identity_residue_classical,\n Quot.sound]\n",
+      "lean_output_sha256": "2b87a1480bf6504f350990ff152c0eca700a8e9edf1355c47e077b6da83e9004",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoRH.MeromorphicACBridge",
+      "source": "EchoRH/MeromorphicACBridge.lean",
+      "git_blob_sha1": "fcc17c6ade0bdecb9e24f486a649a8b1966d4471",
+      "source_sha256": "ea92a44878ed29ebffc4b825418b341e5f5c03e89f19d6f550edbc9ee30319d7",
+      "bytes": 7967,
+      "lean_output": "'EchoRH.isPreconnected_compl_of_countable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EchoRH.meromorphic_eqOn_punctured_of_eqOn_rightHalfPlane' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EchoRH.meromorphicOrderAt_eq_of_eqOn_rightHalfPlane' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_output_sha256": "f4db79d70b5d4faade613017d98d4e752e5ff981cffdcf1fdb33ed9e435ad798",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoRH.LogDerivativeZeta",
+      "source": "EchoRH/LogDerivativeZeta.lean",
+      "git_blob_sha1": "c5c5d6fa618dbc36ddd2ea69c010d3d35a32468f",
+      "source_sha256": "9994baae584c3367b2c9b894a78fca899f0b92ce43995cea992857a886912f17",
+      "bytes": 10776,
+      "lean_output": "",
+      "lean_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoRH",
+      "source": "EchoRH.lean",
+      "git_blob_sha1": "39dc9347279beb0620778f6cdc884f31dfb96f2b",
+      "source_sha256": "f8ce71908188837fcf2f7294738d1db9ca6e921842ec774224e35296025f24f9",
+      "bytes": 345,
+      "lean_output": "",
+      "lean_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoCheck",
+      "source": "EchoCheck.lean",
+      "git_blob_sha1": "1bc52a41069b254ae61cbf905b61a452408e5665",
+      "source_sha256": "0f24db1bb21dc927c568577f4f321cce8a84f169f02802baf870c32afa087107",
+      "bytes": 1023,
+      "lean_output": "EchoRH.IsNontrivialZetaZero (ρ : ℂ) : Prop\nEchoRH.propagated_identity_residue_classical (ρ : ℂ) (hρ : EchoRH.IsNontrivialZetaZero ρ) :\n  EchoRH.lambdaPrime ρ = EchoRH.lambdaOf ρ\nEchoRH.nontrivialZero_im_ne_zero_classical (ρ : ℂ) (hρ : EchoRH.IsNontrivialZetaZero ρ) : ρ.im ≠ 0\nEchoRH.pole_shift_trivial_iff_critical_line {ρ : ℂ} (hγ : ρ.im ≠ 0) :\n  EchoRH.lambdaPrime ρ = EchoRH.lambdaOf ρ ↔ ρ.re = 1 / 2\nEchoRH.riemann_hypothesis (ρ : ℂ) (hρ : EchoRH.IsNontrivialZetaZero ρ) : ρ.re = 1 / 2\nEchoCheck.sameQuestion (nonreal : ∀ (z : ℂ), EchoRH.IsNontrivialZetaZero z → z.im ≠ 0) :\n  (∀ (z : ℂ), EchoRH.IsNontrivialZetaZero z → EchoRH.lambdaPrime z = EchoRH.lambdaOf z) ↔\n    ∀ (z : ℂ), EchoRH.IsNontrivialZetaZero z → z.re = 1 / 2\n'EchoRH.riemann_hypothesis' depends on axioms: [propext,\n Classical.choice,\n EchoRH.nontrivialZero_im_ne_zero_classical,\n EchoRH.propagated_identity_residue_classical,\n Quot.sound]\n'EchoCheck.sameQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EchoRH.tendsto_mul_logDerivZeta_simple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_output_sha256": "5ec4cc553f1ca46618e25cc961b081987cc6124fd6a0110d8d1cc682981677d2",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "EchoAudit",
+      "source": "EchoAudit.lean",
+      "git_blob_sha1": "7f9cb830767c6057e94d35b1e0f8d87e482cd86d",
+      "source_sha256": "f672b2868691203c48711e87dba0164fbdef81a9511616cbc33ea96504660245",
+      "bytes": 11951,
+      "lean_output": "def EchoAudit.Fixed : Prop :=\n∀ (z : ℂ), EchoRH.IsNontrivialZetaZero z → EchoRH.lambdaPrime z = EchoRH.lambdaOf z\ndef EchoAudit.Forward : Prop :=\n∀ (z : ℂ), EchoRH.IsNontrivialZetaZero z → ∃ w, EchoRH.IsNontrivialZetaZero w ∧ EchoRH.lambdaOf w = EchoRH.lambdaPrime z\ndef EchoAudit.Descent : Prop :=\n∀ (z : ℂ),\n  EchoRH.IsNontrivialZetaZero z →\n    EchoRH.s4 z ≠ 0 →\n      ∃ w, EchoRH.IsNontrivialZetaZero w ∧ EchoRH.s0 w = EchoRH.s0 z ∧ 0 < |EchoRH.s4 w| ∧ |EchoRH.s4 w| < |EchoRH.s4 z|\nEchoAudit.nonreal (z : ℂ) (hz : EchoRH.IsNontrivialZetaZero z) : z.im ≠ 0\nEchoAudit.fixed_iff_RH : EchoAudit.Fixed ↔ RiemannHypothesis\nEchoAudit.forward_iff_RH : EchoAudit.Forward ↔ RiemannHypothesis\nEchoAudit.descent_iff_RH : EchoAudit.Descent ↔ RiemannHypothesis\n'EchoAudit.nonreal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EchoAudit.fixed_iff_RH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EchoAudit.forward_iff_RH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EchoAudit.descent_iff_RH' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_output_sha256": "7c89b818fd547fd690110847c58f1629eac04944c7c2118ff237d4c7340e290f",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    },
+    {
+      "module": "SphereMoment",
+      "source": "SphereMoment.lean",
+      "git_blob_sha1": "68a30581a3cc74b0259a0ea34625f71ff2d96b9b",
+      "source_sha256": "7486820cafdfed5d20d0925485b4ad97feb4029b28cc4eab76328643da3c7edb",
+      "bytes": 4019,
+      "lean_output": "SphereMoment.recurrence (n : ℕ) (v : SphereMoment.Q) :\n  3 * SphereMoment.moment (n + 2) v = 20 * SphereMoment.moment (n + 1) v - SphereMoment.moment n v - SphereMoment.K v\nSphereMoment.sphere (n : ℕ) :\n  3 * SphereMoment.moment (n + 2) { a := 1, b := 1, c := 1, d := 1 } =\n    20 * SphereMoment.moment (n + 1) { a := 1, b := 1, c := 1, d := 1 } -\n        SphereMoment.moment n { a := 1, b := 1, c := 1, d := 1 } +\n      8\nSphereMoment.homogeneous (n : ℕ) (v : SphereMoment.Q) :\n  3 * SphereMoment.centered (n + 2) v = 20 * SphereMoment.centered (n + 1) v - SphereMoment.centered n v\nSphereMoment.initial (v : SphereMoment.Q) :\n  SphereMoment.moment 0 v = (SphereMoment.S v ^ 2 + SphereMoment.K v) / 8 ∧\n    SphereMoment.moment 1 v = (17 * SphereMoment.S v ^ 2 + 9 * SphereMoment.K v) / 8\n'SphereMoment.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SphereMoment.initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SphereMoment.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SphereMoment.sphere' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_output_sha256": "990f91a721bd0462a252e33e33d945dca8c680dd63435ec237e818d38ebe7dae",
+      "kernel_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean_exit": 0,
+      "leanchecker_exit": 0
+    }
+  ],
+  "local_checks": [
+    "EchoCheck",
+    "EchoAudit",
+    "SphereMoment"
+  ],
+  "source_note": "Rows 1–9 are files from the indicated Git commit. Rows 10–12 are our checks. SphereMoment imports Mathlib only. The git blob field is calculated for every file, regardless of provenance."
+}

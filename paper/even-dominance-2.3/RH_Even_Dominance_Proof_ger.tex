@@ -1,0 +1,1286 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{aliascnt}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{geometry}
+\usepackage{makecell}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\geometry{margin=1in}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\HyperDestNameFilter#1{ger.#1}
+\makeatother
+
+\newtheorem{theorem}{Satz}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Korollar}
+\aliascntresetthe{corollary}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Bemerkung}
+\aliascntresetthe{remark}
+\theoremstyle{plain}
+\newaliascnt{conjecture}{theorem}
+\newtheorem{conjecture}[conjecture]{Vermutung}
+\aliascntresetthe{conjecture}
+\crefname{theorem}{Satz}{Sätze}
+\crefname{lemma}{Lemma}{Lemmata}
+\crefname{proposition}{Proposition}{Propositionen}
+\crefname{corollary}{Korollar}{Korollare}
+\crefname{definition}{Definition}{Definitionen}
+\crefname{remark}{Bemerkung}{Bemerkungen}
+\crefname{conjecture}{Vermutung}{Vermutungen}
+\crefname{section}{Abschnitt}{Abschnitte}
+\crefname{equation}{Gleichung}{Gleichungen}
+\crefname{table}{Tabelle}{Tabellen}
+\crefname{figure}{Abbildung}{Abbildungen}
+\AtBeginEnvironment{thebibliography}{%
+  \footnotesize
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\parsep}{0pt}%
+}
+
+\newcommand{\QW}{\mathrm{QW}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\projectrepo}{\href{https://github.com/research-line/rh-even-dominance}{\path{research-line/rh-even-dominance}}}
+\DeclareMathOperator{\Tr}{Tr}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Gerade Dominanz der Weilschen quadratischen Form als offene Route zur Riemannschen Vermutung}
+\author{Lukas Geiger\\Unabhängiger Forscher, Bernau\\ORCID: 0009-0005-7296-1534}
+\date{Version 2.3, November 2026}
+
+\hypersetup{
+  unicode=true,
+  pdftitle={Gerade Dominanz der Weilschen quadratischen Form als offene Route zur Riemannschen Vermutung},
+  pdfauthor={Lukas Geiger},
+  pdfsubject={Offene Route, Diagnoseprogramm und numerische Evidenz zur Riemannschen Vermutung},
+  pdfkeywords={Riemannsche Vermutung, Weilsche quadratische Form, gerade Dominanz, offene Route, Connes-Programm}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dieser Beitrag dokumentiert eine offene Route zur Riemannschen Vermutung aus dem Landscape-Programm. Das externe Reell-Nullstellen-Kriterium von Connes--van Suijlekom wird von seiner hier nicht bewiesenen Anwendbarkeit getrennt. Die vollständige regularisierte Distribution, der Formbereich und die Operatorrealisierung, Einfachheit und Isolation des geraden Minimums sowie die Identifikation der Realnullstellen-Eigenfunktionstransformationen mit einer gegen $\Xi$ konvergierenden Folge bleiben Belegpflichten.
+Die 33 finiten Galerkin-Gitterlücken sind numerische Diagnostik: Die ungerade untere Schranke verwendet laufabhängige heuristische Tail-Schätzungen (im Produktionslauf eine geometrische Extrapolation des Abfalls der letzten Off-Block-Spaltennormen, in den erweiterten und Lückenschluss-Rechnungen eine Heuristik auf Basis des Quadrats der mittleren Norm der letzten drei Off-Block-Spalten). Das Legacy-Frontier-Argument beweist weder seine universelle $-\Theta(\sqrt\lambda)$-Aussage noch eine effektive Schwelle. Ein negativer Differenz-Rayleighwert ordnet keine getrennten Sektorminima.
+Erhalten bleiben lokale Fourier-Überlappungsidentitäten und die unabhängig geprüfte \emph{Primanteil}-Asymptotik des festen Modus-1-Diagonalslots mit Cutoff $p^m\leq\lambda$ und Reihenfolge Sinus minus Cosinus. Daraus folgen weder das volle $S_1$ noch eine vollständige Matrix oder Sektorminima. Der universelle Shift-Parity-Claim ist RH-unabhängig, besitzt aber noch kein vollständiges Intervallzertifikat. AVG bleibt eine quantitative Vergleichsvermutung; sie liefert allein weder Einfachheit und Isolation noch die Identifikation des Konvergenzobjekts. Für den hier verwendeten Operator wird kein abgeschlossener bedingter RH-Satz behauptet. Frühere Behauptungen gleicher Legacy-Überlappungen und Spektren werden zurückgenommen; reelle statt komplexe Basen oder zentrierte Intervalle sind nicht ihre Ursache.
+\emph{Nachtrag (22. November 2026):} Am 20. November 2026 hat Levent Alpöge einen in Lean formalisierten, mit KI-Unterstützung erarbeiteten Beweis der Riemannschen Vermutung bekannt gegeben; über die formale Prüfung wird berichtet, und eine Begutachtung steht aus. Die Ergebnisse dieses Beitrags hängen von dieser Mitteilung nicht ab; die Route wird wegen ihres methodischen Interesses dokumentiert (Abschnitt~1).
+\end{abstract}
+
+\noindent\textbf{Schlüsselwörter:} Riemannsche Vermutung, Weilsche quadratische Form, gerade Dominanz (even dominance), Connes-Programm, Shift Parity, computergestützte Evidenz.
+
+\newpage
+\section{Zweck und Bezug zur Landscape-Reihe}
+
+Diese Extraktion dokumentiert die Spektralroute und ihre offenen Brücken, keine abgeschlossene Beweiskette. Die Landscape-Beiträge~\cite{GeigerLandscapeI,GeigerLandscapeII,GeigerLandscapeIII} tragen die Forschungshistorie.
+
+\paragraph{Nachtrag (22. November 2026).}
+Am 20. November 2026 hat Levent Alpöge (Anthropic) einen Beweis der
+Riemannschen Vermutung und der verallgemeinerten Riemannschen Vermutung für
+Dirichlet-$L$-Funktionen bekannt gegeben, der mit KI-Unterstützung erarbeitet
+und als Lean-Formalisierung veröffentlicht wurde
+(\href{https://alpo.ge/remark.pdf}{Mitteilung}). Andrew Sutherlands
+Prüfbericht hält fest, dass die fünf formalisierten Zielaussagen, auf Basis der
+Definitionen von Mathlib formuliert, die Nachprüfung durch den Lean-Kernel (kernel replay) und unabhängige
+Beweisprüfer bestehen, während weitere Kernel-Läufe noch liefen
+(\href{https://math.mit.edu/~drew/grh/}{Bericht, Stand 22. November 2026,
+16:20 UTC}). Am 21. November 2026 haben die Lean- und Mathlib-Communities in einer von der Lean FRO und der Mathlib Initiative unterstützten gemeinsamen Erklärung volles Vertrauen in den formal geprüften Beweis der Riemannschen Vermutung ausgesprochen
+(\href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Erklärung});
+siehe auch den Nachrichtenbericht in
+\href{https://www.nature.com/articles/d41586-026-03812-7}{Nature}. Eine für
+Menschen lesbare Darstellung und eine Begutachtung des Arguments stehen noch
+aus. Dieser Beitrag verwendet und bewertet diesen Beweis nicht. Seine
+lokalen, endlichen und bedingten Ergebnisse behalten den hier angegebenen
+Status, und die Route der geraden Dominanz wird unabhängig vom angekündigten
+Beweis wegen ihres methodischen Interesses dokumentiert; wo unten ein Schritt
+offen heißt, bezieht sich das auf die Route selbst.
+
+
+Zu unterscheiden sind:
+\begin{enumerate}[leftmargin=*]
+\item lokale Matrix- und Überlappungsalgebra;
+\item finite numerische Diagnostik ohne validierte untere Schranke des ungeraden Sektors;
+\item ein nicht geschlossenes Legacy-Frontier- und Tailargument;
+\item der hinreichende Vergleich $\lambda_1^+\leq U^+<L^-\leq\lambda_1^-$ im \emph{selben} vollständig definierten Operator;
+\item zusätzliche Einfachheit, Isolation und eine genau passende Konvergenzbrücke für die Reell-Nullstellen-Anwendung.
+\end{enumerate}
+Die letzten beiden Punkte sind Belegpflichten, keine Folgen der ersten drei. Weder Shift Parity noch AVG allein schließt die RH-Route.
+
+\section{Der Connes--van-Suijlekom-Rahmen (v1.5-Neuformulierung)}
+
+\paragraph{Neuformulierung und Reichweite.}
+Die folgende Fourier-Realisierung auf $[0,L]$ ist ein festgelegter lokaler Rahmen. Die frühere Behauptung, reelle Cosinus/Sinus-Basen auf einem zentrierten Intervall erzwängen gleiche verschobene Überlappungen oder Spektren, war falsch. Nullfortsetzung verkürzt das Überlappungsintervall; die Orthogonalität auf dem vollen Intervall darf danach nicht wiederverwendet werden. Ein reeller Basiswechsel oder eine Translation ist für sich kein Fehler. Die lokalen $U_n$-Identitäten liefern weder den vollständigen regularisierten Weil-Formvertrag noch einen Transfer aus dem Legacy-Modell.
+
+\paragraph{Hilbertraum und Basis.} Sei $L=\log\lambda$. Folgend \cite[Sektion~4]{ConnesvS2025}, betrachten wir den Hilbertraum
+\[
+  \mathcal{H} \;=\; L^2([0,L],\,dx),
+\]
+mit orthonormierter Fourier-Basis
+\[
+  U_n(x) \;:=\; \frac{1}{\sqrt L}\,\exp\!\Big(\tfrac{2\pi i n x}{L}\Big),
+  \qquad x\in[0,L],\ n\in\mathbb{Z},
+\]
+fortgesetzt durch $0$ außerhalb $[0,L]$. Involution und Konvolution:
+\[
+  f^*(x) \;:=\; \overline{f(-x)},
+  \qquad
+  (f * g)(y) \;:=\; \int_{\mathbb{R}} f(x)\,g(y-x)\,dx.
+\]
+
+\paragraph{Weil-Distribution.} Sei $D$ die Weil-Distribution auf $[0,L]$,
+\begin{equation}
+\label{eq:weil-distribution}
+  D \;=\; (\log 4\pi + \gamma)\,\delta_0
+     \;+\; \frac{e^{y/2}}{2\sinh y}\,\chi_{(0,L]}(y)\,dy
+     \;-\; \sum_{p,\,m\geq 1}
+           \frac{\log p}{p^{m/2}}\,\delta_{m\log p},
+\end{equation}
+wobei die Primsumme über $p^m\leq\lambda$ läuft. Die Dichte-plus-Atom-Schreibweise ist zunächst formal: Der Primärsurvey enthält eine archimedische Subtraktion~\cite[Abschnitt~4.1]{Connes2026}; sie fehlt nicht in der Literatur. Offen sind ihr normierter Transfer zu unserem Faltungstest, Ursprungskonstante, Vorfaktor, Integralabschneiden und Test-/Formbereich. Die Dichte allein ist bei null nicht lokal integrierbar.
+
+\paragraph{Bedingte Formnotation.} Für trigonometrische Polynome schreiben wir die vorgeschlagene Paarung zunächst formal als
+\begin{equation}
+\label{eq:quad-form-connesvs}
+  \langle f \,|\, g\rangle_Q
+  \;:=\; \int_0^L \bigl[(f^* * g)(y) + (f^* * g)(-y)\bigr]\,dD(y).
+\end{equation}
+Die symmetrische Shift-Identität ist eine lokale Faltungsidentität. Eine tatsächliche Form entsteht erst nach Festlegung der regularisierten Wirkung von $D$ auf diese Tests. Aus der Notation folgen weder Unterbeschränktheit und Abschließbarkeit noch ein abgeschlossener Formbereich oder eine Friedrichs-Realisierung. Jede spätere Verwendung von $A_\lambda$ setzt diese Eigenschaften und die Identifikation mit dem externen Operator zusätzlich voraus.
+
+\paragraph{Lokale Faltungsidentität.} Direkte Integration ergibt unabhängig von der Wahl von $D$ die Formeln aus \cite[Abschnitt~4.1, Gleichungen~(8)--(9)]{ConnesvS2025} (gleichlautend in arXiv:2511.23257v1 und in der Journalfassung). Für $y\in[0,L]$ gilt
+\begin{equation}
+\label{eq:matrix-elements-Q}
+  (U_m^* * U_n)(y) + (U_m^* * U_n)(-y)
+  \;=\;
+  \begin{cases}
+    2(1-y/L)\cos(2\pi n y/L), & m=n,\\[2pt]
+    \displaystyle\frac{\sin(2\pi m y/L) - \sin(2\pi n y/L)}{\pi(n-m)}, & m\neq n.
+  \end{cases}
+\end{equation}
+Nur unter Voraussetzung einer definierten regularisierten Paarung ergeben diese lokalen Tests die Matrixelemente
+\begin{equation}
+\label{eq:matrix-of-Q}
+  \langle U_m \,|\, U_n\rangle_Q
+  \;=\;
+  \int_0^L
+  \bigl[(U_m^* * U_n)(y) + (U_m^* * U_n)(-y)\bigr]\,dD(y).
+\end{equation}
+
+\paragraph{Diagonalen und paar-symmetrische Off-Diagonalen.} Definiere
+\begin{equation}
+\label{eq:Dn-Sn}
+  D_n \;:=\; \int_0^L 2(1 - y/L)\cos\!\Big(\tfrac{2\pi n y}{L}\Big)\,dD(y),
+  \qquad
+  S_n \;:=\; \frac{1}{\pi n}\int_0^L \sin\!\Big(\tfrac{2\pi n y}{L}\Big)\,dD(y),
+\end{equation}
+für $n\neq 0$, und $D_0:=\int_0^L 2(1-y/L)\,dD(y)$, $S_0:=0$. Dann
+\begin{equation}
+\label{eq:U-diag-and-pair}
+  \langle U_n\,|\,U_n\rangle_Q \;=\; D_n,
+  \qquad
+  \langle U_n\,|\,U_{-n}\rangle_Q
+  \;=\; \langle U_{-n}\,|\,U_n\rangle_Q
+  \;=\; -S_n.
+\end{equation}
+Insbesondere ist $D_{-n}=D_n$, sodass die $2\times2$-Kompression auf das Paar $\{U_n,U_{-n}\}$ symmetrisch ist. Daraus folgt keine Invarianz unter der vollständigen Matrix \eqref{eq:matrix-of-Q}: Kopplungen $\langle U_m|U_n\rangle_Q$ mit $m\neq\pm n$ können ungleich null sein. Die folgende Rechnung betrifft feste Diagonalwerte, keine invariante Zweimodenreduktion.
+Die Diagonalidentitäten sind algebraisch und setzen die definierte Paarung voraus. Eine symmetrische $2\times2$-Kompression ist kein invarianter Unterraum der vollen Matrix; Kopplungen zu anderen Moden können bestehen. Frequenzreflexion auf endlichen Fourierpolynomen beweist keine Invarianz eines späteren abgeschlossenen Formbereichs oder Operatorreduktion.
+\paragraph{Cosinus--Sinus-Sektor-Decomposition.} Definiere die reelle orthonormierte Basis
+\[
+  \cos_n \;:=\; \tfrac{1}{\sqrt 2}(U_n + U_{-n}),
+  \qquad
+  \sin_n \;:=\; \tfrac{1}{i\sqrt 2}(U_n - U_{-n})
+  \qquad (n\geq 1),
+\]
+zusammen mit $U_0$ für $n=0$. Daraus
+\begin{equation}
+\label{eq:cos-sin-diagonals}
+  \langle \cos_n\,|\,\cos_n\rangle_Q \;=\; D_n - S_n,
+  \qquad
+  \langle \sin_n\,|\,\sin_n\rangle_Q \;=\; D_n + S_n,
+\end{equation}
+Die beiden Diagonalwerte unterscheiden sich um $2S_n$. Das betrifft zwei feste normierte Tests und ordnet keine Sektorminima. Die Paritätsreduktion des regularisierten abgeschlossenen Formbereichs sowie sämtliche Off-Diagonal- und Komplementbeiträge sind gesondert zu kontrollieren.
+
+\begin{definition}[Gerade Dominanz, Connes--van Suijlekom-Form]
+\label{def:even-dominance}
+Vorausgesetzt seien eine vollständig festgelegte regularisierte abgeschlossene Form und ihr selbstadjungierter Operator, die durch Frequenzreflexion reduziert werden, einschließlich Invarianz des Formbereichs. Nur unter diesen Hypothesen seien $A_\lambda^{\cos}$ und $A_\lambda^{\sin}$ die Sektoroperatoren. Die folgende Definition beschreibt ein Ziel, keine bewiesene Eigenschaft. Wir sagen, $\QW_\lambda$ besitzt \emph{gerade Dominanz}, wenn
+\[
+  \lambda_1^{\cos}(\lambda) \;<\; \lambda_1^{\sin}(\lambda)
+  \quad\text{mit einfachem, isoliertem Cos-Minimum},
+\]
+wobei $\lambda_1^{\bullet}(\lambda):=\inf\sigma(A_\lambda^{\bullet})$ das Spektralinfimum ist. \glqq Einfaches, isoliertes Cos-Minimum\grqq{} heißt, dass $\lambda_1^{\cos}(\lambda)$ ein Eigenwert mit eindimensionalem Eigenraum und positivem Abstand zum übrigen Spektrum $\sigma(A_\lambda^{\cos})$ ist. Wir behalten die frühere Notation $\lambda_1^\pm=\lambda_1^{\cos/\sin}$ für Kompatibilität mit späteren Sektionen bei.
+\end{definition}
+
+\begin{remark}[Berichtete Diagonaldiagnostik]
+\label{rem:Sn-numerics}
+Frühere Skripte berichteten bei $\lambda=1000$ die Werte $D_1\approx11{,}89$ und $S_1\approx8{,}63$. Dies sind historische numerische Ausgaben, keine Validierung der vollständigen regularisierten Paarung, einer finiten Positivitätsschwelle oder gerader Dominanz. Positive feste Diagonaldifferenzen ordnen keine Sektorminima. Die in \Cref{sec:frontier} erhaltene Primanteil-Asymptotik hat einen engeren expliziten Umfang.
+\end{remark}
+
+\paragraph{Folgeabschnitte.}
+Legacy-Differenzmatrizen und gewählte $U_n$-Darstellung werden nicht durch einen Notationswechsel identifiziert. Vollständiger Operatortransfer, Vorzeichen, Cutoffs, Regularisierung und Paritätsreduktion des Formbereichs bleiben offen. Die universelle Shift-Parity-Aussage besitzt ihre eigene fehlende Zertifizierung und wird durch die Neuformulierung weder als unberührt noch als bewiesen erklärt. Das Folgematerial dokumentiert Diagnostik und offene Verpflichtungen.
+
+\begin{theorem}[Connes--van Suijlekom Reell-Nullstellen-Kriterium]
+\label{thm:connes}
+Seien $L>0$ und $\mathcal D$ eine reelle Distribution auf $[0,L]$. Sei $Q$ die quadratische Form auf trigonometrischen Polynomen, die durch die Faltungsformel~(6) aus arXiv:2511.23257v1 definiert ist. $Q$ definiere einen nach unten beschränkten Operator, der auf den trigonometrischen Polynomen wesentlich selbstadjungiert ist, und das Minimum seines Spektrums sei ein einfacher, isolierter Eigenwert, dessen Eigenfunktion $\eta$ unter $x\mapsto L-x$ gerade ist. Dann liegen alle Nullstellen der ganzen Funktion $\widehat\eta$ auf der reellen Achse~\cite[Theorem~6.1]{ConnesvS2025}. Dies ist eine Aussage bei festem $L$; der Grenzübergang $\lambda_n\to\infty$ in \Cref{cor:sequence-suffices} ist ein gesonderter Schritt dieses Manuskripts.
+\end{theorem}
+
+\begin{proof}
+Dies ist eine externe, \cite{ConnesvS2025} zugeschriebene Eingabe. Die konkrete Anwendung erfordert deren genaue Voraussetzungen und einen identifizierten Formoperator; diese Anschlussverpflichtungen werden hier nicht geschlossen.
+\end{proof}
+
+\begin{corollary}[Hinreichendes Folgenkriterium mit expliziten Zusatzhypothesen]
+\label{cor:sequence-suffices}
+Entlang einer Folge $\lambda_n\to\infty$ seien die genau identifizierten Formoperatoren unter den Voraussetzungen von \Cref{thm:connes} gegeben, mit einfachen isolierten geraden Grundzuständen. Zusätzlich seien deren zentrierte, normierte Fouriertransformierte $F_n$ genau die Funktionen eines lokal gleichmäßigen Konvergenzsatzes gegen $\Xi\not\equiv0$ auf einem für den Nullstellenschluss ausreichenden Gebiet. Dann gilt der entsprechende Hurwitz-Schluss. Für RH müssen Gebiet und Identifikation alle relevanten $\Xi$-Nullstellen erfassen.
+\end{corollary}
+\begin{proof}
+Unter diesen Zusatzhypothesen besitzen dieselben $F_n$ reelle Nullstellen und konvergieren lokal gleichmäßig gegen $\Xi$. Hurwitz schließt dann nichtreelle Nullstellen des Grenzwerts im Gebiet aus. Diese Hypothesen werden hier nicht bewiesen: Eine Identifikation mit einem educated guess $k_{\lambda_n}$ oder abgeschnittenen Kern ist nicht implizit enthalten. Gerade Dominanz allein wird nicht als hinreichend für RH behauptet.
+\end{proof}
+
+\begin{remark}[Offene analytische Konvergenzbrücke]
+\label{rem:hurwitz-analytical}
+Die Transformierte einer kompakt getragenen Funktion besitzt eine individuelle Paley--Wiener-Schranke. Der Faktor $e^{LR}$ hängt von $L=\log\lambda$ ab und liefert für $\lambda\to\infty$ keine uniforme lokale Beschränktheit. Der frühere Schluss von individueller Paley--Wiener-Zugehörigkeit und $L^2$-Konvergenz auf ein Montel-Argument wird daher zurückgenommen. Ganze Ordnung eins ist keine Voraussetzung des Satzes von Hurwitz.
+Ein Ersatz benötigt eine uniforme Abschätzung auf einem bezeichneten komplexen Gebiet für die tatsächlichen normierten Grundzustandstransformierten. Ein berichteter Konvergenzsatz für einen anderen Approximanten, auf Teilstreifen oder ganz $\mathbb C$, darf ohne Funktionsidentifikation und ausreichendes Nullstellengebiet nicht eingesetzt werden. Diese analytischen und Approximationspflichten bleiben offen und werden dem externen Connes-Resultat nicht stillschweigend hinzugefügt.
+\end{remark}
+
+\begin{remark}[Offene Operator- und Spektralhypothesen]
+\label{rem:conditioning}
+Die Dichte $\rho(y)=e^{y/2}/(2\sinh y)$ verhält sich bei null wie $1/(2y)$ und ist dort für sich nicht integrierbar. Sie beweist deshalb weder Unterbeschränktheit noch eine Friedrichs-Realisierung. Vollständige regularisierte Distributionswirkung, zulässiger Formbereich, Abschluss und identifizierter Operator bleiben erforderlich. Einfachheit und Isolation des Minimums sowie lokal gleichmäßige Konvergenz \emph{derselben} normierten Eigenfunktionstransformierten sind weitere Pflichten. Der Publikationsstatus eines externen Resultats ersetzt diese mathematischen Anschlussbedingungen nicht.
+\end{remark}
+
+\section{Die Paritätsmatrix einer einzelnen Verschiebung}
+\label{sec:parity-matrix}
+
+\paragraph{Hinweis zur v1.5-Reformulierung.} Dieser Abschnitt, ursprünglich im Legacy-$L^2([-L,L])$-Rahmen geschrieben, wird in seiner Legacy-Form unten beibehalten und durch die Connes--van-Suijlekom-Variante ergänzt. Im Legacy-Rahmen kodiert die Matrix $D_3(r)$ die Cos--Sin-Paritätsdifferenz an einer einzelnen Verschiebung direkt; im Connes--van-Suijlekom-Rahmen ist das Analog der Beitrag einer einzelnen Verschiebung zum Asymmetriekoeffizienten $S_n$ aus \eqref{eq:Dn-Sn}.
+
+\subsection{Connes--van-Suijlekom-Asymmetrie einer einzelnen Verschiebung}
+\label{subsec:parity-cvs}
+
+Im korrigierten Setup von Abschnitt~2 trägt eine einzelne Dirac-Masse bei $y\in(0,L)$ mit Gewicht $w$ in der Weil-Distribution $D$ zu den Diagonalen bei:
+\[
+  \Delta D_n = w\cdot 2(1-y/L)\cos(2\pi n y/L),
+  \qquad
+  \Delta S_n = \frac{w}{\pi n}\sin(2\pi n y/L) \quad (n\geq 1).
+\]
+Die Cos- und Sin-Sektor-Diagonalbeiträge sind daher $\Delta D_n \mp \Delta S_n$, und die Paritätsasymmetrie dieser einzelnen Verschiebung am Mode $n$ ist
+\begin{equation}
+\label{eq:single-shift-asymmetry}
+  -2\Delta S_n = -\frac{2w}{\pi n}\sin(2\pi n y/L).
+\end{equation}
+
+\begin{lemma}[Asymmetrie einer einzelnen Verschiebung]
+\label{lem:shift-parity-cvs}
+Sei $r:=y/L\in(0,1]$ die normierte Verschiebung. Für eine einzelne Dirac-Masse $\delta_y$ mit dem Weil-Prim-Vorzeichengewicht $w=-(\log p)/p^{m/2}$ (d.h.\ $w<0$) ist die Cos-minus-Sin-Asymmetrie am Mode $n\geq 1$:
+\[
+  -2\Delta S_n = \frac{2\log p}{\pi n\cdot p^{m/2}}\sin(2\pi n r).
+\]
+Dies ist \emph{strikt negativ} (d.h.\ begünstigt den Cos-Sektor) genau dann, wenn $\sin(2\pi n r)<0$, was auf $r\in \bigcup_{k=0}^{n-1}(\tfrac{k}{n}+\tfrac{1}{2n},\,\tfrac{k+1}{n})$ gilt. Insbesondere ist für $n=1$ der günstige Bereich $r\in(\tfrac{1}{2},1)$, d.h.\ $\sqrt\lambda<p^m<\lambda$ (Half-Frontier).
+\end{lemma}
+
+\begin{proof}
+Für eine einzelne Dirac-Masse $\delta_y$ mit Gewicht $w = -(\log p)/p^{m/2}$ lautet der Beitrag zur Matrix \eqref{eq:matrix-of-Q}:
+$\Delta D_n = w \cdot 2(1-y/L)\cos(2\pi n y/L)$ und $\Delta S_n = (w/\pi n)\sin(2\pi n y/L)$.
+Der Unterschied der Diagonalelemente zwischen dem Cosinus- und dem Sinus-Sektor beträgt
+\[
+  \langle \cos_n \,|\, \cos_n \rangle_Q - \langle \sin_n \,|\, \sin_n \rangle_Q
+  \;=\; (D_n - S_n) - (D_n + S_n)
+  \;=\; -2 S_n.
+\]
+Einsetzen von $\Delta S_n$ und $w = -(\log p)/p^{m/2}$ liefert
+\[
+  -2\Delta S_n \;=\; \frac{2\log p}{\pi n\cdot p^{m/2}}\sin(2\pi n r).
+\]
+Da $\log p > 0$ und $p^{m/2} > 0$, wird dieser Ausdruck genau dann negativ, wenn $\sin(2\pi n r) < 0$. Die Nullstellen der Sinusfunktion liegen bei $2\pi n r = k\pi$, also $r = k/(2n)$. Für $k$ gerade ist $\sin(2\pi n r)$ positiv-steigend, für $k$ ungerade negativ-fallend; daher ist $\sin(2\pi n r) < 0$ auf den Intervallen $(k/n + 1/(2n), (k+1)/n)$ für $k=0, \dots, n-1$.
+\end{proof}
+
+\begin{remark}[Multimodale Abdeckung]
+\label{rem:multi-mode-coverage}
+Für $n=1$ begünstigt der einzelne Shift nur $r\in(1/2,1)$.
+Für jedes irrationale $r\in(0,1)$ gibt es unendlich viele ganze Zahlen
+$n\geq1$ mit $\sin(2\pi n r)<0$; insbesondere begünstigt ein einzelner
+Shift für alle $r$ außerhalb einer Nullmenge unendlich viele Moden.
+Diese Einzelshift-Aussage addiert keine getrennten Modenminima und
+beweist keine uniforme primzahlgewichtete Summe oder garantierte
+Cosinus-Sektorordnung für alle hinreichend großen $\lambda$.
+Die frühere, unbewiesene Mittelungsidee eines Zusammenhangs zwischen Cesaro-Mittelung von
+$-2\Delta S_n$, Walfisz-artigen Mertens-Abschätzungen und einer
+v1.5-Neufassung der Abschnitte~\ref{sec:frontier}--\ref{sec:tail}
+ist hier nicht nachgewiesen; Mittelungs- und Restkontrolle bleiben
+zusätzliche offene Pflichten. Der feste $U_1$-Primslot mit
+$p^m\le\lambda$ und seinem Sinus-minus-Cosinus-Vorzeichen bleibt
+vom Legacy-Cutoff $p^m<\lambda^2$ getrennt; er kontrolliert weder
+$\lambda<p<\lambda^2$ noch ersetzt er die offenen Pflichten aus
+\Cref{lem:nonfrontier,prop:frontier-dominance}.
+\end{remark}
+
+\begin{lemma}[$L$-Unabhängigkeit der Einzelverschiebungs-Asymmetrie]
+\label{lem:L-independence-cvs}
+Für eine feste relative Verschiebung $r = y/L \in (0,1]$ ist die verhältnismäßige Asymmetrie $-2\Delta S_n / w = -\frac{2}{\pi n}\sin(2\pi n r)$ unabhängig von der Intervalllänge $L$.
+\end{lemma}
+
+\begin{proof}
+Die Größe $\Delta S_n / w = \frac{1}{\pi n}\sin(2\pi n y/L) = \frac{1}{\pi n}\sin(2\pi n r)$ hängt nur vom relativen Verhältnis $r = y/L$ ab, nicht von der absoluten Intervalllänge $L$.
+\end{proof}
+
+\subsection{Legacy-Paritätsmatrix (beibehalten für Kontinuität)}
+\label{subsec:parity-legacy}
+
+\paragraph{Hinweis.} Der Rest dieses Abschnitts ist die ursprüngliche $L^2([-L,L])$-Cos/Sin-Basis-Formulierung, die den technischen Inhalt der Folgesektionen lieferte. Siehe \Cref{subsec:parity-cvs} für das Connes--van-Suijlekom-Analog.
+
+Der Beweis beginnt mit einem endlichen algebraischen Fakt. Seien
+\[
+  \varphi_0(t)=\frac{1}{\sqrt{2L}},
+  \qquad
+  \varphi_n(t)=\frac{\cos(n\pi t/L)}{\sqrt L}\;(n\geq 1),
+  \qquad
+  \psi_n(t)=\frac{\sin((n+1)\pi t/L)}{\sqrt L}
+\]
+die $L^2([-L,L])$-normierten geraden und ungeraden Basisfunktionen. Für eine normierte Verschiebung $r=s/L$ definieren wir die $N\times N$ Differenzmatrix
+\[
+  D_{nm}(r)=
+  \langle\varphi_n,(S_{rL}+S_{-rL})\varphi_m\rangle
+  -
+  \langle\psi_n,(S_{rL}+S_{-rL})\psi_m\rangle .
+\]
+
+\begin{lemma}[$L$-Unabhängigkeit]
+\label{lem:L-independence}
+$D_N(r)$ hängt nur von $r$ ab, nicht separat von $L$.
+\end{lemma}
+
+\begin{proof}
+Substituiere $x=t/L$ in jedem Überlappungsintegral. Die Normierungsfaktoren kürzen den Skalierungsfaktor von $dt=L\,dx$ heraus, so dass Integrale über feste Intervalle übrig bleiben, deren Argument nur $r$ ist.
+\end{proof}
+
+\begin{proposition}[Geschlossene Form der Diagonaleinträge]
+\label{prop:diagonal}
+Für $L=1$ erfüllen die Diagonaleinträge für $n\geq 1$:
+\[
+  D_{nn}(r)
+  =(2-r)\bigl[\cos(n\pi r)-\cos((n+1)\pi r)\bigr]
+  -\frac{\sin(n\pi r)}{n\pi}
+  -\frac{\sin((n+1)\pi r)}{(n+1)\pi}.
+\]
+Für $n=0$ liefert eine direkte Überlappungslängen-Berechnung
+\[
+  D_{00}(r)=(2-r)(1-\cos\pi r)-\frac{\sin\pi r}{\pi}.
+\]
+\end{proposition}
+
+\begin{remark}[Universeller Shift-Parity-Claim: Zertifizierung offen]
+\label{thm:shift-parity}
+Die Legacy-Behauptung lautet $\lambda_{\min}(D_N(r))<0$ für jedes $N\geq3$ und $r\in(0,2)$. RH-Unabhängigkeit beweist sie nicht. Die lokale Spurformel aus \Cref{prop:diagonal} bleibt erhalten:
+\[
+  \Tr(D_3(r))=(2-r)(1-\cos 3\pi r)
+  -\frac{2\sin\pi r}{\pi}
+  -\frac{\sin 2\pi r}{\pi}
+  -\frac{\sin 3\pi r}{3\pi}.
+\]
+Interlacing liefert $\lambda_{\min}(D_{N+1})\leq\lambda_{\min}(D_N)$ für diese geschachtelten symmetrischen Matrizen. Diese Reduktionen zertifizieren weder die vollständige Eintrags-/Determinantenkette noch Randverhalten, Anzahl der Determinantennullstellen oder globale Vorzeichen.
+Frühere Rechnungen berichteten die Determinantenintervalle $[0.59651,0.59653]$, $[0.72928,0.72930]$ und Spurintervalle $[0.58760,0.58762]$, $[0.73023,0.73025]$. Dies sind berichtete Daten, kein vollständiges Intervallzertifikat. Der letzte garantierte Abstand dieser Intervalle ist $0.73023-0.72930=0.00093$, nicht größer als $0.008$ bei jedem Nachbarpaar.
+Für eine reell-symmetrische $3\times3$-Matrix impliziert $\det D_3<0$ mindestens einen negativen Eigenwert, nicht zwingend gemischte Vorzeichen. Auch negative Spur impliziert mindestens einen negativen Eigenwert. Offen bleibt eine verifizierte vollständige Überdeckung durch die passenden Vorzeichenregionen, einschließlich Rändern und Ausschluss weiterer Nullstellen. Die universelle Aussage bleibt unbewiesen und ist dadurch nicht widerlegt.
+\end{remark}
+
+\begin{remark}
+RH-Unabhängigkeit zertifiziert weder die universelle Matrixaussage noch ihre primgewichteten Folgen.
+\end{remark}
+
+\section{Endliche Zertifikate}
+\label{sec:finite-certificates}
+
+\paragraph{Status der finiten Diagnostik.}
+Die 33 Legacy-Cosinus/Sinus-Galerkinrechnungen sind berichtete numerische Evidenz. Ihre ungerade untere Schranke verwendet laufabhängige heuristische Tail-Schätzungen (im Produktionslauf eine geometrische Extrapolation des Abfalls der letzten Off-Block-Spaltennormen, in den erweiterten und Lückenschluss-Rechnungen eine Heuristik auf Basis des Quadrats der mittleren Norm der letzten drei Off-Block-Spalten). Galerkin liefert eine obere Schranke; ein unbewiesener subtrahierter Tail ist keine validierte untere Schranke. Diese Kritik ist unabhängig von der zurückgenommenen Legacy-Spektralgleichheit. $U_n$-Replay, regularisierte Formidentifikation und gültige Konstruktion der ungeraden unteren Schranke bleiben offen. Ein Basisnotationswechsel macht aus numerischen Lücken keinen Satz.
+
+\paragraph{Guardrail.}  Die folgenden Zertifikatsdaten dokumentieren die
+Stabilität der Legacy-Galerkin-Rechnung. Sie werden in Version~2.3 nicht als
+theoremstarker endlicher Beweis verwendet; dafür wären die Identifikation des
+Operators, ein Einschluss des Quadraturrests, eine validierte vollständige
+Vergleichskette und eine rigorose Untergrenze im ungeraden Sektor nötig.
+
+\bigskip
+
+Sei
+\[
+  \Delta(\lambda)=\lambda_1^+(\lambda)-\lambda_1^-(\lambda).
+\]
+Die Landscape-Berechnung berichtet intervallarithmetische Diagnostikdateien für $33$ Werte von $\lambda$ im Intervall
+\[
+  100\leq\lambda\leq 1{,}300{,}000.
+\]
+Die Zertifikate wurden mit Pythons \texttt{mpmath}-Bibliothek berechnet. Die Skripte setzen \texttt{mp.dps} im Produktionslauf auf $50$ und in den erweiterten und Lückenschluss-Läufen auf $40$; der getrennte Intervallkontext \texttt{iv.dps} wird in den Skripten nicht gesetzt, die Arbeitsgenauigkeit der Intervallauswertungen ist im Archiv also nicht dokumentiert. Der gerade Sektor verwendet eine $4\times 4$-Galerkin-Matrix ($N_{\cos}=4$) mit Intervalleinträgen. Der ungerade Sektor ist ein float64-Sinusblock mit Kern- und Vergleichsgrößen $40/60$ im Produktionslauf, $50/70$, $60/80$ oder $70/90$ in den sieben zusätzlichen erweiterten Rechnungen und $80/100$ in den Lückenschluss-Rechnungen (siehe \Cref{rem:galerkin-asymmetry} unten); sein archimedischer Term wird mit einer getrennten float64-Quadratur auf einem abgeschnittenen Gitter ausgewertet. Im Produktionslauf wird das archimedische Kernintegral des geraden Blocks mit zusammengesetzter Gauss--Legendre-Quadratur intervallarithmetisch an den Stützstellen ausgewertet, Knoten und Gewichte als Punktintervalle; die geraden Blöcke der sieben zusätzlichen erweiterten Rechnungen und der drei Lückenschluss-Rechnungen lassen den archimedischen Term weg. (Das getrennte Einfachheitsskript verwendet für die kleineren Einfachheitsrechnungen ebenfalls Gauss--Legendre-Quadratur; die Beschränkung auf den geraden Block des Produktionslaufs betrifft die $33$ Lückendiagnosen.) Die archivierten Werte sind daher Diagnosen dieser Matrixvarianten. Ein Einschluss des Quadraturrests und eine Breitenschranke für die Matrixeinträge werden hier nicht hergeleitet. Eine validierte vollständige Vergleichskette für denselben vollständig identifizierten Operator einschließlich aller Tails und Rundungsfehler würde zunächst nur eine strikte Sektorordnung wie in \Cref{thm:even-finite} liefern. Erreichen des Minimums sowie innergerade Einfachheit und Isolation benötigen zusätzliche Validierung und bleiben hier offen. Die berichtete Lücke ist diagnostische numerische Evidenz.
+
+\begin{remark}[Rechtfertigung der Galerkin-Asymmetrie]
+\label{rem:galerkin-asymmetry}
+Die Wahl $N_{\cos}=4$ und der Sinus-Kerngrößen $N_{\sin}=40$--$80$ (Vergleichsgrößen $60$--$100$) sind berichtete numerische Trunkierungen des Legacy-Modells~\cite[Abschnitt~2.4]{GeigerLandscapeII}. Berichtete Stabilität endlicher Eigenwerte und der Endpunktwert $h_1(1)=-1/4$ beweisen weder die früher angegebene Diagonalasymptotik des vollständigen Modells noch gleichwertige Einschlüsse beider voller Sektorminima oder die Abwesenheit von Trunkierungsartefakten. Die beobachtete endliche Matrixungleichung bleibt diagnostisch; Untergrenzen- und Transferpflichten sind offen.
+\end{remark}
+
+\begin{remark}[Berichtete Trunkierungsdiagnostik]
+\label{rem:truncation-safety}
+\begin{sloppypar}
+Für die Legacy-Rechnung bei $\lambda=100$ berichtete der Landscape-Zertifizierer einen Frobenius-Intervallradius $\leq 0.0025$ im geraden Block und eine Tail-Modell-Ausgabe $\leq 0.059$ für den ungeraden Sektor (via Cauchy-Interlacing plus ein float64-Rundungsspielraum); die gerundeten berichteten Komponenten ergeben zusammen $0.0615$, die archivierten etwa $0.0611$. Die Tail-Modell-Ausgabe ist heuristisch: Sie ist weder ein maximaler Fehler noch eine zertifizierte ungerade Untergrenze. In der archivierten Reihe (\path{certificates_extended.json}) beträgt der Quotient aus $|\mathrm{cert\_gap}|$ und der Summe aus Frobeniusradius und Tail-Modell-Ausgabe etwa $34.6$ bei $\lambda=100$ ($|\mathrm{cert\_gap}|=2.11$) und etwa $51.0$ bei $\lambda=200$, aber etwa $0.46$ bei $\lambda=288$, wo die Tail-Modell-Ausgabe ($3.61$) größer ist als $|\mathrm{cert\_gap}|=1.68$. Von den in Version~2.2~\cite[Abschnitt~2.9]{GeigerLandscapeII} gedruckten Verhältnissen gilt $\geq 34\times$ bei $\lambda=100$ für den archivierten Quotienten, der dort angegebene Lückenbetrag $|\mathrm{cert\_gap}|=2.25$ kommt in der archivierten Reihe aber nicht vor; die Schranke $\geq 65\times$ für $\lambda\geq 200$ scheitert bei $\lambda=200$ und $\lambda=288$. Eine Monotonie über die Stichproben hinaus wird nicht behauptet.
+\end{sloppypar}
+\end{remark}
+
+\begin{proposition}[Diagnostik der endlichen Zertifikate]
+\label{prop:finite-certificates}
+Für jeden beprobten Gitterpunkt $\lambda_k$ der Legacy-Rechnung in der Landscape-Tabelle gilt:
+\[
+  \mathrm{cert\_gap}(\lambda_k)<0.
+\]
+Darüber hinaus ist die archivierte Lücke $\lambda_2^+-\lambda_1^+$ der endlichen geraden $4\times4$-Sektion an den $29$ Gitterpunkten $\lambda\leq 320{,}000$ aus \path{simplicity_certificates.json} positiv (für die jeweils berechneten Matrizen; bei $40{,}000$, $80{,}000$, $160{,}000$ und $320{,}000$ fehlt in ihnen der archimedische Term); für $640{,}000$, $700{,}000$, $1{,}050{,}000$ und $1{,}300{,}000$ ist keine solche Lücke archiviert. Diese Daten sind numerische Evidenz. Eine rigorose endliche Brücke bräuchte zusätzlich die Identifikation des Operators, einen Einschluss des Quadraturrests, eine validierte vollständige Vergleichskette und eine validierte oder ersetzte Sin-Block-Untergrenze im korrigierten Connes--van-Suijlekom-Rahmen; nichts davon wird hier geliefert.
+\end{proposition}
+
+\begin{proof}
+Dies ist eine computergestützte Diagnoseausgabe aus dem Landscape-Projekt \cite{GeigerLandscapeII}. Die relevanten Zertifikatsdateien sind im Landscape-Repository unter \texttt{results/certificates/} gespeichert. Die Datei \path{certificates_extended.json} wiederholt die $23$ Produktionsdatensätze aus \path{certificates.json} feldgleich und ergänzt sieben Punkte bis $640{,}000$; \path{certificates_gap_closure.json} ergänzt drei Punkte. Repräsentative Werte aus \path{certificates_extended.json} und \path{certificates_gap_closure.json} sind:
+\[
+\begin{array}{r|r|r|r}
+\lambda & \#\{p\leq\lambda\} & \text{archiviertes Feld \texttt{upper\_cos}} &
+\mathrm{cert\_gap}\\\hline
+100 & 25 & -11.18 & -2.11\\
+498 & 94 & -34.06 & -7.22\\
+10{,}000 & 1{,}229 & -195.96 & -42.37\\
+320{,}000 & 27{,}608 & -1220.97 & -241.75\\
+1{,}300{,}000 & 100{,}021 & -2503.78 & -475.83
+\end{array}
+\]
+Version~2.2 druckte $-11.07$ und $-2.25$ für $\lambda=100$, eine Zeile $\lambda=500$ mit $-34.13$ und $-7.72$ sowie $-216.22$ für $\lambda=10{,}000$; diese Werte lassen sich nicht auf die archivierten Dateien zurückführen und werden hier durch die archivierten Werte ersetzt. Alle $33$ archivierten Werte von $\mathrm{cert\_gap}$ sind negativ. Die positiven innergeraden Lücken aus \path{simplicity_certificates.json} stützen die Abwesenheit eines Level-Crossings im geraden Sektor der endlichen Sektion an deren $29$ Punkten.
+\end{proof}
+
+\begin{remark}[Struktur der Zertifikate]
+\label{rem:cert-structure}
+Die archivierten Ergebnisdateien speichern Diagnosefelder und Metadaten; die Matrizen selbst werden in den Skripten aufgebaut und nicht archiviert. Die Rechnung für ein gegebenes $\lambda_k$ arbeitet mit:
+(a)~der $N_{\cos}\times N_{\cos}$ Galerkin-Matrix des geraden Sektors mit Intervallarithmetik-Einträgen;
+(b)~der $N_{\sin}\times N_{\sin}$ Galerkin-Matrix des ungeraden Sektors;
+(c)~einem berichteten Eigenwerteinschluss für die endliche Kompression, der allein keinen Einschluss für den Volloperator liefert, $[\underline\lambda_1^+,\overline\lambda_1^+]$ für den kleinsten geraden Eigenwert;
+(d)~einer Kandidaten-Untergrenze $\underline\lambda_1^-$ für den kleinsten ungeraden Eigenwert, die derzeit auf der oben beschriebenen heuristischen Tail-Schätzung beruht;
+(e)~der berichteten Lücke $\overline\lambda_1^+-\underline\lambda_1^-<0$.
+Zum Beispiel ist bei $\lambda=100$ das archivierte Feld \texttt{upper\_cos} $\approx-11.181012$ (gerundet) die Ausgabe der Näherungsrechnung für die gerade $4\times 4$-Matrix: die Summe aus Mittelpunkt $\approx-11.183510$, Frobeniusradius $\approx0.002498$ und einer float64-Marge von etwa $2.5\times10^{-14}$ (alle gerundet), ohne Schranke für den Quadraturrest. Die archivierten Dateien geben ferner die diagnostische Untergrenzen-Ausgabe $-9.07$ für das ungerade Minimum und die berichtete Lücke $-2.11$ an. Alle Zertifikate, einschließlich der Intervallarithmetik-Evaluationsskripte, sind archiviert in~\cite{GeigerLandscapeII}.
+\end{remark}
+
+\section{Frontier-Dominanz}
+\label{sec:frontier}
+
+\paragraph{Beibehaltener fester Primdiagonalbefund.}
+$D_{\mathrm{prime}}$ enthalte genau die negativen Primmassen aus \eqref{eq:weil-distribution}, mit allen $p^m\leq\lambda$ und $L=\log\lambda$. Die unabhängig geprüfte Modus-1-Rechnung verwendet \cite[Theorem~5.2, arXiv-Version~1]{Dusart2010} und liefert
+\begin{equation}\label{eq:S1-asymptotic-cvs}
+ S_{1,\mathrm{prime}}:=-\frac1\pi
+ \sum_{p^m\leq\lambda}\frac{\log p}{p^{m/2}}
+ \sin\!\left(\frac{2\pi m\log p}{L}\right)
+ =\frac{8\sqrt\lambda}{L}+O(\sqrt\lambda/L^3).
+\end{equation}
+Der feste \emph{Sinus-minus-Cosinus-Diagonalslot ausschließlich des Primanteils} ist deshalb
+\[
+ \langle\sin_1|Q_{\mathrm{prime}}|\sin_1\rangle-
+ \langle\cos_1|Q_{\mathrm{prime}}|\cos_1\rangle
+ =2S_{1,\mathrm{prime}}=\frac{16\sqrt\lambda}{L}
+ +O(\sqrt\lambda/L^3)>0
+\]
+für alle hinreichend großen $\lambda$. Der Cutoff enthält $p^m=\lambda$ mit Sinusfaktor null. Dies ist weder das volle $S_1$ noch ein finites Positivitätszertifikat, eine vollständige Matrix oder ein Sektorminimumvergleich. Archimedische und regularisierte Beiträge sowie ihr Operatortransfer bleiben offen. Der folgende Legacy-Ansatz wird nicht durch stillen Cutoffwechsel gerettet.
+
+\paragraph{Herleitung des Rests.}
+Seien $b=2\pi/L$ und $\theta(t)=t+E(t)$. Partielle Summation der Terme mit $m=1$ gegen
+$\theta$ liefert den Hauptterm
+\[
+ -\frac1\pi\int_1^\lambda t^{-1/2}\sin(b\log t)\,dt
+ =\frac{8(\sqrt\lambda-1)}{L(1+16\pi^2/L^2)}
+ =\frac{8\sqrt\lambda}{L}+O(\sqrt\lambda/L^3).
+\]
+Unterhalb von $\sqrt\lambda$ tragen Primzahlen und Hauptintegral $O(\lambda^{1/4}\log\lambda)$
+bei. Oberhalb von $\sqrt\lambda$ liefert \cite[Theorem~5.2, arXiv-Version~1]{Dusart2010}
+insbesondere $E(t)=O(t/L^2)$. Der Randterm bei $\lambda$ verschwindet wegen $\sin(2\pi)=0$.
+Im Ableitungsintegral gilt $|\sin(b\log t)|\leq b\log(\lambda/t)$; daher ist es
+$O\bigl(L^{-3}\int_{\sqrt\lambda}^{\lambda}t^{-1/2}(1+\log(\lambda/t))\,dt\bigr)
+=O(\sqrt\lambda/L^3)$. Primzahlquadrate tragen $O(\log\lambda)$ bei, höhere Potenzen $O(1)$.
+
+\bigskip
+
+Das historische Legacy-Argument verwendete die unbewiesene Prämisse, dass Primzahlen nahe
+$p\sim\lambda$ die Paritätssumme dominieren. Für den wörtlichen Cutoff $p^m<\lambda^2$
+unten ist diese Prämisse nicht nachgewiesen: Die Spanne $\lambda<p<\lambda^2$ bleibt
+unkontrolliert, wie in \Cref{lem:nonfrontier} festgehalten. Der beibehaltene, hergeleitete feste
+Prim-Modus-1-Befund oben hat einen anderen Cutoff und erledigt diese Legacy-Pflicht nicht.
+
+Die kumulative Differenzmatrix der niedrigen Moden ist
+\[
+  D_{\mathrm{tot}}(\lambda)=
+  \sum_{\substack{p,m\geq1\\0<m\log p/\log\lambda<2}}
+  \frac{\log p}{p^{m/2}}\,
+  D_3\!\left(\frac{m\log p}{\log\lambda}\right).
+\]
+Wir spalten sie auf in
+\[
+  D_{\mathrm{tot}}(\lambda)=D_f(\lambda)+D_n(\lambda),
+\]
+wobei $D_f$ die Verschiebungen erster Ordnung mit $p\in[\lambda^{0.7},\lambda]$ und $D_n$ die verbleibenden Terme enthält.
+
+\begin{remark}[Gemeinsamer Vektor und unvalidierte Konstante]
+\label{lem:common-vector}
+Ein gemeinsamer normierter Vektor erlaubt die Summation von Rayleighwerten ohne Addition getrennter Eigenwertminima. Die berichtete Frontier-Konstante $C_f=0.4685$ auf $[0.7,1]$ ist hier nicht zertifiziert; vor quantitativer Verwendung ist ein vollständiges Intervall- und Normierungszertifikat erforderlich.
+\end{remark}
+\begin{remark}[Frontier-Gewicht: korrigierte Reichweite]
+\label{lem:frontier}
+Der frühere $O(1)$-Rest der Primzahlsumme wird zurückgenommen. PNT allein liefert das nicht effektive Frontier-Gewicht $2(\sqrt\lambda-\lambda^{0.35})+o(\sqrt\lambda)$, keinen zertifizierten effektiven Rest. Eine negative gemeinsame Rayleighschranke benötigte weiterhin eine validierte Konstante für genau dieses Modell.
+\end{remark}
+\begin{remark}[Fehlender Nicht-Frontier-Beitrag]
+\label{lem:nonfrontier}
+Die angegebene Legacy-Definition hat $p^m<\lambda^2$. Das Komplement enthält daher den gesamten in der früheren Normabschätzung ausgelassenen Bereich erster Ordnung $\lambda<p<\lambda^2$. Die Schranke $C_n(2\lambda^{0.35}+O(\log\lambda))$ wird für dieses Komplement nicht beibehalten. PNT liefert auch nicht den behaupteten $O(1)$-Rest kleiner Primzahlen. Potenzabschätzungen müssen ihren endlichen Primzahlcutoff erhalten; die zuvor unbeschränkt geschriebene Primzahlsumme konvergiert nicht. Weder volle Normabschätzung noch beide Richtungen einer $\Theta$-Aussage sind hier bewiesen.
+\end{remark}
+\begin{remark}[Frontier-Proposition bis zur Modell- und Restkontrolle zurückgenommen]
+\label{prop:frontier-dominance}
+Die universelle Legacy-Asymptotik und ihre effektive Schwelle werden durch die gegebene Zerlegung nicht bewiesen. Modell, Primzahlcutoff, Sektoridentifikation und Primvorzeichen müssen konsistent festgelegt werden; danach sind der ausgelassene Bereich und alle Reste einschließlich beider Schranken einer behaupteten $\Theta$-Aussage zu kontrollieren. Der oben angenommene feste $U_1$-Primteil ist ein gesonderter Teilbefund, keine stille Reparatur dieses Modells oder ein Satz über Sektorminima.
+\end{remark}
+\begin{remark}[Kein effektives Schwellenzertifikat]
+\label{rem:lambda-star-improved}
+Die zuvor genannten Schwellen $175000$ und $1300000$ werden nicht als bewiesene Schwellen beibehalten. Ganzzahlauswertung, grobe Scans und eine endliche CAP-Punktliste decken weder jeden reellen Parameter noch ein unbeschränktes asymptotisches Intervall ab. Vollständige Fehler- und Intervallzertifikate bleiben erforderlich.
+\end{remark}
+
+\section{Tail-Kontrolle und das Hochziehen zur Weil-Form}
+\label{sec:tail}
+
+\paragraph{Offener Tailtransfer.}
+Die Legacy-Dreimodenproposition ist nicht bewiesen; ihre Migration zur vollständigen $U_n$-Form ist kein Wechsel der Überlappungsnotation. Off-Block-Operatornormen, Komplementspektrallücke, Verträglichkeit der Formbereiche und regularisierter archimedischer Ausdruck sind zu liefern. Der angenommene feste Prim-Modus-1-Diagonalbefund besitzt diesen Volloperatorumfang nicht. Die folgenden Tailaussagen sind daher offene Pflichten und keine bereits verfügbaren Galerkintransfer-Abschätzungen.
+\begin{remark}[Archimedischer Beitrag]
+\label{rem:archimedean}
+Sei $\rho(u)=e^{u/2}/(2\sinh u)$. Wegen $\rho(u)\sim(2u)^{-1}$ ist die Dichte bei null für sich nicht integrierbar. Eine Schranke benötigt einen bei null verschwindenden Überlappungsfaktor oder eine explizite Regularisierung.
+Für die feste Legacy-Dreimoden-Paritätsmatrix $D_3(r)$ liefern die endlichen Formeln eine stetige Fortsetzung mit $D_3(0)=0$. Nach Skalierung auf $[-1,1]$ ist jeder Eintrag Lipschitz mit Konstante höchstens $4(1+6\pi)$; daher gilt für $0\leq r\leq1$
+\[
+ \|D_3(r)\|_{\rm op}\leq Kr,\qquad K=12+72\pi.
+\]
+\emph{Falls} der Legacy-Finite-Block-Beitrag genau
+$c_{\rm arch}\int_0^L\rho(u)D_3(u/L)\,du$ mit einem festen, von $L$ unabhängigen Koeffizienten ist, gilt
+\[
+ \left\|c_{\rm arch}\int_0^L\rho(u)D_3(u/L)\,du\right\|_{\rm op}
+ \leq |c_{\rm arch}|KM_1/L,\qquad
+ M_1=\int_0^\infty u\rho(u)\,du<\infty.
+\]
+Denn $u\rho(u)\to1/2$ für $u\downarrow0$ und $\rho(u)=O(e^{-u/2})$ für $u\to\infty$.
+Eine Identität des korrigierten Weil-Formbeitrags $\Delta_{\rm arch}$ mit diesem Legacy-Integral, der zugehörige Koeffizient und die Diagonalregularisierung bei null sind im vorliegenden Text nicht festgelegt. Die konditionale Legacy-Abschätzung ist deshalb keine Schranke für den korrigierten $U_n$-Formoperator. Sein regularisierter archimedischer Matrixausdruck und dessen Abschätzung bleiben zu bestimmen.
+\end{remark}
+
+\begin{definition}[Auto-Überlappungs-Profil]
+\label{def:auto-overlap}
+Für die gerade Basisfunktion $\varphi_n$ und die normierte Verschiebung $u=\delta/L\in[0,2]$ definieren wir $h_n(u):=\tfrac14\langle\varphi_n,(S_{uL}+S_{-uL})\varphi_n\rangle$. Das Überlappungsintegral berechnet sich durch die Substitution $x=t/L$ und die Produkt-zu-Summe-Identität $\cos\alpha\cos\beta=\tfrac12[\cos(\alpha-\beta)+\cos(\alpha+\beta)]$:
+\begin{align*}
+  \langle\varphi_n,(S_{uL}+S_{-uL})\varphi_n\rangle
+  &= 2\int_{u-1}^{1}\cos(n\pi x)\cos(n\pi(x-u))\,dx \\
+  &= \cos(n\pi u)(2-u)
+    + \frac{\sin(n\pi(2-u))-\sin(n\pi(u-2))}{2n\pi} \\
+  &= (2-u)\cos(n\pi u) - \frac{\sin(n\pi u)}{n\pi},
+\end{align*}
+wobei im letzten Schritt $\sin(n\pi(2-u))=-\sin(n\pi u)$ für ganze Zahlen~$n$ verwendet wurde. Durch Teilen durch~$4$:
+\[
+  h_n(u) = \tfrac{1}{2}(1-\tfrac{u}{2})\cos(n\pi u)
+           - \frac{\sin(n\pi u)}{4n\pi},
+  \qquad n\geq 1,
+\]
+mit $h_0(u)=(1-u/2)/2$ (aus $\langle\varphi_0,(S_{uL}+S_{-uL})\varphi_0\rangle =2-u$ durch direkte Überlappungslängen-Berechnung).
+Am Laplace-Endpunkt $u=1$: $h_n(1)=(-1)^n/4$ für alle $n\geq 0$. Der Normierungsfaktor~$\tfrac14$ ist so gewählt, dass die primgewichtete Diagonale $(W_{\mathrm{prime}})_{nn}=\sum_p(\log p)\,p^{-1/2}\cdot 4h_n(\log p/L)$ erfüllt, als Konvention des endlichen Legacy-Modells. Die Identifikation mit der regularisierten Weilschen Form~\eqref{eq:quad-form-connesvs} samt Vorzeichen und Cutoff wird durch diese Formel nicht geliefert.
+\end{definition}
+
+\begin{lemma}[Aufhebung der führenden Mode]
+\label{lem:leading-cancel}
+\begin{sloppypar}
+Definieren wir die symmetrisierten Nichtdia\-gonal\-element-Über\-lap\-pungs\-pro\-file $F_j(u):=S^-_{\mathrm{sym}}(0,j;u)$ (ungerader Sektor) und $G_j(u):=S^+_{\mathrm{sym}}(1,j';u)$ (gerader Sektor) für die führenden Moden. Deren geschlossene Formen lauten:
+\end{sloppypar}
+\begin{align}
+  S^+_{\mathrm{sym}}(1,0;u)
+    &= \frac{\sqrt{2}\sin(\pi u)}{\pi}, \label{eq:Scos10} \\
+  S^+_{\mathrm{sym}}(1,2;u)
+    &= \frac{2(4\cos\pi u - 1)\sin\pi u}{3\pi}, \label{eq:Scos12} \\
+  S^-_{\mathrm{sym}}(0,1;u)
+    &= \frac{2(-2\sin\pi u + \sin 2\pi u)}{3\pi}, \label{eq:Ssin01} \\
+  S^-_{\mathrm{sym}}(0,2;u)
+    &= \frac{3\sin\pi u - \sin 3\pi u}{4\pi}. \label{eq:Ssin02}
+\end{align}
+Die Überlappungsdifferenzen $\Delta_j(u):=F_j(u)-G_j(u)$ erfüllen:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Für die ersten zwei Energie-Slots sind die einzelnen Differenzen $O(1)$, aber ihre Summe erfüllt $\Delta_{\mathrm{slot\,1}}(u) + \Delta_{\mathrm{slot\,2}}(u) = -(2+\sqrt{2})\,u + O(u^2)$.
+  \item Für $j\geq 2$: $\Delta_j(u)=O(u)$ einzeln betrachtet.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Die Profile sind bestimmte Integrale glatter Funktionen über $[u-1,1]$, also glatt in~$u$. Zum Beispiel evaluiert $S^+_{\mathrm{sym}}(1,0;u)=\langle\varphi_1,\varphi_0(\cdot-uL)+\varphi_0(\cdot+uL)\rangle$ zu $\frac{1}{L\sqrt{2}}\int_{(u-1)L}^{L}\cos(\pi t/L)\,dt + (\text{symmetrisch}) =\frac{\sqrt{2}\sin\pi u}{\pi}$ durch direkte Integration; die Formeln~\eqref{eq:Scos12}--\eqref{eq:Ssin02} erhält man analog.
+Bei $u=0$ liefert die Fourier-Orthogonalität $F_j(0)=G_j(0)=0$.
+Differenziert man~\eqref{eq:Ssin01}--\eqref{eq:Ssin02} bei $u=0$: Beide Sinus-Überlappungen haben die Ableitung null (die dargestellten Sinusprofile beginnen kubisch).
+Für~\eqref{eq:Ssin01}: umschreiben als $-2\sin\pi u+\sin 2\pi u = 2\sin\pi u(\cos\pi u-1)$, was in dritter Ordnung verschwindet.
+Für~\eqref{eq:Ssin02}: umschreiben als $3\sin\pi u-\sin 3\pi u = 4\sin^3\pi u$, was in dritter Ordnung verschwindet.
+Die Cosinus-Ableitungen sind $G_0'(0)=\sqrt{2}$ aus~\eqref{eq:Scos10} und $G_2'(0)=2$ aus~\eqref{eq:Scos12}.
+Daher ist $\sum_{\mathrm{slots}}\Delta_j'(0)=(0-\sqrt{2})+(0-2)=-(2+\sqrt{2})$.
+Teil~(b) folgt aus dem Mittelwertsatz, angewendet auf $\Delta_j(u)=\Delta_j(u)-\Delta_j(0)$.
+\end{proof}
+
+\begin{remark}[Höhere-Moden-Abschätzungen nicht bewiesen]
+\label{lem:higher-mode}
+Die früheren uniformen Kopplungs-, Gap- und Sektordifferenzschranken werden zurückgenommen. Im angegebenen Primzahlsummenargument liefert PNT
+$\sum_{p\leq\lambda}(\log p)^2/\sqrt p\sim2\sqrt\lambda\log\lambda$;
+der frühere Ansatz verlor einen logarithmischen Faktor. Festindex-Diagonalasymptotiken beweisen weder eine Schranke uniform in allen Moden noch eine Spektrallücke des gekoppelten Blocks. Die lokalen Profile aus \Cref{lem:leading-cancel} bei $u=0$ kontrollieren keine bei $u=1$ konzentrierten Primgewichte.
+Verschiedene positive Nenner, ungepaarte Moden, entartete Blöcke, uniforme Komplementtails und ein gegenüber einer validierten positiven Vergleichsskala kleiner Rest bleiben zu kontrollieren. Aus den lokalen Formeln folgen weder $o(D)$ noch ein Volloperator-PT2-Transfer.
+\end{remark}
+
+\begin{remark}[Lokale Profile kontrollieren die Frontier nicht]
+\label{rem:leading-cancellation-region}
+Die lokale Taylor-Aussage betrifft $u\downarrow0$ bei festen Indizes. Sie liefert weder uniforme Frontier-Cancellation bei $u\approx1$ noch eine Schranke für die Differenz resolventgewichteter quadrierter Primzahlsummen. Die frühere Behauptung einer Schließung durch Mittelung wird zurückgenommen.
+\end{remark}
+
+\begin{remark}[Galerkintransfer bleibt offen]
+\label{lem:galerkin}
+Ein Schur-Komplement-Vergleich benötigt eine validierte untere Komplementspektralschranke und eine Off-Block-Operatornorm mit strikt positivem Nenner. Die vorherigen unbewiesenen Eintrags-/Gap-Abschätzungen dürfen dafür nicht eingesetzt werden. Die behauptete uniforme Trunkierungsfehlerschranke wird nicht beibehalten. Galerkinminima sind obere Schranken; Abzug einer unbewiesenen Tailextrapolation erzeugt keine zertifizierte untere Schranke. Finite numerische Sicherheitsfaktoren sind Diagnostik, kein unendlichdimensionales Transferzertifikat.
+\end{remark}
+
+\section{Hinreichender Vergleich und offene Vermutung}
+
+\paragraph{Status der Route und externe Eingaben.}
+Das externe Reell-Nullstellen-Kriterium und berichtete Konvergenzresultate aus \cite{ConnesvS2025,Connes2026} sind mit ihren genauen Hypothesen und tatsächlichen Funktionen zu verwenden. Konvergenz eines educated-guess-Approximanten beweist keine Konvergenz der zugehörigen Grundzustandstransformierten. Zentrierung, Normierung, Funktionsidentifikation, Approximationstransfer und ausreichendes Konvergenzgebiet bleiben hier offen. Einfachheit und Isolation kommen zur strikten Sektorordnung hinzu. Die frühere Behauptung, nur AVG fehle oder die Approximationsfrage sei für den RH-Schluss unerheblich, wird zurückgenommen.
+
+\subsection{Endliche Diagnostik und hinreichender Vergleich}
+
+\begin{proposition}[Finiter Vergleich unter allen erforderlichen Validierungen]
+\label{thm:even-finite}
+An einem Gitterpunkt besitze derselbe vollständig definierte Operator validierte Schranken $\lambda_1^+\leq U^+<L^-\leq\lambda_1^-$, einschließlich aller Tails und Rundungsfehler. Dann sind die Sektorinfima dort strikt geordnet. Ein einfacher isolierter gerader Grundzustand benötigt zusätzlich eine validierte innergerade Separation und das Erreichen des Minimums. Diese Validierungen werden nicht aus den finiten Matrizen oder extrapolierten Tails abgeleitet.
+\end{proposition}
+\begin{proof}
+Die Ordnung ist die vorausgesetzte Vergleichskette. Einfachheit und Isolation sind zusätzliche Voraussetzungen und folgen nicht aus der Sektorungleichung. Eine Interpolation zwischen den 33 Gitterpunkten wird nicht behauptet.
+\end{proof}
+
+\subsection{Asymptotisches Regime: Variations-Aussage und offene Vermutung}
+
+Die frühere universelle Legacy-Behauptung
+\begin{equation}\label{eq:variational-result}
+ \lambda_{\min}(W^+_{\mathrm{prime}}-W^-_{\mathrm{prime}})
+ =-\Theta(\sqrt\lambda)\qquad\text{(hier nicht bewiesen)}
+\end{equation}
+und ihre effektive Schwelle werden zurückgenommen. Der feste Prim-Modus-1-Befund \eqref{eq:S1-asymptotic-cvs} ist eine andere, engere Aussage.
+
+\paragraph{Die Lücke in der Variationsrichtung.}
+Aussage~\eqref{eq:variational-result} ist \emph{nicht} dasselbe wie $\lambda_1^+(\lambda)<\lambda_1^-(\lambda)$. Die Rayleigh-Ungleichung $\lambda_{\min}(W^+-W^-)\leq v^T(W^+-W^-)v$ liefert eine \emph{obere} Schranke für das Minimum der Differenz. Ein \emph{negativer} Rayleighwert, äquivalent $\lambda_{\min}(W^+-W^-)<0$, zeigt die Existenz eines Einheitsvektors $v$ mit $v^TW^+v<v^TW^-v$. Für gerade Dominanz benötigt man zusätzlich eine quantitative \emph{untere} Schranke für $\lambda_1^-(\lambda)$, die das ungerade Minimum oberhalb der zertifizierten oberen Schranke für $\lambda_1^+$ platziert. Das einfache $2\times 2$-Beispiel
+\[
+  A=\begin{pmatrix}0&0\\0&10\end{pmatrix},\quad
+  B=\begin{pmatrix}5&0\\0&-5\end{pmatrix}
+\]
+zeigt, dass $\lambda_{\min}(A-B)=-5<0$ nicht $\lambda_{\min}(A)<\lambda_{\min}(B)$ impliziert; tatsächlich ist $\lambda_{\min}(A)=0>-5=\lambda_{\min}(B)$. Die endlichen Daten stützen dieses Bild, schließen die Lücke aber erst dann auf Theoremniveau, wenn die Lower-Bound-Konstruktion im ungeraden Sektor validiert ist; asymptotisch ist ein separates Argument erforderlich.
+
+\begin{conjecture}[Asymptotische Variationsgap-Vermutung]
+\label{conj:avg}
+Es existieren Konstanten $\Lambda^\dagger>0$, $c_+>c_->0$ und ein Exponent $\beta\in(0,1)$, sodass für alle $\lambda\geq\Lambda^\dagger$ gilt:
+\[
+  \lambda_1^+(\lambda) \;\leq\; -\,c_+\sqrt\lambda,
+  \qquad
+  \lambda_1^-(\lambda) \;\geq\; -\,c_+\sqrt\lambda \,+\, c_-\sqrt\lambda\,L^{-\beta},
+\]
+wobei $L=\log\lambda$. Insbesondere gilt $\lambda_1^+(\lambda)<\lambda_1^-(\lambda)$ für alle $\lambda\geq\Lambda^\dagger$.
+\end{conjecture}
+
+\Cref{sec:asymptotic-lower-bound} diskutiert, was zur Etablierung von \Cref{conj:avg} erforderlich wäre, skizziert eine vorgeschlagene Route über entartete Störungstheorie auf der asymmetrischen Drei-Modus-Diagonalstruktur und erklärt, warum das naive Variations-Argument nicht direkt liftbar ist.
+
+\subsection{Offene Hypothesen für die RH-Route}
+
+\begin{remark}[RH-Route: offene zusätzliche Hypothesen]
+\label{thm:rh}
+Der frühere bedingte Satz mit nur AVG und einem unspezifizierten Connes-Programm als Voraussetzungen wird nicht beibehalten. Selbst wenn \Cref{conj:avg} für einen bezeichneten Operator strikte Sektorordnung liefert, beweist dies weder Einfachheit und Isolation noch vollständige regularisierte Realisierung oder die Identifikation der normierten Eigenfunktionstransformierten mit den Funktionen des Konvergenzsatzes. Diese zusätzlichen Pflichten bleiben offen. Nur unter den vollständigen, genau passenden Hypothesen von \Cref{cor:sequence-suffices} wäre der genannte Reell-Nullstellen-/Hurwitz-Schluss anwendbar. Das Manuskript beweist diese Voraussetzungen oder RH, bedingt allein auf AVG, nicht.
+\end{remark}
+
+\section{Status der asymptotischen unteren Schranke für \texorpdfstring{$\lambda_1^-$}{lambda\_1\^{}-}}
+\label{sec:asymptotic-lower-bound}
+Dieser Abschnitt dokumentiert fehlende Vergleiche, keinen Beweis von \Cref{thm:rh}. Die Legacy-Behauptung in \Cref{prop:frontier-dominance} ist nicht bewiesen.
+
+\subsection{Warum ein Differenz-Rayleighwert nicht genügt}
+Selbst ein negativer Rayleighwert einer festgelegten endlichen Differenzmatrix an einem Einheitsvektor $v$ gäbe $v^TW^+v<v^TW^-v$, keine Ordnung der beiden Minima. Beide Rayleigh-Ungleichungen liefern obere Schranken. Benötigt wird eine validierte Kette $\lambda_1^+\leq U^+<L^-\leq\lambda_1^-$ für denselben vollständig identifizierten Operator.
+
+\subsection{Legacy-Diagonal- und Entartungsheuristik: Geltungsanspruch zurückgenommen}
+Die früher angegebenen Diagonalmuster $\sqrt\lambda(+1,-1,+1)$ und $\sqrt\lambda(-1,+1,-1)$, ihre behauptete spektrale Isolation/Entartung und Verschiebungen zweiter gegenüber erster Ordnung werden nicht als bewiesene Asymptotik für das dargestellte vollständige Primmodell oder den Weil-Operator beibehalten. Endpunktüberlappungen kontrollieren weder eine ganze gewichtete Primsumme samt fehlenden Bereichen noch das Spektrum eines gekoppelten Blocks. Insbesondere sind weder die behauptete anti-gerade Ordnung noch ihr vermeintlicher Widerspruch zu den 33 diagnostischen Lücken bewiesene Spektralaussagen.
+Die Identität auf dem festen unverschobenen Intervall
+\[
+ I_-(1)=-\int_0^1\sin(\pi x)\sin(3\pi x)\,dx=0
+\]
+ist nur lokal. Eine Überlappung mit verkürztem Nullfortsetzungsintervall ist auf dem tatsächlichen Intervall auszuwerten. Aus der angezeigten Identität folgen weder eine Schranke für das tatsächliche $b_{02}$ noch eine uniforme Spektrallücke oder eine Wiederherstellung von AVG.
+
+\subsection{Quantitative Verpflichtungen für AVG}
+Die folgenden Punkte sind notwendige Aufgaben für den vorgeschlagenen Vergleich, kein hier geliefertes hinreichendes Beweisprogramm.
+\paragraph{Schritt 1 (Modell und Diagonalbuchhaltung).}
+Derselbe vollständige regularisierte Operator ist in beiden Sektoren samt Cutoffs, Bereichen, Vorzeichen und Normierungen zu identifizieren. Für dieses Modell werden Schranken mit expliziten Resten benötigt; Legacy-Endpunktmuster ersetzen sie nicht.
+\paragraph{Schritt 2 (Kopplungen und entartete Blöcke).}
+Tatsächliche Überlappungsintervalle, relevante Kopplungen, entartete Blöcke, ungepaarte Moden und getrennte strikt positive Resolventennenner sind zu kontrollieren. Tayloridentitäten bei festen Indizes und eintragsweise Schranken liefern keine uniforme Off-Block-Operatornorm.
+\paragraph{Schritt 3 (separierter Vergleich).}
+$U^+$ und $L^-$ sind einschließlich aller Fehler mit $U^+<L^-$ zu konstruieren. Ein Störungsrest muss klein gegenüber der validierten positiven Vergleichsskala sein. Aus den berichteten Daten wird weder ein $O(\sqrt\lambda/L)$-Gesetz für die Sektorlücke noch eine quantitative AVG-Schranke behauptet.
+\paragraph{Schritt 4 (offener Galerkintransfer).}
+Der Transfer zum Volloperator benötigt eine gültige untere Komplementspektralschranke, Off-Block-Operatornorm und uniforme, mit seinem Formbereich verträgliche Restanalyse. \Cref{lem:higher-mode,lem:galerkin} liefern sie nicht. Die Behauptung eines bereits vorhandenen Transfers wird zurückgenommen.
+
+\subsection{Korrektur der Legacy-Spektralgleichheitsbehauptung}
+\label{sec:k0-strengthened}
+Die frühere Behauptung identischer symmetrischer Cosinus/Sinus-Autoüberlappungen, verschwindender verschobener Nebendiagonalen und damit gleicher Sektorspektren wird zurückgenommen. Nullfortsetzung verkürzt das Integrationsintervall. Für die normierten nichtkonstanten Moden auf $[-L,L]$ lauten die symmetrischen Shift-Diagonalen bei $r=u/L$
+\[
+ C_n(r)=(2-r)\cos(n\pi r)-\frac{\sin(n\pi r)}{n\pi},
+ \qquad S_n(r)=(2-r)\cos(n\pi r)+\frac{\sin(n\pi r)}{n\pi}.
+\]
+Sie sind im Allgemeinen verschieden; Orthogonalität auf dem vollen Intervall beseitigt verschobene Nebendiagonalen nicht. Dies sind nullfortgesetzte, keine periodisch umlaufenden Verschiebungen. Das Legacy-Intervall $[-L,L]$ mit $n\pi/L$-Moden unterscheidet sich von der gewählten $[0,L]$-Fourier-Realisierung; Intervall und Basisparameter dürfen nicht still gleichgesetzt werden. Dies korrigiert die Rechnung, ohne ein alternatives Spektrum zu beweisen oder jede Legacy-Realisierung zu widerlegen. Reelle/komplexe Basen und zentrierte/unzentrierte Intervalle sind für sich nicht die Ursache.
+Unabhängig davon bleibt die vorgeschlagene ungerade untere Schranke heuristisch: Galerkin liefert eine obere Schranke; Subtraktion eines unbewiesenen heuristischen Tails kehrt die Richtung nicht um. Diese Kritik benötigt keine falsche Spektralgleichheit. Universeller Shift-Parity-Claim und voller Frontier-/Tailtransfer bleiben unbewiesen; gerade Dominanz auf Theoremniveau wird nicht behauptet.
+
+\subsection{Gewählte Fourier-Realisierung und offene Operatoridentifikation}
+\label{sec:k0-cvs-resolution}
+Die lokale $U_n$-Algebra erlaubt unter Voraussetzung einer definierten regularisierten Paarung die Diagonalwerte $D_n-S_n$ und $D_n+S_n$. Sie beweist weder Invarianz eines abgeschlossenen Formbereichs noch den genauen vollständigen Weil-Operator, das Vorzeichen des vollen $S_n$ oder eine Sektorordnung. Die frühere Behauptung, der Basiswechsel löse eine Legacy-Spektralobstruktion, beruhte auf der in \Cref{sec:k0-strengthened} korrigierten falschen Gleichheit. Beibehalten ist genau der hergeleitete Primanteil aus \eqref{eq:S1-asymptotic-cvs}; numerische Tests liefern weder eine finite Positivitätsschwelle noch eine vollständige CAP-Schließung.
+Eine rigorose CAP-Schließung benötigt einen ungeraden unteren Spektralbound. Für einen selbstadjungierten Operator $A$ mit isoliertem kleinstem Eigenwert $\lambda_1$ gilt die Temple-Ungleichung $\lambda_1\geq\mu-\eta^2/(\rho-\mu)$ für einen normierten Testvektor $u$ im Operatorbereich mit $\mu=\langle Au,u\rangle$, $\eta=\|(A-\mu)u\|$ und einer a-priori-Schranke $\rho$ mit $\mu<\rho\leq\inf\bigl(\sigma(A)\setminus\{\lambda_1\}\bigr)$ (im diskreten Modell $\rho\leq\lambda_2$); Galerkinwerte dürfen dafür nicht als untere Spektralschranken eingesetzt werden. Lehmann--Mähly-Verfahren benötigen validierte Komplementinformation. Schur-Komplement-Schranken benötigen für eine Vergleichsschwelle $t$ eine validierte Untergrenze $C\geq(t+\delta)I$ mit $\delta>0$ des Komplementblocks $C$ und eine Kontrolle des Kopplungsblocks. Bauer--Fike legt für eine diagonalisierbare Referenzmatrix $A_0=V\Lambda V^{-1}$ und eine Störung $E$ jeden Eigenwert von $A_0+E$ in den Abstand $\kappa_2(V)\|E\|_2$ zu irgendeinem Eigenwert von $A_0$, mit der induzierten $2$-Norm und $\kappa_2(V)=\|V\|_2\|V^{-1}\|_2$; Referenzmatrix, Störung und Normschranke müssten für den betrachteten Operator angegeben werden, und auch dann bestimmt der Satz ohne zusätzliche Lückeninformation nicht den kleinsten Eigenwert. Gerschgorin schließt bei einer endlichen hermiteschen Matrix das Spektrum in Kreisscheiben ein und liefert die Untergrenze $\min_i\bigl(a_{ii}-\sum_{j\neq i}|a_{ij}|\bigr)$, die für den gewünschten Vergleich die Schwelle übersteigen müsste; für den unendlichen Block fehlen belegte Zeilensummen oder eine andere Operatorabschätzung. Eine Normschranke einer finiten Primshift-Kompression ist keine Normschranke des vollständigen, möglicherweise unbeschränkten $A_\lambda$. Eintragsweiser Modenabfall liefert ohne weitere Summierbarkeit keine Off-Block-Operatornorm. Diese offenen Voraussetzungen sind kein Ausschluss sämtlicher möglicher CAP-Verfahren. Drei mögliche Forschungsrichtungen sind: (i) Glättung der Weil-Distribution zu diskretem Spektrum mit anschließender Stabilität des Grenzübergangs $\epsilon\to 0$; (ii) Toeplitz-Approximation und symbolbasierte Störungstheorie unter der unbewiesenen Möglichkeit, dass die Connes--van-Suijlekom-Galerkinmatrix in einem quantifizierten Sinn nahe an einer Toeplitz-Matrix liegt; (iii) eine Untersuchung der Beweistechnik von Connes--vS 2025, die bei festem $L$ unter unterer Beschränktheit und einer isolierten einfachen Spektralunterkante arbeitet und die fehlende ungerade oder Komplement-Untergrenze nicht schon selbst liefert.
+
+\paragraph{Aktuelle Position.}
+Die feste Prim-Modus-1-Asymptotik bleibt erhalten; vollständige regularisierte Form, Operatoridentifikation, Eigenwertordnung und uniformer Tailtransfer bleiben offen. Ein rigoroser Vergleich benötigt eine zertifizierte ungerade untere Schranke strikt oberhalb einer zertifizierten geraden oberen Schranke desselben Operators. Einfachheit, Isolation und die Transformations-/Konvergenzobjektbrücke sind weitere Pflichten. Keine hier genannte strukturelle oder numerische Beobachtung schließt sie.
+
+
+\subsection{Update (Mai 2026): Parallele Route via Connes-vS Err-Kollaps und I-1 Normalfamilien-Reframe}
+\label{sec:route-b-parallel}
+
+Route B ist ein historisches, offenes Programm der unveröffentlichten
+Arbeitsnotizen des Projekts, keine
+zweite etablierte bedingte Schließung von RH. Die vorgeschlagene
+Wand (ii) betrifft $k_\Lambda\approx\xi_\Lambda$ (MS2); Delegation
+an Zookeeper beweist diese Bedingung nicht. Die vorgeschlagene
+Montel--Vitali-Zerlegung in Streifenschranke (ii-a) und
+Limesidentifikation (ii-c) ist hier nicht bewiesen; (ii-c) ist
+nicht durch (ii-a) und (Z) rigoros absorbiert.
+Der historisch gedruckte Notizausdruck
+$\hat\xi(z)=(2/\sqrt L)\sin(zL/2)\cdot F(z)$ bleibt als solcher
+erhalten. Sein $F$, Zentrierung, Parität, Normierung und Beziehung
+zu tatsächlichen Eigenfunktionstransformierten benötigen eine
+konsistente Definition und einen Beweis. Diese Notation identifiziert
+weder $F_n$ aus \Cref{cor:sequence-suffices} noch ein Ersatzkriteriumsobjekt.
+Alle Gates aus \Cref{thm:rh,cor:sequence-suffices} bleiben offen:
+genau identifizierte vollständige regularisierte Form und Operator,
+Normierung, zulässiger Bereich, Abschluss und Unterbeschränktheit;
+Attainment, innergerade Einfachheit und Isolation zusätzlich zur
+Sektorordnung; ferner Identifikation der zentrierten, normierten
+Eigenfunktionstransformierten mit genau denselben $F_n$ in
+Realnullstellen- und Konvergenzaussage. Diese $F_n$ müssen reelle
+Nullstellen besitzen und lokal gleichmäßig gegen $\Xi\not\equiv0$
+auf einem Gebiet konvergieren, das für den gewünschten RH-Schluss
+alle relevanten $\Xi$-Nullstellen umfasst.
+Nur unter diesen vollständigen, zusammenpassenden Hypothesen greift
+der gewöhnliche Hurwitz-Schluss; eine solche Brücke wird hier nicht
+bewiesen. Weder (ii-a), (ii-c) und (Z) allein noch Parität und
+Hadamard-Ordnung identifizieren den Grenzwert als $\Xi$. Für zwei
+ganze Funktionen der Ordnung höchstens eins lässt ein vollständig
+gleicher Nullstellendivisor zunächst einen Faktor $e^{a+bz}$;
+gesicherte Geradheit beider Funktionen erzwingt $b=0$, und ein
+gemeinsamer Normierungswert an einer Stelle, an der er nicht verschwindet,
+fixiert die verbleibende Konstante. Die Route liefert
+diese Voraussetzungen derzeit nicht.
+Die folgenden unveränderten Siebenparameterdaten berichten nur
+Notizobjekte, keine zertifizierten Operatorschranken und keine
+Identifikation mit $F_n$. Ein Diagnosestreifen bei $\delta=0.4$
+liefert allein weder benötigtes Gebiet noch globalen Transfer.
+
+Numerisch stabil wiederholte Messungen an den Notizobjekten aus §E.18 (Mac Studio,
+$\mathrm{dps} \approx 30\text{--}50\cdot\lambda$, $\lambda \in
+\{3,5,7,9,11,13,15\}$, §E.18 der Notizen; Werte bei $\lambda=11,13$
+bit-identisch über zwei unabhängige dps-Läufe, und $\lambda=15$
+bit-identisch bei $\mathrm{dps}=640$ und $\mathrm{dps}=800$) ergeben
+$A_\lambda(0{,}4) \approx 1{,}003\text{--}1{,}004$ an den
+sieben beprobten $\lambda$-Werten (der SUP-Observable
+$A_\lambda(\delta) :=
+\sup_{|\Im z|\leq \delta}|\hat\xi_\lambda(z)|/
+\sup_{x\in\mathbb{R}}|\hat\xi_\lambda(x)|$, das globale
+Streifen-Amplifikations-Verhältnis aus den Skripten und aus §E.18) und
+$B_\lambda(0{,}4)/\lambda^{0{,}4}
+\approx 0{,}68$ Plateau ($L^2$-Observable, sub-generisches Wachstum):
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|c|c|c|c}
+$\lambda$ & $\sup|\hat\xi|_{\mathbb{R}}$ & $A_\lambda(0{,}4)$ & $B_\lambda(0{,}4)$ & $B_\lambda/\lambda^{0{,}4}$ \\\hline
+ 3 & 0{,}858 & 1{,}0033 & 1{,}151 & 0{,}74 \\
+ 5 & 0{,}879 & 1{,}0037 & 1{,}340 & 0{,}70 \\
+ 7 & 0{,}886 & 1{,}0038 & 1{,}505 & 0{,}69 \\
+ 9 & 0{,}890 & 1{,}0039 & 1{,}649 & 0{,}68 \\
+11 & 0{,}890 & 1{,}0039 & 1{,}778 & 0{,}68 \\
+13 & 0{,}891 & 1{,}0039 & 1{,}895 & 0{,}68 \\
+15 & 0{,}892 & 1{,}00394 & 2{,}003 & 0{,}68
+\end{tabular}
+\end{center}
+
+Diese sieben Stichproben beim einzelnen Wert $\delta=0{,}4$ stützen keine
+Gleichmäßigkeit in $\lambda$ oder $\delta$ und stellen keinen Beweis
+von~(ii-a) dar. Die frühere polynomgewichtete
+Realachsen-Formel an dieser Tabelle war eine Transkriptionsabweichung; die
+Tabellenwerte sind Streifen-Amplifikations-Diagnostik. Der in den
+Beweisnotizen verwendete Bias-Vergleich mit $A_\Xi$ ist eine
+projektinterne Diagnostik und ein Falsifikationstest, keine theoremstarke
+Äquivalenz zur RH und kein Ersatz für den Beweis der A-priori-Streifenschranke.
+Frühere Messungen in
+§E.16--E.17 der Notizen wurden wegen unzureichender Präzision
+($\mathrm{dps}=30$) bei Cluster-Beinahe-Entartung des minimalen geraden
+Eigenwerts retrahiert; die §E.18-Werte sind die hier berichteten numerisch stabilen Wiederholungen.
+
+\paragraph{Guardrail vom 26. Mai 2026.}
+Zwei spätere Audits schärfen den Status, ohne die Theorembehauptungen zu
+stärken. Erstens liefert der $\lambda=20$-Streifenlauf
+$\kappa(20)=1{,}527\times10^{-3}$; eine spätere
+$N$-Konvergenzstudie (Vier-Punkt-Exponentialfit bei $\lambda=11$,
+$N\in\{137,160,200,220\}$, 7.~Juni~2026) zeigt jedoch, dass der frühere
+Sechs-Punkt-Refit transientes $\kappa(N)$ mit dem asymptotischen Limes
+vermischt hatte: die korrigierte Größenordnung ist
+$|\kappa_\infty(11)|\lesssim 10^{-4}$, also ungefähr $15\times$ kleiner
+als der vorläufige Bereich $[1{,}6,1{,}8]\times10^{-3}$. Die frühere
+Streifenschrankenzahl $A_\lambda(\delta)\leq1{,}0063$ der Notizen bleibt nur
+als historischer Notizwert stehen. Ihr Geltungsbereich und die genaue
+uniforme Krümmungsprämisse werden hier weder angegeben noch hergeleitet,
+und der Vierpunktfit bei $\lambda=11$ begründet keine solche Prämisse. Sie
+ist kein Streifensatz. Zweitens ist der GF1-Chebyshev-Leiter-Audit
+zweiregimig:
+Für $\lambda=5,7$ stützen die konvergierten Daten den
+Boundary-Moment-Benchmark $\mathrm{sLI}\sim(64\pi^2/3)\lambda/(NL)$,
+während $\lambda=3$ ein Niedrigband-Ausreißer ist, dessen ältere
+$C_m$-Normierung gegen etwa~$7$ statt gegen das $\lambda=5,7$-Plateau
+nahe $1{,}5$--$2{,}0$ läuft. Der Audit vom 27.~Mai ergänzt einen zweiten
+Guardrail: Der einzelne Punkt $\lambda=11,N=200$ ergibt
+$C_{\mathrm{eff}}\approx168$, also etwa $20\,\%$ unter $64\pi^2/3$;
+$\lambda=11$ bleibt daher ein Diskriminator, bis die größeren
+$N$-Läufe abgeschlossen sind. GF1 bleibt damit ein konservatives
+Diagnoseziel, kein uniformer All-$\lambda$-Satz und kein DZT2-/MS2-/
+RH-Abschluss. Beide Diagnostiken sind empfindlich gegenüber der
+Galerkin-Ordnung: Bei $\xi = NL/\lambda \lesssim 50$ überschreitet die
+gemessene $\mathrm{sLI}$ in den $\lambda=5,7$-Sweeps die asymptotische
+$C^*/\xi$-Gesetzmäßigkeit, während der $\lambda=11$-Punkt zeigt, dass
+die Schwelle $\lambda$-abhängig sein kann. Die einfache
+Endpoint-Kern-Faktorisierung wurde ebenfalls falsifiziert; der exakte
+Collar-Kern lautet $K(t)=e^t\cosh(t)/(2\sinh^2t)$, und der fehlende
+Input ist die Eigenmoden-Asymptotik. Die b1-Krümmungskoeffizienten
+$\kappa(\lambda)$ verwenden verschiedene $N$ pro~$\lambda$ ohne separate
+$N$-Konvergenzverifikation. Konvergierte GF1-Diagnostik erfordert ein
+validiertes $\xi$-Fenster, aktuell gestützt für $\lambda \in \{5,7\}$;
+der $\lambda = 11$-Sweep ist ausstehend.
+
+\paragraph{GF1-Kernupdate vom 29. Mai 2026.}
+Der GF1-Audit trennt inzwischen eine geschlossene analytische Identität
+vom verbleibenden Eigenmodenproblem. Die folgende Proposition dient nur
+als strukturelle Normierung des Chebyshev-Leiter-Observables; sie ist
+kein Beweis von DZT2, MS2, gerader Dominanz oder RH.
+
+\begin{proposition}[GF1-Cauchy-Leiterkern und das \(C^*\)-Moment]
+\label{prop:gf1-collar-kernel-cstar}
+Für \(p,\gamma>0\) sei
+\[
+  K_\gamma(p):=\frac{2(\gamma^2+p^2)}{(\gamma^2-p^2)^2}
+\]
+das gepaarte Cauchy-Gewicht der GF1-Fernleiterdiagnostik. Sei
+\(G(s):=(1+s)/(1-s)^2=\sum_{r\ge0}(2r+1)s^r\) für \(0\le s<1\), und sei
+\(t=\log(\gamma/p)\), \(p\neq\gamma\), die vorzeichenbehaftete
+Collar-Variable. Auf der inneren Seite \(p<\gamma\) (\(t>0\),
+\(s=(p/\gamma)^2=e^{-2t}\)) gilt
+\[
+  \frac{\gamma^2}{2}K_\gamma(p)=G(s);
+\]
+auf der äußeren Seite \(p>\gamma\) (\(t<0\), \(s=(\gamma/p)^2=e^{2t}\)) gilt
+\[
+  \frac{\gamma^2}{2}K_\gamma(p)=s\,G(s),
+  \qquad
+  \frac{p^2}{2}K_\gamma(p)=G(s).
+\]
+In beiden Fällen ist \(\frac{\gamma^2}{2}K_\gamma(p)\) der exakte
+Collar-Kern in der vorzeichenbehafteten Variablen,
+\[
+  K_{\rm collar}(t)
+  =\frac{e^t\cosh t}{2\sinh^2t}
+  =\frac12\coth^2t+\frac12\coth t
+  =\Bigl(\frac12+\frac12\operatorname{csch}^2t\Bigr)
+    +\frac12\coth t .
+\]
+Der gerade singuläre Anteil ist also
+\(\frac12\operatorname{csch}^2t\), der ungerade singuläre Anteil
+\(\frac12\coth t\), und
+\[
+  K_{\rm collar}(t)
+  =\frac{1}{2t^2}+\frac{1}{2t}+\frac13+\frac{t}{6}
+    +\frac{t^2}{30}+O(t^3).
+\]
+Mit \(u=2t\) ist der phänomenologische GF1-Benchmark-Kern genau der
+\(2u^2\)-gewichtete Pullback der gerade singulären Komponente:
+\[
+  \varphi(u):=\frac{u^2}{\sinh^2(u/2)}
+  =2u^2\Bigl(\frac12\operatorname{csch}^2(u/2)\Bigr).
+\]
+Folglich
+\[
+  C^*:=16\int_0^\infty \varphi(u)\,du
+  =\frac{64\pi^2}{3}.
+\]
+\end{proposition}
+
+\begin{proof}
+Die ersten Identitäten sind algebraisch. Mit \(s=(p/\gamma)^2\) auf der
+inneren Seite gilt
+\(\frac{\gamma^2}{2}K_\gamma(p)=\frac{1+s}{(1-s)^2}=G(s)\); mit
+\(s=(\gamma/p)^2\) auf der äußeren Seite gilt
+\(\frac{\gamma^2}{2}K_\gamma(p)=\frac{\gamma^2(\gamma^2+p^2)}{(p^2-\gamma^2)^2}=s\,G(s)\)
+und \(\frac{p^2}{2}K_\gamma(p)=G(s)\). Die Taylor-Reihe folgt aus
+\((1+s)/(1-s)^2=\sum_{r\ge0}(2r+1)s^r\). Für jedes reelle \(t\neq0\) ist
+\[
+  \frac{e^t\cosh t}{2\sinh^2t}=\frac{1+e^{-2t}}{(1-e^{-2t})^2};
+\]
+das ist \(G(e^{-2t})\) für \(t>0\) und, mit \(s=e^{2t}\), \(s\,G(s)\)
+für \(t<0\).
+Die angezeigte Zerlegung folgt aus \(e^t=\cosh t+\sinh t\) und
+\(\coth^2t=1+\operatorname{csch}^2t\); die Laurent-Entwicklung ist die
+Standardentwicklung von \(\coth\) und \(\operatorname{csch}^2\) am
+Ursprung. Schließlich gilt für \(u>0\)
+\[
+  \frac{1}{\sinh^2(u/2)}
+  =4\sum_{n\ge1}n e^{-nu},
+\]
+also
+\[
+  \int_0^\infty \frac{u^2}{\sinh^2(u/2)}\,du
+  =4\sum_{n\ge1}n\int_0^\infty u^2e^{-nu}\,du
+  =8\sum_{n\ge1}\frac1{n^2}
+  =\frac{4\pi^2}{3}.
+\]
+Multiplikation mit dem GF1-Normierungsfaktor \(16\) liefert
+\(C^*=64\pi^2/3\).
+\end{proof}
+
+\begin{lemma}[GF1-Collar-Kanal-Aufhebung unter \(q\)-Orthogonalität]
+\label{lem:gf1-q-orthogonality-annihilation}
+Sei \(I\) eine endliche Indexmenge, seien
+\(t_i\in\mathbb{R}\setminus\{0\}\) (mit zugelassenem Grenzwert
+\(t_i=+\infty\), gelesen als \(\coth t_i=1\),
+\(\operatorname{csch}^2t_i=0\) und \(\varphi(+\infty)=0\)) und \(c_i\in\mathbb{R}\). Setze
+\[
+  E_{\rm sing}(t):=\frac12\operatorname{csch}^2t,
+  \qquad
+  E_{\rm const}:=\frac12,
+  \qquad
+  O(t):=\frac12\coth t .
+\]
+Dann gilt \(K_{\rm collar}=E_{\rm const}+E_{\rm sing}+O\). Wenn der
+Koeffizientenvektor orthogonal zum konstanten und zum ungeraden
+Collar-Kanal ist,
+\[
+  \sum_{i\in I}c_i=0,
+  \qquad
+  \sum_{i\in I}c_i\,\coth t_i=0,
+\]
+dann enthält die signierte Collar-Summe nur den gerade singulären Kanal:
+\[
+  \sum_{i\in I}c_i K_{\rm collar}(t_i)
+  =\frac12\sum_{i\in I}c_i\,\operatorname{csch}^2t_i .
+\]
+Außerdem gilt für \(u_i=2t_i\)
+\[
+  \varphi(u_i)
+  =\frac{u_i^2}{\sinh^2(u_i/2)}
+  =2u_i^2 E_{\rm sing}(t_i),
+\]
+also ist das \(\varphi\)-Observable genau die \(u^2\)-regularisierte
+Version des überlebenden gerade singulären Kanals.
+\end{lemma}
+
+\begin{proof}
+Die Zerlegung von \(K_{\rm collar}\) lautet nach
+\Cref{prop:gf1-collar-kernel-cstar}
+\[
+  K_{\rm collar}(t)
+  =\frac12+\frac12\operatorname{csch}^2t+\frac12\coth t .
+\]
+Daher ist
+\[
+  \sum_{i\in I}c_iK_{\rm collar}(t_i)
+  =
+  \frac12\sum_{i\in I}c_i
+  +\frac12\sum_{i\in I}c_i\,\operatorname{csch}^2t_i
+  +\frac12\sum_{i\in I}c_i\,\coth t_i .
+\]
+Der erste und dritte Term verschwinden aufgrund der beiden angegebenen
+Orthogonalitätsrelationen. Aus \(u_i=2t_i\) folgt schließlich
+\(\sinh^2(u_i/2)=\sinh^2t_i\), also
+\(\varphi(u_i)=u_i^2\operatorname{csch}^2t_i
+=2u_i^2E_{\rm sing}(t_i)\).
+\end{proof}
+
+\begin{proposition}[Splitting-Moden im Production-Modus und \(q_a\)-Orthogonalitätstest]
+\label{prop:gf1-production-q-orthogonality-status}
+In den unveröffentlichten GF1-ECL-Auditskripten des Projekts
+(Audit der Annullierung der ungeraden Konstante und \(\varphi\)-Normaudit) sind die Koeffizienten
+\(q_a(k)\) keine abstrakten Testkoeffizienten. Für feste
+\((\lambda,N)\) konstruieren die Skripte
+\[
+  M_{\rm even},U_{\rm even}
+  =\texttt{project\_to\_parity}(
+      \texttt{build\_QW\_mp}(N,\lambda,\ldots),N,\texttt{even}),
+\]
+diagonalisieren \(M_{\rm even}\) und setzen für \(a=1,2\)
+\[
+  q_a(k)
+  =
+  \texttt{half\_vector}(
+    \texttt{embed}(Q,U_{\rm even},a,2N+1,N+1),N)[k],
+  \qquad 0\leq k\leq N,
+\]
+mit der in \(\texttt{half\_vector}\) implementierten Vorzeichenkonvention.
+Für eine Nullstelle \(\gamma_j\) sei \(p_k=2\pi k/L\), und
+\[
+  \mathcal{F}_j
+  :=\{0\}\cup\{1\leq k\leq N:\ |p_k/\gamma_j-1|>\eta\},
+  \qquad \eta=0.12,
+\]
+sei die von den Audits verwendete Fern-Indexmenge. Für \(k\geq1\) schreibe
+\(t_k=\log(\gamma_j/p_k)\); für \(k=0\) verwenden wir die Grenzkonvention
+\(\coth t_0=1\), \(\operatorname{csch}^2t_0=0\), \(K_{\rm collar}(t_0)=1\).
+
+Die Anwendung von \Cref{lem:gf1-q-orthogonality-annihilation} auf den
+Production-Modus mit \(c_k=-q_a(k)\) ist daher äquivalent zu den zwei
+konkreten endlichen Identitäten
+\[
+  \mathcal{E}^{(0)}_{a,j}
+  :=\sum_{k\in\mathcal{F}_j}q_a(k)=0,
+  \qquad
+  \mathcal{E}^{(1)}_{a,j}
+  :=\sum_{k\in\mathcal{F}_j}q_a(k)\coth t_k=0 .
+\]
+Das Skript berechnet diese Defekte exakt als die zwei glatten
+Collar-Kanäle:
+\[
+  S_{\rm const}=-\frac12\mathcal{E}^{(0)}_{a,j},
+  \qquad
+  S_{\rm odd}=-\frac12\mathcal{E}^{(1)}_{a,j}.
+\]
+Das Lemma liefert also eine saubere Aufhebung im Production-Modus des
+konstanten und des ungeraden Kanals genau dann, wenn diese beiden
+angezeigten Defekte verschwinden, oder in der normalisierten Grenze des
+Audit-Observables verschwinden.
+
+Die aktuellen Smoke-Daten beweisen diese beiden Relationen für die rohen
+Production-Modi nicht. Im Gegenteil: Die in den unveröffentlichten Arbeitsnotizen des Projekts
+dokumentierten Läufe für \(\lambda=3,N=40\) und \(\lambda=5,N=55\)
+zeigen, dass die glatten Kanäle \(S_{\rm const}\) und \(S_{\rm odd}\)
+überleben, während der rohe \(S_{\rm csch}\)-Kanal für höhere Nullstellen
+gegen null gedrückt wird und der \(u^2\)-gewichtete Kanal \(S_\varphi\)
+überlebt. Die stärkste derzeitige Aussage für die rohen \(q_a\) ist daher
+eine exakte Obstruktion samt Testkriterium: Die beiden Größen
+\(\mathcal{E}^{(0)}_{a,j}\) und \(\mathcal{E}^{(1)}_{a,j}\) sind genau das,
+was klein gezeigt werden muss, bevor
+\Cref{lem:gf1-q-orthogonality-annihilation} als Beweis im Production-Modus
+verwendet werden kann.
+\end{proposition}
+
+\begin{proof}
+Die angezeigte Definition von \(q_a(k)\) ist die wörtliche Konstruktion in
+den Auditskripten: \(\texttt{embed}\) bildet den \(a\)-ten Eigenvektor der
+Even-Parity-Galerkin-Matrix zurück in den vollständigen
+\((-N,\ldots,N)\)-Koordinatenvektor, und \(\texttt{half\_vector}\) behält
+die nicht-negativen Frequenzen mit fester Vorzeichenkonvention. Die
+Zerlegungsroutine setzt anschließend \(c_k=-q_a(k)\) und akkumuliert
+\[
+\begin{aligned}
+  S_{\rm total}
+    &= \sum_{k\in\mathcal{F}_j} c_k K_{\rm collar}(t_k),\\
+  S_{\rm csch}
+    &= \frac12\sum_{k\in\mathcal{F}_j} c_k \operatorname{csch}^2 t_k,\\
+  S_{\rm const}
+    &= \frac12\sum_{k\in\mathcal{F}_j} c_k,\\
+  S_{\rm odd}
+    &= \frac12\sum_{k\in\mathcal{F}_j} c_k \coth t_k.
+\end{aligned}
+\]
+Einsetzen von \(c_k=-q_a(k)\) liefert die beiden Defektidentitäten oben.
+Die bedingte Implikation ist genau
+\Cref{lem:gf1-q-orthogonality-annihilation}; die letzte Aussage ist der
+dokumentierte Befund der zitierten Smoke-Tests und kein Grenzsatz auf
+Theoremniveau.
+\end{proof}
+
+\begin{remark}[Was nach der Kernidentität offen bleibt]
+\label{rem:gf1-phi-cheb-ladder-open}
+Die Identität in \Cref{prop:gf1-collar-kernel-cstar} fixiert den exakten
+Kern und den Normierungsbenchmark. \Cref{lem:gf1-q-orthogonality-annihilation}
+notiert die abstrakte algebraische Auslöschung, während
+\Cref{prop:gf1-production-q-orthogonality-status} die konkreten
+Production-\(q_a\) und die exakten endlichen Defekte identifiziert, die
+eine direkte Anwendung blockieren. Der Phi-Norm-Smoke
+vom 29. Mai 2026 zeigt, dass der rohe Quotient
+aus
+\[
+  S_\varphi=\sum_k(-q_a(k))\,
+      \frac{u_k^2}{\sinh^2(u_k/2)}
+\]
+nach der naiven mode-2/mode-1-Normierung \(C^*\) \emph{nicht}
+reproduziert: bei \(\lambda=3,N=40\) liefert er
+\(C_{\rm eff}^{\varphi}\approx1.022\), weit unter
+\(64\pi^2/3\). Damit bleibt \(S_\varphi\) der strukturell richtige
+\(u^2\)-gewichtete Träger des gerade singulären Kanals; der offene Slot
+ist jedoch das an den Production-Modus angepasste
+\[
+  \texttt{GF1\_PHI\_CHEBYSHEV\_LADDER\_MATCH}.
+\]
+Er muss die echten Chebyshev-Leiter-Koeffizienten
+\[
+  P_a(d)=\sum_{n\le d}\bigl(b_n^{\rm in}M_{a,n}^{\rm in}
+        +b_n^{\rm out}M_{a,n}^{\rm out}\bigr)
+\]
+und dieselbe Leiter-Imbalance-Normierung wie das Production-Audit
+verwenden, nicht den nackten \(S_\varphi\)-über-\(L^1\)-Quotienten. Bis
+dieser Match bewiesen oder falsifiziert ist, ist \(C^*\) ein scharfer
+struktureller Benchmark für GF1, aber keine Vorwärtsherleitung von DZT2,
+MS2, gerader Dominanz oder RH.
+\end{remark}
+
+\subsection{Update (31. Mai 2026): Cross-Route-Diagnostikphase --- zwei berichtete RH-unabhängige Resultate, die \texorpdfstring{$\Lambda=0$}{Lambda=0}-Linse, und warum die Route lebt}
+
+Eine Cross-Route-Diagnostikphase 2026 (konsolidiert in der Landscape-Reihe,
+Teil~IV) brachte drei Befunde mit Bezug zur Even-Dominance-Route hervor. Keiner
+schließt die Route, keiner liefert die offenen Hypothesen der RH-Route.
+
+\medskip\noindent\textbf{Zwei berichtete RH-unabhängige Resultate.}
+\begin{itemize}[leftmargin=*]
+  \item \emph{Konzentrations-Lemma.} Für ein festes Modenfenster kontrolliert keine
+    feste endliche Menge von $K$ Prim-Atomen einen positiven Anteil der absoluten
+    Primmasse ($\mathrm{Top}\text{-}K/A_\lambda(W)\to 0$). Damit trägt keine feste kleine Primzahlmenge in einem festen Modenfenster
+    einen positiven Anteil dieser absoluten Primmasse; lokale Beweisschlüssel
+    anderer Art sind dadurch nicht ausgeschlossen. Unbedingt; kein RH.
+  \item \emph{Endliche Sylvester-Inertia $\nu_-=0$.} Intervallarithmetische
+    $\mathrm{LDL}^\top$-Inertia ($\lambda=100$, $N\le 40$) zertifiziert eine
+    Finite-Section-Inertia-Aussage für die berechnete trunkierte Matrix. Das
+    verbessert die endliche Diagnostik gegenüber der früheren heuristischen
+    Tail-Extrapolation, zertifiziert aber noch nicht den unendlichen Operator oder
+    den gesamten endlichen Bereich; ein Tail-, Feshbach- oder
+    Schur-Koerzivitätsschritt bleibt offen.
+\end{itemize}
+
+\medskip\noindent\textbf{Eine ausgeschiedene Sub-Methode, eine re-typisierte.}
+Die Untergrenze-Sub-Methode über ein exaktes \emph{Toeplitz-Symbol} scheidet für
+die konkrete Matrix aus: $A_{\sin}$ ist
+nicht Toeplitz ($m$-abhängige oszillierende Diagonalen, also kein eigenes exaktes
+Toeplitz-Symbol $f(\theta)$). Näherungs- oder asymptotische Symbolmodelle sind damit
+nicht ausgeschlossen; sie bräuchten ein eigenes, quantifiziertes Näherungsargument. Der Nachfolger ist die endliche Sylvester-Inertia-Schranke
+oben plus GLT-/Outlier-Kontrolle. Die \emph{Monotonie-Fortsetzungs}-Brücke
+(endlich $\to$ asymptotisch) ist kein struktureller Defekt, sondern A7-äquivalent
+(sie re-encodiert das offene Problem) --- re-typisiert, nicht geschlossen.
+
+\begin{remark}[Die $\Lambda=0$-Linse ist heuristisch, kein Unmöglichkeitssatz --- die Route lebt]
+Da $\mathrm{RH}\Leftrightarrow\Lambda=0$ (de~Bruijn--Newman; Rodgers--Tao
+$\Lambda\ge 0$), sitzt RH --- falls wahr --- exakt bei Kritikalität ohne Marge.
+Das \emph{legt nahe}, dass eine Marge-suchende Schließung (der asymptotische
+Variationsgap $\lambda_1^+<\lambda_1^-$ des vorigen Abschnitts) der weniger
+aussichtsreiche \emph{Typ} Mechanismus ist und dass exakt-strukturelle Routen
+(Bost--Connes\,$\leftrightarrow$\,Meyer; die globale adelische Trace-Route)
+zusätzliches strategisches Gewicht verdienen. \textbf{Das ist eine strategische
+Linse, kein Theorem:} die Even-Dominance-Marge ist \emph{nicht} als
+de~Bruijn--Newman-Aussage gezeigt (\glqq eine Marge würde $\Lambda<0$ erzwingen\grqq{}
+ist eine Analogie). Folglich ist die Route \emph{nicht} widerlegt --- der
+asymptotische Variationsgap bleibt ein wohlgestelltes offenes Problem, die
+verfügbaren lokalen Rechnungen (Einzelshift-Paritätsidentitäten und lokale
+Faltungsformeln) bleiben nützliche Bausteine, und die Route \emph{lebt}. Sie ist strategisch deprioritisiert gegenüber den
+exakt-strukturellen Routen, \emph{nicht} geschlossen. Wir haben \emph{nicht}
+gezeigt, dass Even Dominance nicht zu einem Beweis führen kann.
+\end{remark}
+
+\paragraph{Far-Ring-Ledger vom 17. Juni 2026.}
+Eine spätere Diagnostik zerlegt den Far-Anteil in dyadische Ringe relativ zur
+Collar-Kante und bilanziert signierte Last, $L^1$-Masse, Imbalance,
+First-Ring-Anteil und skalierte Modenquotienten. Damit wird der offene Slot von
+einer generischen signierten Far-Tail-Auslöschung zu
+\texttt{QA2\_FAR\_RING\_IMBALANCE\_BOUND} geschärft. Dies ist nur Diagnostik
+und hebt DZT2, MS2, gerade Dominanz oder RH nicht an.
+
+
+\section{Was nicht verwendet wird}
+
+Dieses Manuskript verwendet folgendes Material der Landscape-Reihe ausdrücklich nicht:
+\begin{itemize}[leftmargin=*]
+  \item die ursprüngliche eich-thermodynamische Route und deren Obstruktionen;
+  \item einen absoluten $\mathrm{PF}_\infty$- oder totalen Positivitätsanspruch für den vollständigen Primoperator;
+  \item einen universell kommutierenden Sturm--Liouville-Operator;
+  \item Hellmann--Feynman-Monotonie zwischen Zertifikatspunkten;
+  \item die narrative Dungeon/Memorial-Darstellung der ausgeschlossenen Routen.
+\end{itemize}
+Diese Ergebnisse bleiben wertvoll zur Routenklassifikation und zur Dokumentation (Prüfhistorie), werden jedoch in den obigen lokalen Rechnungen und der Analyse der offenen Route nicht verwendet.
+
+\appendix
+
+\section{Prüftabelle der Konstanten}
+\label{sec:constants-audit}
+
+Alle expliziten numerischen Konstanten, die im Argument oder in der
+Diagnostik zitiert werden, mit Quelle, Rolle und Verifikationsmechanismus.
+Frühere IA-Kennzeichnungen berichten Rechnungen
+(\texttt{mpmath}; \texttt{mp.dps} in den Skripten auf $50$ oder $40$ gesetzt), keine hier neu
+vorliegende Zertifizierung. Die Legacy-CAP-Diagnostik bezeichnet die
+$33$ rechnergestützten Landscape-Zertifikatsrechnungen als numerische
+Diagnostik, nicht als theoremstarke CAP-Schließung.
+PNT/Mertens-Kennzeichnungen zertifizieren hier keine effektiven Restschranken.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{2.6cm}|L{2.0cm}|L{6.2cm}|L{2.6cm}}
+\textbf{Konstante} & \textbf{Wert} & \textbf{Rolle / Quelle} & \textbf{Verifikation} \\\hline
+$C_f$ & $0.4685$ (gemeldeter Kandidat) & Früher beanspruchte Frontier-Ungleichung (\Cref{lem:common-vector}) & Zertifikat offen\\
+$C_n$ & $2.2847$ (gemeldeter Kandidat) & Früher beanspruchte Legacy-Normungleichung (\Cref{lem:nonfrontier}) & Zertifikat offen\\
+$c_{\mathrm{gap}}$ & Nicht validiert & Uniforme Gap-Behauptung zurückgenommen (\Cref{lem:higher-mode}) & Offen\\
+$C^*$ & $64\pi^2/3$ & GF1-Cauchy-Leiter-Momentbenchmark aus der \(u^2\)-gewichteten gerade singulären Collar-Komponente (\Cref{prop:gf1-collar-kernel-cstar}); nur diagnostische Normierung & Geschlossene Identität\\
+$N_{\cos}$ & $4$ & Even-Block Galerkin-Trunkierung (\Cref{rem:galerkin-asymmetry}) & Stabilitätscheck $k=3,4,5$\\
+$N_{\sin}$ & $40$--$80$ (Vergleich $60$--$100$) & Odd-Block Galerkin-Trunkierung (\Cref{rem:galerkin-asymmetry}) & Diagnostische Cauchy-Tail-Schätzung\\
+$\Lambda_*$ & Nicht validiert & Frühere numerische Schwellen zurückgenommen (\Cref{rem:lambda-star-improved}) & Offen\\
+$|\theta(x)-x|$ & $<x/\log^3x$ & Effektive Tschebyscheff-Schranke für $x>89{,}967{,}803$ (Dusart 2010, Theorem~5.2 der arXiv-Version~1, \cite{Dusart2010}) & Unbedingt\\
+$|\mathrm{cert\_gap}|$ bei $\lambda{=}100$ & $\approx 2.11$ (archiviert) & Erste Legacy-CAP-Diagnostik (\Cref{prop:finite-certificates}) & Legacy-CAP-Diagnostik\\
+$|\mathrm{cert\_gap}|$ bei $\lambda{=}1.3{\cdot}10^6$ & $\approx 475.83$ (archiviert) & Letzte Legacy-CAP-Diagnostik & Legacy-CAP-Diagnostik\\
+Diagnose\-verhältnis bei $\lambda{=}100$ & $\approx 34.6\times$ & Archivierte $|\mathrm{cert\_gap}|$ im Vergleich zu Frobeniusradius plus Tail-Modell-Ausgabe (\Cref{rem:truncation-safety}) & Legacy-Bericht; Tail-Modell heuristisch\\
+Diagnose\-verhältnis bei $\lambda{=}200$ und $\lambda{=}288$ & $\approx 51\times$ und $\approx 0.46\times$ & Dasselbe; die frühere Angabe $\geq 65\times$ für $\lambda\geq 200$ wird nicht gestützt (\Cref{rem:truncation-safety}) & Legacy-Daten; Tail-Modell heuristisch\\
+$c$ (Slot-Aufhebung) & $2+\sqrt 2$ & Geschlossene Form der Konstante (\Cref{lem:leading-cancel}(a)) & Symbolisch (sympy)
+\end{tabular}
+\end{center}
+
+Das Begleit-Repository zur Landscape-Reihe archiviert die Verifikationsskripte. Die relevantesten Einträge sind:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \texttt{shift\_parity\_cert\_v3\_targeted.py} -- partielle Intervallprüfungen der Shift-Parity-Aussage;
+  \item \path{certifier_production.py}, \path{certifier_extended.py} und \path{certifier_gap_closure.py} -- historische Diagnoseskripte der $23$ Produktions-, $30$ erweiterten ($7$ davon neu) und $3$ Lückenschluss-Rechnungen (\path{certificates.json}, \path{certificates_extended.json}, \path{certificates_gap_closure.json}; $33$ verschiedene Werte von $\lambda$);
+  \item \path{certifier_simplicity.py} -- innergerade Lücken der endlichen Sektion an $29$ Punkten (\path{simplicity_certificates.json});
+  \item \texttt{partA\_proof\_sketch.py} -- historische Frontier-Diagnostik;
+  \item \texttt{euler\_maclaurin\_certifier.py} -- Legacy-Schwellenscan;
+\end{itemize}
+siehe~\cite[\path{scripts/}]{GeigerLandscapeII}. Ein spezielles Begleit-Repository für die vorliegende Extraktion ist gespiegelt auf \projectrepo.
+
+\section*{KI-Offenlegung}
+
+\noindent
+KI-Systeme wurden in erheblichem Ma\ss{}e in allen Phasen dieser Arbeit
+eingesetzt: Konzeption und Forschungsdiskussion, Literatur- und
+Quellenarbeit, mathematische Analyse und Beweisarbeit, Erstellung und
+Pr\"ufung der Rechenskripte, Ausf\"uhrung und Auswertung der
+Berechnungsl\"aufe, Text, \"Ubersetzung und Satz.
+
+\medskip
+
+\noindent
+Qualit\"atssicherung: Einsatz mehrerer unabh\"angiger Modelle
+verschiedener Anbieter mit Gegenpr\"ufungen und adversarialen KI-Reviews;
+nachvollziehbare, versionierte Rechenskripte mit gespeicherten
+Ergebnisdateien und Pr\"ufsummen; fortlaufende Beweis- und
+Registerdokumente; strikte Claim-Hygiene (Behauptungen nur mit
+dokumentiertem Beleg, Nachtr\"age statt stiller Korrekturen); Changelogs
+\"uber alle Versionen.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

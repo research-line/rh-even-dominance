@@ -1,0 +1,15 @@
+{
+  "cpu_workers": 3,
+  "end": 1797277187.929339,
+  "job": "rh_erh_external_384_session_20261214_1441",
+  "lean": "4.34.1",
+  "mathrev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "modules": 1081,
+  "progress": "be2168895f786838f19d68bc14a308f4c8a848f120b478dc0b0dfa75881db129",
+  "ref": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "reused": 0,
+  "source": "502c7068ab048da12e2074f0328b2e151a7ab761d87f1cadd4acd96788147eed",
+  "start": 1797275845.089056,
+  "status": "done",
+  "warnings": 0
+}

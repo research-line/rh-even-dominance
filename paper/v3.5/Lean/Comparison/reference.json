@@ -1,0 +1,60 @@
+{
+  "archive": "babfb014ca22748a77c0146d93eb6f8bcc41b66f978052f0078a31bb8d8c477f",
+  "frozen_hashes": {
+    "RhArtin/Proof.lean": "b9b3023e2d7c476f4dc1172cd6b496e237655997b2e54497e7f8fda99cfb9446",
+    "RhArtin/Spec.lean": "92852269b7b733a65b61514986dab8a8e171ba1246b6a886811359764fca65e7",
+    "RhArtinProduct/Proof.lean": "6c03d1f6bb3563c889f50df79cae371f662e8cabdfb166769af947f198f4cf23",
+    "RhArtinProduct/Spec.lean": "9a33b67ca30cd016080877ae44c7d2958896f1ac2f9cb361476260c7670e0978",
+    "RhErh/Proof.lean": "8d84bd8cf81ba092577f4a905572be3b78ae492e3b5d05bd53ae36b9d4c4e0c9",
+    "RhErh/Spec.lean": "9087c2ef65c5d9595059b54a2d4f4753cf59269afab6aba61932dc20df34cfea"
+  },
+  "git": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "host": "macOS arm64",
+  "lean": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "lean_commands": [
+    "lean -j1 -DautoImplicit=false -o <out>/<module>.olean <module>.lean",
+    "leanchecker -v CompareErh ResearchProofs.Projects OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+    "leanchecker -v ScaleErh"
+  ],
+  "local": {
+    "CompareErh.lean": {
+      "olean": "781cdf21d9fa19c5a15204e9488b070099efde5a54fa67a22953f8109b2b48a3",
+      "source": "f0e113090ef87357581f1d677aee69fe79046763ed4d60591b65a3f8d76aeacd"
+    },
+    "ResearchProofs/Projects/RhArtin/Proof.lean": {
+      "olean": "a2ca08b054cba839b391cceae5c0f4d782ef68b85cd57d1343b6e4af30a852cb",
+      "source": "468b926b356be5948dc9da19c9f09d4c0bac476c41694a18c37470761297a014"
+    },
+    "ResearchProofs/Projects/RhArtin/Spec.lean": {
+      "olean": "8456c51f2039ba73ca86dde7aa32f8a0d840abc4bac45658976b65f50589d1cd",
+      "source": "92852269b7b733a65b61514986dab8a8e171ba1246b6a886811359764fca65e7"
+    },
+    "ResearchProofs/Projects/RhArtinProduct/Proof.lean": {
+      "olean": "db444449b06c388ba794aa30dc05975080050b39bd648dcf9cd1153d93559fe8",
+      "source": "78d70c659784d1b8fb56bf55e0b0b0bfc52070ddb399385917a6aaa89d9f7166"
+    },
+    "ResearchProofs/Projects/RhArtinProduct/Spec.lean": {
+      "olean": "7612f9f1504fed2f6128f785fb4af84fd188718b9178ddcc01507bcf0375b798",
+      "source": "9a33b67ca30cd016080877ae44c7d2958896f1ac2f9cb361476260c7670e0978"
+    },
+    "ResearchProofs/Projects/RhErh/Proof.lean": {
+      "olean": "1de696e1a1cb3a7d36f84b4f41d47e78d9a3c54af6374cbe9e58609e3ffd34f8",
+      "source": "8d84bd8cf81ba092577f4a905572be3b78ae492e3b5d05bd53ae36b9d4c4e0c9"
+    },
+    "ResearchProofs/Projects/RhErh/Spec.lean": {
+      "olean": "252c54ebf5ec7176ef46032232d2e681f8799f846b9b082cdd3e53982718a805",
+      "source": "9087c2ef65c5d9595059b54a2d4f4753cf59269afab6aba61932dc20df34cfea"
+    },
+    "ScaleErh.lean": {
+      "olean": "adc3584efe948fac4df23f67c28e7bef5bc3f7a60d5b02d927a8a4f800cbacec",
+      "source": "5f514aa6e9fb7fef03577e88dc37644da6d6770acf9cf799d241d362f98249d0"
+    }
+  },
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "queue": {
+    "completed_unix": 1797277341.268495,
+    "exit_code": 0,
+    "started_unix": 1797275840.263019,
+    "status": "success"
+  }
+}

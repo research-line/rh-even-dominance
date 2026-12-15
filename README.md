@@ -4,11 +4,11 @@
 [![Version](https://img.shields.io/badge/Version-3.1.2-blue.svg)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](pyproject.toml)
-[![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Offline%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
+[![Offline](https://img.shields.io/badge/Atlas-Offline-44546a.svg)](SECURITY.md)
 [![Security Policy](https://img.shields.io/badge/Security-Local--First%20%7C%20Non--Elevation-blue.svg)](SECURITY.md)
-[![Tests](https://img.shields.io/badge/Tests-14%20Passed%20%7C%20100%25-brightgreen.svg)](tests/)
+[![Atlas 3.5](https://img.shields.io/badge/Atlas-3.5-116655.svg)](paper/v3.5/)
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19035640.svg)](https://doi.org/10.5281/zenodo.19035640)
-[![Latest Record DOI](https://img.shields.io/badge/Zenodo%20Record-10.5281%2Fzenodo.20479302-blue.svg)](https://doi.org/10.5281/zenodo.20479302)
+[![Latest Record DOI](https://img.shields.io/badge/Zenodo%20Record-10.5281%2Fzenodo.25223490-blue.svg)](https://doi.org/10.5281/zenodo.25223490)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-research--line-purple.svg)](https://github.com/research-line)
 [![Umbrella](https://img.shields.io/badge/Umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
@@ -18,16 +18,11 @@ Language / Sprache: **English** | **[Deutsch](README_de.md)**
 
 ---
 
-**Research status:** Public reproducibility package and audit-trail atlas. This
-repository documents conditional reductions, explored routes, failed paths, and
-computer-assisted certificates. It does **not** claim an unconditional proof of
-the Riemann Hypothesis.
+**Research status:** The [15 December 2026 edition](paper/v3.5/) compares three public Lean developments on the Riemann hypothesis. Part IV identifies the inputs used by each conclusion. Our independent proof remains open.
 
-A five-part Landscape/Atlas and audit-trail series mapping multiple routes
-toward the Riemann Hypothesis via Connes' spectral program (arXiv:2602.04022).
-It documents the explored routes, failed paths, obstruction analysis,
-computational certificates, and the transition from the broader research
-landscape to the separately published proof-only extraction (Even Dominance).
+[Ten PDFs on Zenodo](https://doi.org/10.5281/zenodo.25223490) · [Sources and evidence](paper/v3.5/) · [Literature index](paper/v3.5/Literatur/) · [Checksums](paper/v3.5/SHA256.tsv)
+
+For an overview start with Part V. To check a specific route, use the arguments in Part IV and the primary sources linked from the literature index. The software version remains 3.1.2.
 
 ---
 
@@ -35,10 +30,10 @@ landscape to the separately published proof-only extraction (Even Dominance).
 
 - [1. Overview & Research Status](#from-landscape-to-atlas-multi-route-cartography-of-an-ongoing-expedition-toward-the-riemann-hypothesis)
 - [2. Atlas Architecture & Multi-Route Cartography](#atlas-architecture--multi-route-cartography)
-- [3. Mathematical & Computational Verification Lifecycle](#mathematical--computational-verification-lifecycle)
+- [3. Checking a Claim](#checking-a-claim)
 - [4. Discovery and Status Boundaries](#discovery-and-status-boundaries)
 - [5. Citation and Machine-Readable Context](#citation-and-machine-readable-context)
-- [6. Current Status (v3.1, 2026-05-31 sync)](#current-status-v31-2026-05-31-sync)
+- [6. Current Status](#current-status)
 - [7. Paper Series (5 Parts, EN + DE)](#paper-series-5-parts-en--de)
 - [8. Proof Architecture](#proof-architecture)
 - [9. Key Results & Analytical Milestones](#key-results)
@@ -52,182 +47,85 @@ landscape to the separately published proof-only extraction (Even Dominance).
 
 ## Atlas Architecture & Multi-Route Cartography
 
-The following architectural flowchart outlines the overall structure of the five-part Atlas series, the primary analytical route (Route A: Even Dominance), spectral routes (B and Z), cross-route obstructions, and companion proof extract:
+Parts I to III test individual arguments. Part IV connects them with published proofs. Part V locates the next step for each route.
 
 ```mermaid
 flowchart TD
-    %% Root Problem & Foundations
-    RH["<b>Riemann Hypothesis (RH)</b><br/><i>All non-trivial zeros lie on Re(s) = 1/2</i>"]
-    CONNES["<b>Connes' Spectral Interpretation</b><br/><i>arXiv:2602.04022 | Absorption on L2(C* / Q*)</i>"]
-    QW["<b>Weil Quadratic Form QW_N</b><br/><i>Spectral Discretization & Trace Formula</i>"]
-    
-    RH --> CONNES --> QW
-
-    %% 5-Part Atlas Architecture
-    subgraph ATLAS["From Landscape to Atlas (5-Part Research Series)"]
-        direction TB
-        P1["<b>Part I: Foundations & Obstructions</b><br/>• Thermodynamic Landscape (R1-R9)<br/>• Excluded Methodologies (K1-K4)"]
-        
-        subgraph ROUTE_A["<b>Part II: Main Route A (Even Dominance)</b>"]
-            SPL["<b>Shift Parity Lemma</b><br/><i>Analytically Proven (det/trace argument)</i>"]
-            M1["<b>M1'' Variational Framework</b><br/><i>Explicit Dusart Threshold &lambda;_0 = 442,413</i>"]
-            LMC["<b>Leading-Mode Cancellation</b><br/><i>Exact Constant c = 2 + &radic;2</i>"]
-            IA33["<b>33 Finite IA Certificates</b><br/><i>&lambda; &in; [100, 1,300,000] (mpmath.iv 50-digit)</i>"]
-            OP2["<b>OP2 Simplicity Gap</b><br/><i>Intra-Even Gap Certified (&ge; 8.69)</i>"]
-        end
-        
-        subgraph ROUTES_BZ["<b>Part III: Spectral Routes (B & Z)</b>"]
-            RB["<b>Branch B: Normal-Family</b><br/><i>Hadamard-Strip Wall (ii-a)</i>"]
-            RZ["<b>Branch Z: CCM Microcluster</b><br/><i>MS2 Subspace Dynamics</i>"]
-        end
-        
-        P4["<b>Part IV: Cross-Route Synthesis & Wall</b><br/>• Near-Degenerate Eigenvector Cluster of QW_N<br/>• Excluded Paths & Methodological Dead Ends"]
-        P5["<b>Part V: Conclusio & Open Boundaries</b><br/>• Conditional Reduction Synthesis<br/>• Asymptotic Variational Gap Conjecture"]
-    end
-
-    QW --> P1
-    P1 --> ROUTE_A
-    P1 --> ROUTES_BZ
-    ROUTE_A --> P4
-    ROUTES_BZ --> P4
-    P4 --> P5
-
-    %% Companion & Open Science
-    COMPANION["<b>Companion Extraction</b><br/>Even Dominance (Proof Only)<br/><i>Zenodo DOI: 10.5281/zenodo.19764771</i>"]
-    ZENODO["<b>Zenodo Public Archive</b><br/>Certificates & Artifacts<br/><i>DOI: 10.5281/zenodo.20479302</i>"]
-
-    ROUTE_A -.-> COMPANION
-    P5 --> ZENODO
+    A["I · Li coefficients"]
+    B["II · Even dominance"]
+    C["III · Prime cosine sums"]
+    X["External Lean developments"]
+    D["IV · Which implications hold?"]
+    E["V · Route index"]
+    L["Literature and withdrawals"]
+    A --> D
+    B --> D
+    C --> D
+    X --> D
+    D --> E
+    L --> E
 ```
 
----
+[Even Dominance of the Weil Quadratic Form as an Open Route toward the Riemann Hypothesis](https://doi.org/10.5281/zenodo.24449282) · [English](paper/even-dominance-2.3/RH_Even_Dominance_Proof_en.pdf) · [German](paper/even-dominance-2.3/RH_Even_Dominance_Proof_ger.pdf) · [Sources](paper/even-dominance-2.3/)
 
-## Mathematical & Computational Verification Lifecycle
+Companion 2.3 describes an open route from Part II as of 22 November 2026. For the updated treatment of the shift matrices see [the new Part II](paper/v3.5/RH_II_Even_Dominance.pdf).
 
-The sequence diagram below visualizes the deterministic, interval-arithmetic verification and certification lifecycle used across all 33 finite-range diagnostic checkpoints:
+## Checking a Claim
+
+To follow a claim from the index to a computation, first identify the exact file by its checksum. Then compare the conclusion with the argument and hypotheses in the text.
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Reviewer as Mathematician / Reviewer
-    participant CLI as Certifier Engine (scripts/)
-    participant MP as mpmath.iv (50-Digit IA)
-    participant Tail as Cauchy Tail & Euler-Maclaurin
-    participant Shift as Shift Parity & Spectral Gap
-    participant Vault as Certificate Vault (results/)
-    participant Zenodo as Zenodo / DOI Archive
-
-    Reviewer->>CLI: Execute Certification Pipeline (λ = 100 .. 1,300,000)
-    activate CLI
-    CLI->>MP: Discretize Weil Kernel into Galerkin Blocks (E_even, E_odd)
-    activate MP
-    MP-->>CLI: Rigorous Interval Bounds for Matrix Elements
-    deactivate MP
-
-    CLI->>Tail: Compute High-Frequency Cauchy Rest-Term & Euler-Maclaurin IA
-    activate Tail
-    Tail-->>CLI: Verified Upper/Lower Analytic Tail Margins
-    deactivate Tail
-
-    CLI->>Shift: Evaluate Shift Parity Lemma & Spectral Gap Δ(λ) = λ_1^- - λ_1^+
-    activate Shift
-    Shift-->>CLI: Positive Gap Validated (≥ 8.69 at λ=100)
-    deactivate Shift
-
-    CLI->>Vault: Serialize Immutable JSON Certificates (certificates_*.json)
-    activate Vault
-    Vault-->>CLI: Deterministic Hash & Path Verification OK
-    deactivate Vault
-
-    CLI-->>Reviewer: 100% Verified Reproducibility Package
-    deactivate CLI
-
-    Reviewer->>Zenodo: Cross-Reference with Open Science Audit Trail
-    activate Zenodo
-    Zenodo-->>Reviewer: DOI 10.5281/zenodo.20479302 (v3.1 Record Verified)
-    deactivate Zenodo
+    participant R as Reader
+    participant I as Index
+    participant T as Part IV
+    participant L as Evidence
+    R->>I: Find route and version
+    I-->>R: Source and scope of review
+    R->>T: Compare premises and conclusion
+    T-->>R: Lemma or counterexample
+    R->>L: Check file and dependencies
+    L-->>R: Report and limitations
 ```
-
----
 
 ## Discovery and Status Boundaries
 
-Use this repository when looking for a reproducible Riemann Hypothesis research
-atlas, conditional-reduction audit trail, Zenodo-linked proof archive, or public
-certificate package for the Even-Dominance programme. It is intentionally
-positioned as a research record and verification surface: the public files are
-the paper sources, selected scripts, certificate outputs, citation metadata, and
-machine-readable context needed to inspect the Landscape/Atlas series.
+To use the [interactive index](paper/v3.5/Literatur/Recherche.html), download the edition, extract it and open the HTML file locally in a browser. GitHub displays the source. The [individual assessments](paper/v3.5/Literatur/Einzelpruefungen.tsv) can also be searched directly on GitHub.
 
-For search and indexing, the canonical phrases are:
-
-- `Riemann Hypothesis research atlas`
-- `Even Dominance conditional reduction`
-- `Connes spectral program reproducibility package`
-- `Zenodo Riemann Hypothesis certificate archive`
-- `Weil Quadratic Form audit trail`
-
-Status boundary: this repository should be cited as a conditional research
-programme and reproducibility package, not as an unconditional proof claim.
-
----
+The search covers 13,854 RH records and 1,434 individual assessments, with emphasis on 2024 and 2025. A withdrawal entry reports the reason given by the source. Title screening leaves the validity of the proof open.
 
 ## Citation and Machine-Readable Context
 
 - Landscape/Atlas Concept DOI: [10.5281/zenodo.19035640](https://doi.org/10.5281/zenodo.19035640)
-- Latest verified Landscape/Atlas record: [10.5281/zenodo.20479302](https://doi.org/10.5281/zenodo.20479302) (v3.1)
+- Latest verified Landscape/Atlas record: [10.5281/zenodo.25223490](https://doi.org/10.5281/zenodo.25223490) (v3.5)
 - Companion Even-Dominance Concept DOI: [10.5281/zenodo.19764771](https://doi.org/10.5281/zenodo.19764771)
-- Latest verified Even-Dominance record: [10.5281/zenodo.20479145](https://doi.org/10.5281/zenodo.20479145) (v1.9)
+- Latest verified Even-Dominance record: [10.5281/zenodo.24449282](https://doi.org/10.5281/zenodo.24449282) (v2.3)
 - Citation metadata: [`CITATION.cff`](CITATION.cff)
 - LLM/crawler context: [`llms.txt`](llms.txt)
 
-Proof-only extraction (Even Dominance, Concept-DOI): https://doi.org/10.5281/zenodo.19764771
+The 27 March 2026 submission to Communications in Mathematics (cm:17829) concerns the edition current at that time.
 
-This public repository is the curated reproducibility package for the
-Landscape series. It intentionally includes the paper sources, public scripts,
-and certificate outputs, while internal proof notebooks (`BEWEISNOTIZ*.md`,
-`_proof-notes/`, handoffs, local server-root captures, and credentials) remain
-private until a full project closeout permits release.
+## Current Status
 
-**Submitted to:** Communications in Mathematics (cm:17829, 2026-03-27)
+Each development has its own verification report. Part IV discusses common analytical ideas separately from shared formal dependencies. The three reports alone do not establish three independent proof ideas.
 
----
+1. [Alpöge I](https://math.mit.edu/~drew/grh/)
+2. [Alpöge, Anonymous & Claude](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html)
+3. [OpenAI 384](https://math.mit.edu/~drew/erh/)
 
-## Current Status (v3.1, 2026-05-31 sync)
-
-The series has been restructured from the former three-part Trilogy into a
-five-part Atlas (Parts I-V; structural reorganization only -- the conditional
-reduction status is unchanged). The finite range `100 <= lambda <= 1,300,000`
-remains strong numerical evidence and a conditional finite bridge; theorem-level
-finite even dominance still depends on validating the odd-sector tail lower
-bound for `lambda_1^-`. The asymptotic step is reduced to the
-`Asymptotic Variational Gap Conjecture`.
-
-Parts III-IV now carry the spectral programme explicitly: Part III documents the
-live spectral routes (Branch B: I-1 normal-family / Hadamard-strip, wall (ii-a);
-Branch Z: CCM microcluster closure, MS2), while Part IV collects the cross-route
-synthesis, dormant/external routes, and the excluded-paths catalog (uniform-gap
-eigenvalue ordering, naive strip localisation, edge-profile factorisation,
-literal MS1 cluster splitting, retracted low-precision strip readings). The
-common obstruction pattern is the near-degenerate minimum-eigenvector cluster
-of `QW_N`, which explains why productive routes have to work with cluster /
-quotient reformulations and growth-adapted normalisations rather than with
-uniform-gap or thin-localisation heuristics.
-
----
+The [dependency study](paper/v3.5/Lean/Alpoege/) examines the second development using the released export. [Both of our transfers](paper/v3.5/Lean/Comparison/) use the third.
 
 ## Paper Series (5 Parts, EN + DE)
 
-| Paper | File | Pages (EN) | Content |
-|---|---|---|---|
-| **Part I** | `RH_I_Foundations` | 15 | Foundations, obstructions, and reorientation: thermodynamic landscape (R1-R9), dead ends (K1-K4), reorientation to Connes |
-| **Part II** | `RH_II_Even_Dominance` | 55 | **Main route (A).** Shift Parity Lemma, 33 finite-range diagnostics, the M1'' variational framework, Leading-Mode Cancellation (c=2+sqrt(2)), Higher-Mode Decay (Lemma B), Resolvent Truncation (Lemma C), PNT Transfer, Euler-Maclaurin Proposition, Direct Frontier-Dominance |
-| **Part III** | `RH_III_SpectralPaths` | 13 | **Spectral routes (B, Z).** Branch B (I-1 normal-family / Hadamard-strip, wall (ii-a)); Branch Z (CCM microcluster closure, MS2); spectral dead ends |
-| **Part IV** | `RH_IV_CrossRoute` | 13 | Cross-route synthesis and remaining paths: inter-branch diagnostics, the sharpened common wall, dormant routes (D-CCM/Twist/PW, P-M, M), external lines, excluded-paths catalog, methodological dead ends |
-| **Part V** | `RH_V_Conclusio` | 7 | Conclusio: what is proven, what is excluded, and what remains |
+| Part | English | German |
+|---|---|---|
+| I | [PDF · 19](paper/v3.5/RH_I_Foundations.pdf) · [TeX](paper/v3.5/RH_I_Foundations.tex) | [PDF · 21](paper/v3.5/RH_I_Foundations_DE.pdf) · [TeX](paper/v3.5/RH_I_Foundations_DE.tex) |
+| II | [PDF · 16](paper/v3.5/RH_II_Even_Dominance.pdf) · [TeX](paper/v3.5/RH_II_Even_Dominance.tex) | [PDF · 18](paper/v3.5/RH_II_Even_Dominance_DE.pdf) · [TeX](paper/v3.5/RH_II_Even_Dominance_DE.tex) |
+| III | [PDF · 29](paper/v3.5/RH_III_SpectralPaths.pdf) · [TeX](paper/v3.5/RH_III_SpectralPaths.tex) | [PDF · 32](paper/v3.5/RH_III_SpectralPaths_DE.pdf) · [TeX](paper/v3.5/RH_III_SpectralPaths_DE.tex) |
+| IV | [PDF · 36](paper/v3.5/RH_IV_CrossRoute.pdf) · [TeX](paper/v3.5/RH_IV_CrossRoute.tex) | [PDF · 39](paper/v3.5/RH_IV_CrossRoute_DE.pdf) · [TeX](paper/v3.5/RH_IV_CrossRoute_DE.tex) |
+| V | [PDF · 14](paper/v3.5/RH_V_Conclusio.pdf) · [TeX](paper/v3.5/RH_V_Conclusio.tex) | [PDF · 15](paper/v3.5/RH_V_Conclusio_DE.pdf) · [TeX](paper/v3.5/RH_V_Conclusio_DE.tex) |
 
-All papers are available in English and German (DE suffix).
-Combined English version: `paper/RH_Complete_Series_EN.pdf` (103 pages).
+Numbers give page counts. Earlier files directly under `paper/` remain available as historical editions.
 
 ### December 2026 Companion Preprints & Lean 4 Verification Packages (Alpöge 41 Statements)
 
@@ -240,57 +138,21 @@ Combined English version: `paper/RH_Complete_Series_EN.pdf` (103 pages).
 
 ## Proof Architecture
 
-| Step | Statement | Status |
-|---|---|---|
-| A1 | Connes' Theorem 6.1 | proven (external) |
-| A2 | Hurwitz sufficiency | proven (external) |
-| A3 | Even dominance at 33 values (lambda=100..1.3M) | numerical evidence / conditional finite bridge |
-| A4 | Shift Parity Lemma | **proven** |
-| A5 | Frontier-prime mechanism | proven |
-| **A6** | **Cumulative step** | **variational, v2.2** |
-| A7 | Even dominance along `lambda_n -> infinity` | conditional (v2.2) |
-| A8 | RH | conditional reduction (v2.2) |
-
----
+A finite check, an implication and a deduction from an external theorem answer different questions. Part IV illustrates the difference with a prime criterion. The lower bound along twelfth powers is equivalent to the corresponding assertion about zeros for the fixed number field. A direct proof of this bound remains open.
 
 ## Key Results
 
-1. **Shift Parity Lemma**: Every prime individually favors even eigenfunctions.
-   Proved analytically (det/trace argument, Cauchy interlacing).
-
-2. **33 finite-range gap diagnostics**: lambda = 100 to 1,300,000, with
-   interval-arithmetic even upper bounds and a currently conditional odd
-   lower-bound component.
-
-3. **Leading-Mode Cancellation Lemma**: Overlap differences cancel pairwise with
-   exact constant $c = 2 + \sqrt{2}$.
-
-4. **M1'' Variational Framework**: The resolvent-damped comparison yields the
-   asymptotic variational sign with explicit threshold $\lambda_0 = 442,413$
-   (Dusart bound).
-
-5. **Current v2.3 status of Proposition A6**:
-   - Regime 1 ($\lambda \in [100, 1.3\text{M}]$): 33 CAP diagnostics give strong
-     finite-range evidence; theorem-level even dominance on the certified
-     values requires validation of the odd-sector tail lower bound.
-   - Regime 2 (asymptotic): M1'' + PNT Transfer + Lemma B + Lemma C identify
-     the correct variational sign.
-   - Remaining gap: asymptotic even dominance is reduced to the
-     `Asymptotic Variational Gap Conjecture` for $\lambda_1^-$.
-
-6. **v2.1 Direct Frontier-Dominance**: Independent asymptotic variational route
-   using a common frontier Rayleigh vector, PNT partial summation, Mertens
-   bounds, and finite diagnostic coverage through the explicit asymptotic threshold.
-   It removes the earlier interpolation/PNT-constant caveats, but still
-   requires a separate odd-sector lower bound to close the eigenvalue
-   inequality.
-
-7. **OP2 Simplicity**: Intra-even spectral gap certified by interval arithmetic
-   at all 33 values (gap $\ge 8.69$ at $\lambda=100$, growing to $\ge 731$ at $\lambda=320\text{k}$).
+* **I** · The finite part of the Li coefficient first becomes negative at index 156. The full coefficient remains positive.
+* **II** · Three modes suffice to give a negative direction for the specified difference of normalized shift matrices. Both endpoint powers are sharp.
+* **III** · The cosine sums approach the Xi function on compact sets yet have nonreal zeros arbitrarily far to the right.
+* **IV** · In the stated density class, Fourier values and derivatives determine the density precisely when $a+\pi r/\alpha\ge\pi/4$. Below the threshold the same data allow different zero sets.
+* **V** · The index connects withdrawals, counterexamples and open implications to the relevant routes.
 
 ---
 
 ## Scripts
+
+These tables describe earlier computations. Parts II and IV of edition 3.5 explain which inferences survive. A historical filename containing the word “certificate” indicates the intended check.
 
 ### Core (`scripts/`)
 
@@ -383,6 +245,7 @@ This research repository is part of the broader **`research-line`** open-science
 
 ## Version History
 
+- **Atlas 3.5** (2026-12-15) · Five parts in two languages, literature index and comparison of Lean developments. The entries below describe earlier editions.
 - **3.1.2** (2026-08-23): Discoverability & visual architecture release: Interactive Mermaid architectural cartography (`flowchart TD`) and end-to-end verification lifecycle (`sequenceDiagram`), full bilingual documentation (`README_de.md`), structured navigation, sibling research ecosystem matrix, and expanded metadata contract test suite (14/14 tests passed).
 - **3.1.1** (2026-08-21): Repository hygiene and CI matrix hardening: GitHub Actions automated CI matrix workflow (`.github/workflows/tests.yml`), PEP 621 metadata standard (`pyproject.toml`), bilingual security policy (`SECURITY.md`), automated test suite (`tests/test_metadata.py`), and metadata contract parity.
 - **3.1** (2026-05-31): Repo sync of the Atlas pentalogy; companion Even-Dominance paper updated to v1.9 (`10.5281/zenodo.20479145`); Part I rebuilt for the five-part framing; combined EN PDF regenerated (103 pages); internal strategy/QA files kept private via `.gitignore`.
@@ -401,7 +264,7 @@ This research repository is part of the broader **`research-line`** open-science
 
 ## Author
 
-Lukas Geiger, Bernau, Germany  
+Lukas Geiger, Bernau, Germany
 ORCID: [0009-0005-7296-1534](https://orcid.org/0009-0005-7296-1534)
 
 ---

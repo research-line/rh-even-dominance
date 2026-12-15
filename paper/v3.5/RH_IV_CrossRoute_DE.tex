@@ -1,0 +1,1395 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={Die Riemannsche Vermutung: Cross-Route-Synthese (Teil IV)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, Dezember 2026},pdflang={de-DE},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=1.5em
+\usepackage{enumitem}
+\usepackage{booktabs,array,ragged2e,longtable}
+\newcolumntype{Y}[1]{>{\RaggedRight\arraybackslash\hspace{0pt}}p{#1}}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[capitalise,noabbrev,ngerman]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Korollar}
+\newtheorem{conjecture}[theorem]{Vermutung}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\title{Die Riemannsche Vermutung: Cross-Route-Synthese\\[4pt]
+\large Teil~IV einer fünfteiligen Serie}
+\author{Lukas Geiger\\
+\small Bernau, Deutschland\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlasfassung 3.5 --- 15. Dezember 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\overfullrule=0pt
+\maketitle
+\begingroup\small
+\subsection*{Drei ausgewählte Entwicklungen mit extern geprüften Lean-Zielen}
+\textbf{Alpöge I.}
+Am 20.~November beschrieb Levent Alpöge, wie eine Kette automorpher Theta-Lifts die Vielfachheit im Verfahren von Stepanov ersetzt. Für eine mit der von-Mangoldt-Funktion gewichtete Summe der Länge $X$ wählt er eine Kette der Größenordnung $\sqrt X$. Die fünf von Andrew Sutherland geprüften formalen Ziele betreffen die Zetafunktion von Riemann und Dirichlet-$L$-Funktionen. Sein Bericht dokumentiert die erfolgreiche Prüfung aller 175\,187 Module sowie den Vergleich mit den vorgegebenen Aussagen. Die kürzere Fassung vom 25.~November bleibt dieser Route zugeordnet \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Die 41 Aufgaben vom 7.~Dezember liegen nun mit Beweisen vor. Für das von Alpöge, einem anonymen Mitautor und Claude entwickelte Projekt \texttt{project-zeros} meldet Sutherland den erfolgreichen Abschluss aller Prüfungen. Die erweiterte Riemannsche Vermutung (ERH) für Zahlkörper folgt dort aus einer Abschätzung für Frobeniusklassen auf zwei Skalen und einer Funktionalgleichung. Teil~IV verfolgt die Abschätzung bis zu den Modulen \texttt{M40988} und \texttt{M29208} in Quellarchiv~12. Das Projekt behandelt auch die Holomorphie der Artin-Funktionen und zwei Fassungen der Dedekind-Vermutung \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Die Familie~384 verbindet einen Primzahlüberschuss in bestimmten Frobeniusklassen mit Abschätzungen an Tensoren. Der Prüfbericht umfasst die beiden formalen Aufgaben zur erweiterten Riemannschen Vermutung (ERH) und zu Hecke- und Artin-Funktionen. Der Vergleich der formalen Ziele und ihre mathematische Interpretation sind getrennte Prüfschritte. Insbesondere reicht die Lageaussage über mögliche Pole auf der kritischen Geraden allein für die Artin-Holomorphie nicht aus \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{Lesart.}
+Wir verwenden diese Prüfberichte als externe Quellen. Eine Folgerung aus RH lässt sich mit einem externen Beweis gewinnen. Für einen unabhängigen Weg zur RH muss die betreffende Abschätzung aus den eigenen Voraussetzungen folgen. Teil~IV vergleicht die Wege und die Lean-Spuren, Teil~V fasst sie zusammen. Den separaten Spurformelentwurf von Masullo führen wir wegen der von Vakil gemeldeten Einwände weiterhin als ungeklärt \cite{Vakil2026masullo}.
+
+Mit RH erhält man die von-Koch-Abschätzung für den Fehler im Primzahlsatz, die Li-Vorzeichen und mit Rodgers und Tao \cite{RodgersTao2020} die Gleichung $\Lambda=0$. RH liefert auch den Test der korrigierten Phase sowie die Darstellung von $c_\Xi$ durch positive Ordinaten auf der kritischen Geraden. Die Summe über alle Nullstellen in Teil~III benötigt RH nicht.
+
+\subsection*{Bedeutung für diesen Teil}
+Abschnitt~\ref{sec:steproutes} vergleicht die drei externen Argumente. Wir erhalten für einen festen Zahlkörper einen einseitigen Test an den Stellen $n^{12}$ mit Primzahlen bis $n^{18}$ (\cref{prop:twelfth}). Die Energieschranke des spektralen Programms bleibt offen.
+\clearpage
+\endgroup
+
+
+\begin{abstract}\footnotesize
+Wir vergleichen drei formale Herleitungen der RH anhand ihrer Nutzung von Primzahlinformationen. Aus einem Gewicht mit zwei Skalen in der zweiten Alpöge-Entwicklung gewinnen wir ein eigenes Kriterium. Für jeden festen Zahlkörper genügt eine untere Schranke an zwölften Potenzen, bei der nur die Anzahl der Primideale vom Restklassengrad eins eingeht. Wir beweisen beide Richtungen. Die noch benötigte untere Schranke ist so stark wie die Nullstellenbedingung für diesen Körper.
+
+Für die Weil-Form mit Spiegelung eines Arguments auf einem positiven Intervall bestimmen wir beide Trägheitsindizes. Der positive Index ist ohne Primzahlpotenz-Atome eins und mit ihnen unendlich. Der negative Index ist immer unendlich. Das schließt diese Spiegelung aus. Wir vergleichen sie mit Verschiebungsabschätzungen, Theta-Approximation, fremden Beweisansprüchen und gescheiterten Konstruktionen der fünfteiligen Untersuchung \cite{Geiger2026partI,Geiger2026partII,Geiger2026partIII,Geiger2026partV}. Die Atlasprogramme A, B und Z bleiben offen.
+
+Ein Abtastsatz gibt die genaue Grenze an, ab der Ableitungsdaten auf einem imaginären Gitter den Theta-Kern in einer Klasse rasch fallender Dichten bestimmen. Unterhalb der Grenze lassen sich die Daten und die Kernwerte bei allen $\tfrac12\log n$ erhalten und zugleich einfache nichtreelle Nullstellen einer einzigen veränderten Transformierten vorschreiben.
+\emph{Forschungsentwurf, 15.~Dezember 2026.} Für die drei externen Entwicklungen beziehen wir uns auf die laut den jeweiligen Prüfberichten in Lean geprüften Zielaussagen. Wie weit ihre Methoden unabhängig sind, ist eine eigene Frage.
+\end{abstract}
+
+{\footnotesize
+\noindent\textbf{MSC 2020:} 11M26, 11M36, 42A38, 47A75\\
+\textbf{Schlüsselwörter:} Riemannsche Vermutung, Cross-Route-Synthese,
+Galerkin-Muster, ruhende Routen, Hypothesen-Korrekturen,
+Landschaftsübersicht
+}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+
+% =============================================================================
+\section{Einleitung}
+\label{sec:intro}
+% =============================================================================
+
+Dieses Paper, Teil~IV einer fünfteiligen Serie, dient als die
+,,Vermischtes und Kombination''-Komponente des Landschaftsatlas:
+\begin{description}[font=\bfseries,leftmargin=2em]
+  \item[Teil~I \cite{Geiger2026partI}:] Grundlagen und Obstruktionen.
+  \item[Teil~II \cite{Geiger2026partII}:] Even Dominance (Zweig~A).
+  \item[Teil~III \cite{Geiger2026partIII}:] Spektrale Routen
+    (Zweige~B und~Z).
+  \item[Teil~IV (dieses Paper):] Cross-Route-Synthese, ruhende Routen,
+    externe Linien, methodische Sackgassen, Hypothesen-Korrekturen.
+  \item[Teil~V \cite{Geiger2026partV}:] Conclusio.
+\end{description}
+
+Die drei früher verfolgten Zweige~A (Even Dominance), B (Hadamard Strip / I-1
+Normal-Family) und Z (CCM Microcluster) werden ausführlich in den
+Teilen~II und~III entwickelt. Dieses Paper dokumentiert vorgeschlagene
+empirische Vergleiche zwischen ihnen, überblickt die weitere Landschaft
+ruhender und externer Routen und hält Hypothesen-Korrekturen transparent fest.
+Aus diesem Vergleich folgt kein gemeinsamer Positivitäts- oder Konvergenzsatz.
+
+
+% =============================================================================
+\section{Cross-Route-Synthese}
+\label{sec:cross-route}
+% =============================================================================
+
+\subsection{Charakteristische Konstanten}
+
+Die folgende Tabelle dokumentiert zweigspezifische Kandidaten und
+Diagnostiken. Ihre Identifikation bleibt ein Ziel der offenen
+Programme (historisch als bedingte Reduktionen bezeichnet), kein etablierter gemeinsamer Konstanten- oder Skalierungssatz.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.152\linewidth}Y{.222\linewidth}Y{.28\linewidth}Y{.293\linewidth}@{}}\toprule
+\textbf{Zweig} & \textbf{Berichteter Wert / Kandidat} & \textbf{Berichtete Skalierung / Status} & \textbf{Identifikationsziel} \\\midrule
+A (Even Dom.) & $C^*=64\pi^2/3\approx210{,}55$ (Kandidat) & endlicher Fit für $\lambda=5,7$; keine bewiesene $N,L$-Asymptotik; $\lambda=3$ separat, $\lambda=11$ offen & $16\int_0^\infty t^2/\sinh^2(t/2)\,dt$ (Kandidat aus Rückrechnung; Collar-Kern-Identifikation unbewiesen) \\
+B (Hadamard) & $|\kappa_\infty(11)|\lesssim10^{-4}$; separat $[1{,}6,1{,}8]\times10^{-3}$ & historische Angaben; Parameter-/Normierungsbezug und Vorzeichen ungeklärt; kein Sättigungssatz & Diagnose der Restkrümmung im endlichen Teil des Foundation-Lock, kein identifiziertes uniformes $K$ \\
+Z (CCM) & $g_0(m)\approx2\pi/\log\gamma_m$ & heuristische Abnahme der mittleren Skala, keine Einzelabstandsschranke & Montgomery--Odlyzko (klassische Paarkorrelationsheuristik) \\
+\bottomrule\end{tabular}}
+\end{center}
+
+\begin{remark}[Identifikationsstatus]
+Für Zweig~A ist $C^*=64\pi^2/3$ ein Identifikationskandidat für den
+berichteten $\lambda=5,7$-Benchmark.
+Das Manuskript berichtet einen Endpoint-Kern-Audit vom 27.~Mai und den Ausdruck
+$K(t)=e^t\cosh(t)/(2\sinh^2t)$.
+Das zugrunde liegende Collar-Integral mit Bereich, Maß und Normierung,
+die Behandlung der Singularität bei $t=0$, Rand- und Tailabschätzungen
+sowie die genau getestete Faktorisierung werden hier nicht bereitgestellt.
+Damit sind weder eine exakte Kernidentität noch die Widerlegung einer
+präzise formulierten Faktorisierung durch diesen Bericht nachgewiesen.
+Der Faktor~$16$ benötigt eine gesonderte normierte Eigenmodenherleitung mit Restkontrolle.
+Der $\lambda=3$-Sweep bleibt ein separater Niedrigband-Guardrail;
+der einzelne Punkt $\lambda=11,N=200$ ($C_{\mathrm{eff}}\approx168$)
+ist ein offener Diskriminator, keine All-$\lambda$-Asymptotik
+(Teil~II~\cite{Geiger2026partII}, Bemerkung zum Herleitungskandidaten).
+Für Zweig~B bleiben beide historischen Angaben
+$|\kappa_\infty(11)|\lesssim10^{-4}$ und
+$\kappa_\infty\in[1{,}6,1{,}8]\times10^{-3}$
+erhalten (Teil~III~\cite{Geiger2026partIII}).
+Ihre Parameter- und Normierungszuordnungen sind nicht abgeglichen;
+kein Wert wird ausgewählt, mit dem anderen gleichgesetzt oder als uniformes $K$ identifiziert.
+Der mittlere Nullstellenabstand dient als Vergleichsskala; seine Zuordnung zur
+Lücke $g_0(m)$ für Zweig~Z ist heuristisch (klassische Paarkorrelationsheuristik).
+Sie betrifft eine mittlere Skala und liefert keine untere Schranke für jeden Einzelabstand.
+\end{remark}
+
+
+\subsection{Ein empirisches Galerkin-Muster}
+
+Die zweigspezifischen Diagnostiken motivieren den folgenden empirischen
+Vergleich; sie begründen keinen gemeinsamen Positivitäts- oder Konvergenzsatz.
+
+\begin{enumerate}
+  \item \textbf{Diagnostiken bei festen Parametern:} Für die berichteten
+    endlichen Stichproben $(\lambda,N)$ bzw.\ $(\lambda,m)$ dokumentiert
+    das Manuskript berechenbare Werte und beobachtete Vorzeichen oder Schranken.
+    Dies beweist das jeweilige Vorzeichen oder die Schranke nicht für alle endlichen Parameter.
+  \item \textbf{Uniformes Limesziel:} Eine vorgeschlagene bedingte Reduktion
+    würde einen präzise formulierten Übergang für $\lambda\to\infty$
+    mit wachsendem $N(\lambda)$, $d(\lambda)$ oder $m(\lambda)$ benötigen.
+    Weder die endliche Allparameterprämisse noch dieser Übergang sind hier bewiesen.
+  \item \textbf{Transiente und Benchmark-Diagnostiken:} Die Aufwärmskala ist
+    zweigabhängig. Für GF1/$C^*$ lautet die berichtete Skala
+    $\xi=NL/\lambda$, nicht $N/L$: Die $\lambda=5,7$-Daten erreichen ein
+    angepasstes Benchmark-Fenster nahe $\xi\approx50$, während
+    $\lambda=11,N=200$ ein offener Präkonvergenz-Diskriminator bleibt.
+    Andere Galerkin-Zweige behalten ihre eigenen Auflösungsquotienten.
+\end{enumerate}
+
+Die Bezeichnung \emph{Bernstein--Galerkin-Vermutung} meint ein empirisches,
+noch nicht formalisiertes Vermutungsmuster.
+Gefragt wird, ob ein Trunkierungslimes bei festen Parametern und ein
+gesondert quantifizierter gemeinsamer Limes für passend festgelegte Objekte
+bewiesen werden können; eine Operatortopologie oder Konvergenzproposition wird hier nicht bereitgestellt.
+
+\begin{remark}[Status der Vermutung]
+Der Vergleich verwendet die berichteten 5--7 Datenpunkte pro Zweig.
+Eine mathematische Formulierung muss Räume, Form- und Operatordomänen,
+Projektionen, Normierungen und die Konvergenztopologie festlegen.
+Eine uniforme Aussage benötigt zusätzlich Parameterbereich, vollständige
+Quantorenreihenfolge und eine gemeinsame Fehlerabschätzung nach einer
+explizit zugelassenen Aufwärmphase einschließlich Rand- und Tailkontrolle.
+Dies sind offene Formulierungs- und Beweispflichten, keine Folgerungen aus
+endlichen positiven Stichproben oder dem beobachteten $\xi$-Fenster.
+\end{remark}
+
+
+\subsection{Welche Abschätzungen würden ausreichen?}
+\begin{description}
+\item[B-1.] Teil~III \cite{Geiger2026partIII} beweist $B_\Xi e^{0.0018/4}<1.0063$. Der logarithmische Vergleich liefert bei dieser Normierung tatsächlich die numerische Schranke. Der alte B7-Quotient mit Sinus ist unbeschränkt. Die neuen Primzahlsummen mit Theta-Gewicht erfüllen die Schranke und haben dennoch nichtreelle Nullstellen. Für Hurwitz benötigen wir auf jeder kompakten Menge abseits der reellen Achse Nullstellenfreiheit ab einem von der Menge abhängigen Index.
+\item[GF1.] Teil~II \cite{Geiger2026partII} erhält $64\pi^2/3$ für ein explizites Modellintegral. Bei den ursprünglichen Eigenmoden sind Randskalierung, Ausläufer und Restglieder offen. Der in Teil~II berichtete Wert $167{,}6$ bei $\lambda=11,N=200$ liegt rund $20{,}4\%$ unter dieser Zahl. Dieser einzelne Vergleich entscheidet die Grenzwertfrage nicht. Die Messreihe bei $\lambda=3$ ist ebenfalls gesondert zu behandeln.
+\end{description}
+\begin{remark}[Reichweite des Vergleichs]
+\label{rem:slots-margin}
+Beide Fragen betreffen verschiedene Grenzübergänge. Eine gleichmäßige relative Schranke für die neuen Primzahlsummen liefert keine Eigenwertabschätzung für die volle Weil-Form. Umgekehrt bräuchte eine Randmomentenasymptotik einen eigenen Übergang zu den Nullstellen. Der kritische Parameter in \cref{sec:sharpened-wall} liefert keinen dieser Übergänge.
+\end{remark}
+
+
+% =============================================================================
+\section{Die geschärfte gemeinsame Wand: eine Kriti\-ka\-li\-täts-Linse und eine Analytische-Fortsetzungs-Lo\-ka\-li\-sie\-rung}
+\label{sec:sharpened-wall}
+% =============================================================================
+
+Eine Arbeitsphase 2026 untersuchte alle Zweige erneut unter einer Frage ---
+\emph{welche Art von Argument kann die Lücke schließen?} --- und lokalisierte die
+gemeinsame Obstruktion schärfer. Alles in diesem Abschnitt ist eine
+\textbf{strategische Linse und eine diagnostische Lokalisierung}, keine neue
+Schließung von RH und keine Widerlegung einer Route. Mehrere Punkte sind ehrliche
+Selbstkorrekturen intern vorgeschlagener Konstruktionen. Der damals berichtete Status
+der bedingten Reduktion der Teile~II/III ist historisch; ihren heutigen Status
+als offene Programme nennen die Teile~II und~III.
+
+\subsection{Eine Kritikalitäts-Linse (heuristisch, kein Theorem)}
+\label{sec:lambda-lens}
+
+Die klassische de~Bruijn--Newman-Äquivalenz
+$\Lambda\leq0\Longleftrightarrow\mathrm{RH}$ und der Satz von Rodgers--Tao
+$\Lambda\geq0$ werden hier als externe Grundlagen verwendet
+\cite{RodgersTao2020}. Gemeinsam implizieren diese Grundlagen
+$\mathrm{RH}\Longleftrightarrow\Lambda=0$; keines der beiden Resultate
+wird in diesem Paper bewiesen.
+
+\begin{remark}[Kritikalitäts-Linse --- und ihr essenzielles Caveat]
+\label{rem:lambda-caveat}
+Dies lädt zu einer \emph{strategischen} Dichotomie von Beweismechanismen ein:
+\emph{Marge-suchend} (eine uniforme Lücken-/Koerzivitäts-/Smallness-Schranke) versus
+\emph{exakt-strukturell} (eine Identität, eine Symmetrie oder eine
+Spektralrealisierung, die die Schlussfolgerung ohne Spielraum erzwingt). Die
+heuristische Lesart ist, dass ein Mechanismus, der eine strikte uniforme Marge
+erzeugt, etwas mit Puffer etablieren würde, was schwer mit einer kritischen Wahrheit
+bei $\Lambda=0$ vereinbar ist.
+\textbf{Caveat (essenziell, gegen Overclaiming).} Der Schritt ,,eine uniforme Marge
+würde $\Lambda<0$ erzwingen`` ist eine \emph{Analogie}, kein Theorem. Die
+zweigspezifischen Margen --- die Even-Dominance-Lücke $\lambda_1^+<\lambda_1^-$, die
+Hadamard-Konstante $\kappa$, die CCM-Residual-Smallness --- sind \emph{nicht} als
+eine de~Bruijn--Newman-Aussage gezeigt; $\Lambda$ und diese Größen sind
+verschiedene Objekte. Folglich widerlegt die Linse die offenen analytischen
+Ziele aus \cref{sec:cross-route} \emph{nicht}
+(\cref{rem:slots-margin}). Sie belegt weder deren Wohlgestelltheit noch die
+fehlenden zweigspezifischen Abschätzungen und legt lediglich zusätzliches
+strategisches Gewicht für exakt-strukturelle Routen nahe.
+Dies ist eine Neugewichtung der Prioritäten, kein Ergebnis.
+\end{remark}
+
+Unter dieser Linse sortieren sich die Routen nach \emph{Typ}, nicht nach
+Tragfähigkeit: die Marge-artigen Zweige~A (A7/AVG-Lücke), B ((ii-a)-Koerzivität), Z
+(Residual-Smallness) behalten ihre exakten Kerne als Assets, während die
+exakt-strukturellen Linien --- M (Bost--Connes\,$\leftrightarrow$\,Meyer, mit dem
+KMS-Phasenübergang bei $\beta=1$ in der Rolle eingebauter Kritikalität) und die
+globale adelische Trace-Route (Connes--Consani-Scaling-Site / $\mathbb{F}_1$, wo das
+einzig fehlende Datum die Hodge-Index-Positivität einer ansonsten verfügbaren
+Lorentz-Form ist) --- zusätzliches strategisches Gewicht erhalten. Die empirische
+Signatur ist konsistent: die Even-Dominance-Marge wächst wie ein Potenzgesetz
+$\sim\lambda^{0{,}72}$ (eine Kritikalitäts-Signatur, kein Puffer). Diese
+Neugewichtung ist im Projekt-Entscheidungslog festgehalten; sie ändert den formalen
+Status keiner Route.
+
+\subsection{Analytische Fortsetzung über die Gerade \texorpdfstring{$\Re s=1$}{Re s = 1}}
+\label{sec:common-wall-ac}
+
+Das Manuskript ordnet drei historisch untersuchte Arbeitslinien ---
+den Möbius-Primzahlhub, die Wiener--Hopf-Faktorisierung und die
+Sonin/Toeplitz-Konstruktion (Connes--Consani) --- einer gemeinsamen
+Fortsetzungswand-Diagnose zu. Ihre berichteten lokalen oder endlichen
+Kontrollen liefern hier keinen validierten globalen Zusammenbau zu $\zeta$;
+die Fortsetzungsaussagen dieses Abschnitts beschränken sich auf die Diagnose
+dieser untersuchten Konstruktionen.
+Die Weyl--Titchmarsh-Funktion $M_\infty$ eines vorgeschlagenen unbeschränkten
+Limes-Operators beschreibt dieses Programm; vollständige Realisierung und
+uniforme Limeskontrolle ohne Import von $\zeta$ bleiben zu begründen.
+Dies ist eine Diagnose dieser Konstruktionen, kein Satz gegen alle
+endlichen Datenansätze oder alternativen Konstruktionen.
+
+\begin{remark}[Ein lokaler Pol des endlichen Produkts und Grenzen der Wanddiagnose]
+\label{rem:wall-folklore}
+Sei $P$ eine nichtleere endliche Menge von Primzahlen, sei $k\in\mathbb Z$,
+und setze $s=\tfrac12+\mathrm{i}z$ sowie
+\[
+ F_P(z)=\prod_{p\in P}(1-p^{-(1/2+\mathrm{i}z)})^{-1}.
+\]
+Jeder Nenner hat bei $z_{p,k}=2\pi k/\log p+\mathrm{i}/2$
+eine einfache Nullstelle.
+Bei $z_0=\mathrm{i}/2$ besitzen alle $|P|$ Faktoren einen einfachen Pol.
+Lokal gilt $F_P(z)=(z-z_0)^{-|P|}u(z)$ mit holomorphem $u$ und
+$u(z_0)\ne0$. Somit erfüllt die logarithmische Ableitung
+\emph{nach $z$}
+\[
+ \frac{F_P'(z)}{F_P(z)}
+ =-\frac{|P|}{z-z_0}+\frac{u'(z)}{u(z)}.
+\]
+Sie hat einen Pol in der offenen oberen Halbebene und ist keine Herglotz-Funktion.
+Für $P=\varnothing$ gilt gesondert $F_\varnothing=1$ und
+$F_\varnothing'/F_\varnothing=0$.
+Die Nullfunktion ist unter der Konvention $\Im f\geq0$ eine
+Herglotz-Funktion; unter einer strikt positiven Konvention ist sie ausgeschlossen.
+
+Die historische Wanddiagnose beruft sich auf das andere globale Objekt
+$\zeta$ und dessen analytische Fortsetzung ($\zeta(0)$ endlich; ein Pol bei $s=1$);
+das Eulerprodukt konvergiert genau für $\Re s>1$ absolut.
+Dies ist keine analytische Fortsetzung, die Pole aus der festgelegten
+endlichen Funktion $F_P$ entfernt.
+Die lokale Rechnung beweist weder, dass nur eine $\zeta$-basierte
+Konstruktion den Kamm vermeiden kann, noch dass alle endlichen
+arithmetisch-plus-archimedischen Konstruktionen grundsätzlich kein
+globales Datum liefern können.
+Die analytische Fortsetzung über $\Re s=1$ bleibt eine berichtete
+strategische Lokalisierung des fehlenden globalen Schritts in den
+untersuchten Programmen; ihre allgemeine Reichweite ist unbewiesen.
+Ein universeller No-Go-Satz folgt nicht.
+\end{remark}
+
+\subsection{Eine berechenbare Diagnostik aus dem klassischen Laguerre--P\'olya/\allowbreak Herglotz-Kriterium}
+\label{sec:diagnostic}
+
+Sei $\Xi(z)=\xi(\tfrac12+\mathrm{i}z)$ und $M_\Xi=-\Xi'/\Xi$. Die Kette
+\[
+\mathrm{RH}\ \Longleftrightarrow\ \Xi\in\text{Laguerre--P\'olya}
+\ \Longleftrightarrow\ M_\Xi\ \text{Herglotz}
+\ \Longleftrightarrow\ \tfrac{(M_\Xi(z)-\overline{M_\Xi(w)})}{z-\bar w}\succeq 0
+\]
+ist \textbf{klassisch} (Hermite--Biehler; die Laguerre--P\'olya-Charakterisierung
+reell-nullstelliger ganzer Funktionen; die Positivität $\Re\,\xi'/\xi>0$ für
+$\Re s>\tfrac12$ ist zu RH äquivalent). \emph{Wir beanspruchen keine Neuheit für
+das Kriterium selbst.} Der Beitrag ist ein \emph{berechenbares, nicht-zirkuläres
+Test-Protokoll}, das diese klassische Äquivalenz in ein diagnostisches Instrument
+verwandelt: ein Euler-Anker, der $M_\Xi$ aus $\xi'/\xi$ in der konvergenten Region
+$\Re w>1$ liefert (numerisch auf $\sim 10^{-31}$ verifiziert), eine Leiter von Gates
+(Normalisierung; Tail-Tightness; eine Stieltjes-Identität; eine Off-Axis-Poisson-
+Tomographie, die einzelne Residuen auflöst), und ein Detector-Lemma, durch das eine
+Off-Line-Nullstelle eine negative $1\times1$-Pick-Minore knapp unterhalb des
+gewanderten Pols erzwingt. Das Instrument ist empirisch validiert: es detektiert
+Off-Line-Nullstellen und unterscheidet das echte Nullstellen-Spektrum von einer
+glatten, dichte-angepassten Kontrolle.
+
+\begin{remark}[Zählfunktion und Determinante]
+Für die positiven imaginären Eigenwerte ihres Operators $2\!\not\!D$ geben \href{https://arxiv.org/pdf/2112.05500\#page=13}{Connes und Moscovici, Satz~6.1}, den glatten Hauptterm
+\[
+ N_0(E)=\frac{E}{2\pi}\left(\log\frac{E}{2\pi}-1\right),\qquad
+ N_0'(E)=\frac1{2\pi}\log\frac{E}{2\pi}.
+\]
+Das legt keine einzelne Ordinate fest. Die frühere prozentuale Vergleichszahl entfällt, da Testbereich und Fehlermaß nicht festgelegt waren. Ein mögliches, wesentlich stärkeres Ziel für ganze regularisierte Determinanten mit $D_m(0)\ne0$ ist
+$D_m(z)/D_m(0)\to\Xi(z)/\Xi(0)$ lokal gleichmäßig. Dann liefert die Cauchy-Formel die Konvergenz von $-D_m'/D_m$ abseits der Nullstellen und das Argumentprinzip erfasst die Vielfachheiten. Eigenwertlagen allein kontrollieren diese Normierung nicht. Ein Faktor $\exp(c_m z)$ erhält die Nullstellen und ändert die logarithmische Ableitung.
+\end{remark}
+
+\subsection{Vier Tests an konkreten Konstruktionen}
+\label{sec:four-closures}
+
+\subsubsection{Trägheitsindizes des reflektierten Weil-Kerns}
+Die ursprüngliche Beobachtung, dass die Linie $t+s=\log p$ den positiven Quadranten trifft, entscheidet das Vorzeichen der ganzen Form noch nicht. Wir bestimmen beide Indizes für die Reflexion $t\mapsto-t$ in logarithmischen Koordinaten.
+
+Für $g\in C_c^\infty(0,\infty)$ setze $f(x)=x^{-1/2}g(\log x)$, wobei $g$ nach links durch null fortgesetzt wird. Mit beiden Poltermen und dem Minuszeichen vor den lokalen Beiträgen liefern \href{https://arxiv.org/pdf/2006.13771\#page=50}{Connes und Consani, (147)--(150)}, auf $u>0$ den reellen Distributionskern
+\begin{align*}
+ K(u)&=e^{u/2}+e^{-u/2}-\frac{e^{-u/2}}{1-e^{-2u}}
+       -\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\delta_{\log n}(u)\\
+ &=e^{u/2}-\sum_{j\ge1}e^{-(2j+1/2)u}
+       -\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\delta_{\log n}(u).
+\end{align*}
+Hier bezeichnet $\Lambda(n)$ die Mangoldt-Funktion. Tatsächlich wird $f^\sharp(x)=x^{-1}f(1/x)$ für $x>1$ null, und $dx/(x-x^{-1})=du/(1-e^{-2u})$. Die Kontaktterme bei null spielen für diese Tests keine Rolle.
+
+\begin{proposition}\label{prop:os-inertia}
+Sei $I=(a,b)$ mit $0\le a<b<\infty$. Für $x\in C_c^\infty(I)$, durch null fortgesetzt, setze
+\[
+ Q_I(x)=\left\langle K(u),\int_\mathbb R\overline{x(t)}x(u-t)\,dt\right\rangle .
+\]
+Die maximalen Dimensionen strikt positiver bzw.\ strikt negativer Teilräume erfüllen
+\[
+ (n_+,n_-)=
+ \begin{cases}
+ (1,\infty),&\text{falls kein }\log(p^k)\in(2a,2b),\ k\ge1,\ p\text{ prim},\\
+ (\infty,\infty),&\text{sonst}.
+ \end{cases}
+\]
+Im zweiten Fall bleiben beide Indizes auch bei endlich vielen homogenen linearen Nebenbedingungen unendlich.
+\end{proposition}
+
+\begin{proof}
+\textit{Ohne Atom.} Setze $L_\nu(x)=\int_I e^{\nu t}x(t)\,dt$. Der Träger der Faltung liegt kompakt in $(2a,2b)$, also
+\[
+ Q_I(x)=|L_{1/2}(x)|^2-\sum_{j\ge1}|L_{-2j-1/2}(x)|^2 .
+\]
+Die negativen Momente trennen die Testfunktionen. Auf einem kompakten Teilintervall mit dem Träger sind die Polynome ohne konstanten Term in $e^{-2t}$ dicht in den stetigen Funktionen, da $e^{-2t}$ von null getrennt ist. Multiplikation mit $e^{-t/2}$ erhält die Dichtheit. Folglich ist die Form auf $\ker L_{1/2}$ strikt negativ und $n_+\le1$.
+
+Gäbe es keine positive Richtung, wäre $L_{1/2}$ ein beschränktes Funktional der negativen Momentenfolge mit ihrer $\ell^2$-Norm. Fortsetzung auf deren Abschluss und der Rieszsche Darstellungssatz ergäben für ein $c\in\ell^2$
+\[
+ e^{t/2}=\sum_{j\ge1}c_j e^{-(2j+1/2)t}\qquad(t\in I).
+\]
+Diese Gleichung gilt zunächst gegen Testfunktionen. Die Reihe ist auf $\Re t>0$ lokal normal konvergent, also gälte die Gleichung für alle $t>0$. Rechts geht der Ausdruck nach Cauchy--Schwarz gegen null, links wächst er unbeschränkt.
+
+\textit{Mit Atom.} Wähle $u_0=\log n\in(2a,2b)$ mit $\Lambda(n)>0$. Ein kleines Intervall $J$ um $u_0/2$, symmetrisch zu diesem Punkt und mit Abschluss in $I$, isoliert in $\overline{J+J}$ genau dieses Atom. Auf $L^2(J)$ ist der zugehörige Operator
+\[
+ -\frac{\Lambda(n)}{\sqrt n}\,R+C,\qquad
+ (Rx)(t)=x(u_0-t),
+\]
+mit kompaktem selbstadjungiertem $C$ wegen des glatten Restkerns. Zur Reflexion eines einzelnen Dirac-Atoms siehe bereits \href{https://arxiv.org/pdf/1306.3676\#page=3}{Yafaev, (1.7) mit Ordnung null}. In beiden Symmetrieklassen gibt es unendlich viele linear unabhängige glatte Testfunktionen. Schneide den endlichdimensionalen Spektralraum von $|C|$ zu Werten mindestens $\Lambda(n)/(2\sqrt n)$ durch Orthogonalitätsbedingungen aus. Es bleiben in beiden Klassen unendlich viele Dimensionen mit den jeweiligen strikten Vorzeichen. Endlich viele zusätzliche lineare Bedingungen ändern daran nichts.
+\end{proof}
+
+Damit scheitert die Positivität des reflektierten Kerns auf jedem dieser Intervalle. Der gewöhnliche Weil-Test verwendet die volle Distribution $K(t-s)$ einschließlich der Vorschrift bei $t=s$. Über seine Positivität entscheidet der reflektierte Test nicht. Der komplexe Kern aus Teil~I liefert noch eine andere Reflexionsfrage.
+
+\subsubsection{Drei weitere Konstruktionen}
+\begin{enumerate}
+\setcounter{enumi}{1}
+  \item \textbf{Möbius-$\mathbb{Z}_2$-Primzahlhub, naives $L_s^-$.} Für den
+    vorgelegten Weg über $\log\zeta$: Die Primzetafunktion $P(s)=\sum_p p^{-s}$
+    konvergiert absolut auf $\Re s>1$, also $P(2s)$ auf $\Re s>\tfrac12$; auf
+    $\Re s>1$ gilt die Identität $P(s)=\sum_n \mu(n)/n\cdot\log\zeta(ns)$. Die
+    vorgelegte Konstruktion identifiziert die Prim-Spuren $\operatorname{Tr}T_s=P(s)$
+    und $\operatorname{Tr}T_s^2=P(2s)$. Die vorgeschlagene Fortsetzung von
+    $\operatorname{Tr}T_s$ über $\Re s>1$ hinaus in Richtung $\Re s=\tfrac12$ über
+    diese Identität verwendet $\log\zeta(ns)$, importiert also $\zeta$ und seine
+    Nullstellen (und benötigt einen Zweig von $\log\zeta$ auf dem
+    Fortsetzungsgebiet); dieser Schritt liefert keinen eigenständigen
+    Nullstellenausschluss. Andere Realisierungen schließt die Identität nicht aus.
+    (Projekt-intern; kein literatur-verifizierter Standard.)
+  \item \textbf{Toeplitz-Symbol-Submethode (Zweig~A).} $A_{\sin}$ ist nicht Toeplitz
+    ($m$-abhängige oszillierende Diagonalen $\Rightarrow$ kein eigenes exaktes Toeplitz-Symbol
+    $f(\theta)$); ein struktureller Defekt des konstruierten Objekts, nicht bloß
+    ,,die Methode gleicht dem offenen Problem``. Nachfolger: die endliche
+    Sylvester-Inertia-Schranke (nur für die endliche Sektion bei $\lambda=100$ berichtet) plus GLT-/Outlier-Kontrolle.
+  \item \textbf{Relative Determinante /\allowbreak{} Krein-Bypass.} Die relative Determinante
+    $-\partial_z\log[\det(A-z)/\allowbreak\det(A^0-z)]$ entfernt den Euler-Pol-Kamm in der
+    geprüften Situation \emph{nicht}: ist das kammfreie Referenzmodell $A^0$ der prolate
+    Hintergrund, dessen Kanal $-\partial_z\log D_0(z)$ als Herglotz berichtet wurde,
+    so gibt es nichts zu kürzen, und (sofern beide regularisierten Determinanten existieren, $D_{\mathrm{voll}}=D_{\mathrm{Euler}}\,D_0$ im relevanten Gebiet gilt und dort $D_0\neq0$ ist, mit $D_0(z)=\det_{\mathrm{reg}}(A^0-z)$ für den prolaten Hintergrund) behält der Quotient
+    $D_{\mathrm{voll}}/D_0=D_{\mathrm{Euler}}$ den Kamm. Die hier untersuchte kammfreie Alternative verwendete einen
+    selbstadjungierten Prim-Faktor; die Phase 2026 berichtete, dass diese
+    Konstruktion die zu beweisende Nullstellenlage voraussetzt (Selbstadjungiertheit
+    allein macht einen Prim-Faktor nicht RH-äquivalent). Daraus folgt nicht, dass es
+    keinen anderen Ausweg gibt. Dies ist eine ehrliche
+    Selbstkorrektur einer intern vorgeschlagenen ,,richtigen Technologie``; der
+    Vorgeschlagen-dann-widerlegt-Bogen ist in \cref{sec:sammler-disziplin}
+    festgehalten.
+\end{enumerate}
+
+\noindent
+Entscheidend: der \emph{Determinanten-Kanal} $-D'/D$ als \emph{Schärfung} der
+CCM-Frontlinie bleibt gültig (\cref{sec:independent-results}); nur die
+\emph{relative} Determinante als \emph{Bypass} der Fortsetzungs-Wand ist widerlegt.
+Beide dürfen nicht verwechselt werden.
+
+
+% =============================================================================
+\section{Ruhende Routen}
+\label{sec:dormant}
+% =============================================================================
+
+Eine kleine Anzahl konstruierter Routen ist ruhend statt tot: es handelt
+sich um explizite Reduktionen oder Teilkonstruktionen, die nicht widerlegt
+wurden, aber derzeit keine aktive Entwicklung erfahren. Die folgenden
+vier werden hier zusammengefasst, da jede eine direkte Brücke zu einem
+der offenen Programme (historisch: der aktiven Zweige) aufweist.
+
+\begin{itemize}
+  \item \textbf{D-CCM (Dirichlet--CCM-Operator
+    $D^{(\lambda,N,\chi)}_{\log}$).} Eine direkte $\chi$-Twistung der
+    CCM-Rang-$N$-Störungskonstruktion. Adressiert GRH, nicht RH
+    direkt --- der triviale Charakter $\chi_0$ (Riemann-Fall) ist in
+    diesem Skalierungsregime praktisch nicht testbar. Begleiter von
+    Zweig~Z.
+
+  \item \textbf{D-Twist ($\chi$-getwistete Defektnorm).} Diagnostische
+    Blaupause mit abgeschlossenem Pilot~v2 und Milestone~2$_\chi$-Arbeit;
+    umformuliert als $\lambda$-asymptotische Aussage. Erste Tests bei
+    $\chi_{21}, \chi_{33}$; Riemann in dieser Skala unerreichbar.
+
+  \item \textbf{D-PW (Paley--Wiener-Sektordifferenz
+    $\psi_\chi = \phi_\chi^+ - \phi_\chi^-$).} Klassifikation der
+    fünf Paley--Wiener-Schritte abgeschlossen: S1, S2, S4 mechanisch;
+    S3, S5 charakterspezifisch. Fortsetzung des veröffentlichten
+    Dirichlet Character Atlas v2 (Zenodo~\texttt{20241612}).
+
+  \item \textbf{P-M (Möbius-graduierter $\mathbb{Z}_2$-Primzahlhub).}
+    Bedingtes Lemma für endliche Primzahlmenge bewiesen (Möbius-Identität
+    exakt); die volle Primzahlreihe $P(s)$ konvergiert genau für $\Re(s)>1$ absolut;
+    $\mathbb{Z}_2$-Sektoraussage für nichttriviale Nullstellen offen.
+    Strukturell ansprechende Alternativinterpretation des Prime Orbit
+    Axioms (Teil~I, Definition~2.1). Eine Identität von 2026 schärft
+    dies für die vorgelegte Konstruktion (\cref{sec:four-closures}): Die Identität
+    gilt auf $\Re s>1$ (wo $P(s)$ absolut konvergiert; $P(2s)$ konvergiert absolut
+    auf $\Re s>\tfrac12$), und die vorgeschlagene Fortsetzung von $P(s)$ über diesen
+    Bereich hinaus in Richtung $\Re s=\tfrac12$ über $\log\zeta$ importiert $\zeta$ und
+    seine Nullstellen, dieser Schritt liefert also keinen eigenständigen
+    Nullstellenausschluss. Dies re-typisiert
+    P-M als die \emph{Prim-Hälfte} einer P-M$+$M-Fusion --- der vorgelegten Konstruktion fehlt die
+    archimedisch-modulare Hälfte ($s\leftrightarrow 1-s$), die Route~M liefert
+    (projekt-intern).
+\end{itemize}
+
+Die übrigen ruhenden Einträge (P-A, P-C, P-B, M, R, H) werden hier nicht
+einzeln aufgeführt und in diesem Paper nicht inventarisiert.
+Zwei davon werden durch die Kritikalitäts-Linse aus \cref{sec:lambda-lens}
+\emph{strategisch aufgewertet}: \textbf{M} (Bost--Connes\,$\leftrightarrow$\,Meyer)
+und die globale adelische Trace-Route \textbf{P-A} (Connes--Consani-Scaling-Site)
+sind vom exakt-strukturellen Typ und erhalten nun zusätzliches strategisches
+Gewicht; \textbf{P-C} galt nach der damaligen Katalogeinschätzung als durch einen aktiven Zweig mit-gelöst; \textbf{P-B}
+(Berry--Keating) ist vom richtigen Typ, aber unkonstruiert (Selbstadjungiertheit
+ist das fehlende Hilbert--P\'olya-Theorem); \textbf{R}, \textbf{H} sind
+Framework/expositorisch.
+
+
+% =============================================================================
+\section{Externe Linien}
+\label{sec:external}
+\subsection{Alpöge I, Alpöge II und OpenAI 384}
+\label{sec:steproutes}
+
+Drei Fragen kennzeichnen eine Route in diesem Atlas. Was wird gezählt? Welches Hilfsobjekt trägt die Vielfachheit? Welche Abschätzung sichert sein Nichtverschwinden? Die Antworten helfen hier besonders, weil dasselbe Ziel über $\mathbb Q$ mehrfach vorkommt.
+
+\paragraph{Alpöge I. Iteration.}
+Für eine gewichtete Primzahlsumme der Länge $X$ beschreibt Alpöge eine Kette von $m\asymp\sqrt X$ Theta-Lifts zwischen total definiten unitären Gruppen. Bei der Iteration entsteht Teilbarkeit. Normschranken und ein Vergleich nach dem Seesaw-Prinzip dienen zur Kontrolle des Ergebnisses \cite{Alpoge2026remark}. In der kürzeren Ausarbeitung erkennt man eine einseitige Abschätzung und die Wahl einer quadratischen Verdrehung, bei der eine endliche Familie in einem vorgegebenen Rechteck nullstellenfrei ist. Eine obere Schranke für eine positive Summe kann eine Nullstelle über einen Pol des transformierten Restgliedes erfassen. Eine Lücke zwischen geradem und ungeradem Sektor ist damit noch nicht bestimmt.
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/33b6032726e9316c57bcfda02ce2de097dccd805/src/New/Reduction/OneSidedBound.lean\#L137}{\texttt{OneSidedBound.lean}},
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/33b6032726e9316c57bcfda02ce2de097dccd805/src/Lib/Analytic/QuadraticTwist.lean\#L782}{\texttt{QuadraticTwist.lean}}.
+
+\paragraph{OpenAI 384. Zwei Schranken für dieselbe Tensorgröße.}
+Das Paper beginnt mit einer Nullstelle rechts der kritischen Geraden. Dann entsteht auf geeigneten Skalen ein anhaltender Überschuss in einer gewichteten Primzahlsumme. Die Vielfachheit liegt in der Nähe von $X^{1/2-\delta}$, wobei $\delta>0$ von der angenommenen Nullstelle abhängt. Die lokale Teilbarkeit geht über einen adelischen Vergleich in eine obere Schranke ein. Eine zweite Abschätzung mithilfe zusätzlicher Ziffern der Hilfskonstruktion liefert ohne den angenommenen Primzahlüberschuss eine damit unvereinbare untere Schranke. Auf diese Weise lässt sich das Nichtverschwinden quantifizieren \cite{OpenAI2026family,Eto2026}. Die verwendeten Tensorresultate stammen aus der arithmetischen Geometrie von Tensoren. Die formalen Prüfaufgaben betreffen die vorgegebenen Endaussagen \cite{OpenAI2026formal,Sutherland2026erh}.
+
+Ein Einstiegsbeispiel aus \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{der Beweisübersicht, \S2}, ist $\left(\begin{smallmatrix}1&1\\1&1+p\end{smallmatrix}\right)$. Die Matrix hat vollen rationalen Rang und die Smith-Faktoren $1,p$. Ihre Zeilen stimmen modulo $p$ überein, obwohl dort alle Einträge Einheiten sind. Der Beweis benötigt ein gemeinsames Maß der lokalen Verluste für viele Primzahlen zugleich. Das geometrische Tensorfunktional stammt aus \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{der Vorarbeit zum asymptotischen Spektrum} und \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026}{ihrer arithmetischen Erweiterung}. Der Zahlenwert des Matrixmultiplikationsexponenten geht in den folgenden Vergleich nicht ein.
+
+Für einen Tensor $T$ in Charakteristik null mit Funktional $H$, seine nach Reduktion mit $J$ gemessene Erweiterung $T^+$, $n$ Ausgaben und eine Korrektur $\mathcal B_{\rm low}$ für die zusätzlichen Restklassenmarkierungen beträgt der Gewinn je Ausgabe
+\[
+ e(T)=\big(J(T^+)-H(T)-\mathcal B_{\rm low}\big)/n.
+\]
+Man verwendet die regulären Daten des Papers und eine hinreichend große feste Primzahl $q$. In $J(T^+)$ werden die Koeffizienten modulo $q$ reduziert. Verschiedene Markierungen für exakte Ausgaben bleiben dabei selbst dann verschieden, wenn die Ausgabewerte kongruent sind. Nur die obere Schranke verwendet den Primzahlüberschuss. Sie liefert $\limsup e(T)\le0$ für jede zulässige Familie. Für \emph{dieselben} Funktionale erzeugt die untere Konstruktion eine solche Familie mit $e(T)\ge c_0A-o(A)$, $c_0>0$, $A\to\infty$. Entscheidend sind die gemeinsamen Quantoren. Aus einem Rangabfall an einer Stelle allein folgt keine der beiden Abschätzungen.
+
+Die folgende Normierung macht die feinere Auflösung sichtbar. Sei $L/\mathbb Q$ galoissch vom Grad $d$ mit Gruppe $G$. Für eine unverzweigte Primzahl $p$ und $h\in G$ setze
+\[
+ a_h(p)=\frac{1}{d}\sum_{\substack{v\mid p\\
+  \operatorname{Frob}_v=h^{-1}}}[L_v:\mathbb Q_p]
+ =\frac{\mathbf 1_{\{\operatorname{Frob}_p=[h^{-1}]\}}}{|[h]|}.
+\]
+Dabei ist $[h]$ die Konjugationsklasse und Frobenius arithmetisch normiert. Die $d/f$ Stellen vom Restklassengrad $f$ bilden eine Bahn. Durch Konjugation kommt jedes Element der betreffenden Klasse gleich oft als Frobenius vor. Jede Stelle trägt $f/d$ bei. Bei zwei gleich großen Klassen misst die Differenz dieser Gewichte den entsprechenden vorzeichenbehafteten Klassenunterschied bis auf einen Faktor. Beim Übergang zur einzigen Angabe der vollständigen Zerlegung verschwindet dieser Unterschied. Diese Rechnung vergleicht die Eingaben zweier Tests. Die Abschätzungen müssen jeweils gesondert bewiesen werden.
+
+\paragraph{Alpöge II. Was ließ sich vor der Freigabe des Beweises erkennen?}
+Der Hinweis auf Stepanovs Methode und die am 7.~Dezember veröffentlichten Zielaussagen ließen offen, wie die drei Aufgaben ERH, Artin und Dedekind zusammenhängen. Die Waterloo-Rekonstruktion regte eine Suche in der Novemberentwicklung an \cite{Alpoge2026claims,Waterloo2026}. Unsere Auswertung des ursprünglichen Quellarchivs und des veröffentlichten Abhängigkeitsgraphen dokumentiert die Grenzen dieser Suche \cite{Shore2026,RHCommunity2026}. Anschließend vergleichen wir das Ergebnis mit den jetzt verfügbaren Beweistermen.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Novemberverzeichnis & Dateien & Deklarationen & Erreicht\\
+\midrule
+\texttt{GlobalFields/Artin} & 29 & 329 & 15\\
+\texttt{DedekindLFunctions} & 36 & 178 & 125\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Die letzte Spalte zählt die Deklarationen, die sich vom Beweisterm jedes der fünf Ziele aus über Abhängigkeiten erreichen lassen. Die Mengen stimmen für alle fünf überein. Zehn der fünfzehn Artin-Namen stehen in einem allgemeinen Argument über charakteristische Polynome. Die lokale Artin-Faktorformel liegt im Archiv vor, bleibt aber außerhalb der fünf Abhängigkeitsmengen. Dagegen wird ein Nullstellenausschluss über beliebig späte Fenster mit Dirichlet-Charakteren verwendet. Der Verzeichnisname allein hätte einen falschen Geltungsbereich nahegelegt. Selbst nach Entfernung der Leerzeichen stimmten bei keinem der drei Dezembertexte mehr als zwei aufeinanderfolgende nichtleere Zeilen mit einer Novemberdatei überein.
+
+Verfolgt man alle $20\,372\,294$ Kanten des veröffentlichten Index, so ergibt sich ein genaueres Bild. Von keinem der beiden Verzeichnisse führt ein gerichteter Weg zum anderen. Dreizehn Deklarationen hängen von beiden ab. Keine hängt zugleich vom zweiten Verzeichnis und einer der $314$ ungenutzten Artin-Deklarationen ab. Dieser Befund betrifft die Abbildung der Abhängigkeiten auf die erfassten Deklarationen. Zwischen äquivalenten Definitionen muss keine Kante verlaufen.
+
+Eine zweite Suche erhielt Satzzeichen, ließ Leerraum weg und ersetzte einbuchstabige Variablen durch ein einziges Symbol. Von 60 Einheiten im Frobeniustest vom Dezember stimmen 21 aufeinanderfolgende um \texttt{Nat.card} mit einer einzigen Novemberstelle überein, einer \href{https://github.com/leanprover-community/riemann-hypothesis/blob/8b83d5e7b319ebc7b3be6e59ce3411ba2b09d116/src/ReciprocityTheory/ClassFieldTheory/GlobalClassField/IsFrobAtMulOfMemInertiaGroup.lean\#L34-L37}{tatsächlich verwendeten Kongruenz}. Beim Fixraum beträgt die Trefferlänge 14 von 57 Einheiten, in einem \href{https://github.com/leanprover-community/riemann-hypothesis/blob/8b83d5e7b319ebc7b3be6e59ce3411ba2b09d116/src/GroundTheory/GlobalFields/Artin/MemInvariantsCompSubtypeIff.lean\#L129}{ungenutzten Artin-Lemma}. Beide Treffer haben mathematischen Gehalt. Keiner identifiziert einen Beweis einer Primzahlschranke.
+
+\subsubsection{Der veröffentlichte Beweisterm von Alpöge II}
+\label{sec:alph-seq}
+Für eine Überprüfung genügen zunächst zwei Dateien aus dem zwölften Quellarchiv \cite{Sutherland2026zeros}. Unter \texttt{project-zeros/src} deklariert \texttt{Statements/\allowbreak ExtendedRiemann\allowbreak Hypothesis\allowbreak ProvedB.lean} in Zeile~10 den Satz \texttt{w493061.w765667}. In \texttt{P/M80051.lean}, Zeilen~11--12, ist der Beweis ein Funktionsaufruf mit zwei Argumenten. Wir lassen im Folgenden die Endung \texttt{.lean} und bei den Modulnummern das Verzeichnis \texttt{P} weg.
+\begin{quote}\small\ttfamily
+w551064 v648205.v879065.w797686 w883580.w578280
+\end{quote}
+Der erste Eingang liefert die Funktionalgleichung für die vervollständigte Funktion (M73338, Z.~36, Definition in M79029, Z.~55). Der zweite liefert Nullstellenfreiheit rechts der kritischen Geraden (M26845, Z.~17 und M87040, Z.~11--16). M05175, Z.~72 kombiniert beide mittels der ganzen Fortsetzung und der Spiegelung aus M33739, Z.~66.
+
+\paragraph{Der arithmetische Eingang.}
+Sei $L/\mathbb Q$ galoissch und $d=|G|$. Für eine unverzweigte Primzahl $p$ sei $b_c(p)$ der Anteil der Primideale über $p$ mit arithmetischem Frobenius $c\in G$. Setze $b_c(p)=0$ bei Verzweigung. Bei unverzweigtem $p$ ist also $b_c(p)=a_{c^{-1}}(p)$ in der obigen Konvention. Zulässig sind Primzahlen $q$ mit $b_1(q)=1$. Das integrierte Gewicht (M40988, Z.~12--16) hat die Form
+\[
+ K(y)=\int_0^y\frac{1-\max(1-u,0)^4}{u}\,du
+ =\begin{cases}
+ 4y-3y^2+\tfrac43y^3-y^4/4,&0\le y\le1,\\
+ 25/12+\log y,& y\ge1 .
+ \end{cases}
+\]
+Das Integral versteht sich mit stetig ergänztem Integranden bei null. Der Integrand ist positiv und fallend, denn für $0<u\le1$ ist er die Summe der ersten vier Potenzen von $1-u$, beginnend mit Exponent null. Daher fällt auch $K(y)/y$ für $y>0$.
+
+Für jedes $0<\delta<1/2$ gibt es ein $A\ge1$, sodass für jedes reelle $B$ eine Konstante $C$ existiert, mit der für alle hinreichend großen $x$, alle zulässigen $q$ mit $x^A\le q\le x^B$, alle $c\in G$ und jede endliche Menge $S$ von Primzahlen gilt
+\begin{equation}\label{eq:aac-window}
+ \sum_{p\in S} b_c(p)\log p
+ \left(\frac{K(x/p)}x-\frac{K(qx/p)}{qx}\right)
+ \le \frac4d\log q+C x^{-\delta}.
+\end{equation}
+M29208, Z.~27, 34, 50 und 57 definiert die beiden Stufen der Abschätzung, die Gewichte und die zulässigen Primzahlen. Die erste Stufe verwendet anstelle von $qx$ einen Wert $x'\in[qx(1-x^{-\delta}),qx]$ und summiert bis zu einem $Z\ge(qx)^2$. Die Eingänge dazu sind in M26845, Z.~13 gebündelt. M13249, Z.~24 und 34 verwendet die bewegliche Skala mit M62381, Z.~21. Mit M98999, Z.~12 gelangt man zur festen oberen Grenze in \eqref{eq:aac-window}. Die einzelnen Summanden sind dabei nichtnegativ.
+
+\paragraph{Vom polaren Term zum Teilkörper.}
+In einem geeigneten Intervall zwischen Potenzen von $x$ ist die Summe der Kehrwerte zulässiger $q$ von unten durch eine positive Konstante beschränkt (M29208, Z.~23 und M18924, Z.~23). M42408, Z.~39 liefert exponentielle Integrierbarkeit eines geglätteten Restglieds. Über die Transformation in M85263, Z.~28 erhält man in M64602, Z.~13 eine holomorphe Fortsetzung von
+\[
+  \sum_p b_c(p)\log p\,p^{-s}-\frac{1}{d(s-1)}
+  \qquad (\Re s>1)
+\]
+auf $\Re s>1-\delta$. M18855, Z.~18 zieht die Elemente der Untergruppe heran, die einen Teilkörper festlässt. M58923, Z.~12 geht über eine galoissche Hülle zum beliebigen Zahlkörper über. Damit ist der zweite Eingang des oben angegebenen Beweisterms lokalisiert.
+
+\paragraph{Reichweite der Prüfung.}
+Im MIT-Bericht beziehen sich 6\,408 Module mit 918\,800 Zeilen auf die gemeinsamen Importe der Lösungen in \texttt{project-zeros} einschließlich der Lösungen selbst. Vom ERH-Modul allein aus erreichen wir in den Projektquellen 3\,707 Module einschließlich des Ausgangsmoduls mit 513\,631 Zeilen. Unabhängig von dieser Importzählung haben wir im veröffentlichten Lösungsexport die Verweise in Typen und Werten ab dem Endsatz verfolgt. Wir erhalten 149\,874 erreichbare Deklarationen und 6\,707\,407 verschiedene gerichtete Paare. Die erreichbaren Axiome sind \texttt{Classical.choice}, \texttt{Quot.sound} und \texttt{propext}. Im Aufgabenexport ist auch \texttt{sorryAx} erreichbar. Die eigene Auswertung verknüpft 28 ausgewählte Deklarationen mit den Fundstellen im Quelltext. Für die Gleichheit der vorgegebenen Aussagen und die Kernelprüfungen stützen wir uns auf Sutherland \cite{Sutherland2026zeros}. Die angegebenen Pfade belegen die Verwendung der Deklarationen. Sie entscheiden keine Prioritätsfrage und ersetzen keine Analyse sämtlicher Hilfskonstruktionen.
+
+\subsubsection{Eine feste Skala und zwölfte Potenzen}
+Stetige einseitige Kriterien, darunter Dreiecksgewichte auf Primzahlpotenzen und die Ausgangssumme des Alpöge--Claude-Ansatzes, vergleicht \href{https://hexagonmath.org/pdf/2611.01174v1\#page=30}{Whidden, \S8}. \href{https://doi.org/10.5281/zenodo.23991129}{Fernández, \emph{Sonin--Euler compressions}, v0.2, Satz~3.1}, formuliert ein verwandtes einseitiges Kriterium für eine zentrierte Spur bei allen hinreichend großen reellen Parametern. Hier fragen wir, was genügt, wenn man nur an zwölften Potenzen prüft, das Verhältnis zweier Skalen festhält und über rationalen Primzahlen nur Primideale vom Grad eins zählt. Die Rückkehr zur stetigen Skala ist Teil des Beweises.
+\label{sec:twelfth}
+Wir isolieren eine andere Frage. Wie wenige Werte braucht man, um mit dem vorstehenden Gewicht eine Nullstelle erkennen zu können? Wir fixieren das Verhältnis der beiden Skalen auf $2$, unabhängig davon, wie sich die Primzahl $2$ im Körper verhält. Mit $W(y):=K(y)-\tfrac12 K(2y)$ ergibt zweimalige partielle Integration
+\[
+ M(s)=\int_0^\infty W(y)y^{-s-1}\,dy
+ =\frac{24(1-2^{s-1})}{s^2(1-s)(2-s)(3-s)(4-s)} .
+\]
+Für $K$ allein beginnt die Rechnung im Streifen $0<\Re s<1$. Das zweite Integral nach partieller Integration enthält $4\int_0^1(1-y)^3y^{-s}\,dy$. Wegen $W(y)=O(y^2)$ bei null und $W(y)=O(1+\log y)$ im Unendlichen gilt die Formel für $0<\Re s<2$ mit $M(1)=4\log 2$. Insbesondere verschwindet $M$ im offenen kritischen Streifen nirgends.
+
+\begin{proposition}[Test an zwölften Potenzen]\label{prop:twelfth}
+Für einen festen Zahlkörper $E$ bezeichne $r_E(p)$ die Anzahl der Primideale der Norm $p$. Folgende Aussagen sind äquivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Alle nichttrivialen Nullstellen von $\zeta_E$ liegen auf der kritischen Geraden.
+\item Es gibt ein $C_E>0$, sodass für alle genügend großen ganzen $n$
+\[
+ \frac{1}{n^{12}}\sum_{p\le n^{18}}r_E(p)\log p\,
+ W(n^{12}/p)\ \ge\ 4\log 2-C_E n^{-6}.
+\]
+\end{enumerate}
+Ist $E/\mathbb Q$ galoissch, so kann man die Summe auf die vollständig zerlegten unverzweigten Primzahlen beschränken und dort $r_E(p)=[E:\mathbb Q]$ setzen.
+\end{proposition}
+
+\begin{proof}
+Setze $F(x)=x^{-1}\sum_p r_E(p)\log p\,W(x/p)$. Die Tschebyscheff-Schranke $\sum_{p\le u}\log p\ll u$ gibt für $p>x^{3/2}$ einen Beitrag $O_E(x^{-1/2})$, da $W(y)\ll y^2$ für $0<y\le1$. Für $0<y\le1/2$ gilt $W(y)=3y^2-4y^3+7y^4/4>0$. Endlich viele verzweigte Primzahlen kosten $O_E((1+\log x)/x)$ für $x\ge1$. Dies erklärt auch die galoissche Fassung.
+
+Unter (i) ergänzen wir die Koeffizienten von $-\zeta_E'/\zeta_E$. Die zusätzlichen Terme sitzen auf $p^j$, $j\ge2$, mit Gesamtgewicht $\ll_E\sqrt u$ bis $u$, denn $\sum_{2\le j\le\log_2 u}u^{1/j}\ll\sqrt u$. Durch dyadische Summation auf beiden Seiten von $x$ kosten sie $O_E(x^{-1/2})$ in $F$. Mellin-Inversion auf $\Re s=3/2$ und Verschieben auf $1/4$ geben
+\[
+ F(x)=M(1)-\sum_\rho M(\rho)x^{\rho-1}+O_E(x^{-1/2}).
+\]
+Hier zählen die Nullstellen mit Vielfachheit. Zur Rechtfertigung verwenden wir das Hadamard-Produkt der vervollständigten Zetafunktion nach Beseitigung der Pole \cite{GrenieMolteni2015}. Der Realteil ihrer logarithmischen Ableitung bei $2+it$ ist $O_E(\log(2+|t|))$ und zählt bis auf einen konstanten Faktor mindestens die Nullstellen in $|\Im\rho-t|\le1$, bis auf eine additive Konstante. Dies folgt durch Realteilbildung im Produkt und die Gammafaktoren. Subtraktion am Punkt $2+it$ beschränkt den Anteil der ferneren Nullstellen für $1/4\le\Re s\le3/2$, $\Im s=t$, durch Summation von $O(|t-\Im\rho|^{-2})$. Daher ist $\zeta_E'/\zeta_E$ auf der neuen Geraden für $|t|\ge2$ von logarithmischer Größe und auf gewählten horizontalen Strecken von höchstens quadratisch logarithmischer Größe. In jedem hinreichend hohen Einheitsintervall genügt Abstand $\gg_E1/\log |t|$ von allen Ordinaten. Wegen $M(s)\ll(1+|t|)^{-6}$ für $|t|\ge2$ verschwinden die Horizontalintegrale. Die neue Gerade liefert $O_E(x^{-3/4})$ und die Nullstellensumme ist absolut $O_E(x^{-1/2})$.
+
+Für die Umkehrung liefert $1<\Re s<2$
+\[
+ \int_0^\infty F(x)x^{-s}\,dx
+   =M(s)\left(-\frac{\zeta_E'}{\zeta_E}(s)-R_E(s)\right).
+\]
+Die Reihe $R_E$ der höheren Potenzen ist holomorph für $\Re s>1/2$. Bei null gilt $F(x)=O_E(x)$. Also setzt sich das Integral ab $1$ in den Streifen $1/2<\Re s<2$ meromorph fort.
+
+\emph{Abtastung.} Wähle eine glatte Funktion $\eta$ auf der positiven Achse, die bis $1$ verschwindet und ab $2$ gleich eins ist. Für $\sigma=\Re s$ setze
+\[
+ f_s(t)=12\eta(t)t^{11-12s}F(t^{12}),\qquad
+ g(v)=e^{-v}W(e^v).
+\]
+Dann ist $F(e^u)=\sum_p r_E(p)(\log p)/p\,g(u-\log p)$. Die Koeffizienten in jedem Einheitsintervall von $\log p$ haben beschränkte Summe. Die Funktion $g$ ist viermal stetig differenzierbar. Bis zur fünften Ableitung sind ihre stückweisen Ableitungen $O((1+|v|)e^{-|v|})$. Die sechste distributionelle Ableitung besteht aus einer Dichte mit derselben Schranke und zwei Punktmassen an $0$ und $-\log2$. Dies folgt aus der Nullstelle vierter Ordnung der abgeschnittenen Potenz in $K'$. Auf jedem Intervall fester Länge hat die sechste Ableitung der Faltung daher gleichmäßig beschränkte Totalvariation. Mit $t=Nu$, $1\le u\le2$, haben die Ableitungen von $12\log u$ feste Schranken. Die Kettenregel liefert somit
+\[
+ \|D^6 f_s\|_{\mathrm{TV}([N,2N])}\ll_{E,s}N^{6-12\sigma}\quad(N\ge2).
+\]
+Die Norm bezeichnet die Masse des Variationsmaßes $|D^6 f_s|$, also die Totalvariation der fünften Ableitung mit den zugehörigen Randwerten. Die Konstante ist lokal gleichmäßig in $s$. Die Summe über dyadische $N$ konvergiert für $\sigma>1/2$. Auf $\sigma>1$ ist $\sum_{n\ge1}f_s(n)-\int_0^\infty f_s(t)\,dt$ nach Euler--Maclaurin das Integral von $-B_6(\{t\})/6!$ gegen $D^6 f_s$ \cite{DLMF210}. Glättung rechtfertigt diese Formel für die Maßableitung, da das periodische Bernoulli-Polynom stetig ist. Die Randterme und der konstante Bernoulli-Anteil verschwinden, da die Funktion und ihre Ableitungen bis zur Ordnung fünf an beiden Enden gegen null gehen. Das Integral mit der Maßableitung liefert die holomorphe Fortsetzung der Differenz für $\sigma>1/2$.
+
+Damit hat die Dirichletreihe
+\[
+ \sum_{n\ge n_0}12n^{11-12s}
+       \bigl(F(n^{12})-4\log 2+C n^{-6}\bigr)
+\]
+für geeignetes $C$ und $n_0$ nichtnegative Koeffizienten nach (ii). Der konstante Abzug hebt den Pol bei $1$ genau auf, denn $12\zeta(12s-11)$ hat dort Residuum eins. Der Korrekturterm ist für $\sigma>1/2$ holomorph. Die Faltungsschranke liefert $F(x)=O_E(1)$ für $x\ge1$. Damit konvergiert die Reihe für $\sigma>1$ absolut. Die Abschneidefunktion ändert das Integral ab $1$ um eine ganze Funktion von $s$ aus dem Intervall $[1,2^{12}]$. Endlich viele ausgelassene Werte liefern ebenfalls eine ganze Funktion. Jede Nullstelle $\rho$ mit $1/2<\Re\rho<1$ gäbe einen Pol mit Residuum $-m_\rho M(\rho)\ne0$. Dann läge die Konvergenzabszisse $\sigma_c$ über $1/2$. Nach Landau wäre der reelle Punkt $\sigma_c$ singulär. In der Tat würde sonst die Taylorreihe an einem reellen Punkt dicht rechts davon wegen der nichtnegativen Koeffizienten nach Vertauschung der Summen Konvergenz links von $\sigma_c$ ergeben. Wegen der Regularität bei $1$ gilt also $\sigma_c<1$. Auf $(1/2,1)$ kann nur eine reelle Nullstelle von $\zeta_E$ eine Singularität verursachen. Ein solcher Pol hätte jedoch negatives Residuum, da $M(\sigma_c)>0$ für $1/2<\sigma_c<1$. Das widerspricht der Nichtnegativität von rechts. Die klassische Nullstellenfreiheit auf $\Re s=1$ und die Funktionalgleichung liefern (i).
+\end{proof}
+
+Die Zahl $12$ kommt aus der sechsten Ableitung und der Breite des fortzusetzenden Streifens. Eine Optimalität wird hier nicht behauptet. Die ursprüngliche obere Schranke verwendet wachsende zerlegte Primzahlen $q$. Sie lässt sich nicht durch Einsetzen von $q=2$ in diese untere Schranke verwandeln. Eine direkte Herleitung von (ii) bliebe ein eigener Beweisweg.
+
+\subsubsection{Vergleich der ERH- und Artin-Aussagen}
+\paragraph{Was die beiden ERH-Ziele gemeinsam haben.}
+Hier sind zwei Resultate außerhalb der genannten Verzeichnisse wichtig. Schon im Novemberbestand finden sich eine \href{https://github.com/leanprover-community/riemann-hypothesis/blob/8b83d5e7b319ebc7b3be6e59ce3411ba2b09d116/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/DedekindZetaEulerProductMulSubOneEntireNeZero.lean\#L40}{ganze Funktion mit Nichtnullwert bei eins} und eine \href{https://github.com/leanprover-community/riemann-hypothesis/blob/8b83d5e7b319ebc7b3be6e59ce3411ba2b09d116/src/GroundTheory/GlobalFields/TateThesis/DedekindZetaContinuation.lean\#L82}{Fortsetzung mit eingesetztem Residuum bei eins}. Damit ist der Existenzteil des Dezemberziels abgedeckt. Zum genauen Vergleich sei $G$ eine beliebige ganze Funktion mit $G(s)=(s-1)\zeta_K(s)$ für $\Re s>1$. Das Primidealprodukt und $3+4\cos u+\cos(2u)=2(1+\cos u)^2$ liefern für $\sigma>1$ und reelles $t$
+\[
+ 1\le |\zeta_K(\sigma)|^3
+        |\zeta_K(\sigma+it)|^4 |\zeta_K(\sigma+2it)|.
+\]
+Wäre $t\ne0$ und $G(1+it)=0$, so wäre die rechte Seite beim Übergang $\sigma\downarrow1$ von der Ordnung $O(\sigma-1)$. Bei $1$ ist das Residuum von null verschieden. Also hat $G$ in der abgeschlossenen Halbebene $\Re s\ge1$ keine Nullstelle. Wir haben dieses Argument samt Primidealprodukt in Lean bewiesen und erhalten die Äquivalenz der Dezemberaussage zum \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean\#L16-L20}{internen Ziel der Familie~384}. Beim \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean\#L98-L105}{öffentlichen Test}, der auch in der \href{https://github.com/google-deepmind/formal-conjectures/blob/dafc97c41c5b3807281840878d096534769e7876/FormalConjectures/Millennium/RiemannHypothesis.lean\#L111-L118}{Sammlung von Google DeepMind} steht, ist die Existenz eigens zu berücksichtigen. Der Test quantifiziert über alle Fortsetzungen abseits von $1$. Nach dem Identitätssatz ist er zusammen mit der Existenz von $G$ äquivalent zur Dezemberaussage. Unser Satz \texttt{ErhComparison.bridge} arbeitet mit Zahlkörpern in \texttt{Type}, wie die Dezemberaussage und die interne Formulierung von OpenAI. Die öffentlichen Prüfaufgaben von OpenAI und Formal Conjectures verwenden \texttt{Type*}. Hier vergleichen wir ihre Spezialisierung auf \texttt{Type}. Auch \href{https://math.mit.edu/~drew/alpoge-anon-claude/bridges/index.html}{Sutherlands Übertragung} von der Dezemberaussage auf Formal Conjectures hat diese Reichweite.
+
+\paragraph{Ein nachweisbarer Übergang.}
+Unsere Rekonstruktion verwendet das Dezemberprädikat wörtlich. Sei $L/K$ eine Galoiserweiterung von Zahlkörpern, $\rho$ eine endlichdimensionale komplexe Darstellung ihrer Galoisgruppe, $v$ eine endliche Stelle von $K$, $I$ die Trägheitsgruppe darüber und $\sigma$ eine arithmetische Frobeniushebung. Setze $A_v=\rho(\sigma)|_{V^I}$. Die Mittelungsprojektion und die zyklische Spurformel liefern
+\[
+ b_{v,m}=\frac1{|I|}\sum_{i\in I}\operatorname{tr}\rho(\sigma^m i)
+        =\operatorname{tr} A_v^m .
+\]
+Die zulässige Funktion $P_v(z)=\det(1-zA_v)$ entsteht durch Einsetzen in das umgekehrte charakteristische Polynom. Ihr Wert ist unabhängig von der Hebung und der gewählten Stelle über $v$. Da $A_v$ endliche Ordnung hat, ergibt die skalare Logarithmusreihe über seine Eigenwerte für $\Re s>1$ die Gleichung
+\[
+ \prod_v P_v((Nv)^{-s})^{-1}
+ =\exp\left(\sum_v\sum_{m\ge1}
+       \frac{b_{v,m}}{m}(Nv)^{-ms}\right).
+\]
+Hier gehen auch verzweigte Stellen ein. Absolute Summierbarkeit folgt aus $|b_{v,m}|\le\dim V$ und der Konvergenz der Reihe über Idealnormen. Diesen Vergleich haben wir in der begleitenden Lean-Entwicklung als \texttt{ArtinProduct.productBridge} bewiesen. Diese lokale Identität allein liefert bei einer nichttrivialen irreduziblen Darstellung keine ganze Fortsetzung des rechten Ausdrucks. Dafür steht nun der gesonderte Artin-Satz zur Verfügung. Unser Vergleich gibt keinen Aufschluss über die historische Wahl dieses Übergangs.
+
+
+\paragraph{Verbergen ausgelassene Primstellen Pole?}
+Die \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/HeckeArtin.lean\#L74-L108}{öffentliche Artin-Aussage} lässt jede endliche Ausnahmemenge $S$ zu. Seien $L$ eine volle meromorphe Fortsetzung und $M$ die Fortsetzung mit ausgelassenem $S$, beide in der dortigen Normalform. Ihre lokalen Daten entsprechen den Dezemberdefinitionen für jede Wahl der Primstelle über $v$ und jedes Frobeniuslifts. Mit $D_v(s)=P_v((Nv)^{-s})$ bewiesen wir in Lean
+\[
+ \operatorname{ord}_z M=\operatorname{ord}_z L+
+ \operatorname{ord}_z\!\left(\prod_{v\in S}D_v\right)
+ \ \ge\ \operatorname{ord}_z L\qquad (z\in\mathbb C).
+\]
+Die Produktidentität gilt zunächst für $\Re s>1$ und dann für die meromorphen Keime. Der Zusatzterm verschwindet für $\Re z\ne0$, weil die Frobenius-Eigenwerte Betrag eins haben. Bei null erhöht das Weglassen der $2$ für die triviale Darstellung über $\mathbb Q$ die Ordnung um eins. Auf der kritischen Geraden bleibt die Ordnung unverändert. Unter der öffentlichen Aussage ist die Holomorphieforderung vom Dezember äquivalent zur Nichtnegativität der Ordnung an allen Punkten mit $\Re z\le0$, $\Re z=1/2$ oder $\Re z=1$, jeweils für jede im offenen Streifen abseits der Geraden reguläre und nullstellenfreie Fortsetzung zu nichttrivialen irreduziblen Darstellungen. Der formale Vergleich \texttt{ArtinOrders.compareOrders} lässt diese Vorzeichen offen. Das gesonderte Artin-Resultat in \texttt{project-zeros} liefert die nichtnegativen Ordnungen für die vollständigen Funktionen \cite{Sutherland2026zeros}.
+\paragraph{Kriterium und fehlende Konstruktion.}
+Lagarias \cite[Gl.~(1.5)]{Lagarias1999} nennt die Äquivalenz und verweist auf Hinkkanen (1997, S.~125--126). Für $f(z)=\xi(\frac12+z)$ erinnern wir an den Realteiltest außerhalb der Nullstellen. Unter RH liefert das paarweise geschriebene Hadamard-Produkt für $x=\Re z>0$
+\[
+ \Re\frac{f'(z)}{f(z)}
+   =\sum_{\gamma}\frac{m_\gamma x}{|z-i\gamma|^2}>0 .
+\]
+Hier durchläuft $\gamma$ beide Vorzeichen und $m_\gamma$ ist die Vielfachheit. Die Paarung ist wegen der Konvergenz von $\sum_{\gamma>0}m_\gamma/\gamma^2$ zulässig. Umgekehrt liefert eine Nullstelle $z_0$ der Ordnung $m$ in dieser Halbebene für den Realteil an $z_0-\varepsilon$ den Wert $-m/\varepsilon+O(1)$. Die Funktionalgleichung liefert bei Verletzung von RH eine solche Nullstelle. Damit ist Positivität im gesamten angegebenen Bereich äquivalent zu RH. Die Vielfachheit steht im Residuum. Der Pol der logarithmischen Ableitung ist einfach, und die zugehörige einzelne Punktauswertung hat unabhängig von $m$ Rang eins. Für endliche Tests eines Vergleichskerns fehlen damit weiterhin eine Abbildung auf die genaue Zielfunktion und eine Kontrolle des Grenzfehlers.
+
+\paragraph{Welche eigene Frage ist damit entschieden?}
+Für die Galoisgruppe $A_5$ seien $b$ und $c$ die Ordnungen der beiden Artin-Funktionen zu den nichttrivialen irreduziblen Charakteren $\chi_3$ und $\chi_{3'}$ an derselben Stelle der kritischen Geraden. Ein Pol hat negative Ordnung. Die entsprechenden Wertepaare auf den beiden Klassen der Fünferzyklen sind $(\phi,1-\phi)$ und $(1-\phi,\phi)$ mit $\phi=(1+\sqrt5)/2$. Die anderen irreduziblen Charaktere haben jeweils gleiche Werte auf diesen Klassen. Bezeichnet $\Theta$ die Summe aller irreduziblen Charaktere mit ihrer jeweiligen Ordnung als Koeffizient, so folgt
+\[
+ |\Theta(5A)-\Theta(5B)|=\sqrt5\,|b-c|
+       \le \sqrt5\,(b+c).
+\]
+Die Gleichung ist Charakterrechnung. Die Ungleichung ist genau $b,c\ge0$. Die neue externe Artin-Aussage \cite{Sutherland2026zeros} liefert beide Vorzeichen. Damit ist dieser Test mit externer Hilfe bestanden. Die bloße Holomorphie des Produkts liefert nur $b+c\ge0$, verträglich etwa mit $(b,c)=(1,-1)$. Eine Herleitung aus einem eigenen Primzahlvergleich bleibt offen.
+
+Dagegen prüft \cref{prop:twelfth} die Lage von Nullstellen. Der neue Test benötigt nur Grad-eins-Primideale des betrachteten Körpers und eine untere Schranke bei festem Skalenverhältnis. Die Ableitung aus der externen ERH ist direkt. Ein unabhängiger Beweis müsste die Abschätzung aus der Arithmetik dieser Primideale gewinnen.
+
+\subsection{Weitere externe Vergleiche}
+
+\begin{itemize}
+  \item \textbf{Connes 2026} \cite{Connes2026}.
+    \S6.6 fragt nach der Güte der Approximation von $\theta_x$ durch $k_\lambda$ bei $\lambda=\sqrt x$ und verlangt einen einfachen geraden Grundzustand. Fact~6.4 vergleicht $\widehat{k}_\lambda$ mit $\Xi$. Der Bezug zum internen Ziel MS2 bedarf noch eines Beweises.
+
+  \item \textbf{Connes--van~Suijlekom} \cite{ConnesvS2025}.
+    Satz~5.6 verwendet die dividierten Differenzen aus (11), Positivität und einen eindimensionalen geraden Kern. Teil~III gibt ein $3\times3$-Gegenbeispiel zur Fassung ohne diese Matrixstruktur. Die Anwendung des Operatorsatzes (Connes, Satz~6.1) erfordert eine eigene Prüfung.
+
+  \item \textbf{Connes--Consani--Moscovici 2025}.
+    \href{https://arxiv.org/abs/2511.22755}{\emph{Zeta Spectral Triples}}
+    untersucht Rang-eins-Störungen des Skalengenerators. Die Konstruktion liefert ein Modell für die Zweige B und Z. Die Identifikation im Grenzübergang ist offen.
+
+  \item \textbf{Groskin 2026}.
+    \href{https://arxiv.org/abs/2605.20224}{Sechzehn Abschneidegrenzen} für die Galerkin-Matrix von Connes und van Suijlekom ermöglichen einen endlichen Vergleich. Bei $c=100$, $N=250$ bezieht sich die Größenordnung $10^{-334}$ auf den kleinsten positiven Eigenwert im geraden Sektor. Die Extrapolation in $N$ ist eine eigene Rechnung. Aus beiden folgt keine gleichmäßige Aussage über die Nullstellen.
+
+  \item \textbf{\'Sliwi\'nski 2026}.
+    \href{https://arxiv.org/pdf/2601.12133v1\#page=3}{Satz~3.1} beansprucht die untere Schranke $1/(4\log\lambda)$ für den mittleren absoluten Fehler der $N$ geordneten positiven Eigenwerte. Die numerische Wahl $N=\lambda$ ist davon getrennt. Das Argument überträgt die Unschärfeschranke für jeden Zustand auf den komprimierten Operator. Für jede endliche selbstadjungierte Matrix $A$ und jeden normierten Eigenvektor $u$ ist die Varianz $\|(A-\langle Au,u\rangle)u\|^2$ null. Bei orthogonaler Kompression $A=PDP$ und $Pu=u$ im Definitionsbereich von $D$ enthält die volle Varianz den weiteren Term $\|(I-P)Du\|^2$. Aus diesem Schritt folgt keine untere Schranke für den mittleren Fehler. Die behauptete Ungleichung bleibt hier unentschieden.
+
+  \item \textbf{Watson 2026}.
+    Die \href{https://arxiv.org/abs/2602.01248}{Konstruktion aus reversiblen Markow-Zyklen} schlägt eine Funktion $\Psi$ der Laguerre--P\'olya-Klasse vor. Ihr Zusammenhang mit $\Xi(2\cdot)$ ist eine eigene analytische Frage. Zum Identifikationsproblem siehe \cref{sec:common-wall-ac}.
+
+  \item \textbf{Franchi Vicer\'e 2026}.
+    Der \href{https://doi.org/10.5281/zenodo.19546495}{Vorschlag über semilokalen spektralen Abstieg} beansprucht einen RH-Beweis. Unsere frühere Prüfung fragte nach der Begründung eines Grenzübergangs und der benötigten Gleichmäßigkeit auf Streifen. Diese Fragen bleiben bestehen. Für unser Problem im geraden Sektor ist kein Transfer aus diesem Vorschlag nachgewiesen.
+\end{itemize}
+
+\paragraph{Ein Test der gesamten Frequenzliste.}
+Unsere Begleitstudie \emph{Endliche Spektren und der mittlere Fehler an Zeta-Nullstellen} untersucht die endlichen Matrizen aus Teil~III, normiert auf Spur eins. Sei $g_N$ der kleinste \emph{positive} Eigenwert der Matrix mit eindimensionalem geradem Kern. Ordne die positiven Wurzeln $\tau_k$ von $P_\xi$ auf dem ganzzahligen Gitter sowie die positiven Höhen $y_k$ der nichttrivialen Zeta-Nullstellen, jeweils mit Vielfachheiten. Setze
+\[
+ E_N(\lambda)=\frac1N\sum_{k=1}^N
+ \left|\frac{\pi\tau_k}{\log\lambda}-y_k\right|\qquad(\lambda>1).
+\]
+Gilt $\log(1/g_N)=o(N/\log N)$, so ergibt unser Argument für jede Folge von Skalen $\lambda_N>1$
+\[
+ \liminf_{N\to\infty}\frac{(\log N)^2}{N} E_N(\lambda_N)
+ \ \ge\ \frac{\pi\log 2}{2}.
+\]
+Der Beweis vergleicht logarithmische Potentiale an nichtreellen Punkten. Die Konstante ist in dieser endlichen Modellklasse scharf. Für die Anwendung auf die verschobenen Weil-Matrizen fehlt eine eigene Abschätzung von $g_N$. Die Schranke lässt sehr gute Treffer bei einer festen Zahl niedriger Nullstellen zu.
+
+
+
+% Literature review, December 2026
+\subsection{Torus, Nullstellen und die Krümmung der Energie}
+\label{sec:torus-read}
+
+Die Datierung der Quellen legt mehrere Ansätze von Kristin Tynski offen. Im Dezember 2025 stehen die reziproken Spektralparameter aus Teil~I und der Gram-Vergleich aus Teil~III neben einer \href{https://github.com/ktynski/clifford-torus-rh-ns-proof/blob/5799f2d2fb37e406d34a82b2a5a17c07c14f3989/docs/paper.tex\#L638-L650}{Konstruktion auf dem Clifford-Torus}. Für die letzte Linie bewerten wir die \href{https://raw.githubusercontent.com/ktynski/SCCMU-Papers/e263c21b89275c8c29c381a01093fb652aefe782/paper.pdf\#page=13}{ausführlichere Fassung vom 5.~Januar 2026}, insbesondere S.~11--14 und 27--28. Wir ordnen die Fassungen nach der verwendeten Schlussfolgerung. Mehrere Repositorien können dieselbe Rechnung enthalten.
+
+\paragraph{Der ältere Satz.}
+Sei $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ und
+$E_t(x)=|\xi(1/2+x+it)|^2$. Eine horizontale Verschiebung ändert $x$ bei festem $t$. Schon \href{https://www.impan.pl/shop/publication/transaction/download/product/83472\#page=2}{Matiyasevich, Saidak und Zvengrowski (2014), S.~190}, führen unter Verweis auf Jensen und Pólya die Bedingung $E_t''(x)\geq0$ für alle $t,x$ als äquivalent zu RH an. Für den Vergleich mit dem strengeren Vorzeichen im Torusargument trennen wir die Bedingungen explizit.
+
+\begin{proposition}[Zwei Krümmungstests]\label{prop:horizontal}
+Für alle reellen Höhen $t$ und $|x|<1/2$ gilt
+\begin{align*}
+ E_t''(x)\geq0\ \text{überall}
+   &\iff \mathrm{RH},\\
+ E_t''(x)>0\ \text{überall}
+   &\iff \mathrm{RH}\ \text{und alle nichttrivialen Nullstellen sind einfach}.
+\end{align*}
+Bei der zweiten Aussage wird ein strikt positives Vorzeichen der zweiten Ableitung gefordert. Strenge Konvexität allein lässt verschwindende zweite Ableitungen zu.
+\end{proposition}
+
+\begin{proof}
+Die Funktionalgleichung und komplexe Konjugation machen $E_t$ gerade. Eine Nullstelle bei $x\ne0$ erzwingt unter Konvexität zusammen mit der Spiegelnullstelle ein ganzes Nullintervall, da $E_t\geq0$. Das widerspricht der Isoliertheit der Nullstellen.
+
+Setze umgekehrt RH voraus. Das gerade Hadamard-Produkt von $\xi(1/2+z)$ über die Paare $\pm i\gamma$, $\gamma>0$, hat Faktoren $1+z^2/\gamma^2$ und einen konstanten Vorfaktor \cite{Titchmarsh1986}. Die Faktoren für $E_t$ sind daher
+\[
+ q_\gamma(x)=\frac{(x^2+(t-\gamma)^2)(x^2+(t+\gamma)^2)}{\gamma^4}.
+\]
+Sie haben nichtnegative Koeffizienten in $x^2$ und $q_\gamma''(x)>0$. Die endlichen Produkte sind konvex und für $x\geq0$ nicht fallend. Die Produkte für $z=x+it$ und $z=x-it$ konvergieren lokal gleichmäßig in der komplexen Variablen $x$, ebenso ihre Ableitungen auf Kompakta. Wo $E_t(x)>0$ ist, spalte einen Faktor ab. Sein strikt positiver zweiter Ableitungsterm wird mit einem positiven Restprodukt multipliziert. Die beiden übrigen Terme der Produktregel sind nichtnegativ. An einer Nullstelle $\rho$ gilt direkt $E_t''(x)=2|\xi'(\rho)|^2$.
+\end{proof}
+
+\paragraph{Zwei Stellen, an denen das stärkere Argument scheitert.}
+Bei einer Nullstelle $\rho$ der Ordnung $m$ ergibt die lokale Faktorisierung $\xi(s)=(s-\rho)^m u(s)$ mit $u(\rho)\ne0$ für reelles $h\ne0$ nahe null
+\[
+ \frac{d^2}{dh^2}\log|\xi(\rho+h)|^2=-\frac{2m}{h^2}+O(1)<0.
+\]
+Das widerlegt die behauptete Log-Konvexität sogar in einer punktierten Umgebung einer einfachen Nullstelle auf der Geraden. Zudem betrifft \href{https://arxiv.org/pdf/1002.0372\#page=1}{Speisers Äquivalenz} die Abwesenheit von Nullstellen von $\zeta'$ in $0<\Re s<1/2$. Sie liefert die in Lemma~4.2 angeführte Einfachheit auf dem Rand nicht.
+
+Auch die \href{https://raw.githubusercontent.com/ktynski/SCCMU-Papers/e263c21b89275c8c29c381a01093fb652aefe782/paper.pdf\#page=39}{alternative Herleitung in Satz~17.7 und Korollar~17.8} hat eine eigene Prüfstelle. Schreibe $g=\log E_t$ abseits der Nullstellen. Dann gilt $E_t''/E_t=g''+(g')^2$. Für die Summanden $g_j$ eines endlichen logarithmischen Produkts verwendet (75) $\sum_j(g'_j)^2$. Im Quadrat $(\sum_jg'_j)^2$ kommen die Kreuzterme hinzu. Schon $g'_1=-g'_2\ne0$ zeigt den Unterschied. Außerdem setzt (76) den Realteil der betrachteten Nullstelle gleich $1/2$. Die mittlere Nullstellendichte liefert für $\Delta=1/\log t$ keine asymptotische Anzahl $1/\pi$ in \emph{jedem} Intervall $[t-\Delta,t+\Delta]$. Eine ganzzahlige Anzahl kann nicht gegen $1/\pi$ konvergieren.
+
+\paragraph{Formaler Umfang.}
+Im \href{https://github.com/ktynski/clifford-torus-rh-ns-proof/blob/5799f2d2fb37e406d34a82b2a5a17c07c14f3989/lean_rh/RiemannHypothesis/CompleteProof.lean\#L101-L142}{begleitenden Lean-Quelltext vom Dezember, Zeilen 101--142}, lautet die als Konvexität bezeichnete Voraussetzung $\forall\sigma,\ \mathrm{True}$. Schon $f(\sigma)=-(\sigma-1/2)^2$ ist symmetrisch und verletzt das behauptete Minimum. Der Hilfssatz und der Hauptsatz enthalten \texttt{sorry}. Diese Feststellung beruht auf einer Quelltextprüfung. Sie betrifft einen anderen Beweisversuch als den folgenden Mai-Text.
+
+\subsection{Vom Kugelbild zur Spektralabbildung}
+\label{sec:echo-read}
+
+\paragraph{Der Anspruch vom Mai 2026.}
+In \href{https://github.com/ktynski/apollonian-wave/blob/1d41ebc00abd1ba6769d79b3b7150e8b8707b14c/paper/echo_rh.tex\#L5081-L5199}{Tynskis \emph{A Common Proof}, \S7.5, Schritt~3 und Bemerkungen~7.19--7.20}, steht eine neue Frage. Für $\rho=\beta+i\gamma$ und $\varphi=(1+\sqrt5)/2$ sei
+\[
+ \lambda(\rho)=\rho(1-\rho)=\beta(1-\beta)+\gamma^2+i\gamma(1-2\beta),
+ \qquad T(a+ib)=a+i\varphi^{-4} b .
+\]
+Die Dirichletreihe von $F=-\zeta'/\zeta$ soll unverändert bleiben, während $T$ die Parameter ihrer Nullstellenpole verändert. Eine unveränderte Reihe auf $\Re s>1$ legt die meromorphe Fortsetzung eindeutig fest. Offen ist, ob die Operation auf den einzelnen Polen dieselbe Funktion erzeugt. Die Bestimmung von $\varphi^{-4}$ in den Erwiderungen löst diese Verträglichkeitsfrage nicht. Bei einer Nullstelle der Ordnung $m$ hat $F$ das Residuum $-m$ gegenüber dem in der \href{https://github.com/ktynski/apollonian-wave/blob/1d41ebc00abd1ba6769d79b3b7150e8b8707b14c/paper/echo_rh.tex\#L5213-L5237}{gedruckten Rechnung} benutzten $+1$. Auch mit korrigiertem Vorzeichen ergäbe Gleichheit von Summen noch keine Zuordnung ihrer einzelnen Terme.
+
+\begin{proposition}[Abstieg ohne Zuordnung der Pole]\label{prop:echo-descent}
+Sei $S$ die Menge der Werte $\lambda(\rho)$ zu allen nichttrivialen Nullstellen $\rho$. Äquivalent sind RH, die punktweise Fixierung von $S$ durch $T$, die Inklusion $T(S)\subseteq S$ sowie die Bedingung
+\[
+ a+ib\in S,\ b\ne0 \quad\Longrightarrow\quad
+ \exists\,a+ib'\in S\quad 0<|b'|<|b| .
+\]
+\end{proposition}
+\begin{proof}
+Fixierung ist wegen $\gamma\ne0$ genau die Bedingung $\beta=1/2$. Sie liefert die Inklusion, diese wegen $0<\varphi^{-4}<1$ den Abstieg. Zu festem $a$ gilt $\gamma^2\le a$. Im entsprechenden kompakten Streifen hat die ganze Funktion $\xi$ nur endlich viele Nullstellen. Ein kleinster positiver Wert von $|b|$ widerspräche dem Abstieg.
+\end{proof}
+
+Unsere Lean-Prüfung (Begleitnachweis \texttt{EchoAudit.lean}, Lean~4.34.1) leitet die Nichtreellheit mit der Mellin-Darstellung über den gebrochenen Anteil her. Die ursprüngliche zweite Annahme der spektralen Fixierung und selbst der obige Abstieg sind jeweils äquivalent zu Mathlibs \texttt{RiemannHypothesis}. Die Äquivalenzen kommen mit den drei Standardaxiomen aus. Es fehlt eine unabhängige Herleitung einer der Bedingungen.
+
+\paragraph{Ein getrennt prüfbarer Ertrag der Kugelgeometrie.}
+Eine konkrete Zählung erklärt, wie eine Zetafunktion im Bild auftreten kann. Verwende $B=\operatorname{diag}(-1,1,1,1)$ als Bilinearform, die acht Vektoren $r=(1,\pm1,\pm1,\pm1)$ und die Spiegelungen $X\mapsto X-B(X,r)r$. Für primitive $X=(d,x,y,z)$ mit $x^2+y^2+z^2=d^2$ und $d>0$ sinkt der Nenner bei passenden Vorzeichen auf $2d-|x|-|y|-|z|$. Außerhalb der Achsen liegt er strikt zwischen $0$ und $d$. Die ganzzahligen Involutionen erhalten Primitivität und die quadratische Form. Daher besteht der Orbit der sechs Achsenpunkte aus allen rationalen Punkten der Einheitssphäre.
+
+Sei $A(d)$ ihre Zahl zum gekürzten Nenner $d$. Gerade Nenner entfallen modulo vier. Aus \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83897\#page=5}{Sun, Lemma~3}, und $r_3(d^2)=\sum_{e\mid d} A(e)$ folgt für ungerades $d$ durch Teilerinversion
+\[
+ A(d)=6d\prod_{p\mid d}(1-\chi_{-4}(p)/p),\qquad
+ \sum_{d\ge1}\frac{A(d)}{d^s}=
+ 6(1-2^{1-s})\,\frac{\zeta(s-1)}{L(s,\chi_{-4})}\quad(\Re s>2).
+\]
+Hier zählt $r_3$ geordnete Darstellungen mit Vorzeichen. Der lokale Faktor für ungerades $p$ nach Division durch sechs ist $(1-\chi_{-4}(p)p^{-s})/(1-p^{1-s})$. Bis $d=201$ stimmen Spiegelorbit und direkte Aufzählung in allen $66\,822$ Punkten überein. Diese Rechnung betrifft das angegebene Modell. Die zusätzliche $L$-Funktion und die Verschiebung um eins zeigen, welche Identifikation mit der Polrechnung noch erforderlich wäre.
+
+\paragraph{Ein eigener Schnitt für das \textit{abc}-Problem.}
+Für $a+b=c$ mit teilerfremden positiven $a,b$ liefert $(d,x,y,z)=(c^2-ab,ac,bc,ab)$ genau den primitiven positiven Schnitt $x+y-z=d$ der Sphäre. Dabei ist $xyz=(abc)^2$. Die Spiegelung an $(1,1,1,1)$ ergibt bis auf Vorzeichen und Reihenfolge den subtraktiven euklidischen Algorithmus. Der Nenner fällt. Das Radikal kann dagegen in jedem vorgegebenen endlichen Fenster nach dem Start um einen beliebig großen Faktor höher liegen als am Start. In Artikel~B der \textit{abc}-Landschaft beweisen wir dies und zählen die Punkte dieses Kreises. Die Anwendung beruht allein auf den ganzzahligen Koordinaten.
+
+\paragraph{Eine andere Kugelkonstruktion und ihre Genauigkeit.}
+E.~Needham legt in \href{https://zenodo.org/records/16905837}{Teil~1 seiner Kreisgeometrie (2025), S.~7}, eine exakte Beziehung zwischen $\pi$ und $\log 13$ zugrunde. Mit natürlichen Logarithmen ergibt die Rechnung in \texttt{circle.py} dagegen
+\[
+  2.04355\cdot10^{-16}<
+  \pi-\frac{52378158}{42764081}\log 13
+  <2.04356\cdot10^{-16}.
+\]
+Zur Kontrolle genügen je 32 rationale Summanden. Für $\pi$ verwenden wir
+$16\arctan(1/5)-4\arctan(1/239)$ mit dem ersten ausgelassenen Glied als Fehlergrenze. Für $\log 13=3\log 2+\log(13/8)$ setzen wir
+$u=(q-1)/(q+1)$ mit $q=2,13/8$. Nach 32 Gliedern von
+$2\sum_{k\ge0}u^{2k+1}/(2k+1)$ bleibt höchstens
+$2u^{65}/(65(1-u^2))$.
+Der Fehler liegt unter der Toleranz $10^{-15}$ in
+\href{https://zenodo.org/records/16910053}{Teil~2, Anhang A, S.~12}.
+Auf S.~15 werden die zu testenden Punkte bereits als $1/2+it$ eingesetzt. Damit ist der gemessene Abstand der Realteile von $1/2$ für jede Eingabeliste null. Auch die Betragsinvarianz unter Drehung gilt für jeden komplexen Punkt. Diese beiden Prüfungen unterscheiden daher keine möglichen Nullstellenlagen. Die Einwände betreffen diese Konstruktion unabhängig von der Echo-Abbildung.
+
+\paragraph{Ein fraktaler Hilbertraum und die Reichweite des Spektrums.}
+\href{https://zenodo.org/records/14993745}{A.~Preece und B.~Batenin (2025), \S\S3--5},
+setzen $Lf(n)=(\pi/\varphi)\sqrt n$. Wörtlich fehlt die Abhängigkeit von $f$, also schon $L0=0$. Auch bei Lesart als Diagonaloperator mit diesen Eigenwerten ist die Folge unbeschränkt und mit der behaupteten Kompaktheit unverträglich. \href{https://zenodo.org/records/17549917}{E.~Monakhov, \S\S1--4}, beanstandet unter anderem den Zählmaßstab und die Operatorrealisierung. In \S5 stellt sich eine weitere Frage. Welche Nullstellen erfasst die angegebene Äquivalenz? Selbst die genaue Erfassung der Nullstellen von $\zeta(1/2+it)$ durch reelle Eigenwerte würde weitere Nullstellen außerhalb der Geraden nicht ausschließen. Dasselbe Problem zeigt der Typ des \href{https://github.com/bridgerlogan9/riemann-hypothesis-lean/blob/15fbec80e540fc33524ddc16f4200b9b4dedc85c/RhProofProject.lean\#L660-L664}{Endsatzes einer anderen Lean-Datei vom April 2025}. Die erste Richtung quantifiziert über das vorgeschlagene Spektrum, die zweite über reelles $t$.
+
+\paragraph{Geschlossene Knoten und skalare Nullstellen.}
+\href{https://zenodo.org/records/24639435}{X.~J.~Régent, Fassung v2b}, trennt beim sphärischen Transport zwei Aussagen. Für $a>0$, $|b|<1/2$ setzt ein struktureller Knoten in Definition~16.2 des \href{https://doi.org/10.5281/zenodo.22651249}{Manuskripts} neben $\Xi(a+ib)=0$ die Rückkehr des vollständigen Zustands voraus. Schon die Phasenbedingung $\exp(-2\pi b/a)=1$ erzwingt $b=0$. Satz~17.3 betrifft die so definierten Knoten. Die Frage ist, ob der Übergang zum skalaren Wert alle Nullstellen erfasst.
+
+Die kurze Lean-Notiz gibt in Proposition~5.4, (19), die genaue Antwort auf der Ebene der Aussagen. Dass die Abbildung nach Vergessen der Rückkehrdaten alle skalaren Nullstellen im oberen kritischen Streifen trifft, ist äquivalent zur RH. Die Zeilen 95--101 von \texttt{RiemannSphericalDynamics.lean} weisen das entsprechende Rückkehrgesetz als Voraussetzung des Schlusssatzes aus. Wir haben die Typen und die Abgrenzung im Archiv geprüft. Die Angaben zum Bau der 111~Module stammen aus dem dortigen Prüfbericht. In \texttt{RiemannTransportTest.lean}, Zeilen 53--66 und 132--152, gibt der Autor selbst einen positiven geraden Gegenkern für einen Schluss aus allgemeinen Transportdaten an. \Cref{thm:two-samples} untersucht, was geschieht, wenn zusätzlich unendlich viele Daten des Riemannschen Kerns genau übereinstimmen.
+
+\subsection{Zwei Gegenbehauptungen von 2024 im Zahlentest}
+\label{sec:countertests}
+
+Ein behaupteter Gegenbeweis hat in der Routenkarte denselben Platz wie ein Beweis, der dieselbe Identität benutzt. Für die beiden folgenden Arbeiten lässt sich der entscheidende Schritt unabhängig von einer Lösung der RH prüfen.
+
+\paragraph{Der verschwindende Vorfaktor.}
+\href{https://zenodo.org/records/11239860}{X.~Zhou, S.~4--6}, gibt zwei Paare von Punkten an, zwischen denen je eine Nullstelle liegen soll. Die Höhen liegen nahe $\pm 2\pi/\log2$. In der Darstellung $\eta(s)=(1-2^{1-s})\zeta(s)$ verschwindet der erste Faktor bei $s=1\pm2\pi i/\log2$. Hier kann eine kleine alternierende Summe allein keine Nullstelle von $\zeta$ nachweisen.
+
+Wir werteten $\zeta$ direkt auf den beiden abgeschlossenen Rechtecken
+\[
+ |\Re s-1|\leq10^{-12},\qquad
+ |\Im s\mp2\pi/\log2|\leq10^{-12}
+\]
+aus. Jedes enthält beide gedruckten Endpunkte eines Paares und damit die ganze Verbindungsstrecke. Die komplexe Intervallrechnung bei 192 und 384 Bit ergibt in beiden Rechtecken $1.35105<|\zeta(s)|<1.35106$. Damit sind die beiden vorgeschlagenen Stellen ausgeschlossen. Im Vergleich zur reinen Symmetrieprüfung wird hier auch der Nenner der Darstellung kontrolliert.
+
+\paragraph{Das Vorzeichen vor der Rundung.}
+\href{https://arxiv.org/pdf/2404.06306v3\#page=9}{D.~Liu, S.~9--11 und 14--15}, vergleicht Schranken aus dem gepaarten Produkt. Bezeichne mit $\gamma_{\mathrm E}$ die Euler-Konstante und setze für reelles $z$ nahe null
+\begin{align*}
+ c &= 1+\gamma_{\mathrm E}/2-\tfrac12\log(4\pi),\qquad
+ P(z)=\log\!\left(2\xi\left(\frac{1+\sqrt{1+4z}}2\right)\right),\\
+ L &= 2(cz-P(z))/z^2,\qquad U=-(P(z)+P(-z))/z^2,\\
+ U_2 &=-2(cz+P(-z))/z^2 .
+\end{align*}
+Für $z=10^{-10}$ bezeichnen $L,U,U_2$ die rechten Seiten von (4.26), (4.22) und (4.23) in dieser Reihenfolge. Mit 256 und 512 Bit ergibt sich jeweils
+\[
+ 9.57852\cdot10^{-18} < U-L=U_2-U < 9.57853\cdot10^{-18}.
+\]
+Die Gleichheit der Abstände folgt schon durch Subtraktion. Die behauptete Unvereinbarkeit der unteren mit der oberen Schranke entfällt. Auch symbolisch lässt sich die Richtung unter der gerade getesteten RH prüfen. Mit $\lambda_j=(1/4+\gamma_j^2)^{-1}$ über die positiven Höhen mit Vielfachheiten gilt $P(z)=\sum_j\log(1+\lambda_j z)$ und $c=\sum_j\lambda_j$. Daher ist
+\[
+ z^2(U-L)=2\sum_j\bigl(\operatorname{artanh}(\lambda_j z)-\lambda_j z\bigr)>0 .
+\]
+Die Summen konvergieren wegen $\sum_j\lambda_j<\infty$ absolut. Der Vergleich benutzt RH nur für diesen Konsistenztest. Die Intervalle benutzen sie nicht.
+
+Für $w=0.005025$ liefert die rechte Seite von (5.15) ebenfalls das entgegengesetzte Vorzeichen zum behaupteten Widerspruch,
+\[
+ \frac{c}{w^2}-\frac{P(w)-P(-w)}{2w^3}
+ \in(-4.78927,-4.78926)\cdot10^{-8}.
+\]
+Im ersten Wurzelterm gilt $1+4w=1.0201$, im zweiten $1-4w=0.9799$. Die Auswertung auf S.~15 verwendet im ersten Term $1.01$ unter der Wurzel. Das in Teil~V beschriebene Begleitmaterial enthält die ausführbaren Prüfungen \texttt{zhou\_arb.py} und \texttt{liu\_arb.py} mit den Intervallprotokollen aus \texttt{python-flint} 0.9.0. Beide Rechnungen begrenzen Aussagen an den gedruckten Parametern.
+
+\subsection{Was identifiziert eine Spektraldeterminante?}
+\label{sec:normalisation-mota}
+
+\paragraph{Spurnorm und eine untere Schranke.} In \href{https://zenodo.org/records/17168796}{T.~Lyspiils Datei vom 21.~September 2025, S.~2}, steht wie in \href{https://zenodo.org/records/17066981}{der Datei vom 6.~September} in M1 eine Wahl $a_{p,k}=p^{-k\varepsilon}$ für
+\[
+ \chi_p(x)=\sum_{k=0}^{N_p-1}a_{p,k}\chi(x/p^k),\qquad
+ \chi\in C_c^\infty(e^{-1},e),\quad N_p\asymp\log p .
+\]
+Für $p>e^2$ sind die Träger disjunkt. Das Maß $dx/x$ ist dilatationsinvariant. Sobald $\chi\ne0$, ergibt deshalb allein der Term $k=0$ die Schranke $\|\chi_p\|_2^2\ge\|\chi\|_2^2>0$. Die verlangte Reihe $\sum_p p^{-1/2}\|\chi_p\|_2^2$ divergiert bei dieser Wahl. Unabhängig davon ist die in M3 behauptete strikt positive untere Schranke für $|\Delta(1/2+it)|$ bei allen $|t|\ge2$ unvereinbar mit $\Delta=C^{-1}\xi$ aus \S5 und den \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83077\#page=1}{bekannten Nullstellen auf der Geraden}.
+
+\paragraph{Normierung im Unendlichen.} Bei J.~M.~Mota Burruezo unterscheiden wir den \href{https://zenodo.org/records/17070052}{frühen Text, \S2 und Korollar~22}, die \href{https://zenodo.org/records/17167857}{ausdrücklich bedingte Fassung V4.1, S.~1 und Satz~4.2}, und die \href{https://github.com/motanova84/Riemann-adelic/blob/87c1ba54f286d6703b01cf52f207514615255b75/paper_standalone.tex\#L119-L137}{Darstellung im Repositorium}. Deren Zusammenfassung beansprucht einen unbedingten Beweis. In V4.1 soll dieselbe Determinante $D$ längs der positiven reellen Achse $\log D(\sigma)\to0$ und $D=\xi$ erfüllen. Dabei ist $\xi$ die ganze vervollständigte Funktion in der Variablen $s$, dort mit großem Xi geschrieben. Schon $D=C\xi$ mit konstantem $C\ne0$ scheidet aus. Für reelles $\sigma\to+\infty$ geben Stirling und $\zeta(\sigma)\to1$
+\[
+ \log|\xi(\sigma)|=\tfrac{\sigma}{2}\log\frac{\sigma}{2\pi e}
+                          +O(\log\sigma).
+\]
+Selbst ein Faktor $e^{As+B}$ ändert diesen führenden Term nicht. Die Normierung eines Quotienten ist von der Normierung des ganzen Produkts zu unterscheiden.
+
+\paragraph{Welcher Teil lässt sich retten?} In Anhang~A.4 der bedingten Fassung ist der vorgeschlagene Test $\varphi(u/R)\cos(t_0u)e^{-\sigma u}$ für gerades $\varphi\ne0$ und reelles $\sigma\ne0$ nicht gerade. Die Bestimmung der Vielfachheiten in A.5 lässt sich für Divisoren dennoch begründen. Wir geben die genaue Rolle der Symmetrie an.
+
+\begin{proposition}\label{prop:even-determination}
+Sei $\mu=\sum_\rho m_\rho\delta_\rho$ ein lokal endlicher Punktdivisor mit diskretem Träger in $|\Re\rho|\le A$ und $\sum_{|\Im\rho|\le T}|m_\rho|=O((1+T)^b)$ für ein $b\ge0$. Für alle geraden $f\in C_c^\infty(\mathbb R)$ gelte
+\[
+ \sum_\rho m_\rho\int_{\mathbb R} f(u)e^{\rho u}\,du=0 .
+\]
+Dies ist äquivalent zu $m_{-\rho}=-m_\rho$ bei Ergänzung fehlender Koeffizienten durch null. Gilt außerdem $m_{1-\rho}=m_\rho$, so ist $\mu=0$.
+\end{proposition}
+
+\begin{proof}
+Die Reihe konvergiert durch partielle Integration absolut. Durch Spiegelung des Tests folgt dieselbe Gleichung für beliebige Tests und die Koeffizienten $c_\rho=m_\rho+m_{-\rho}$. Wähle eine ganze Zahl $k>b+2$ und $\Re w>A$. Wir können dann die Funktion $u_+^k e^{-wu}$ einsetzen. Tatsächlich approximieren Abschneiden und Glätten diese Funktion mit allen schwachen Ableitungen bis Ordnung $k$ in $L^1(e^{A|u|}du)$. Zum Abschneiden genügt eine glatte Abschneidefunktion bei $u=R$ mit gleichmäßig beschränkten Ableitungen und anschließend die Faltung mit einer glatten Approximation der Eins. Die ersten $k-1$ Ableitungen passen bei null zusammen. Für kompakte glatte Tests $\psi$ gilt gleichmäßig auf dem Träger des Divisors
+\[
+ \left|\int \psi(u)e^{\rho u}\,du\right|
+ \le C_{A,k}(1+|\Im\rho|)^{-k}
+       \sum_{j=0}^k\int|\psi^{(j)}(u)|\, e^{A|u|}\,du .
+\]
+Damit erhalten wir $\sum_\rho c_\rho k!/(w-\rho)^{k+1}=0$. Außerhalb der Vereinigung des Trägers mit seinem Negativen konvergiert die Reihe lokal normal. Die Hauptteile ihrer meromorphen Fortsetzung ergeben $c_\rho=0$. Die Umkehrung folgt durch Paarung. Bei der zusätzlichen Symmetrie gilt $m_{\rho+1}=m_{-\rho}=-m_\rho$. Wegen der beschränkten Realteile verschwinden alle Koeffizienten.
+\end{proof}
+
+Seien zwei von null verschiedene ganze Funktionen der Ordnung höchstens eins unter $s\mapsto1-s$ invariant. Liegen \emph{alle} ihre Nullstellen im betrachteten Streifen, so identifizieren die gleichen Paarungen die vollständigen Divisoren. Nach Hadamard hat der Quotient dann die Form $e^{As+B}$. Die Symmetrie erzwingt $A=0$. Ein gemeinsamer nichtverschwindender Funktionswert genügt nun zur Identifikation. Offen bleibt bei der Anwendung die Herleitung der gleichen Paarungen für den vorgeschlagenen Operator und die unabhängige Lokalisierung seines Spektrums.
+
+\subsection{Vier Übergänge, die schon vor der Zielfrage prüfbar sind}
+\label{sec:local-read}
+
+\paragraph{Teilerschranken und diskrete Minima.}
+\href{https://arxiv.org/pdf/2401.07635v2\#page=1}{D.~Martila und S.~Groote (2024), (4) und (7)}, wollen die Robin-Ungleichung für alle $n>5040$ mittels Variation eines Primexponenten beweisen. Bei $p\mid n$ und $n>p$ ist die Rückwärtsdifferenz jedoch
+\[
+ \log\log n-\log\log(n/p)
+ =-\log(1-\log p/\log n)
+ >\frac{\log p}{\log n}>\frac{1-1/p}{\log n}.
+\]
+Die letzte Größe wird in (4) als Gleichheit eingesetzt. Ein diskretes Minimum erfordert außerdem zwei einseitige Vergleiche, keine verschwindende Differenz. Diese arithmetische Nebenroute führt zu einem konkreten Test der Indexvariation aus Teil~I.
+
+\paragraph{Symmetrie und Identifikation.}
+In \href{https://zenodo.org/records/14029376}{Ch.~Kanades Einseiter (2024), (1)--(4)}, werden die Konjugierte und die an $1/2$ gespiegelte Nullstelle gleichgesetzt. Ein Viererorbit mit Realteilen $a,1-a$ und Höhen $\pm b$ erfüllt beide Symmetrien für jedes $0<a<1$ mit $a\ne1/2$ und $b>0$. In den \href{https://zenodo.org/records/14029370}{beiden Reihenargumenten, S.~2--3}, wäre zusätzlich die Fortsetzung der Reihe in den Streifen und eine Begründung für das gliedweise Verschwinden aus einer verschwindenden Summe nötig. In \href{https://arxiv.org/pdf/2408.13292v5\#page=3}{F.~Ghaboussis analytischem Argument (2024), (1)}, wird auf dem Einheitskreis $x^2$ durch $x\overline x$ ersetzt. Schon $x=i$ trennt $-1$ von $1$. Diese Prüfung betrifft ausschließlich den genannten analytischen Schritt. In \cref{prop:horizontal,prop:echo-descent} steht jeweils die zusätzliche Bedingung, die den Viererorbit tatsächlich ausschließen würde.
+
+\paragraph{Ein Integral mit wachsendem Ausschnitt.}
+\href{https://arxiv.org/pdf/2505.23238v2\#page=45}{D.-M.~Welz (2025), S.~38--40}, benutzt nach Ausschluss von Nullstellenumgebungen ein positives Minimum $m_R$ auf einem kompakten Bereich. Die Abschätzung mit $m_R^{-\lambda}$ hängt weiter von $R$ ab. Endlichkeit für jedes $R$ gibt keine einheitliche Schranke, und selbst Beschränktheit einer normierten Größe allein gäbe noch keinen Grenzwert. In der dortigen regulierten Mellin-Formel fehlt zudem der Term $1/(s-1)$ in der Klammer vor Division durch $\Gamma(s)$. Für $\Re s>1$ ist das genau $\int_0^1 x^{s-2}\,dx$. Diese Prüfung konkretisiert die Gleichmäßigkeitsfrage des Zweigs~B.
+
+\paragraph{Dynamik und die Richtung der Implikation.}
+Bei \href{https://arxiv.org/pdf/2509.10588v1\#page=15}{H.~W.~A.~E.~Kuipers (2025), Satz~8.2}, bezeichnet $C$ die scharfe Fehlerschranke $\mathcal E(X)\ll\sqrt X\log X$ für alle hinreichend großen $X$. Die erste Arbeit unterscheidet davon schwächere, unbedingte Schranken. Selbst wenn man $\mathrm{RH}\iff C$ und den \href{https://arxiv.org/pdf/2509.16240v1\#page=1}{zweiten Text, S.~1}, mit $\neg\mathrm{RH}\Rightarrow\neg C$ zugesteht, bleibt $C$ zu beweisen. Der zweite Pfeil ist bereits die Kontraposition von $C\Rightarrow\mathrm{RH}$. Das ist die in BI-6 zu vermeidende Zirkularität. Eine Äquivalenz bleibt ein brauchbares Kriterium, auch wenn sie keinen unbedingten Einstieg liefert.
+
+
+% =============================================================================
+\section{Systematisch erkundete Alternativen}
+\label{sec:explored-alternatives}
+% =============================================================================
+
+Die folgende historische Tabelle enthält zehn der Kennungen BI-1 bis BI-11. Für BI-4 steht in der Vorlage keine Zeile. Die Bewertungen gelten für die jeweils untersuchte Fassung. Der Katalog bleibt offen.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.237\linewidth}Y{.293\linewidth}Y{.255\linewidth}Y{.162\linewidth}@{}}\toprule
+\textbf{Ansatz} & \textbf{Kernidee} & \textbf{Ergebnis} & \textbf{Status} \\\midrule
+BI-1: $\det_2$ / Carleman & Auf Hilbert--Schmidt-Klasse erweitern & Kein Positivitätsersatz & Widerlegt \\
+BI-2: RG-Fixpunkt & Weil-Positivität unter Skalierung & Nicht formalisierbar & Verworfen \\
+BI-3: Universelle Eigenschaft & Physikalische Plausibilität $\Rightarrow$ RH & Zu abstrakt & Verworfen \\
+BI-5: Liftprogramme & Weil $\to$ Grothendieck $\to$ RMT & Alle offen außer $\mathbb{F}_q$ & Nicht nutzbar \\
+BI-6: Implikationsring & Li $\leftrightarrow$ Weil $\leftrightarrow$ NB $\leftrightarrow$ BD & Kein unabhängiger Einstieg & So gescheitert \\
+BI-7: Pöschl--Teller-Streuung & Gamma-Struktur analog zu $\xi$ & Keine Off-Line-Stabilität & Negativ \\
+\textbf{BI-8: Stabilität zweiter Ordnung} & \textbf{RH als Variationsproblem} & \textbf{Architektur korrekt} & \textbf{Realisiert} \\
+BI-9: Solitonenmodelle & Topologische Stabilität & Coulomb-Gas instabil & Widerlegt \\
+\textbf{BI-10: Bausteine} & \textbf{No-Coordination, Shift-Struktur} & \textbf{Erfolgreich wiederverwendet} & \textbf{Integriert} \\
+\textbf{BI-11: Connes 2026} & \textbf{Even Dominance über $Q_W$} & \textbf{Durchbruch} & \textbf{Kernpfad} \\
+\bottomrule\end{tabular}}
+\end{center}
+
+\noindent Die vorstehende Tabelle ist ein historischer Katalog berichteter
+Programmeinschätzungen, kein neuer Satz und keine erneute Beweisabnahme.
+Der historisch gewählte Pfad (BI-8 + BI-10 + BI-11) kombiniert die
+Variationsarchitektur, die arithmetischen Bausteine und Connes'
+spektrales Framework. Die historischen Ausschlussversuche zu totaler
+Positivität und zu einem kommutierenden Operator (berichtete Kommutantentests)
+wurden damals als strukturelle Entdeckungen dokumentiert.
+Die frühere Folgerung, Even Dominance gelte trotz ihrer Abwesenheit,
+wird hier nicht als bewiesener allgemeiner Satz behauptet.
+Weder diese Versuche noch das Programm beweisen die Ordnung der
+vollen Paritätssektorminima oder einen universellen
+arithmetisch-statistischen Mechanismus (Teil~II~\cite{Geiger2026partII}).
+Lokale Resultate und historische Methodenurteile behalten ihren
+angegebenen Umfang; aus dem Katalog folgt kein allgemeiner Dominanzsatz.
+
+
+% =============================================================================
+\section{Unabhängige Ergebnisse}
+\label{sec:independent-results}
+% =============================================================================
+
+Der folgende Katalog trennt lokale Ergebnisse, berichtete Tests und offene Übertragungen. Für die Reichweite der Einträge gelten die Argumente in den Teilen I bis III.
+\begingroup\fontsize{9.25}{10.8}\selectfont\setlength{\tabcolsep}{3.25pt}
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}
+\begin{longtable}{@{}Y{.239\linewidth}Y{.202\linewidth}Y{.343\linewidth}Y{.165\linewidth}@{}}
+\toprule
+\textbf{Ergebnis} & \textbf{Kontext} & \textbf{Bedeutung} & \textbf{Status} \\\midrule
+\endfirsthead
+\toprule
+\textbf{Ergebnis} & \textbf{Kontext} & \textbf{Bedeutung} & \textbf{Status} \\\midrule
+\endhead
+\bottomrule\endfoot
+\multicolumn{4}{l}{\emph{Positive Ergebnisse}} \\[2pt]
+Normierte Einzelverschiebung & Exakte Polynome & Negative Richtung für $0<r<2$ ab drei Moden, scharfe Randpotenzen & Teil~II \\
+Beschränkte Verschiebungsterme & Weyl-Folgen & Gleiche Paritätsspektren, auch wesentlich & Teil~II \\
+Primzahlsummen & Phasentorus & Einfache nichtreelle Nullstellen trotz Streifenschranke & Teil~III \\
+Reflektierter Kern & Hankel-Form & Trägheit auf jedem beschränkten positiven Intervall bestimmt & Hier \\
+Theta-Abtastung & Zwei Gitter & Genaue Grenze bei Ableitungsdaten & \Cref{thm:two-samples} \\
+No-Coordination Lemma & Multiplikative Unabhängigkeit & Arithmetischer Ersatz für Entropieterm & Bewiesen \\
+Vierprofil-Koeffizient ($c = -(2+\sqrt{2})$) & Resolventenanalyse & Lokaler einseitiger Koeffizient bei $u=0$ für die vier angegebenen Profile; keine globale Asymptotik & Lokales Ergebnis \\
+Euler--Maclaurin: $\rho^{\mathrm{EM}} < 0$ & PNT-Asymptotik & Frühere globale Aussage; abhängige Abschätzungen sind neu herzuleiten (Teil~II) & Nicht etabliert \\
+$33$ endliche CAP-Diagnostiken & Intervallarithmetik & Berichtete endliche Stichproben; keine validierte ungerade Untergrenze & Berichtet \\
+Konzentrations-Lemma & Even-Dominance-Bildmaß & Keine feste Primzahlmenge kontrolliert einen positiven Anteil der Primmasse & Bewiesen \\
+Endliche Sylvester-Inertia ($\nu_-=0$) & Intervallarithmetik, $\lambda=100$ & Nur für die endliche Sektion bei $\lambda=100$ berichtet; keine Aussage zum vollen Operator & Berichtet (endlich) \\
+Determinantenvergleich & Logarithmische Ableitung & Normierte lokal gleichmäßige Konvergenz würde Residuen über Konturen erfassen & Ziel \\
+\multicolumn{4}{l}{\emph{Negative Ergebnisse}} \\[2pt]
+Obstruktionen K1--K4 & Sackgassen-Analyse & Begrenzt die vier untersuchten Formulierungen K1--K4 & Dokumentiert \\
+Kein absolutes $\mathrm{PF}_\infty$ für $A_\lambda$ (NE-A) & Primzahl-Shift-Multiplikator & Nur die angegebene Total-Positivitäts-Konstruktion; bisheriger Beweis nicht tragfähig, kein universeller Ausschluss (Teil~II) & Nicht etabliert \\
+Kommutantentests in der geprüften Klasse (NE-B) & Sturm--Liouville-Suche & Berichtete Kommutantenrechnungen nur für $N\in\{3,5,7,10,15\}$, nicht zertifiziert; kein Ausschluss (Teil~II) & Berichtet \\[4pt]
+\multicolumn{4}{l}{\emph{Strukturelle Einsichten}} \\[2pt]
+Invertierte-Hesse-Struktur & YM/TU/RH-Vergleich & Vermutetes Maximum im Modell & Heuristik \\
+Interdisziplinärer Katalog & Regularisierung & $11$ Felder teilen Spurklassen-Obstruktion & Dokumentiert \\
+\end{longtable}
+\endgroup
+
+Die lokale Verschiebungsrechnung, die vier Hindernisse K1--K4 und die Mellin-Abklinggrenze lassen sich getrennt untersuchen. Für jedes Ergebnis gelten die Voraussetzungen des jeweiligen Arguments.
+
+\subsection{Wann bestimmen diskrete Messwerte den Theta-Kern?}
+\label{sec:two-samples}
+
+Ein positiver gerader Kern kann eine Fourier-Transformierte mit nichtreellen Nullstellen haben. Für Verformungen des Riemannschen Kerns vergleiche man \href{https://sites.math.northwestern.edu/~auffing/papers/Newman.pdf\#page=4}{Newman, Satz~3}. Für eine Folge verschiedener Gamma-Approximationen beansprucht \href{https://rstation.ai/problems/riemann_hypothesis/papers/96}{\texttt{bramble\_trace}, Satz~1}, einfache Nullstellen mit vorgegebenen Grenzhöhen. Teil~III dieses Atlas untersucht endliche Kosinussummen. Hier fragen wir, wie viele \emph{exakte} Daten man bei einem einzigen glatten Kern festhalten kann.
+
+Schreibe $F_k(z)=\int_{\mathbb R}k(u)e^{izu}\,du$. Wir bezeichnen in diesem Abschnitt mit $h$ die \emph{beidseitige} Wahrscheinlichkeitsdichte zu $F_h=\Xi/\Xi(0)$, also die gerade Fortsetzung der halben Dichte aus Teil~III. Nach der \href{https://arxiv.org/pdf/1801.05914\#page=2}{Darstellung von Rodgers und Tao, (1)--(3)}, mit Argument $2z$ gilt
+\[
+ h(u)=\frac{2}{\Xi(0)}\sum_{n\ge1}
+ (2\pi^2n^4 e^{9u/2}-3\pi n^2 e^{5u/2}) e^{-\pi n^2e^{2u}} .
+\]
+Für $0\le a<\pi/4$ enthalte $\mathcal K_a$ alle geraden stetigen Wahrscheinlichkeitsdichten mit stetiger Fortsetzung auf $|\Im u|\le a$, holomorph im Innern für $a>0$, für die mit gewissen $C,c>0$ gilt
+\[
+ |k(x+iv)|\le C\exp(-c e^{2|x|})\quad (|v|\le a).
+\]
+Die Reihe konvergiert auf kompakten Teilmengen des offenen Streifens $|\Im u|<\pi/4$ normal. Für $x\ge0$ benutzt man $\cos(2v)\ge\cos(2a)>0$, für $x<0$ die Geradheit. Also liegt $h$ in jeder dieser Klassen. Auf der reellen Achse ist $h>0$ und $h(x)\asymp \exp(9|x|/2-\pi e^{2|x|})$.
+
+\begin{theorem}\label{thm:two-samples}
+Seien $\alpha>0$, $r\in\mathbb N$, $r\ge1$. Die Daten
+\[
+ F_h^{(\ell)}(i\alpha n),\qquad n=0,1,\ldots,\quad 0\le\ell<r,
+\]
+bestimmen $h$ in $\mathcal K_a$ genau dann eindeutig, wenn
+\begin{equation}\label{eq:threshold-sample}
+             a+\frac{\pi r}{\alpha}\ \ge\ \frac{\pi}{4}.
+\end{equation}
+Bei erfüllter Bedingung ist die Abtastung auf $\mathcal K_a$ injektiv. Bei $a=0$ genügen für die Eindeutigkeit von $h$ sogar positive gerade Vergleichsmaße mit den angegebenen Daten.
+
+Im Fall $a+\pi r/\alpha<\pi/4$ wähle $d,B>0$, eine ganze Zahl $m\ge1$, eine endliche Menge $S\subset\mathbb C$ und $0<\varepsilon<1$. Es gibt $L,T_*>0$ mit folgender Eigenschaft. Für jede Folge
+\[
+ T_j\in d(\mathbb Z+\tfrac12),\qquad T_1\ge T_*,\qquad
+ T_{j+1}-T_j\ge L,\qquad 0<b_j\le B \quad(j\ge1),
+\]
+gibt es ein positives reell analytisches $k\in\mathcal K_a$ mit denselben Daten wie $h$ und $\sup_{\mathbb R}|k/h-1|<\varepsilon$. Für $0\le \ell<m$ gilt zugleich
+\[
+ (F_k-F_h)^{(\ell)}=0\ \ \text{auf}\ d\mathbb Z\cup S,\qquad
+ (k-h)^{(\ell)}(\pm\tfrac12\log n)=0 \quad (n\ge1).
+\]
+Setze $Z=\{\pm T_j\pm i b_j:j\ge1\}$ mit unabhängigen Vorzeichen. Jede Stelle in $Z$ ist eine einfache Nullstelle von $F_k$. Wir können gleichzeitig $(\log k(\sqrt y))''<0$ für $y>0$ verlangen. Die Transformierte lässt sich sogar so wählen, dass außerhalb von
+\[
+ E=d\mathbb Z\cup i\alpha\mathbb Z\cup S\cup(-S)\cup\bar S\cup(-\bar S)
+\]
+alle Nullstellen einfach sind und außerhalb von $E\cup Z$ eine beliebige vorab gewählte abzählbare Menge frei von Nullstellen bleibt. Auf $E$ ist die Vielfachheit auf höchstens $\max(2m,r)$ beschränkt, mit endlich vielen Ausnahmen. Insbesondere können die gemeinsamen Nullstellen von $F_k$ und $\Xi$ mit $0<\Re z\le X$ bei Zählung mit der kleineren Vielfachheit auf $O(1+X)$ beschränkt werden.
+\end{theorem}
+
+Bei $a=0$ und $r=1$ ergibt sich $\alpha=4$ als Grenze. Unter $t=e^{2u}$ entsprechen die Messwerte den Potenzen $t^{\alpha n/2}$ bis auf Spiegelung. Hier greift der gewichtete Müntz-Satz von \href{https://math.bme.hu/~ahorvath/mu130503.pdf\#page=2}{Fuchs, wiedergegeben bei Horváth als Satz~B}, nach Skalierung mit einer hinreichend kleinen positiven Konstante. Für die Differenz $g$ zweier Dichten liegt nämlich $g(\tfrac12\log t)e^{c't}/(2t)$ bei kleinem $c'>0$ in $L^2(0,\infty)$. Für die Folge $\alpha n/2$ wächst die dortige Funktion $\Psi(R)$ wie $R^{4/\alpha}$. Für positive Maße führt auch \href{https://doi.org/10.1137/S0040585X9798631X}{Hardys Momentenbedingung} zu dieser Eindeutigkeitsaussage. Wir geben einen Beweis, der Ableitungen, Streifenbreite und den Gleichheitsfall zusammen erfasst.
+
+\begin{proof}
+\textit{Eindeutigkeit.} Für die Differenz $g$ zweier Dichten mit gleichen Daten setze $M(s)=\int e^{su}g(u)\,du$. Verschiebung der Integrationsgeraden auf die Höhe $a\,\mathrm{sgn}(y)$, nötigenfalls als Grenzübergang, gibt für $s=x+iy$, $x\ge0$,
+\[
+ |M(s)|\le C_0 C_1^x\,\Gamma(1+x/2)e^{-a|y|}.
+\]
+Dies folgt auf der positiven Halbachse durch die Substitution $v=c e^{2u}$ im reellen Majoranten, auf der negativen durch Integrierbarkeit. Bei einem positiven geraden Vergleichsmaß $\mu$ und $a=0$ benutzt man für $n=\lceil x/\alpha\rceil$ die Schranke $\int e^{x|u|}\,d\mu\le2 F_h(i\alpha n)$. Das Aufrunden kostet höchstens einen festen polynomialen Faktor, der in $C_0 C_1^x$ aufgeht. Insbesondere existieren die ganzen Transformierten.
+
+Die Daten und die Geradheit machen $H(s)=M(s)/\sin^r(\pi s/\alpha)$ ganz. Auf $x=\alpha(n+1/2)$ kommt im Exponenten der Abfall $\gamma=\pi r/\alpha$ hinzu. Gilt \eqref{eq:threshold-sample}, so ist für $u=X+iY$, $|Y|<\pi/4$,
+\[
+ G(u)=\frac1{2\pi}\int_{\mathbb R} H(x+iy)e^{-(x+iy)u}\,dy
+\]
+holomorph und unabhängig von der Wahl der positiven Halbgittergeraden. Für den Konturwechsel genügt $|\sin(\pi s/\alpha)|\ge|\sinh(\pi y/\alpha)|$ auf den horizontalen Seiten. Die Integration und Stirling liefern für $x\ge1$
+\[
+ |G(u)|\le\frac{C(C_2\sqrt{x}\, e^{-X})^x}{\pi/4-|Y|}.
+\]
+Für große $X$ wähle $x$ zwischen $\kappa e^{2X}$ und $2\kappa e^{2X}$ mit $C_2\sqrt{2\kappa}<1/2$. Dann ist der Zähler höchstens $C\exp(-c_2 e^{2X})$. Für $f(w)=G(\tfrac12\log w)$ mit dem Hauptzweig folgt
+\[
+ |f(w)|\le C(1+|w|)e^{-c_2|w|}\quad(\Re w\ge1),
+ \qquad \frac{\pi}{4}-\frac{|\arg w|}2\ge\frac{1}{2|w|}.
+\]
+Dies ist der kritische Halbebenenfall des \href{https://arxiv.org/pdf/math/0508425\#page=3}{Watson-Arguments von Gillam und Gurarii}. Für $\xi<0$ verschieben wir das Integral von $f(w)e^{\xi w}$ auf $\Re w=1$ beliebig weit nach rechts. Es verschwindet. Die Fourier-Transformierte von $t\mapsto f(1+it)$ ist auf einem Streifen holomorph und verschwindet damit identisch. Fourier-Eindeutigkeit gibt erst $f=0$, dann über $G$ und das Integral auf einer Halbgittergeraden $H=0$ und schließlich $g=0$.
+
+\textit{Korrekturen mit festen Messwerten.} Sei nun $a+\gamma<\pi/4$. Wähle
+\[
+ a<a_*,\qquad a_*+\gamma<\sigma<\beta<\beta'<\pi/4 .
+\]
+Wir arbeiten mit der Norm
+\[
+ \|g\|_*=\sup_{|v|\le a_* ,\,x\in\mathbb R}
+  |g(x+iv)|\,\exp\big((\pi+1)e^{2|x|}\big).
+\]
+Sei $Q$ ein von null verschiedenes reelles gerades Polynom mit Nullstellen mindestens der Ordnung $m$ auf $S$. Setze
+\[
+ P(z)=z^{r\bmod 2}Q(z)\sinh^r(\pi z/\alpha)\sin^{2m}(\pi z/d),
+ \quad q=\deg Q+(r\bmod 2).
+\]
+Die Multiplikation einer Transformierten mit $P$ erhält die reelle Geradheit und erzwingt die geforderten homogenen Daten auf beiden Gittern und auf $S$. Auf der Kernseite ist sie eine endliche Summe von Ableitungen bis Ordnung $q$ nach Verschiebungen $u\mapsto u+\lambda$ mit
+\[
+ \lambda\in\Lambda=
+ \{2\pi l/d+i\pi (r-2j)/\alpha:\ -m\le l\le m,\ 0\le j\le r,\ l,j\in\mathbb Z\}.
+\]
+Tatsächlich entspricht $i\partial_u$ dem Faktor $z$ und eine Verschiebung dem Faktor $e^{-iz\lambda}$. Die folgenden Funktionen erlauben den nötigen Konturwechsel.
+
+Wähle eine ganze Zahl $N$ mit $2N\ge m+q$ und setze
+\[
+ W(u)=e^{-C\cosh(2u)}
+ \prod_{\lambda\in\Lambda}\prod_{\nu=\pm1}
+ \sin^{2N}\!\big(\pi e^{2\nu(u-\lambda)}\big).
+\]
+Die Menge $\Lambda$ ist unter Spiegelung und Konjugation invariant. Also ist $W$ ganz, gerade, auf der reellen Achse nichtnegativ und nicht identisch null. In jedem Punkt $\lambda\pm\tfrac12\log n$ verschwindet $W$ mindestens zur Ordnung $2N$. Nach Verschiebung und Ableitung bleiben die geforderten Kernnullstellen der Störung bestehen.
+
+Im Streifen $|\Im u|\le\beta'$ ist das Produkt der Sinusfaktoren betragsmäßig höchstens $\exp(C_N e^{2|\Re u|})$, denn $|\sin z|\le e^{|\Im z|}$. Hingegen ist $\Re\cosh(2u)\ge\tfrac12\cos(2\beta')e^{2|\Re u|}$. Wir können daher $C$ so groß wählen, dass für $p=0,1,2,3$ alle Ableitungen bis Ordnung $q$ von $u^pW(u)$ im Streifen $|\Im u|\le\beta$ folgende Schranke erfüllen
+\[
+ C'\exp(-A e^{2|\Re u|}),\qquad A>(\pi+1)e^{4\pi m/d}.
+\]
+Hier wendet man die Cauchy-Abschätzung mit festem Radius $\eta<\beta'-\beta$ an und berücksichtigt $e^{2|\Re (u+w)|}\ge e^{-2\eta}e^{2|\Re u|}$ für $|w|\le\eta$. Für $T>0$ nehmen wir die vier Funktionen
+\[
+ U_{p,T}(u)=u^p W(u)
+ \begin{cases}\cos(Tu)& p=0,2,\\ \sin(Tu)& p=1,3.\end{cases}
+\]
+Sei $g_{p,T}$ die soeben beschriebene Korrektur mit $F_{g_{p,T}}=P F_{U_{p,T}}$. Da $|\Re\lambda|\le 2\pi m/d$ und $|\Im\lambda|\le\gamma$, ergibt die Produktregel
+\begin{equation}\label{eq:cost-kernel}
+ \|g_{p,T}\|_*\le C''(1+T)^q e^{(a_*+\gamma)T}.
+\end{equation}
+
+\textit{Vier reelle Bedingungen bis an die reelle Achse.} Für eine in einer Umgebung des Segments $[T,T+ib]$ holomorphe Funktion $J$, die nahe $T$ reelle Werte auf der reellen Achse annimmt, benutzen wir bei $z=T+ib$ die Daten
+\[
+ \mathcal A_{T,b}J=
+ \left(\Re J(z),\ \frac{\Im J(z)}b,\ \frac{\Im J'(z)}b,\
+ \frac{\Im J(z)/b-\Re J'(z)}{b^2}\right).
+\]
+Für $b\downarrow0$ ergibt sich $(J,J',J'',J'''/3)(T)$. Die Norm ist für $0<b\le B$ durch ein konstantes Vielfaches des Maximums der Ableitungen bis Ordnung drei auf dem Segment beschränkt. Die vierte Komponente ist beispielsweise
+\[
+ b^{-3}\int_0^b s\int_0^s\Re J'''(T+it)\,dt\,ds .
+\]
+
+Setze $K_p=F_{u^pW}$. In $F_{U_{p,T}}(T+w)$ ist der vom Abstand $2T$ freie Anteil $K_p(w)/2$ für gerades $p$ und $iK_p(w)/2$ für ungerades $p$. Diese vier Anteile liefern unter $\mathcal A_{0,b}$ eine gleichmäßig invertierbare reelle Matrix für $0\le b\le B$. Bei null folgt dies aus der positiven definiten Momentenmatrix $(\int u^{i+j}W(u)\,du)_{0\le i,j\le3}$ nach Skalierung von Zeilen und Spalten. Für $b>0$ können wir Wert und Ableitung direkt verwenden. Mit $M_p=\int u^pW(u)e^{bu}\,du$ haben die beiden Blöcke bis auf nichtverschwindende Faktoren die Determinanten
+\[
+ M_0 M_3-M_1 M_2,\qquad M_1 M_4-M_2 M_3 .
+\]
+Beide sind positiv. Auf $u>0$ sind sie bis auf positive Faktoren die Kovarianzen von $u^2$ mit $u\tanh(bu)$ bzw.\ $u\coth(bu)$ für die normierten Gewichte $W\cosh(bu)$ bzw.\ $uW\sinh(bu)$. Die drei Funktionen sind streng wachsend. Für die letzte benutzt man $\sinh(2v)>2v$ für $v>0$. Stetigkeit und Kompaktheit liefern die gleichmäßige Schranke für die Inversen.
+
+\textit{Gleichzeitige Interpolation.} Wir suchen $k=h+g$ mit
+\[
+ g=\sum_{j\ge1}\sum_{p=0}^3 c_{jp}g_{p,T_j},\qquad
+ \|c\|_\sigma=\sup_j e^{\sigma T_j}\max_p |c_{jp}|<\infty .
+\]
+Wir verlangen
+\begin{equation}\label{eq:kernel-jets}
+ \mathcal A_{T_j,b_j}(F_k/P)
+       =(0,0,e^{-\beta T_j},0),\qquad j\ge1.
+\end{equation}
+Auf den Vertikalsegmenten bleibt der Sinusfaktor von $P$ betragsmäßig mindestens eins. Der Hyperbelsinus wächst exponentiell mit $T_j$. Für große $T_*$ liegen auch die endlich vielen Nullstellen von $z^{r\bmod 2}Q(z)$ fern. Die Untergrenze für den Betrag von $P$ bleibt in einer festen Umgebung der Segmente positiv. Die Konturverschiebung für $h$ und die Cauchy-Abschätzung geben daher $\mathcal A_{T_j,b_j}(F_h/P)=O(e^{-\beta T_j})$, gleichmäßig in $b_j$.
+
+Die Blöcke des linearen Systems für $c$ sind die vier Spalten $\mathcal A_{T_j,b_j}F_{U_{p,T_l}}$. Für $j=l$ haben wir den Hauptblock soeben invertiert. Die übrigen Terme, einschließlich der Gegenfrequenz auf der Diagonalen, haben Norm
+\[
+ O\left(\mathbf1_{j\ne l} e^{-\beta |T_j-T_l|}
+     + e^{-\beta(T_j+T_l)}\right).
+\]
+Das folgt für $K_p$ und die ersten drei Ableitungen durch Konturverschiebung um $\pm i\beta$. Im gewichteten Raum multipliziert man mit $e^{\sigma(T_j-T_l)}$. Die Zeilensummen der Restblöcke sind damit höchstens
+\[
+ C\left(\sum_{n\ge1}e^{-(\beta-\sigma)nL}
+     +e^{-2\beta T_*}\sum_{n\ge0}e^{-(\beta+\sigma)nL}\right).
+\]
+Wähle erst $L$, dann $T_*$ groß. Eine Neumann-Reihe löst das System mit $\|c\|_\sigma\ll e^{-(\beta-\sigma)T_*}$. Wegen \eqref{eq:cost-kernel} konvergiert die Reihe für $g$ in der angegebenen Norm mit beliebig kleiner Summe der Normen. Sie konvergiert lokal gleichmäßig im offenen Streifen, die Fourier-Transformierten mit allen Ableitungen lokal gleichmäßig in der Ebene. Dies rechtfertigt den Ansatz und erhält alle homogenen Bedingungen. Die Schranke für $h$ liefert die gewünschte relative Nähe und Positivität. Der Wert bei null gibt die Normierung. Nach \eqref{eq:kernel-jets} verschwindet $F_k/P$ an der vorgeschriebenen Stelle mit Ableitung $ib_j e^{-\beta T_j}\ne0$.
+
+\textit{Erhalt der Krümmung.} Nach \href{https://arxiv.org/pdf/1309.0055\#page=11}{Csordas, Satz~4.2(b) und Bemerkung~4.3(a)}, gilt für $H_0(y)=\log h(\sqrt y)$ die strikte Ungleichung $H_0''(y)<0$ bei $y>0$. Der dortige Kern bei $u/2$ ist bis auf einen positiven Faktor $h(u)$. Bei null ist $H_0$ reell analytisch. Sei $s$ die endliche Verschwindungsordnung von $H_0''$ bei null, gegebenenfalls $s=0$. Wähle oben $N$ so groß, dass $2N-q\ge 2(s+3)$ gilt. Weil $0=\tfrac12\log 1$ zu den Kernpunkten gehört, gilt nahe null
+\[
+ \left(\log\frac{k(\sqrt y)}{h(\sqrt y)}\right)''
+          =O(\|g\|_*y^{s+1}).
+\]
+Dazu entwickelt man den geraden Quotienten $g/h$ auf einer festen kleinen Kreisscheibe und benutzt die Cauchy-Abschätzung. Für $y\to\infty$ gibt der erste Reihenterm $H_0''(y)\sim-\pi e^{2\sqrt y}/y$. Die übrigen Terme sind relativ zum ersten auch nach zweimaliger Ableitung doppelt exponentiell klein. Dasselbe gilt für $g/h$ und seine ersten beiden Ableitungen mit Faktor $O(\|g\|_*)$, wie man für $g$ mit festem Cauchy-Radius $\delta<a_*$ und $(\pi+1)e^{-2\delta}>\pi$ sieht. Auf dem verbleibenden kompakten Intervall genügt gleichmäßige Kleinheit in $C^2$.
+
+\textit{Freie Wahl außerhalb der vorgeschriebenen Stellen.} Nenne die bisherige Lösung $k_0$. Wir konstruieren weitere Störungen mit homogenen Daten auch in \eqref{eq:kernel-jets}. Für die Fortsetzung der vier reellen Bedingungen sei $\mathcal B_j$ die komplexlineare Form von $\mathcal A_{T_j,b_j}$, bei der wir die Real- und Imaginärteile von $J$ bzw.\ $J'$ durch
+\[
+ (J_++J_-)/2,\qquad (J_+-J_-)/(2i),
+ \quad J_\pm=J(T_j\pm ib_j),
+\]
+ersetzen, bei $J'$ entsprechend. Die Ableitungsschranke gilt nun auf dem symmetrischen Segment. Dies folgt auch durch Zerlegung in zwei Funktionen, die auf der reellen Achse reell sind. Sei $\mathcal L(U)=(\mathcal B_j F_U)_j$ und $\mathcal M$ die soeben invertierte Blockmatrix mit Spalten $\mathcal L(U_{p,T_l})$. Für $v\in\mathbb R$ setze
+\[
+ U_v(u)=W(u)\cos(vu),\qquad
+ V_v=U_v-\sum_{l,p}(\mathcal M^{-1}\mathcal L(U_v))_{lp} U_{p,T_l}.
+\]
+Dann ist $\mathcal L(V_v)=0$. Die Störung mit Transformierter $P F_{V_v}$ hat endliche Norm $\|\cdot\|_*$ und bewahrt alle verlangten Daten. Auf kompakten Mengen komplexer $v$ sind die Zeilen von $\mathcal L(U_v)$ gleichmäßig $O(e^{-\beta T_j})$, wie zuvor durch Konturverschiebung. Nach der summierbaren Schranke für die Kernkorrekturen konvergieren deren endliche Summen daher lokal gleichmäßig in $v$ bezüglich $\|\cdot\|_*$. Insbesondere ist $v\mapsto F_{V_v}(z_0)$ für festes $z_0$ ganz.
+
+Für $z_0\notin Z$ ist diese Funktion nicht identisch null. Sonst wäre für alle reellen $v$
+\[
+ F_{U_v}(z_0)=\sum_j a_j\,\mathcal B_j F_{U_v},\qquad
+ a=\big(F_{U_{p,T_l}}(z_0)\big)_{lp}\mathcal M^{-1},
+\]
+wobei die Viererzeilen $a_j$ absolut summierbar sind. In der Tat fallen die Einträge vor der Multiplikation wie $O_{z_0}(e^{-\beta T_l})$. Die Neumann-Reihe hat auch ohne Gewichte gleichmäßig beschränkte absolute Zeilensummen und liefert auf dem gewichteten Raum dieselbe Inverse. Fourier-Eindeutigkeit in $v$ und Kürzen von $W$ ergeben daher
+\begin{equation}\label{eq:cos-blocks}
+ \cos(z_0u)=\sum_j a_j\,\mathcal B_j[z\mapsto\cos(zu)] .
+\end{equation}
+Der Übergang ist zulässig, weil die Viererblöcke durch $C(1+|u|^3)e^{B|u|}$ beschränkt sind, beide Integranden in der Kosinustransformation gerade sind und die isolierten Nullstellen von $W$ durch Stetigkeit überbrückt werden.
+
+Die Laplace-Transformation auf $u\ge0$ ersetzt $\cos(zu)$ durch $p/(p^2+z^2)$, zunächst für $\Re p>\max(B,|\Im z_0|)$. Rechts erhält man eine meromorphe Funktion von $p$ mit möglichen Polen nur in $iZ$. Denn auf jedem Kompaktum der $p$-Ebene sind die Blöcke der hinreichend fernen Segmente wegen der Ableitungsschranke $O(T_j^{-2})$. Die endlich vielen übrigen Blöcke sind rationale Funktionen. Links liegt ein Pol bei $p=i z_0$, auch bei $z_0=0$. Dies widerspricht der eindeutigen Fortsetzung.
+
+Wir wählen $v$ außerhalb einer abzählbaren Ausnahmemenge, sodass $F_{V_v}$ außerhalb von $Z$ an allen folgenden Stellen ungleich null ist. Wir nehmen die vorgegebene abzählbare Menge, die Nullstellen von $F_{k_0}$ und ganz $E$ einschließlich null. Wir haben $T_*$ so groß gewählt, dass $Z\cap E=\varnothing$, und wählen $Q$ ohne weitere Nullstellen. Für
+\[
+ F_k=F_{k_0}+\lambda J,\qquad J=P F_{V_v},
+\]
+bewahrt ein hinreichend kleines reelles $\lambda$ alle strikten Norm- und Krümmungsschranken. Außerhalb von $E\cup Z$ gibt es keine gemeinsamen Nullstellen von $F_{k_0}$ und $J$. Dort schließt jeder vorgeschriebene Punkt höchstens ein $\lambda$ aus. Eine mehrfache Nullstelle müsste außerdem eine Nullstelle von $F_{k_0}'J-F_{k_0}J'$ sein. Diese Funktion verschwindet nicht identisch, denn $J(0)=0$, $F_{k_0}(0)=1$ und $J\not\equiv0$. Auch dafür gibt es folglich nur abzählbar viele verbotene Parameter. In $Z$ sind die ersten Ableitungen unverändert. In $E$ ist, mit höchstens einer weiteren Ausnahme pro Punkt,
+\[
+ \operatorname{ord}_z F_k=
+ \min\{\operatorname{ord}_z F_h,\operatorname{ord}_z P\},
+\]
+weil $F_{k_0}-F_h$ durch $P$ teilbar ist und $F_{V_v}$ dort nicht verschwindet. Wir ergänzen die vorgeschriebene abzählbare Menge um alle Nullstellen von $\Xi$ und schließen auch den höchstens einen Parameter mit $F_k\equiv F_h$ aus. Dann können bei positiven Realteilen nur die Punkte von $Z$, das reelle Gitter und eine endliche Menge gemeinsame Nullstellen liefern. Dies gibt die behauptete Schranke.
+\end{proof}
+
+\paragraph{Vergleich mit der Interpolation an Zeta-Nullstellen.} Die \href{https://arxiv.org/pdf/1404.3080\#page=1}{Riemann--von-Mangoldt-Formel} gibt für $\Xi$ in demselben Bereich asymptotisch $X\log X/(2\pi)$ Nullstellen mit Vielfachheit. Man kann also fast alle Vielfachheiten verlieren. Für $f=F_k-F_h$ gilt bei der Konvention mit $e^{-2\pi i x\xi}$
+\[
+ \widehat f(\xi)=2\pi (k-h)(2\pi\xi),\qquad
+ \widehat f\left(\frac{\log n}{4\pi}\right)=0 \quad (n\ge1).
+\]
+Die gerade Funktion $f$ liegt in der Klasse $H_1$ von \href{https://arxiv.org/pdf/2005.02996\#page=3}{Bondarenko, Radchenko und Seip, Korollar~1.1(i)}. Tatsächlich fällt $f$ in jedem festen horizontalen Streifen durch Konturverschiebung um $\pm ia_*/2$ exponentiell ab. Nach dem Korollar würde die Erhaltung aller ursprünglichen Nullstellen mit ihren Vielfachheiten zusammen mit diesen Fourier-Daten bereits $f=0$ erzwingen.
+
+Die Realteile kann man in einer arithmetischen Progression wählen und die Höhen so, dass jede Höhe in $[0,B]$ Häufungswert ist. Selbst die Werte des Kerns bei allen $\log n$ bleiben erhalten, denn dies sind die Indizes $n^2$ in der feineren Folge. Diese punktweisen Daten stellen weder ein Eulerprodukt noch die vollständige explizite Formel her. Die Gegenkerne verändern die Transformierte. Die Nullstellen von $\Xi$ bleiben von der Konstruktion unberührt.
+
+% =============================================================================
+\section{Hypothesen-Korrekturen im iterativen Forschungsprozess}
+\label{sec:sammler-disziplin}
+% =============================================================================
+
+Die iterative Entwicklung brachte mehrere Hypothesen-Korrekturen hervor,
+die hier als Dokumentation ehrlicher Forschungspraxis festgehalten werden
+(Sammler-Disziplin).
+
+\subsection{GF1-Korrekturkette (Iterationen 15--29)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+{\fontsize{9.5}{11.1}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}Y{.08\linewidth}Y{.398\linewidth}Y{.475\linewidth}@{}}
+\toprule
+\textbf{Iter.} & \textbf{Hypothese} & \textbf{Status} \\
+\midrule
+15 & $C_m\approx8$ universell (historische Hypothese) & berichtete Audit-Zurückweisung (Randeffekt); hier kein neuer Beweis \\
+18 & $C_m(\lambda=5)\approx4{,}3$ (historische Hypothese) & berichtete Zurückweisung (kein Plateau); endlicher Datenbericht \\
+19 & $\mathrm{sLI}\sim1/N$ (historische Hypothese) & berichteter endlicher Fit ohne $\lambda$-Skalierung; keine bewiesene Asymptotik \\
+20 & $N\cdot\mathrm{sLI}\approx329$ universell (historische Hypothese) & berichtete Audit-Zurückweisung; hier nicht neu bewiesen \\
+\textbf{27} & $\mathbf{\mathrm{sLI}=C^*\,\lambda/(NL)+o(\cdot)}$ (Kandidatenhypothese) & endlicher Fit für $\lambda=5,7$ berichtet, $C^*=64\pi^2/3$; Little-$o$ und Faktor~16 unbewiesen \\
+28 & $\lambda=3$ All-$\lambda$-Prüfung & berichteter Niedrigband-Ausreißer; separater Zwei-Regime-Guardrail, kein All-$\lambda$-Satz \\
+29 & $\lambda=11$-Diskriminator und berichteter Endpoint-Kern-Audit & $C_{\mathrm{eff}}\approx168$ bei $N=200$; berichtete Zurückweisung einer Faktorisierung, deren genaue Audit-Prämissen noch beizubringen sind \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+
+\subsection{\texorpdfstring{B-1-Korrekturen und RH-neutrale Form von $c_\Xi$}{B-1-Korrekturen und RH-neutrale Form von cXi}}
+
+Teil~III beweist $c_\Xi=-\frac12\sum_\rho(\rho-\tfrac12)^{-2}$ mit Vielfachheiten und absoluter Konvergenz. Die ältere Summe $\sum_{\gamma>0}\gamma^{-2}$ über positive Ordinaten auf der Geraden ist unter RH gerechtfertigt. Die volle Nullstellensumme folgt ohne diese Voraussetzung aus dem Hadamard-Produkt.
+
+
+\subsection{Der Relative-Determinante-Bypass: vorgeschlagen und widerlegt (2026)}
+
+In der Phase 2026 wurde die relative Determinante (Krein-Spektral-Shift)
+$-\partial_z\log[\det(A-z)/\det(A^0-z)]$ intern als die ,,richtige Technologie``
+vorgeschlagen, um den Euler-Pol-Kamm in der oberen Halbebene zu entfernen und so die
+Fortsetzungs-Wand zu umgehen (\cref{rem:wall-folklore}). Ein anschließender Test am
+echten Connes--Moscovici-Prolaten-Hintergrund widerlegte dies als Bypass in
+diesem Referenzmodell: der Kanal $-\partial_z\log D_0(z)$ des prolaten Hintergrunds,
+$D_0(z)=\det_{\mathrm{reg}}(A^0-z)$, wurde als Herglotz (kammfrei) berichtet, sodass
+nichts zu kürzen ist (sofern beide regularisierten Determinanten existieren, $D_{\mathrm{voll}}=D_{\mathrm{Euler}}\,D_0$ im relevanten Gebiet gilt und dort $D_0\neq0$ ist, mit $D_0(z)=\det_{\mathrm{reg}}(A^0-z)$ für den prolaten Hintergrund; dann behält $D_{\mathrm{voll}}/D_0=D_{\mathrm{Euler}}$
+den Kamm), und die dort untersuchte kammfreie Alternative, ein selbstadjungierter
+Prim-Faktor, wurde als die zu beweisende Nullstellenlage voraussetzend berichtet
+(Selbstadjungiertheit allein macht einen Prim-Faktor nicht RH-äquivalent; andere
+Auswege sind nicht ausgeschlossen). Der Vorschlag wird daher als Bypass
+zurückgezogen. Die oben formulierte Konvergenz normierter Determinanten bleibt ein eigenes Vergleichsziel.
+
+Eine zweite Korrektur: ein internes Phasen-Lemma
+$\Theta_\sigma=\xi(\sigma-\mathrm{i}z)/\xi(\sigma+\mathrm{i}z)$ war vorzeichenfalsch
+(seine Pole kommen aus dem Nenner, sodass es unter RH Pole \emph{hat}); das korrekte
+Objekt ist die reziproke Phase
+$\widehat\Theta_\sigma=\xi(\sigma+\mathrm{i}z)/\xi(\sigma-\mathrm{i}z)$, mit
+RH~$\Leftrightarrow\widehat\Theta_\sigma$ polfrei in der oberen Halbebene für alle
+$\sigma>\tfrac12$.
+
+
+\subsection{Wert der Korrektur-Dokumentation}
+
+Die Korrektur-Dokumentation hält Selbstkorrekturen des Programms fest,
+keine neue Validierung seiner asymptotischen Behauptungen.
+Die GF1-Historie führt vom historischen Vorschlag $C_m\approx8$ über
+Zwischenfits zum $\lambda=5,7$-Kandidaten
+$\mathrm{sLI}\sim C^*\lambda/(NL)$.
+Diese Formel bezeichnet einen berichteten endlichen Benchmark, kein
+etabliertes Skalierungsgesetz oder Little-$o$-Theorem.
+Der separate $\lambda=3$-Sweep und der offene $\lambda=11$-Diskriminator
+einschließlich $C_{\mathrm{eff}}\approx168$ bei $N=200$ bleiben
+ungeklärte Regimediagnostiken. Kern-/Faktor-16-Herleitung und Restkontrolle
+werden weiterhin benötigt.
+Die gesonderte $c_\Xi$-Korrektur oben dokumentiert die Entfernung einer
+RH-spezialisierten Annahme aus dieser Konstante; sie validiert den GF1-Fit nicht.
+
+
+% =============================================================================
+\section{Update (v3.2): Der RH/abc-Archimedische-Masse-Crosswalk}
+\label{sec:v32-abc}
+% =============================================================================
+
+Eine problemübergreifende Linie, die informell neben den Routen dieser
+Serie mitgeführt wurde, wurde zwischen Juni und August 2026 zum Abschluss
+auditiert. Sie wird hier in Teil~IV dokumentiert und nicht beim spektralen
+Material von Teil~III~\cite{Geiger2026partIII}, weil sie eine Brücke
+zwischen RH und einer zweiten Vermutung betrifft und keine Route innerhalb
+der RH-Landschaft selbst.
+
+Der Crosswalk (Registerbezeichnung~B2, Stand~V1.1) verglich die
+archimedischen Masseobjekte beider Seiten: auf der RH-Seite $\mu_-$, eine
+signierte dimensionslose Negativmasse, gegen auf der abc-Seite $\Omega_E$,
+eine positive N\'eron-Periode. Bestätigt ist allein eine strukturelle
+Analogie --- die beiden sind keine Instanzen eines gemeinsamen Objekts, und
+es ergab sich keine gemeinsame Normalisierung, unter der sie quantitativ
+vergleichbar wären. Ein begleitendes Kandidaten-Audit prüfte vier
+Vorschläge für ein solches gemeinsames Objekt, nämlich den
+Connes--Consani-Trace, die Yuan--Zhang-Höhenpaarung, die
+Frey-Perioden-Loghöhe und einen formalen Container, und stellte fest, dass
+keiner von ihnen die vier Brückenpflichten erfüllt. Das Audit stützt sich
+auf fünf gebundene Quellen mit Produzenten- und Prüferquoten von je
+$19/19$, fail-closed. Die Folge für die Landschaft ist, dass die Brücke
+RH\,$\leftrightarrow$\,abc \emph{als Sprachanalogie} erschöpft ist: Ein
+Nachfolger müsste ein normalisiertes gemeinsames $H_\infty$ mit typisiertem
+Träger, beiden Realisierungen, kompatiblen Normalisierungen und zwei
+nichtzirkulären Ungleichungen liefern. Claim-Grenze: Geschlossen wird hier
+die geprüfte Kandidatenliste und die Analogielesart der Brücke --- keine
+der beiden Vermutungen wird widerlegt, und ein Objekt außerhalb der vier
+geprüften Kandidaten ist ungeprüft, nicht ausgeschlossen.
+
+
+% =============================================================================
+\section{Zusammenfassung}
+\label{sec:summary}
+% =============================================================================
+
+Die endlichen Galerkin-Daten bestimmen das volle Spektrum nicht. Teil~II beweist eine negative Richtung für eine einzelne normierte Verschiebung in drei Moden. Teil~III konstruiert endliche Summen mit Streifenschranke und fernen nichtreellen Nullstellen. Beide Ergebnisse lassen den jeweiligen Grenzübergang offen. Die vier Tests trennen den reflektierten Kern aus \cref{prop:os-inertia} vom gewöhnlichen Weil-Test und benennen die Grenzen des naiven Möbius-Operators, des Toeplitz-Symbols und der relativen Determinante.
+Drei externe Entwicklungen sind inzwischen formal geprüft. Der Artin-Satz entscheidet die Vorzeichen in unserem $A_5$-Test. \Cref{prop:twelfth} gibt eine Äquivalenz zur Lageaussage für jeden Körper. Die unabhängigen Abschätzungen der eigenen Wege bleiben offen.
+Die Hypothesen-Korrektur-Dokumentation schafft Transparenz, keinen Beweis
+der verbleibenden Kern-, Konvergenz- oder Spektralaussagen.
+Der komprimierte Atlas und die Gesamtbewertung folgen in
+Teil~V~\cite{Geiger2026partV}.
+
+
+\bigskip
+\noindent\textbf{Danksagungen.} Berechnungen wurden auf einem
+Mac~Studio (Apple M1~Max, 32~GB) und einem Hetzner CCX13 Cloud-Server
+(2~dedizierte vCPU, 8~GB) durchgeführt. Die Intervallarithmetik-Bibliothek
+mpmath wurde von Fredrik Johansson entwickelt.
+
+
+\section*{KI-Offenlegung}
+KI-Systeme trugen zur Konzeption, Quellenrecherche, mathematischen Analyse, Beweisarbeit, numerischen Prüfung, Textfassung, Übersetzung und zum Satz bei. Für die Dezemberfassung verglich Codex die archivierten Quellen mit den kompilierten Abhängigkeitsdaten und erstellte die Lean-Entwicklung. Gemini prüfte unabhängig die Lean-Spezifikationen und ausgewählte mathematische Argumente. Die Begleitdateien halten Fassungen, Rechnungen, Prüfsummen und den jeweiligen Prüfumfang fest. Claude unterstützte die Literatursuche und die fachliche Gegenprüfung. Externe Prüfberichte betreffen die drei veröffentlichten Entwicklungen.
+
+
+\bibliographystyle{plain}
+\bibliography{fst-rh-references}
+
+\end{document}

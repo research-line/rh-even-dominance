@@ -1,0 +1,6 @@
+ExtendedRiemannHypothesis.statement : ExtendedRiemannHypothesis.Statement
+ScaleExclusion.uniform {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] (distribution : Chebotarev K)
+  (Q : DigitPrime K) (size : 1000000 ≤ Q.q) (param : ScaleParams) :
+  ∀ᶠ (s : Scale Q.q param) in Scale.large Q.q param, ∀ (h : Gal(K/ℚ)), ¬s.Excess h
+'ScaleExclusion.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtendedRiemannHypothesis.statement' depends on axioms: [propext, Classical.choice, Quot.sound]

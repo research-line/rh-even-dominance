@@ -1,0 +1,22 @@
+Spiegelschritt 0 neue Punkte 6 Höhen {1: 6}
+Spiegelschritt 1 neue Punkte 24 Höhen {3: 24}
+Spiegelschritt 2 neue Punkte 120 Höhen {5: 24, 7: 48, 9: 24, 11: 24}
+Spiegelschritt 3 neue Punkte 600 Höhen {9: 48, 11: 48, 13: 48, 15: 48, 17: 72, 19: 72, 21: 48, 25: 96, 27: 24, 29: 48, 33: 24, 41: 24}
+Eine Packung, Tiefe 0 Kugeln 4 Berührungen 6
+Eine Packung, Tiefe 1 Kugeln 8 Berührungen 18
+Eine Packung, Tiefe 2 Kugeln 20 Berührungen 54
+Eine Packung, Tiefe 6 Kugeln 1460 Berührungen 4374
+Nenner 1 Punkte 6
+Nenner 3 Punkte 24
+Nenner 5 Punkte 24
+Nenner 7 Punkte 48
+Nenner 9 Punkte 72
+Nenner 11 Punkte 72
+Nenner 13 Punkte 72
+Nenner 15 Punkte 96
+Nenner 17 Punkte 96
+Nenner 19 Punkte 120
+Nenner 21 Punkte 192
+Nenner 23 Punkte 144
+Nenner 25 Punkte 120
+Übereinstimmung bis Höhe 201 für 66822 verschiedene Punkte.

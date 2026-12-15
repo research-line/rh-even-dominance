@@ -1,0 +1,453 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={Die Riemannsche Vermutung: Conclusio (Teil V)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, Dezember 2026},pdflang={de-DE},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=3em
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[capitalise,noabbrev,ngerman]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Korollar}
+\newtheorem{conjecture}[theorem]{Vermutung}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\title{Die Riemannsche Vermutung: Conclusio\\[4pt]
+\large Teil~V einer fünfteiligen Serie}
+\author{Lukas Geiger\\
+\small Bernau, Deutschland\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlasfassung 3.5 --- 15. Dezember 2026}
+
+\begin{document}
+\overfullrule=0pt
+\maketitle
+\begingroup\small
+\subsection*{Drei ausgewählte Entwicklungen mit extern geprüften Lean-Zielen}
+\textbf{Alpöge I.}
+Am 20.~November beschrieb Levent Alpöge, wie eine Kette automorpher Theta-Lifts die Vielfachheit im Verfahren von Stepanov ersetzt. Für eine mit der von-Mangoldt-Funktion gewichtete Summe der Länge $X$ wählt er eine Kette der Größenordnung $\sqrt X$. Die fünf von Andrew Sutherland geprüften formalen Ziele betreffen die Zetafunktion von Riemann und Dirichlet-$L$-Funktionen. Sein Bericht dokumentiert die erfolgreiche Prüfung aller 175\,187 Module sowie den Vergleich mit den vorgegebenen Aussagen. Die kürzere Fassung vom 25.~November bleibt dieser Route zugeordnet \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Die 41 Aufgaben vom 7.~Dezember liegen nun mit Beweisen vor. Für das von Alpöge, einem anonymen Mitautor und Claude entwickelte Projekt \texttt{project-zeros} meldet Sutherland den erfolgreichen Abschluss aller Prüfungen. Die erweiterte Riemannsche Vermutung (ERH) für Zahlkörper folgt dort aus einer Abschätzung für Frobeniusklassen auf zwei Skalen und einer Funktionalgleichung. Teil~IV verfolgt die Abschätzung bis zu den Modulen \texttt{M40988} und \texttt{M29208} in Quellarchiv~12. Das Projekt behandelt auch die Holomorphie der Artin-Funktionen und zwei Fassungen der Dedekind-Vermutung \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Die Familie~384 verbindet einen Primzahlüberschuss in bestimmten Frobeniusklassen mit Abschätzungen an Tensoren. Der Prüfbericht umfasst die beiden formalen Aufgaben zur erweiterten Riemannschen Vermutung (ERH) und zu Hecke- und Artin-Funktionen. Der Vergleich der formalen Ziele und ihre mathematische Interpretation sind getrennte Prüfschritte. Insbesondere reicht die Lageaussage über mögliche Pole auf der kritischen Geraden allein für die Artin-Holomorphie nicht aus \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{Lesart.}
+Wir verwenden diese Prüfberichte als externe Quellen. Eine Folgerung aus RH lässt sich mit einem externen Beweis gewinnen. Für einen unabhängigen Weg zur RH muss die betreffende Abschätzung aus den eigenen Voraussetzungen folgen. Teil~IV vergleicht die Wege und die Lean-Spuren, Teil~V fasst sie zusammen. Den separaten Spurformelentwurf von Masullo führen wir wegen der von Vakil gemeldeten Einwände weiterhin als ungeklärt \cite{Vakil2026masullo}.
+
+Mit RH als Voraussetzung gelten die Abschätzung von Koch und die Li-Vorzeichen. Der Schwellenwertsatz von Newman und das Ergebnis von Rodgers und Tao \cite{RodgersTao2020} liefern dann $\Lambda=0$. Bei $c_\Xi$ setzt nur die Darstellung durch positive Ordinaten RH voraus.
+
+\subsection*{Bedeutung für diesen Teil}
+Die drei internen Programme haben eigene offene Voraussetzungen. Ihre logische und analytische Unabhängigkeit ist ungeklärt. Die skalare Wachstumsschranke allein lieferte die Energieschranke für Primfenster nicht. Die Tabelle vergleicht die Programme mit drei formal geprüften externen Entwicklungen.
+\clearpage
+\endgroup
+
+
+\begin{abstract}\footnotesize
+Dieses Paper schließt eine fünfteilige Untersuchung der Riemannschen
+Vermutung durch Spektralanalyse, arithmetische Thermodynamik und die
+Weil'sche quadratische Form ab:
+\begin{description}[font=\bfseries,leftmargin=2em]
+  \item[Teil~I \cite{Geiger2026partI}:] Grundlagen und Obstruktionen.
+  \item[Teil~II \cite{Geiger2026partII}:] Even Dominance (Zweig~A).
+  \item[Teil~III \cite{Geiger2026partIII}:] Spektrale Routen
+    (Zweige~B und~Z).
+  \item[Teil~IV \cite{Geiger2026partIV}:] Routenübergreifende Synthese.
+  \item[Teil~V (dieses Paper):] Conclusio.
+\end{description}
+
+Die drei internen Programme bleiben offen. Wir ordnen den Beweisstand anhand von vier Unterscheidungen. Der endliche Anteil der Li-Koeffizienten wird bei $156$ negativ, die volle Summe bleibt dort positiv. Eine negative Richtung in der Differenzmatrix ab drei Moden ist verträglich mit gleichen Spektren der beiden unkomprimierten Verschiebungsanteile. Eine neue Kosinussumme erfüllt die angestrebte Streifenschranke für hinreichend große Abschnitte und hat trotzdem nichtreelle Nullstellen. Und der neue Test bei zwölften Potenzen ist äquivalent zur Lageaussage für die Dedekind-Zetafunktion, seine arithmetische Voraussetzung bleibt für einen eigenständigen Beweis offen. Die Statusangaben beziehen sich jeweils auf die angegebene Konstruktion.
+\emph{Forschungsentwurf, 15.~Dezember 2026.} Für die drei externen Entwicklungen beziehen wir uns auf die laut den jeweiligen Prüfberichten in Lean geprüften Zielaussagen. Wie weit ihre Methoden unabhängig sind, ist eine eigene Frage.
+\end{abstract}
+
+{\footnotesize
+\noindent\textbf{MSC 2020:} 11M26, 11M36, 47A75\\
+\textbf{Schlüsselwörter:} Riemannsche Vermutung, offene Routen,
+Atlas, Bewertung, offene Probleme, Ausblick
+}
+
+\clearpage
+
+
+% =============================================================================
+\section{Atlas-Übersicht}
+\label{sec:atlas}
+% =============================================================================
+
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\small\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.15cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{6.98cm} >{\raggedright\arraybackslash}p{1.52cm}@{}}
+\toprule
+Route & Bereich & Status & Aussage und Beweisgrenze & Quelle \\
+\midrule
+A & Gerade (II) & Offen & Drei Moden genügen für die Differenz. Die reinen Verschiebungssektoren haben gleiches Spektrum. Der Vergleich der vollen Form bleibt offen. & \cite{Geiger2026partII} \\[3pt]
+B & Spektral (III) & Offen & B7 divergiert. Für die neue Primzahlsumme gilt die Schranke $1.0063$ ab einem endlichen Index. Globale Realität ihrer Nullstellen scheitert. & \cite{Geiger2026partIII} \\[3pt]
+Z & Spektral (III) & Offen & Der CCM-Vergleich nutzt die mittlere Skala $2\pi/\log\gamma_m$. C2ca.1, .2 und .5 brauchen noch eine äußere Lücke, Zielidentifikation und Transfer. & \cite{Geiger2026partIII,Geiger2026zookeeper} \\[3pt]
+Gemeinsam & Gemischt (IV) & Heuristisch & Das Galerkin-Muster ist ungeprüft. $\mathrm{RH}\Leftrightarrow\Lambda=0$ ist eine externe Grundlage. Die Fortsetzung bleibt offen. & \cite{Geiger2026partIV} \\
+\midrule
+Alpöge I & Theta-Lifts & formal geprüft & Vielfachheit nach Stepanov. RH und Dirichlet-GRH. Der kürzere Novembertext gehört zur selben Route. & \cite{Alpoge2026remark,Sutherland2026grh} \\[3pt]
+Alpöge II & Frobenius & formal geprüft & Zwei Skalen, Teilkörper und Spiegelung. ERH für Zahlkörper. Artin und Dedekind sind eigene Ziele. & \cite{Sutherland2026zeros} \\[3pt]
+OpenAI 384 & Tensoren & formal geprüft & ERH, darunter RH. Eigene Schranken für Tensoren. Die Artin-Aussage lässt mögliche Pole auf der Geraden zu. & \cite{OpenAI2026family,Sutherland2026erh} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Eine externe Route aus Stepanovs Methode.}
+Machiel van Frankenhuijsen schlug 2008 vor, Bombieris Funktionenkörperbeweis auf die ganzen Zahlen zu übertragen. Eine Hilfsfunktion sollte an den ersten $N$ Primzahlen zu hoher Ordnung verschwinden. Er erhoffte sich aus einer Schranke für ihren Grad eine hinreichend starke obere Schranke für die Anzahl der Primzahlen, mit Blick auf eine Fehlerabschätzung im Zusammenhang mit RH; als mögliche Hilfsfunktion nennt der Vorschlag ein Fourier- oder Dirichlet-Polynom. \href{https://arxiv.org/pdf/0806.0044\#page=4}{Van Frankenhuijsen (2008), S.~4}~\cite{vanFrankenhuijsen2008}.
+
+Levent Alpöge beschreibt in seiner Mitteilung vom 20. November 2026 mit eigenen Worten die Rolle der Vielfachheit in einem Argument nach Stepanov; van Frankenhuijsens Vorschlag und Alpöges Beschreibung sind zwei eigenständige Quellenberichte. Für eine von-Mangoldt-Summe der Länge $X$ verwendet er eine Kette von $m$ automorphen Theta-Lifts zwischen total definiten unitären Gruppen, wobei $m$ die Größenordnung $\sqrt X$ hat. Der Beweisgang erfordert außerdem die Kontrolle der Normen und der Teilbarkeit der iterierten Lifts. Alpöge datiert die Wahl der Kettenlänge rückblickend auf den 15. November. Zu den veröffentlichten Lean-Prüfzielen gehören RH und die GRH für Dirichlet-$L$-Funktionen. Die eigenen spektralen Abschätzungen der Routen A, B und Z bleiben im Atlas offen. \href{https://alpo.ge/remark.pdf\#page=4}{Alpöge, S.~1 und 4, Punkte 8--10}~\cite{Alpoge2026remark}. \href{https://math.mit.edu/~drew/grh/}{Sutherlands Bericht zur formalen Prüfung}~\cite{Sutherland2026grh}.
+
+
+\paragraph{Welche Wege zählen wir getrennt?}
+Eine zweite Fassung oder die Spezialisierung von ERH auf $\mathbb Q$ liefert für sich genommen keine weitere Konstruktion. Bei OpenAI bilden Tensoren und zwei unabhängige Schranken für dieselbe Größe den entscheidenden Unterschied zum iterierten Theta-Lift von Alpöge~I. Die zwölf neuen Arbeiten des Dezemberpakets teilen sich laut \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md}{Veröffentlichungsverlauf} in acht zur Transzendenz, drei zu diophantischen Problemen und eine zur ERH auf. Die letzte ist die hier verzeichnete Route \cite{OpenAI2026family,OpenAI2026formal}. Für Alpöge~II lässt sich die Abschätzung am oberen Skalenende zunächst mit einer beweglichen Grenze und dann bei festem $qx$ nachweisen. Der Übergang zur Zetafunktion läuft über die Fortsetzung einer von ihrem Polanteil befreiten Primzahlreihe. Diese Kennzeichen reichen für einen eigenen Eintrag im Atlas. Sie messen keine vollständige methodische Unabhängigkeit der drei Entwicklungen.
+
+\paragraph{Folgerungen für die eigenen Routen.}
+Der in \texttt{project-zeros} bewiesene Artin-Satz entscheidet das Vorzeichen der einzelnen Ordnungen für die identifizierten Darstellungen des $A_5$-Tests. Ihre Summe allein hätte nicht genügt. Teil~IV, Proposition zum Test an zwölften Potenzen, verwendet für jeden festen Zahlkörper $E$ das Skalenverhältnis $2$, die Abschneidung $p\le n^{18}$ und die untere Schranke $4\log 2-C_E n^{-6}$ für sämtliche hinreichend großen ganzen $n$. Die Äquivalenz ist bewiesen. Eine unabhängige arithmetische Herleitung der Schranke bleibt offen.
+
+% Literature review, December 2026
+\subsection{Wie die Literatureinträge zu lesen sind}
+\label{subsec:survey-method}
+Die Suche vom 14. bis 15.~Dezember 2026 berücksichtigt vorrangig Arbeiten mit erstem Nachweis 2024 oder 2025. Für frühere Jahre wählten wir Stichproben über Titel, bekannte Kriterien, Zitatketten und Rücknahmehinweise. Für 2026 verfolgten wir Revisionen und ausgewählte neue Ansprüche. Wir kombinierten \emph{Riemann hypothesis, RH, zeta zeros, Robin, critical line} mit Begriffen für Beweis, Gegenbeispiel, Korrektur und Rücknahme. Bei arXiv suchten wir in Titeln, Zusammenfassungen und Fachgruppen. Wir verglichen Zenodo-Einträge mit den Versionsbeziehungen bei DataCite und lasen die Hinweise des Repositoriums. Auf GitHub durchsuchten wir Namen, Beschreibungen und README-Dateien auch mit fremdsprachigen Varianten und prüften ausgewählte Quellen an festen Commits. Die öffentlichen Repositorien von OpenAI, Anthropic und Google DeepMind wurden getrennt gesichtet. Die Suche erhebt keinen Anspruch auf Vollständigkeit.
+
+Der Ausgangsschlüssel ist die arXiv-Stammnummer, das Zenodo-Konzept oder das Repositorium. Pro Arbeit verwenden wir die neueste ermittelte Fassung und verknüpfen ausdrücklich identifizierte Kopien und Zusammenführungen. Ältere Daten ordnen Beiträge zeitlich ein. Sie belegen weder den Vorrang eines vollständigen Beweises noch ein Urteil über eine spätere Überarbeitung. Bei älterer Kritik bleiben die betroffene Fassung und eine aufgefundene Antwort sichtbar. Das Statusfeld unterscheidet Löschung durch die Plattform, Rücknahme durch den Autor und mathematischen Einwand. Für eine neue Route muss sich das Hilfsobjekt oder der Mechanismus des Nullstellenausschlusses ändern. Eine andere Basis, Skalierung oder Darstellung gilt bei gleichem Schluss als Variante.
+
+Zum Atlas 3.5 gehört ein Index im \href{https://github.com/research-line/rh-even-dominance}{Begleitrepositorium}.
+\par\noindent\texttt{Literatur/Recherche.html} ordnet die Quellen den Routen zu. Die Tabellen dokumentieren Suchabfragen und Grenzen, Einzelfallprüfungen, Kandidaten und Ausschlüsse der Vorauswahl. Ein automatischer Treffer ist ein Lesehinweis. Bei einzeln geprüften Einträgen unterscheiden wir den Anspruch des Autors, eine Dritten zugeschriebene Beurteilung und unsere eigene Prüfung eines benannten Schrittes. Ein Zahlentest gilt für seinen angegebenen Bereich. Ein Beweisassistent prüft eine bestimmte Aussage mit ihren Abhängigkeiten. Keine dieser Kennzeichnungen beglaubigt pauschal einen ganzen Aufsatz.
+
+\paragraph{Frühere Übersichten und Anschluss.}
+\href{https://doi.org/10.3390/sym17020225}{R.~Spigler (2025), \S\S2.1--2.6}, vergleicht unter anderem nullstellenfreie Gebiete, den Hilbert--Pólya-Ansatz, das Li-Kriterium und horizontale Monotonie. Auch die Gliederung nach Beweismethoden hat Vorläufer. \href{https://doi.org/10.2139/ssrn.6805179}{P.~Danesh und R.~Bianchetti (2026)} beschreiben in ihrer Zusammenfassung eine solche Ordnung und wiederkehrende Fehler bei Spektralzuordnungen und Äquivalenzkriterien. Wir übernehmen daraus keine Einzelfallurteile. Unser Verzeichnis verbindet die datierte Fassung mit der jeweiligen Route und der geprüften Aussage. So kann man etwa in Teil~IV nachlesen, wann gerade Testfunktionen zur Identifikation eines Divisors ausreichen und welche Abtastdaten den Riemannschen Kern eindeutig festlegen.
+
+\subsection{Routenregister für Beweisversuche und Rücknahmen}
+\label{sec:readings}
+
+Die Tabelle oben verzeichnet unsere laufenden Programme und die externen Hauptwege. Der folgende Zugang ordnet weitere Arbeiten nach der Stelle ein, an der ihr entscheidender Schritt gebraucht würde. Ein Einwand gegen eine Formel ändert den Status der zugehörigen Route nur im angegebenen Umfang.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\small\begin{tabular}{@{}p{3.1cm}p{4.5cm}p{7.1cm}@{}}
+\toprule
+Zugang & Im Atlas & Welche Frage bleibt?\\
+\midrule
+Li und Robin & I, Koeffizienten und K3. IV, diskrete Minima &
+Gilt der Vorzeichenvergleich für alle Indizes mit der richtigen Differenz?\\
+Weil und Gram & II, Route A. III, Zweig Z &
+Welche Testklasse wird erfasst, und sind die Pole vor dem Grenzübergang behandelt?\\
+Determinanten und Operatoren & III, Zweige B und Z. IV, BI-1 &
+Erhält die Fortsetzung das ganze Spektrum mit den erforderlichen Ordnungen?\\
+Horizontale Krümmung & IV, Torus und Hadamard-Produkt &
+Konvexität der Energie, ihrer Logarithmen und das Vorzeichen an einer Nullstelle sind getrennt zu prüfen.\\
+Spektraler Abstieg & IV, Kugelgeometrie und Echo &
+Die bloße Inklusion der Bildmenge ist bereits RH-äquivalent. Woraus folgt sie?\\
+Gegenbeispiel & IV, Zahlentests und BI-6 &
+Bleiben die behaupteten Vorzeichen bei kontrollierter Auswertung bestehen?\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Rücknahmen mit einem konkreten Ort auf der Karte.}
+Die folgenden Befunde stammen aus den jeweiligen Hinweisen. Wir haben die zurückgezogenen Beweise nicht selbst nachgeprüft.
+\begin{itemize}[leftmargin=*,itemsep=4pt]
+\item \href{https://arxiv.org/abs/2403.05347v2}{F.~Kenas (2024)} zog den Ansatz über die Spiegelungsformel zurück. Die Autorenmeldung verweist auf eine Vergleichsfunktion vom Davenport--Heilbronn-Typ. Der Hinweis gehört zur Symmetriefrage in Teil~IV. Die namentlich nicht genannte Rückmeldung wird hier ausschließlich als Bericht des Autors gewertet.
+\item \href{https://zenodo.org/records/17417539}{I.~Hoegfeldt (2025)} nennt im Rücknahmevermerk die Wiederholung der Funktionalgleichung, unbegründete Kontur- und Residuenschritte sowie Probleme der numerischen Protokollierung. Damit lassen sich die Prüfstellen in den Teilen III und IV auch nach Rücknahme auffinden.
+\item \href{https://zenodo.org/records/14997641}{E.~Needham (2025)} vermerkt eine Rücknahme zur Überarbeitung. \href{https://zenodo.org/records/15399563}{J.~Bisson (2025)} zieht den Vorschlag über eine Deformation von $\Xi$ und einen hermiteschen Operator zurück. Beide bleiben bei der spektralen Identifikation in Teil~III. Aus der allgemeinen Lückenmeldung Bissons leiten wir keine bestimmte fehlerhafte Formel ab.
+\item \href{https://www.rsmams.org/news.php?id=85}{B.~Gunes und die Redaktion, 30.~Oktober 2025}, ziehen den Aufsatz vom Juni vollständig zurück. Ihre Begründung betrifft die Verwendung einer asymptotischen Näherung als exakte Funktion in Abschnitt~D, (3.16)--(3.17). Im Atlas steht dies beim Übergang von Näherungen zu analytischen Identitäten in Zweig~B.
+\end{itemize}
+
+\paragraph{Ältere Fälle mit verschiedenen Gründen.}
+Die \href{https://arxiv.org/abs/0810.2102v19}{arXiv-Administration} begründet eine Rücknahme beim Dichteansatz mit umstrittener Autorschaft. Daraus folgt kein Urteil über den mathematischen Gehalt. \href{https://arxiv.org/abs/1210.1517v14}{Z.~Elhadj} meldet einen Vorzeichenfehler in (1). \href{https://arxiv.org/abs/1807.06447v3}{V.~Oliva} zieht den Widerlegungsversuch über das Nicolas-Kriterium zurück. Er gehört zum selben arithmetischen Zugang wie Robin, mit einer anderen Testfolge. \href{https://arxiv.org/abs/1910.02954v7}{T.~Kubalalika} lokalisiert den fehlenden Schritt in der Analytizität einer aus der Primzetafunktion gebildeten Funktion und bezeichnet die benötigte Aussage selbst als RH-äquivalent. Hier bleibt die Frage der Fortsetzung aus Teil~IV erhalten.
+
+\paragraph{Was die neueste Fassung beansprucht.}
+\href{https://arxiv.org/abs/2401.07214v12}{Y.~D.~Kim} bezeichnet Proposition~4.12 ausdrücklich als unbelegt. \href{https://arxiv.org/abs/2404.00583v2}{Z.~Rafik und P.~Caceres} beschreiben ein Operatormodell ohne Beweisanspruch. Bei \href{https://doi.org/10.20944/preprints202505.2110.v8}{Y.~Shimizu, v8 vom 3.~Juli 2026}, bleibt ein Beweisanspruch über ein selbstadjungiertes Determinantenmodell. Der \href{https://zenodo.org/records/21108581}{Zenodo-Eintrag vom 1.~Juli} warnt hingegen vor Fehlern in der dortigen Datei. \href{https://prereview.org/en-us/reviews/17143549}{A.~Chakrabortys öffentliche Stellungnahme} bezog sich auf v2, gefolgt von einer \href{https://zenodo.org/records/17214882}{Antwort des Autors}. Beides entscheidet die spätere Fassung nicht. Für BI-1 bleibt zu prüfen, ob die Determinantenidentität und das Vorzeichen unabhängig voneinander begründet sind.
+
+\paragraph{Was ein identischer Lean-Ausgang belegt.}
+Die \href{https://alpo.ge/statements_only.tar.gz}{Dezemberdatei} und die von uns aus der Aufgabenbeschreibung wiederhergestellte Fassung stimmen in allen 452 Bytes einschließlich der Platzhalterzeile überein. Nach deren Ersetzung liefern zwei getrennte Rechnungen die Ausgabe
+\begin{center}
+\small\ttfamily ExtendedRiemannHypothesis.statement :\\ ExtendedRiemannHypothesis.Statement
+\end{center}
+Der erste Schluss verwendet das Hauptresultat von \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{OpenAI~384} und den Zielvergleich aus Teil~IV. Der zweite verwendet vier Eingänge derselben Entwicklung und fasst für feste Skala die Ausschlüsse über die endliche Galoisgruppe zusammen. Die Spezialisierung auf $\mathbb Q$ liefert die klassische RH. So könnte ein Beweis dieses Ziels aussehen.
+
+Der veröffentlichte Abschluss \texttt{w493061.w765667} hat einen anderen Namen und genau diesen Typ. Sein Beweisterm führt über \texttt{P.M80051} zu den beiden in Teil~IV erläuterten Eingängen \cite{Sutherland2026zeros}. Die zwei eigenen Realisierungen zeigen, dass der Zieltyp allein den Weg dorthin offenlässt. Beide verwenden Ergebnisse aus Familie~384 und erhöhen die Zahl der externen Entwicklungen nicht.
+
+Die Datei \texttt{ExtendedRiemannHypothesis.lean} im Verzeichnis \texttt{statements\_only} hat den folgenden SHA-256-Wert.
+\begin{center}\footnotesize\ttfamily
+babfb014ca22748a77c0146d93eb6f8bcc41b66f978052f0078a31bb8d8c477f
+\end{center}
+Im Begleitverzeichnis \texttt{Lean/Comparison} dokumentieren \texttt{CompareErh.lean} und \texttt{ScaleErh.lean} die beiden Schlüsse. Mit dem oben verlinkten Archiv prüft der folgende Aufruf den Zielvergleich und die gespeicherten Prüfprotokolle.
+\begin{center}\small\ttfamily
+python check\_reference.py --archive statements\_only.tar.gz
+\end{center}
+Für eine neue Übersetzung werden zusätzlich die festgelegten Quellen und Lean~4.34.1 benötigt.
+
+Auch eine Bibliothek kann eine bekannte Aussage importieren. \href{https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumberTheory/LSeries/RiemannHypothesis.lean\#L175-L190}{DeepMinds PaperLib} führt das Novemberresultat als \texttt{megatheorem} mit externer Grundlage und leitet die Mathlib-Aussage daraus ab. Die \href{https://github.com/google-deepmind/formal-conjectures/blob/4e127f6ac19a4dab364af1e8d6cb43a23d47067a/FormalConjectures/Millennium/RiemannHypothesis.lean}{Aufgabensammlung} enthält offene Beweiskörper. Wir zählen weder diesen Import noch die Aufgabenstellung als eine zusätzliche unabhängige Herleitung.
+
+
+% =============================================================================
+\section{Ergebnis-Zusammenfassung}
+\label{sec:results}
+% =============================================================================
+
+\subsection{Strukturelle Größen und berichtete Vergleiche}
+
+\begin{enumerate}
+\item \textbf{Hadamard-Krümmung und Supremum.}
+Teil~III beweist mit dem positiven Theta-Kern und dem Hadamardprodukt
+\[
+ c_\Xi=\tfrac12(\log\xi)''(1/2)
+ =-\tfrac12\sum_\rho(\rho-\tfrac12)^{-2},\qquad
+ B_\Xi=\sup_{0\le\delta<1/2}\frac{\Xi(i\delta)}{\Xi(0)}
+ =\frac{\xi(0)}{\xi(1/2)} .
+\]
+Die Summe zählt Vielfachheiten und konvergiert absolut. Die Einschließungen in Teil~III ergeben $c_\Xi\approx0.0231049931154$ und $B_\Xi\approx1.00579179535$. Unter RH wird die Summe für $c_\Xi$ zu $\sum_{\gamma>0}m_\gamma/\gamma^2$ über verschiedene positive Ordinaten.
+
+\item \textbf{GF1.}
+Der Wert $16\int_0^\infty t^2/\sinh^2(t/2)\,dt=64\pi^2/3$ ist exakt. Die Identifikation des Faktors $16$ im normierten Galerkinmodell von Teil~II ist offen. Die drei endlichen Werte bei $\lambda=5,7$ begründen keinen asymptotischen Rest. Bei $\lambda=11,N=200$ beträgt die Abweichung rund $-20.4\%$, bei $\lambda=3$ ist die ältere Normierung getrennt zu behandeln.
+
+\item \textbf{Vorgeschlagener Abstandsskalenvergleich (keine identifizierte Operatorlücke).}
+Teil~III berichtet einen Vergleich von $g_0(m)$ mit der mittleren
+Nullstellenabstandsskala $2\pi/\log\gamma_m$. Zählung,
+Multiplizitätskonvention, Mittelung, Hecke-Normierung, Grenzregime und
+genauer Quellsatz sind noch festzulegen. Dies ist weder eine punktweise
+Lückenasymptotik noch ein positives Minimum oder eine Operatorlücke.
+(Teil~III~\cite{Geiger2026partIII}.)
+\end{enumerate}
+
+\subsection{Die Grenze einer Streifenschranke}
+In B7 ist das Supremum des gedruckten Quotienten für jedes $\delta>0$ unendlich. Der ungerade Sinusfaktor verschwindet bei null und die endliche Kosinussumme ist bei $i\delta$ positiv. Die Messvorschrift der sieben berichteten endlichen Werte ist ungeklärt. Die ältere Rechnung mit dem Kehrwert des Xi-Quotienten und $e^{0.00045}\le1.00045$ ist zurückgenommen. Setze $A_\Xi(\delta)=\xi(1/2-\delta)/\xi(1/2)$ und $B_\Xi=A_\Xi(1/2)$.
+
+Für eine positive endliche Größe $A$ und $H=\log(A/A_\Xi)\le K\delta^2$, $K\ge0$, folgt dagegen auf $[0,1/2]$ die Schranke $A\le B_\Xi e^{K/4}$. Bei $K=0.0018$ ist dieser Wert kleiner als $1.0063$. Die mit dem Theta-Kern gewichtete Familie $G_N$ aus Teil~III erfüllt dies für alle hinreichend großen $N$. Obwohl sie lokal gleichmäßig gegen $\Xi/\Xi(0)$ konvergiert, treten in jeder Summe ab hinreichend großem $N$ nichtreelle Nullstellen mit beliebig großem Realteil auf. Die Konstruktion benutzt den Zielkern. Offen bleibt die lokale Nullstellenkontrolle aus unabhängigen spektralen Daten.
+
+
+% =============================================================================
+\section{Lokalisierungstabellen}
+\label{sec:localization}
+% =============================================================================
+
+\subsection{Li-Koeffizienten-Perspektive}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\small\begin{tabular}{p{1.6cm}|p{5.8cm}|p{2.7cm}|p{3.3cm}}
+\textbf{Schritt} & \textbf{Aussage} & \textbf{Status} & \textbf{Methode} \\\hline
+S1 & $\xi$ und Funktionalgleichung & klassisch & Definition und Satz \\
+S2 & Li-Koeffizienten via Bombieri--Lagarias & bewiesen & \cite{BombieriLagarias1999} \\
+S3 & Lokale Zerlegung $\lambda_n=\lambda_n^{(\infty)}+\lambda_n^{(\mathrm{fin})}$ & bewiesen (lokal) & Explizite Faktorisierung, Teil~I, Proposition zur archimedisch-endlichen Zerlegung; $(s-1)\zeta(s)$ ist bei $s=1$ holomorph mit Wert $1$. Die Identifikation der beiden Summanden mit Atlas-Modellgrößen bleibt offen \\
+S4 & $\lambda_n^{(\infty)}=\tfrac n2\log n+O(n)$ & bewiesen & Teil~I, OP3 \\
+\textbf{S5} & \textbf{$\lambda_n \geq 0$ für alle $n \geq 1$} & \textbf{Herleitung im Atlas offen}${}^{\ast}$ & \textbf{$\Longleftrightarrow$ RH} \\
+S6 & Alle nichttrivialen $\zeta$-Nullstellen, äquivalent alle Nullstellen der vervollständigten $\xi$-Funktion, liegen auf $\Re(s)=1/2$ & $\Leftrightarrow$ S5 & \cite{Li1997,BombieriLagarias1999} \\
+S7 & Primzahlzählung: $\pi(x)=\mathrm{Li}(x)+O(\sqrt{x}\log x)$ & $\Leftarrow$ RH (S6) & von Koch
+\end{tabular}%
+}
+\end{center}
+
+{\footnotesize\noindent${}^{\ast}$ S5 ist äquivalent zur RH (Li, 1997); über dieses Kriterium liefert die auf der Titelseite berichtete formal geprüfte externe RH-Aussage (Begutachtung ausstehend) die Nichtnegativität aller Li-Koeffizienten, falls der angekündigte Beweis hält. Ihre eigenständige Herleitung aus Atlas-Daten bleibt offen, und die Routen dieser Serie sind offene Programme.\par}
+\noindent\emph{Normierung und Beleggrenze.}
+Die Li-Konvention lautet
+\[
+ \xi_{\mathrm{Li}}(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)
+ =2\xi_{\mathrm{std}}(s),
+\]
+\[
+ \lambda_n=\frac1{(n-1)!}
+ \left[\frac{d^n}{ds^n}\bigl(s^{n-1}\log\xi_{\mathrm{Li}}(s)\bigr)
+ \right]_{s=1},\qquad n\geq1.
+\]
+Der Faktor $2$ ändert die logarithmischen Ableitungen nicht. Wir folgen \href{https://websites.umich.edu/lagarias/doc/bombieri.pdf\#page=1}{Bombieri und Lagarias} für die symmetrische Nullstellendarstellung und das Kriterium von \href{https://doi.org/10.1006/jnth.1997.2137}{Li}. Für den archimedischen Beitrag beweist Teil~I die Abweichung höchstens $3$ von $\tfrac n2(\log n+\gamma-1-\log(2\pi))$. Der endliche Beitrag ist bis $155$ positiv und bei $156$ negativ. S5 verlangt das Vorzeichen der Summe für unbeschränktes $n$. Die Höhenprüfung von Platt und Trudgian liefert über Teil~I, OP4, einen endlichen Anfangsbereich.
+
+
+
+\subsection{Even-Dominance-Perspektive}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\small\begin{tabular}{p{1.6cm}|p{5.8cm}|p{2.7cm}|p{3.3cm}}
+\textbf{Schritt} & \textbf{Aussage} & \textbf{Status} & \textbf{Methode} \\\hline
+E1 & Weil'sche explizite Formel & bewiesen & Weil (1952) \\
+E2 & Weil-Form auf dem Intervall nach (16) & extern & \cite{Connes2026} \\
+E3 & Paritätszerlegung bei spiegelungsinvarianter Form und Domäne & unter Voraussetzung & Teil~II \\
+E4 & Negative Richtung ab drei Moden bei fester Zuordnung & bewiesen & Teil~II \\
+E5 & Berichtete Diagnostik bei $33$ Werten, $\lambda\leq1{,}300{,}000$ & finite Evidenz & Teil~II \\
+E5b & Berichtetes Ziel $\rho^{\mathrm{EM}}<0$ für $\lambda\geq1.2\mathrm{M}$ & uniformer Beweis offen & Teil~II \\
+\textbf{E6} & Kumulative Even Dominance für alle $\lambda$ & offenes Ziel (A6) & Teil~II \\
+E7 & Vorgeschlagene Connes-/Hurwitz-Route zur RH & E6 allein genügt nicht & \cite{Connes2026}
+\end{tabular}%
+}
+\end{center}
+\noindent E4 besagt $\lambda_{\min}(\widehat D_N(r))<-r(2-r)^5/100$ für $N\ge3$ und $0<r<2$. Bei $r=1/3$ reichen zwei Moden nicht. E4 ordnet keine getrennt minimierten Sektoren. Die beschränkten Verschiebungsanteile haben auf dem ganzen Fenster sogar gleiches wesentliches Spektrum in beiden Paritäten. Der unbeschränkte archimedische Teil fällt nicht unter diesen Satz. E5 ist eine Stichprobe. Für E5b fehlt die uniforme Restkontrolle, E6 ist offen. E7 verlangt darüber hinaus die passende Formrealisierung, Einfachheit, Isolation und den lokal gleichmäßigen komplexen Grenzübergang zur identifizierten Funktion.
+
+
+
+% =============================================================================
+\section{Verbleibende offene Probleme}
+\label{sec:open-problems}
+% =============================================================================
+
+\begin{remark}[V-OP1. Untere Schranke im ungeraden Sektor]
+Eine quantitative untere Schranke für $\lambda_1^-(\lambda)$ gemäß
+der Asymptotic Variational Gap Conjecture in Teil~II ist eine spektrale
+Aufgabe. Eine Reduktion auf nur diese Aufgabe ist hier nicht bewiesen.
+Derselbe vollständig identifizierte Formoperator, gerade obere und
+ungerade untere Schranke, uniforme Tails/Fehler, Einfachheit/Isolation
+und Funktions-/Konvergenztransfer sind getrennt zu validieren.
+\end{remark}
+
+\begin{remark}[V-OP2. Endliche Einfachheitstests]
+Die $33$ Diagnostikwerte aus Teil~II sind von \href{https://github.com/research-line/rh-even-dominance/blob/37b03e87a52b03ebe361940db3dc4fe628701f81/results/certificates/simplicity_certificates.json}{$29$ berichteten Einfachheitstests des untersten Eigenwerts eines geraden $4\times4$-Blocks} zu unterscheiden. In allen $29$ Zeilen ist der angezeigte Abstand abzüglich der doppelten Summe beider Fehlerterme positiv. Diese Rechnung haben wir geprüft, die Einschließungen nicht neu erzeugt. Die letzten vier Zeilen ($\lambda=40\,000,80\,000,160\,000,320\,000$) lassen den archimedischen Beitrag weg. Damit sind weder uniforme Isolation beim vollen Operator noch ein Wachstumsgesetz mit $\sqrt\lambda$ belegt.
+\end{remark}
+
+\begin{remark}[V-OP3 $\to$ I-OP1]
+Nach Festlegung von Formbereich und Trunkierungen lautet das Ziel
+$\exists N_0\ \forall N\ge N_0\ \forall\sigma\in(1,\sigma_{\max})\colon
+ n_-(K_{\sigma,N}^{\rm sym})=2$.
+Teil~I trennt diesen Trägheitsindex von den Li-Vorzeichen.
+\end{remark}
+\begin{remark}[V-OP4 $\to$ I-OP5]
+Für eine Spurklassenfamilie $\mathcal L_s$ ist die Identität $\det(I-\mathcal L_s)=\xi(s)/\xi(0)$ allein schon in Rang eins realisierbar. Der zusätzlich geforderte Spektralradius kleiner als eins für $\Re s>1/2$ schließt jeden gleichmäßig beschränkten Rang aus, wie Teil~I zeigt.
+\end{remark}
+\begin{remark}[V-OP5]
+Reelle Nullstellen von $D(z)=\det_2(I-zR)$ garantieren nicht, dass $\log D$ die obere Halbebene in ihren Abschluss abbildet. Für $R=-1$ auf $\mathbb C$ gilt
+\[
+ D(z)=(1+z)e^{-z},\qquad
+ \Im\log D(iy)=\arctan y-y+2k\pi\longrightarrow-\infty
+\]
+für jeden festen Zweig. Für einen selbstadjungierten Hilbert--Schmidt-Operator mit nichtverschwindenden Eigenwerten $1/a_j$ liefert dagegen das regularisierte Produkt
+\[
+ -D'(z)/D(z)=\sum_j\big((a_j-z)^{-1}-a_j^{-1}\big).
+\]
+Diese Reihe konvergiert auf der oberen Halbebene lokal normal wegen $\sum |a_j|^{-2}<\infty$ und hat nichtnegativen Imaginärteil. Der Wechsel zur logarithmischen Ableitung verändert die Aussage.
+\end{remark}
+
+
+% =============================================================================
+\section{Bewertung und Ausblick}
+\label{sec:outlook}
+% =============================================================================
+
+\subsection{Was erreicht wurde}
+
+\begin{enumerate}
+\item Teil~I entscheidet für das Eichfunktional $F$ den einzigen Vorzeichenwechsel bei $1.20686126624<\sigma_*<1.20686126626$. Ein positives Hausdorff-Momentmodell für $\lambda_n/n$ scheitert bereits an $c_2>c_1$.
+\item Teil~II quantifiziert die negative Richtung und bestimmt das Minimum der abgeschnittenen Differenzmatrix asymptotisch zu $-4\sqrt\lambda$. Die 33 früheren Stichproben lösen die volle Sektorfrage nicht.
+\item Teil~III trennt ein unendliches Supremum von einer gelungenen Approximation mit nichtreellen Nullstellen. Aus klassischen Primzahllücken folgen Höhen bis $N^\alpha$, $0<\alpha<38/59$, im Abschluss der Imaginärteile. RH als externer Eingang vergrößert den Bereich auf $N^{2/3}/(\log N)^2$.
+\item Teil~IV verfolgt die tatsächlich veröffentlichte zweite Alpöge-Entwicklung und gewinnt einen eigenen Test aus dem verwendeten Gewicht. Das Kriterium ist kein weiterer Beweis von RH.
+\end{enumerate}
+
+
+\subsection{Aktueller Atlas-Status}
+
+Der Serientitel bleibt \glqq From Landscape to Atlas: Multi-Route
+Cartography of an Ongoing Expedition Toward the Riemann Hypothesis.\grqq{}
+Die drei internen Programme sind offen. Frühere Pausen kennzeichnen den damaligen Bearbeitungsstand. Die vorliegende Ausgabe enthält neue lokale Beweise und Gegenbeispiele. Eine Einstufung als eigenständige Reduktion erfordert einen vollständig nachgewiesenen Weg von einer präzisen Voraussetzung zur RH.
+
+
+\subsection{Zukunftsszenarien}
+
+Scheitert eine Voraussetzung, markieren wir die betroffene Konstruktion mit ihrem Gegenbeispiel. Verwandte Modelle können andere Voraussetzungen haben. Für eine Weiterentwicklung halten wir fest, welche externen Sätze sie verwendet und welchen Schluss sie selbst trägt.
+
+
+\subsection{Ausblick}
+
+Für A ist der Beitrag der archimedischen Form auf beiden Paritätsräumen zu kontrollieren. Für B bleibt die lokale Nullstellenfrage auf wachsenden kompakten Bereichen. Für Z sind der Zielprojektor und ein unabhängiger Abstand zum Komplementspektrum nachzuweisen. Beim Primzahltest aus Teil~IV fehlt die unabhängige arithmetische untere Schranke.
+
+
+% =============================================================================
+\section{Verbindungen zur breiteren Landschaft}
+\label{sec:connections}
+% =============================================================================
+
+\subsection{Connes' Programm}
+
+Die Serie berichtet Verbindungen zu Connes' spektralem Programm
+\cite{Connes2026}. Die Einzelshift-Paritätsanalyse beweist weder
+Even Dominance noch eine Hurwitz-Brücke. Berichteter I-1-Normal-Family-
+Reframe und CCM-Fourierprogramm (Teil~III) behalten ihre getrennten
+vorgeschlagenen Aufgaben und Quellenbezüge; gemeinsame Operatoren,
+Konvergenzobjekte oder vollzogene Transfers werden hier nicht identifiziert.
+
+\subsection{Nyman--Beurling und Báez-Duarte}
+Die starke diskrete Bedingung von \href{https://arxiv.org/pdf/math/0202141\#page=1}{Báez-Duarte} impliziert die Bedingung von Nyman und Beurling durch Inklusion der Approximationsräume. Ganzzahlige Dilatationen sind reelle Dilatationen. Die Gegenrichtung ist der Inhalt des Verstärkungssatzes. Für einen direkten Weg von Weil zu Li siehe \cite{BombieriLagarias1999}.
+
+\subsection{Berichtete Spurklassen-Obstruktion und endliche Modelle}
+Obstruktion~K4 aus Teil~I wird neben QFT-UV-Divergenzen, thermodynamischen
+Grenzwerten und Zetaregularisierung diskutiert. Endliche Galerkin-Blöcke
+sind endliche Modelle, keine bewiesene Umgehung von Volloperator- oder
+Spurklassenobstruktionen. Formbereiche, Komplementspektrum, uniforme
+Fehler und Grenztransfer benötigen eigenständige Kontrolle. Der Vergleich
+bleibt berichtetes Programm, kein gemeinsamer Obstruktions- oder
+Fortsetzungssatz.
+
+
+% =============================================================================
+\section{Gesamtzusammenfassungs-Tabelle}
+\label{sec:full-summary}
+% =============================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\textwidth}{!}{%
+\small\begin{tabular}{p{8.1cm}|p{4.4cm}|p{1.2cm}}
+\textbf{Beitrag} & \textbf{Status} & \textbf{Paper} \\\hline
+Thermodynamischer Formalismus und R1--R9 & Reichweiten in Teil~I & I \\
+K2, Vorzeichenwechsel von $F$ und Maximum von $A/P$ & eindeutig, mit Intervallschranken & I \\
+K3, K4a und die Modellhindernisse & formulierungsspezifisch & I \\
+Li-Anteile, erste negative endliche Komponente bei $n=156$ & volle Komponente dort positiv & I \\
+$\lambda_{\min}(\widehat D_N)<-r(2-r)^5/100$ für $0<r<2$ & bewiesen für $N\ge3$ & II \\
+Paritätsspektren der beschränkten Verschiebungsterme & gleich, auch wesentlich & II \\
+Vierprofile, rechtsseitiger Koeffizient $-(2+\sqrt2)$ & lokale Entwicklung & II \\
+GF1, $64\pi^2/3$ & Integralvergleichswert, Transfer offen & II \\
+B7, Quotient mit Sinusfaktor & unbeschränkt & III \\
+$B_\Xi$ und Hadamard-Krümmung $c_\Xi$ & analytisch bestimmt & III \\
+Primzahlsummen mit Theta-Gewicht & kompakte Konvergenz und Streifenschranke & III \\
+Ferne nichtreelle Nullstellen dieser Summen & zwei Höhenbereiche, einer mit RH & III \\
+Weg bis zur einfachen Nullstelle nahe einer Sollhöhe & schärferer Exponent über Kurvenperioden & III \\
+Algebraische Nullstellen aller $G_N$ zusammen & unter Schanuel höchstens ein reelles Paar & III \\
+CCM, Außenlücke und Identifikation & Transfer offen & III \\
+Zwölfte Potenzen, einseitiger Primidealersatz & Äquivalenz für jeden festen Zahlkörper & IV \\
+Vorzeichentest für $A_5$ & mittels externer Artin-Aussage & IV \\
+Reflektierter Weil-Kern & Trägheit auf positiven Intervallen & IV \\
+Kugelmodell und weitere Versuche & Einzelfallprüfungen & IV \\
+Kumulativer Schritt A6 & offen für die volle Form & II \\
+\textbf{RH} & \textbf{extern geprüft, eigener unabhängiger Schluss offen} & I--V
+\end{tabular}%
+}
+\end{center}
+
+
+\bigskip
+\noindent\textbf{Rechenhilfen.} Die neuen Intervallrechnungen verwenden Arb über \texttt{python-flint}. Die Bernstein-Prüfung arbeitet mit ganzen Zahlen und einem exakten Vorzeichentest in $\mathbb Q(\sqrt2)$. Die Begleitdateien zu I und II enthalten Skripte und Ausgaben.
+
+
+\section*{KI-Offenlegung}
+KI-Systeme trugen zur Konzeption, Quellenrecherche, mathematischen Analyse, Beweisarbeit, numerischen Prüfung, Textfassung, Übersetzung und zum Satz bei. Für die Dezemberfassung verglich Codex die archivierten Quellen mit den kompilierten Abhängigkeitsdaten und erstellte die Lean-Entwicklung. Gemini prüfte unabhängig die Lean-Spezifikationen und ausgewählte mathematische Argumente. Die Begleitdateien halten Fassungen, Rechnungen, Prüfsummen und den jeweiligen Prüfumfang fest. Claude unterstützte die Literatursuche und die fachliche Gegenprüfung. Externe Prüfberichte betreffen die drei veröffentlichten Entwicklungen.
+
+
+\bibliographystyle{plain}
+\bibliography{fst-rh-references}
+
+\end{document}

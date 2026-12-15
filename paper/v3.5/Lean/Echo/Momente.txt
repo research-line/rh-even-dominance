@@ -1,0 +1,37 @@
+Start (1, 1, 1, 1) K = -8
+1 4 Mittel von a² 25
+2 12 Mittel von a² 169
+3 36 Mittel von a² 1121
+4 108 Mittel von a² 22259/3
+5 324 Mittel von a² 441841/9
+6 972 Mittel von a² 8770115/27
+7 2916 Mittel von a² 174076993/81
+8 8748 Mittel von a² 3455230163/243
+9 26244 Mittel von a² 68582374225/729
+10 78732 Mittel von a² 1361281799843/2187
+Quotient bei 60 6.616285933932
+Start (-1, 2, 2, 3) K = 0
+1 4 Mittel von a² 153/2
+2 12 Mittel von a² 1017/2
+3 36 Mittel von a² 6729/2
+4 108 Mittel von a² 44521/2
+5 324 Mittel von a² 883691/6
+6 972 Mittel von a² 17540257/18
+7 2916 Mittel von a² 348154067/54
+8 8748 Mittel von a² 6910460569/162
+9 26244 Mittel von a² 137164749179/486
+10 78732 Mittel von a² 2722563601873/1458
+Quotient bei 60 6.616285933932
+Start (-6, 11, 14, 15) K = 0
+1 4 Mittel von a² 4913/2
+2 12 Mittel von a² 32657/2
+3 36 Mittel von a² 648227/6
+4 108 Mittel von a² 12866569/18
+5 324 Mittel von a² 255386699/54
+6 972 Mittel von a² 5069134273/162
+7 2916 Mittel von a² 100616525363/486
+8 8748 Mittel von a² 1997123104441/1458
+9 26244 Mittel von a² 39640612512731/4374
+10 78732 Mittel von a² 786820880941297/13122
+Quotient bei 60 6.616285933932
+Wachstum 6.616285933932034 φ⁴ 6.854101966249686 log_φ 3.9266162569971064 Abstand in Prozent 3.469689150944677

@@ -1,0 +1,3 @@
+DecemberAtQ.classicalRH : RiemannHypothesis
+'DecemberAtQ.ofDecember' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecemberAtQ.classicalRH' depends on axioms: [propext, Classical.choice, Quot.sound]

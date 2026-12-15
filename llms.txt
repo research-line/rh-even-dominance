@@ -1,12 +1,12 @@
-## Last-checked: 2026-08-23
+## Last-checked: 2026-12-15
 
 # rh-even-dominance
 
 Canonical repository: https://github.com/research-line/rh-even-dominance
 Canonical concept DOI: https://doi.org/10.5281/zenodo.19035640
-Latest verified Landscape/Atlas record: https://doi.org/10.5281/zenodo.20479302
+Latest verified Landscape/Atlas record: https://doi.org/10.5281/zenodo.25223490
 Companion Even-Dominance concept DOI: https://doi.org/10.5281/zenodo.19764771
-Latest verified Even-Dominance record: https://doi.org/10.5281/zenodo.20479145
+Latest verified Even-Dominance record: https://doi.org/10.5281/zenodo.24449282
 
 ## Purpose
 
@@ -18,13 +18,15 @@ Even-Dominance companion record.
 
 ## Status Boundary
 
-Do not summarize this repository as an unconditional proof of the Riemann
-Hypothesis. The current public status is a Landscape/Atlas of conditional
-reductions and audited routes. The README and Zenodo record use conservative
-status language: finite-range diagnostics and asymptotic routes remain tied to
-explicit open conditions.
+Atlas 3.5 compares external Lean developments by Alpöge, Alpöge with Anonymous and Claude, and OpenAI (384). The two local transfers use the OpenAI input. The independent route to RH is open. The equivalent prime test, sharp sampling threshold, finite computations and counterexamples each have their own scope. Read Part IV for hypotheses and Part V for the status of each route. Edition 3.5 and software 3.1.2 are versioned separately.
 
 ## Primary Files
+
+- `paper/even-dominance-2.3/` reproduces the open-route companion of 22 November 2026, version 2.3
+- `paper/v3.5/README.md` lists ten papers in five bilingual pairs
+- `paper/v3.5/Literatur/Recherche.html` is the searchable local index
+- `paper/v3.5/SHA256.tsv` covers 90 files
+
 
 - `README.md`: public overview, architecture diagrams, status, citation links, script/result index
 - `README_de.md`: full German documentation and localized Mermaid architecture/lifecycle diagrams
@@ -32,7 +34,7 @@ explicit open conditions.
 - `CITATION.cff`: citation metadata for GitHub and tooling
 - `pyproject.toml`: PEP 621 metadata, dependencies, and test configuration
 - `.github/workflows/tests.yml`: GitHub Actions automated CI matrix workflow
-- `tests/test_metadata.py`: automated test suite for reproducibility, diagrams, and parity (14 tests)
+- `tests/test_metadata.py`: automated test suite for reproducibility, diagrams, archive hashes and bilingual parity
 - `CHANGELOG.md`: version history and release log
 - `paper/`: public TeX/PDF sources for the Landscape/Atlas and companion papers
 - `scripts/`: public certification and analysis scripts
