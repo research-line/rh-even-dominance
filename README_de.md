@@ -22,6 +22,8 @@ Sprache / Language: **[English](README.md)** | **Deutsch**
 
 [Alle zehn PDFs bei Zenodo](https://doi.org/10.5281/zenodo.25223490) · [Quelltexte und Belege](paper/v3.5/) · [Literaturregister](paper/v3.5/Literatur/) · [Prüfsummen](paper/v3.5/SHA256.tsv)
 
+**Ergänzende Arbeit.** [Dünne Abtastung von Laplace-Transformationen und Nullstellen von Zetafunktionen](paper/sparse-sampling/) beweist eine scharfe Abtastschranke und gibt ein lokales RH-Kriterium über nichtreelle Pole der mit der Quadratwurzel des Radikals gewichteten Reihe. [Zenodo 0.1](https://doi.org/10.5281/zenodo.25239350) · [Rechenanleitung](paper/sparse-sampling/Calculations/README.md).
+
 Für den Einstieg empfehlen wir Teil V. Wer einen einzelnen Beweisweg nachprüfen möchte, findet in Teil IV die mathematischen Übergänge und im Literaturregister die Fundstellen. Die Versionsnummer 3.1.2 gehört zur Software.
 
 ---
