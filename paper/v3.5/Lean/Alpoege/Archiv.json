@@ -1,0 +1,10 @@
+{
+  "archive": "824760f2607481c851d00aa8c5c52718ac53d715400694bda23120e6219d9334",
+  "challenge": "babfb014ca22748a77c0146d93eb6f8bcc41b66f978052f0078a31bb8d8c477f",
+  "statement_normalised": "226357390cb788a141556f4d85a109de3045e9b0242e7eae6ea7763a797cda77",
+  "landmarks": 28,
+  "modules": 6525,
+  "lines": 927579,
+  "imports_with_root": 3707,
+  "lines_used": 513631
+}

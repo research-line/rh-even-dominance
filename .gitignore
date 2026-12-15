@@ -153,6 +153,13 @@ _sources/
 **/BEWEISNOTIZ.md
 **/BEWEISNOTIZ_*.md
 **/BEWEISNOTIZEN/
+**/GLOSSAR.md
+**/GLOSSAR_*.md
+**/AEQUIVALENZ-REGISTER.md
+**/AEQUIVALENZ-REGISTER_*.md
+**/NO-GO-REGISTER.md
+**/NO-GO-REGISTER_*.md
+**/UMFORMUNGS-REGISTER*.md
 **/_proof-notes/
 **/proof-notes/
 **/proof_notes/
@@ -202,3 +209,19 @@ Plan.txt
 
 # Lokale Ergaenzung (nach verwaltetem Block): aktive-Front-Compute-Skripte privat [C 2026-08-15]
 _scripts/
+
+# Verified public Atlas 3.5 PDFs, Zenodo 25223490
+!/paper/v3.5/RH_III_SpectralPaths.pdf
+!/paper/v3.5/RH_III_SpectralPaths_DE.pdf
+!/paper/v3.5/RH_II_Even_Dominance.pdf
+!/paper/v3.5/RH_II_Even_Dominance_DE.pdf
+!/paper/v3.5/RH_IV_CrossRoute.pdf
+!/paper/v3.5/RH_IV_CrossRoute_DE.pdf
+!/paper/v3.5/RH_I_Foundations.pdf
+!/paper/v3.5/RH_I_Foundations_DE.pdf
+!/paper/v3.5/RH_V_Conclusio.pdf
+!/paper/v3.5/RH_V_Conclusio_DE.pdf
+
+# Published Even Dominance 2.3 PDFs, Zenodo 24449282
+!/paper/even-dominance-2.3/RH_Even_Dominance_Proof_en.pdf
+!/paper/even-dominance-2.3/RH_Even_Dominance_Proof_ger.pdf

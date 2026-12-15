@@ -1,0 +1,8 @@
+{
+  "commands": [
+    "lean -j1 -DautoImplicit=false -o <out>/ClassicalErh.olean ClassicalErh.lean",
+    "leanchecker -v ClassicalErh"
+  ],
+  "olean": "8a303480e3df29084abf8100e966c01a194ffc1e16af2f652f1aafa8eb5debdf",
+  "source": "6ebfd6c0a83b9bbd0d3f1684c89f6cf0e6d6fd4a74f2f853875015fe62dbc9dd"
+}

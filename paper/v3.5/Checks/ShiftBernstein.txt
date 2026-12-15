@@ -1,0 +1,4 @@
+shifted determinant/q^3 0 15 118 all < -10^-4
+shifted last diagonal 15 20 41 all < -10^-1
+shifted determinant/q^3 20 37 118 all < -10^-8
+PASS: exact zero coefficients 0,1,2. Scaled error bounds < 10^-13 and 10^-18.

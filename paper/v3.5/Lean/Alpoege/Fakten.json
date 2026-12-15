@@ -1,0 +1,66 @@
+{
+  "challenge": {
+    "export_hash": "a207cbac397741b3e05fc68e50bd84bda10002d6fac9ecd43dad0923cac82213",
+    "reachable": 34480,
+    "edges": 694571,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "kind": {
+      "inductive": 739,
+      "quot": 4,
+      "def": 7901,
+      "thm": 24836,
+      "axiom": 4,
+      "opaque": 22
+    },
+    "root": [
+      "thm",
+      [
+        "ExtendedRiemannHypothesis.Statement"
+      ],
+      [
+        "Bool.false",
+        "ExtendedRiemannHypothesis.Statement",
+        "Lean.Name",
+        "Lean.Name.anonymous",
+        "Lean.Name.num",
+        "Lean.Name.str",
+        "Nat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "sorryAx"
+      ]
+    ]
+  },
+  "solution": {
+    "export_hash": "80629ca378de3b63431d9389963e94ec3d02d6961e0f14ce0c086116c596857e",
+    "reachable": 149874,
+    "edges": 6707407,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "kind": {
+      "inductive": 1769,
+      "quot": 4,
+      "def": 23785,
+      "thm": 121866,
+      "axiom": 3,
+      "opaque": 71
+    },
+    "root": [
+      "thm",
+      [
+        "ExtendedRiemannHypothesis.Statement"
+      ],
+      [
+        "w920300.w591126.w012975"
+      ]
+    ]
+  }
+}

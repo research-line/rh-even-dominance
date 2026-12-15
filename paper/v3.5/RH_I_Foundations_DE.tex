@@ -1,0 +1,977 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={Die Riemannsche Vermutung: Grundlagen, Hindernisse und Neuausrichtung (Teil I)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, Dezember 2026},pdflang={de-DE},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=3em
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Korollar}
+\newtheorem{conjecture}[theorem]{Vermutung}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+\newtheorem{heuristic}[theorem]{Heuristisches Prinzip}
+
+\newcommand{\Ksym}{K_\sigma^{\mathrm{sym}}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\muG}{\mu_\sigma}
+\newcommand{\PP}{\mathcal{P}}
+
+\title{Die Riemannsche Vermutung:\\
+Grundlagen, Hindernisse und Neuausrichtung\\[4pt]
+\large Teil~I einer fünfteiligen Serie}
+\author{Lukas Geiger\\
+\small Bernau, Deutschland\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlasfassung 3.5 --- 15. Dezember 2026}
+
+\begin{document}
+\maketitle
+\begingroup\small
+\subsection*{Drei ausgewählte Entwicklungen mit extern geprüften Lean-Zielen}
+\textbf{Alpöge I.}
+Am 20.~November beschrieb Levent Alpöge, wie eine Kette automorpher Theta-Lifts die Vielfachheit im Verfahren von Stepanov ersetzt. Für eine mit der von-Mangoldt-Funktion gewichtete Summe der Länge $X$ wählt er eine Kette der Größenordnung $\sqrt X$. Die fünf von Andrew Sutherland geprüften formalen Ziele betreffen die Zetafunktion von Riemann und Dirichlet-$L$-Funktionen. Sein Bericht dokumentiert die erfolgreiche Prüfung aller 175\,187 Module sowie den Vergleich mit den vorgegebenen Aussagen. Die kürzere Fassung vom 25.~November bleibt dieser Route zugeordnet \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Die 41 Aufgaben vom 7.~Dezember liegen nun mit Beweisen vor. Für das von Alpöge, einem anonymen Mitautor und Claude entwickelte Projekt \texttt{project-zeros} meldet Sutherland den erfolgreichen Abschluss aller Prüfungen. Die erweiterte Riemannsche Vermutung (ERH) für Zahlkörper folgt dort aus einer Abschätzung für Frobeniusklassen auf zwei Skalen und einer Funktionalgleichung. Teil~IV verfolgt die Abschätzung bis zu den Modulen \texttt{M40988} und \texttt{M29208} in Quellarchiv~12. Das Projekt behandelt auch die Holomorphie der Artin-Funktionen und zwei Fassungen der Dedekind-Vermutung \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Die Familie~384 verbindet einen Primzahlüberschuss in bestimmten Frobeniusklassen mit Abschätzungen an Tensoren. Der Prüfbericht umfasst die beiden formalen Aufgaben zur erweiterten Riemannschen Vermutung (ERH) und zu Hecke- und Artin-Funktionen. Der Vergleich der formalen Ziele und ihre mathematische Interpretation sind getrennte Prüfschritte. Insbesondere reicht die Lageaussage über mögliche Pole auf der kritischen Geraden allein für die Artin-Holomorphie nicht aus \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{Lesart.}
+Wir verwenden diese Prüfberichte als externe Quellen. Eine Folgerung aus RH lässt sich mit einem externen Beweis gewinnen. Für einen unabhängigen Weg zur RH muss die betreffende Abschätzung aus den eigenen Voraussetzungen folgen. Teil~IV vergleicht die Wege und die Lean-Spuren, Teil~V fasst sie zusammen. Den separaten Spurformelentwurf von Masullo führen wir wegen der von Vakil gemeldeten Einwände weiterhin als ungeklärt \cite{Vakil2026masullo}.
+
+\subsection*{Bedeutung für diesen Teil}
+Das Li-Kriterium liefert die Vorzeichen der Koeffizienten mit RH als Voraussetzung. Für eine eigenständige Route sind diese Vorzeichen aus den arithmetischen Daten oder den Krümmungsgrößen herzuleiten. Die endlichen Rechnungen und Gauge-Konstruktionen gelten in den unten angegebenen Bereichen.
+\clearpage
+\endgroup
+
+
+\begin{abstract}\small
+Wir untersuchen die Li-Koeffizienten und drei Hindernisse für eine arithmetische Herleitung ihrer Vorzeichen. Der archimedische Anteil hat den Hauptterm $\tfrac12 n\log n$. Der endliche Anteil wird erstmals bei $n=156$ negativ. Die Summe ist dort positiv. Für das Eichfunktional bestimmen wir den einzigen Vorzeichenwechsel durch einen analytischen Beweis mit einer endlichen Intervallrechnung. Die strikte Logkonvexität von $\xi$ schließt die vorgeschlagene positive Momentdarstellung auf $[0,1]$ aus. Die Identifikation der globalen Krümmungsgrößen und der Übergang zu allen Li-Vorzeichen bleiben offen.
+
+Die Grampositivität des Primkerns und der numerische Indexbefund haben begrenzte Reichweite. Wir ordnen die fünf historischen Probleme neu ein.
+Teil~II berichtet zwei benannte Ausschlussversuche, NE-A und
+NE-B, zu bestimmten Totalpositivitätsfragen und Konstruktionen mit
+kommutierenden Operatoren. Nach Teil~II trägt der bisherige Beweis NE-A nicht,
+und die berichteten NE-B-Tests begründen keinen universellen Ausschluss. Ihre vollständigen Aussagen, Objektklassen,
+Quantoren, Gebiete und Beweise sind in diesem Part-I-Belegpaket
+nicht bereitgestellt. Ein universeller Ausschluss dieser
+Methoden wird hier nicht bewiesen. Eine Verwendung eines der beiden
+Versuche für eine Route setzte zuerst bewiesene Aussagen und einen
+gesonderten geprüften Abgleich ihrer Objekte mit sämtlichen
+Voraussetzungen voraus. Die Namen oder das
+Scheitern zweier Konstruktionen begründen keine
+arithmetisch-statistische Erklärung der geraden Dominanz.
+
+\medskip\noindent
+\textbf{Serienstatus (v3.0-Autorenbericht; Qualifikation 2026-10-18).}
+Der berichtete asymptotische Ausdruck
+$\lambda_{\min}(W^+-W^-)=-\Theta(\sqrt{\lambda})$
+wird im vorgelegten Part-I-Argument nicht bewiesen. Operatoren,
+gemeinsame Identifikation ihrer Paritätsräume, Form- und
+Operatorgebiete sowie der Bezug zu $A_\lambda$ sind zuerst
+anzugeben. Eine zweiseitige Asymptotik benötigt positive,
+oberhalb einer angegebenen Schwelle von $\lambda$ unabhängige
+Konstanten und uniforme Fehler-, Rand- und Tailkontrolle;
+dies wird hier nicht geliefert.
+
+Ein negativer Rayleighwert der Differenzform ordnet keine
+getrennt minimierten Sektoreigenwerte. Nachzuweisen wäre etwa
+eine gerade Testfunktions-Obergrenze und eine Untergrenze für
+den gesamten ungeraden Sektor desselben realisierten Operators,
+mit strikter Lücke im benötigten Parameterbereich.
+Die genaue Asymptotic Variational Gap Conjecture und ihre
+konditionale Folgerung sind bereitzustellen und zu prüfen.
+Gerade Sektoreinfachheit, Existenz und Isolation des globalen
+Minimums sowie der spätere komplexe Fourier-Grenzübergang
+bleiben gesonderte Anforderungen. Diese Beschreibung beweist
+weder eine solche Lücke noch die Reduktion.
+
+Die Serie berichtet 33 Diagnostiken an endlichen Parameterwerten
+bis $1{,}300{,}000$. Dies ist hier kein verifiziertes Zertifikat
+für alle Zwischenparameter und kein asymptotisches Resultat.
+Parameterwerte, Matrizen/Operatoren, getrennte Sektorschranken,
+Rundungs- und Trunkierungs-/Tailfehler, die Odd-Untergrenze und
+eine etwaige Intervallabdeckung sind vor einer stärkeren
+finite-range-Aussage bereitzustellen und unabhängig zu prüfen.
+Einzeln kontrollierte Fehlergrenzen der 33 berichteten Werte liegen nicht vor.
+
+Der frühere Autorenbericht, Shift Parity, Leading-Mode Cancellation,
+NE-A/NE-B und diese Diagnostiken seien unbeeinflusst, ist historisch;
+heute begründet Teil~II NE-A nicht, zertifiziert NE-B nicht und führt die
+Diagnostiken als berichtete endliche Stichproben. Historische Identität von Wortlaut, Voraussetzungen,
+Beweisabhängigkeiten und Artefakten benötigt getrennte Vergleiche
+fester Versionen. Unveränderter Wortlaut beweist weder
+mathematische Gültigkeit noch Unabhängigkeit von einem
+zurückgenommenen Schritt.
+Das Manuskript beschreibt die Umstrukturierung zu v3.0. Ein unabhängiger
+Versionsvergleich der früher behaupteten unveränderten Bedingtheit (heute: offene Programme) und
+ausgelagerten Resultate wird hier nicht geliefert
+(Teil~II und Begleitartikel~\cite{Geiger2026evendom}).
+\emph{Forschungsentwurf, 15.~Dezember 2026.} Für die drei externen Entwicklungen beziehen wir uns auf die laut den jeweiligen Prüfberichten in Lean geprüften Zielaussagen. Wie weit ihre Methoden unabhängig sind, ist eine eigene Frage.
+\end{abstract}
+
+{\small
+\noindent\textbf{MSC 2020:} 11M26, 11M36, 37C30, 47A75, 82B05\\
+\textbf{Schlagworte:} Riemannsche Vermutung, Li-Koeffizienten, Ruelle-Transferoperator, archimedische Dominanz, Eich-Positivität, Hindernisse, Spektralanalyse
+}
+
+\clearpage
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+
+% =============================================================================
+% =============================================================================
+%                     TEIL I: DIE LANDSCHAFT
+% =============================================================================
+% =============================================================================
+
+\part*{Die Landschaft}
+\addcontentsline{toc}{part}{Die Landschaft}
+
+
+% =============================================================================
+\section{Einleitung}
+\label{sec:intro}
+% =============================================================================
+
+Die Riemannsche Vermutung (RH) besagt, dass alle nicht-trivialen Nullstellen der Riemannschen Zetafunktion $\zeta(s)$ auf der kritischen Geraden $\Re(s) = 1/2$ liegen. Formuliert über das Li-Kriterium \cite{Li1997}, ist RH äquivalent zur Positivität einer unendlichen Folge von reellen Zahlen:
+\begin{equation}
+\label{eq:li-criterion}
+\text{RH} \quad \Longleftrightarrow \quad \lambda_n \geq 0 \text{ für alle } n \geq 1,
+\end{equation}
+wobei $\lambda_n = \lim_{T\to\infty}\sum_{|\Im\rho|\le T} [1 - (1-1/\rho)^n]$ und die Summe über die nicht-trivialen Nullstellen von $\zeta$ läuft, mit Vielfachheiten und symmetrischer Abschneidung nach Höhe \cite{Li1997,BombieriLagarias1999}.
+
+Diese Arbeit ist die erste in einer fünfteiligen Serie:
+\begin{itemize}
+  \item \textbf{Teil~I}: Grundlagen, konkrete Hindernisse und offene Neuausrichtung; kein universeller Strategieausschluss.
+  \item \textbf{Teil~II} \cite{Geiger2026partII} beweist eine negative Richtung für eine normierte Einzelverschiebung ab drei Moden sowie eine Asymptotik für ein festgelegtes abgeschnittenes Dreimodenmodell. Die Ordnung der vollen Sektoren ist offen.
+  \item \textbf{Teil~III} \cite{Geiger2026partIII}: Spektrale Wege und Sackgassen --- Branch~B (I-1 Normal-Family / err-Kollaps) und Branch~Z (CCM-Mikrocluster-Programm), einschließlich spektraler Sackgassen.
+  \item \textbf{Teil~IV} \cite{Geiger2026partIV}: Cross-Route-Synthese, ruhende Routen, externe Linien --- Inter-Branch-Diagnostik, ruhende und externe Routen und methodische Sackgassen.
+  \item \textbf{Teil~V} \cite{Geiger2026partV}: Conclusio --- was bewiesen ist, was ausgeschlossen ist und was offen bleibt.
+\end{itemize}
+
+Die Serie dokumentiert den ursprünglichen Eich-Vorschlag und die Grenzen der hier untersuchten konkreten Formulierungen. Die Verweise auf Folgearbeiten bezeichnen ausgelagerte Programme, keine abgeschlossenen Beweise oder universellen Ausschlüsse.
+
+\subsection{Die Hoffnung}
+
+Hilbert-Pólya- und Resonanzinterpretationen motivieren mögliche Spektralmodelle. Eine Ruelle-artige Operatorrealisierung oder Korrespondenz ihrer Resonanzen mit Zeta-Nullstellen wird hier nicht konstruiert. Die vorgeschlagene Stabilitätsdeutung ist ein heuristisches Programm, kein bewiesenes globales Kriterium.
+
+
+% =============================================================================
+\section{Der thermodynamische Formalismus}
+\label{sec:thermodynamic}
+% =============================================================================
+
+\subsection{Prime Hub Graph und die Vakuumspur}
+
+Zur Motivation einer möglichen dynamischen Realisierung des
+arithmetischen Eulerprodukts $\zeta(s)=\prod_p(1-p^{-s})^{-1}$
+für $\Re(s)>1$ postulieren wir die folgende Primzahl-Orbit-
+Graphstruktur als Ziel einer solchen Realisierung. Ein dynamisches
+System mit den benötigten Eigenschaften wird angestrebt und hier
+nicht konstruiert.
+
+\begin{definition}[Primzahl-Orbit-Axiom]
+Wir postulieren einen topologisch mischenden gerichteten Graphen $\mathcal{G} = (\mathcal{V}, \mathcal{E})$, dessen primitive Zyklen $\gamma_p$ in Bijektion zu den Primzahlen $p \in \PP$ stehen, mit geometrischer Länge $\ell(\gamma_p) = \log p$.
+\end{definition}
+
+\begin{remark}[Motivation vs. logische Abhängigkeit]
+Bei additiven Kantenlängen ist das Axiom für den üblichen mischenden Kantenshift unmöglich. Ein stark zusammenhängender Graph mit mehr als einer primitiven Bahn hat einen Knoten mit zwei ausgehenden Kanten. Von dort gehen zwei verschiedene erste Rückkehrwege aus. Jeder ist primitiv, da der Anfangsknoten im Inneren nicht wiederkehrt. Auch ihre Verkettung ist primitiv. Eine echte Potenz müsste wegen der zwei Besuche am Knoten das Quadrat desselben Rückkehrwegs sein. Die Länge der Verkettung wäre $\log(pq)$ statt eines Primzahllogarithmus. Eine andere dynamische Realisierung bräuchte eine geänderte Längenvorschrift. Die folgenden arithmetischen Identitäten hängen von diesem Axiom nicht ab.
+\end{remark}
+
+\begin{remark}[Arithmetisches Eulerprodukt; Operatorrealisierung offen]
+\label{thm:vacuum-trace}
+Für $\Re(s)>1$ liefert absolute Konvergenz die arithmetische Identität
+\[
+ \prod_p(1-p^{-s})=\frac{1}{\zeta(s)},\qquad
+ -\sum_p\sum_{m\ge1}\frac{p^{-ms}}m
+   =\sum_p\log(1-p^{-s}).
+\]
+Dies identifiziert keine Fredholm-Determinante des vorgeschlagenen
+vakuumprojizierten Graphoperators. Banach-/Hilbertraum,
+Operatorfamilie, Holonomiefilter, Vakuumprojektion und deren
+Bedeutung als Einschränkung, Kompression oder invarianter Teilraum
+bleiben hier undefiniert. Spur-/Nuklearitätsvoraussetzungen und
+Konvergenz der operatorischen Logdet-Reihe sind nicht geprüft.
+Die Formel von Ruelle~\cite{Ruelle1976} ist einem konstruierten
+Modell erst zuzuordnen; ihre Benennung liefert keine Konstruktion.
+
+Eine genaue Orbit-Spurformel muss Operatorpotenzindex,
+Orbitwiederholung, geometrische Länge und Multiplizität abstimmen.
+Ein vorgeschlagener Faktor $\log p$ ist herzuleiten und der obigen
+arithmetischen Primzahlpotenzsumme zuzuordnen. Eine solche Orbitspur-
+oder kompensierende Multiplizitätsnormierung fehlt hier.
+Das gesondert definierte
+Eulerprodukt-Diagonalmodell wird nicht stillschweigend an die
+Stelle dieser Graph-/Vakuumfamilie gesetzt.
+\end{remark}
+
+\subsection{Die MEPP-Heuristik}
+
+\begin{heuristic}[MEPP-Motivation; keine Nullstellenfolgerung]
+\label{heur:mepp}
+Ein Zusammenhang zwischen optimaler Stabilität eines
+vorgeschlagenen Primzahlgas-Modells, Detailed Balance und RH wird
+heuristisch vermutet. Zustandsraum, Optimierungsfunktional,
+genaue PNT-Nebenbedingungen, Gibbs-Maß und Zeitumkehrabbildung
+dieses Modells werden hier nicht konstruiert. Insbesondere
+erzwingt Zeitumkehr- oder Spiegelungssymmetrie allein keine
+Nullstellenlage auf ihrer Fixgeraden: Gespiegelte Paare außerhalb
+der Geraden sind mit Symmetrie vereinbar. Ihr Ausschluss benötigt
+zusätzliche Struktur und einen gesonderten Beweis.
+\end{heuristic}
+Die spätere Gibbs-Normierung für $\sigma>1$ ist keine bewiesene
+Brücke zu einem Modell auf der kritischen Geraden. Diese Motivation
+bleibt HEURISTIC, kein bedingter Satz oder RH-Beweis.
+
+
+% =============================================================================
+\section{Die Li-Koeffizienten: Analytischer Rahmen}
+\label{sec:li-coefficients}
+% =============================================================================
+
+\subsection{Bombieri-Lagarias-Darstellung}
+
+Die vervollständigte Xi-Funktion $\xi(s) = \frac{1}{2}s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ liefert die definitive Darstellung:
+
+\begin{theorem}[Lis Definition und Nullstellendarstellung {\cite{Li1997,BombieriLagarias1999}}]
+\label{thm:bombieri-lagarias}
+Für $n \geq 1$:
+\[
+\lambda_n = \frac{1}{(n-1)!}\,\frac{\partial^n}{\partial s^n}\Big[s^{n-1}\log\xi(s)\Big]_{s=1}.
+\]
+Da $\xi(s)$ ganz von der Ordnung $1$ mit $\xi(1) = 1/2 \neq 0$ ist, ist $\log\xi(s)$ holomorph nahe $s = 1$ und die Ableitung ist wohldefiniert.
+\end{theorem}
+
+\subsection{Archimedisch-endliche Zerlegung}
+
+\begin{proposition}[Archimedisch-endliche Zerlegung]
+\label{prop:decomposition}
+Jeder Li-Koeffizient lässt sich zerlegen als $\lambda_n = \lambda_n^{(\infty)} + \lambda_n^{(\mathrm{fin})}$, mit:
+\begin{align}
+\lambda_n^{(\infty)} &= \frac{1}{(n-1)!}\frac{\partial^n}{\partial s^n}\Big[s^{n-1}\log\!\big(\tfrac{1}{2}s\,\pi^{-s/2}\,\Gamma(s/2)\big)\Big]_{s=1}, \label{eq:arch-part} \\
+\lambda_n^{(\mathrm{fin})} &= \frac{1}{(n-1)!}\frac{\partial^n}{\partial s^n}\Big[s^{n-1}\log g(s)\Big]_{s=1}, \quad g(s) := (s-1)\zeta(s). \label{eq:fin-part}
+\end{align}
+Beide Teile sind individuell berechenbar; $g(s)$ ist holomorph bei $s=1$ mit $g(1) = 1$.
+\end{proposition}
+
+\begin{remark}[Drei-Regime-Struktur]
+\label{rem:three-regime}
+Die historische Tabelle wird unten durch die Nachweise OP2 und OP3 ergänzt.
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Kleines $n$ ($1\le n\le7$):} $\lambda_n^{(\infty)} < 0$, kompensiert durch $\lambda_n^{(\mathrm{fin})} > 0$. Die Positivität ist eine feine Auslöschung.
+  \item \textbf{Übergang.} $\lambda_7^{(\infty)}\in(-0.35574,-0.35572)$, $\lambda_8^{(\infty)}\in(0.02089,0.02091)$, siehe OP2.
+  \item \textbf{Großes $n$:} Die archimedische Asymptotik allein kontrolliert den endlichen Teil nicht und beweist keine Positivität des vollständigen Li-Koeffizienten.
+\end{enumerate}
+Die endlichen Beobachtungen beschränken nicht alle schwierigen Fälle auf kleine $n$. Tabelle~\ref{tab:li-coefficients} enthält berichtete Werte an den genannten Indizes, kein All-$n$-Zertifikat.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{r|r|r|r|r}
+$n$ & $\lambda_n$ & $\lambda_n^{(\infty)}$ & $\lambda_n^{(\mathrm{fin})}$ & $c_n = \lambda_n/n$ \\\hline
+1 & $0.023$ & $-0.554$ & $0.577$ & $0.023$ \\
+2 & $0.092$ & $-0.875$ & $0.967$ & $0.046$ \\
+3 & $0.208$ & $-1.013$ & $1.221$ & $0.069$ \\
+5 & $0.576$ & $-0.883$ & $1.458$ & $0.115$ \\
+8 & $1.466$ & $+0.021$ & $1.445$ & $0.183$ \\
+10 & $2.279$ & $+0.956$ & $1.324$ & $0.228$ \\
+13 & $3.817$ & $+2.725$ & $1.093$ & $0.294$ \\
+\end{tabular}
+\caption{Berichtete endliche Werte der archimedisch-endlichen Zerlegung. Ohne Fehlergrenzen folgt daraus weder All-$n$-Monotonie noch ein zertifizierter Ausschluss positiver Maßdarstellungen.}
+\label{tab:li-coefficients}
+\end{table}
+
+
+% Literature review, December 2026
+\paragraph{Eine frühere Konstruktion mit denselben Koordinaten.}
+Der Vergleich mit \href{https://github.com/ktynski/rh_proof/blob/a0c9c88a79142452abfd82a69b9ecd41d752acaa/spectral_identification_rigorous.py\#L185-L214}{K.~Tynskis Spektralargument vom Dezember 2025, Schritte 1--5}, trennt zwei Fragen. Aus der Funktionalgleichung folgt für $w_\rho=1-1/\rho$ die Paarung $w_\rho w_{1-\rho}=1$. Wäre $|w_\rho|\leq 1$ für \emph{alle} nichttrivialen Nullstellen unabhängig gezeigt, ergäbe sich $|w_\rho|=1$ und damit $\Re\rho=1/2$. Für die behauptete Schranke reicht die dort angeführte Positivität der quadratischen Form nicht aus. Schon $G=\operatorname{diag}(2,1/2)$ ist positiv definit und besitzt ein reziprokes Eigenwertpaar mit $\|G\|=2$. Zudem hat $w_\rho$ den Imaginärteil $\Im\rho/|\rho|^2$. Ein selbstadjungierter Operator kann solche nichtreellen Spektralwerte nicht besitzen. Ein Operator $T$ mit $T^*T\le I$, dessen Spektrum alle $w_\rho$ enthält, würde genügen. Beides müsste unabhängig bewiesen werden.
+
+Das \emph{Li-Kriterium} \cite{Li1997,BombieriLagarias1999} stellt eine andere Forderung. Für jeden Index muss eine Summe über die Nullstellen das richtige Vorzeichen haben. Unsere Zerlegung in archimedische und endliche Beiträge lokalisiert diese Forderung in den Koeffizienten. Weder ein endlicher Anfang der Tabelle noch eine positive Form für sich erfüllt sie. Teil~III behandelt das Identifikationsproblem, Teil~IV den verwandten Torusansatz.
+
+
+% =============================================================================
+\section{Das Paradoxon der archimedischen Dominanz}
+\label{sec:dominance}
+% =============================================================================
+
+\begin{remark}[Offener Krümmungsvergleich]
+\label{prop:stability}
+Die gültige archimedisch-endliche Li-Zerlegung in
+\Cref{prop:decomposition} bleibt erhalten. Davon zu unterscheiden ist die
+vorgeschlagene Krümmungszerlegung $\mathcal M=\mathcal M_{\mathrm{arith}}+
+\mathcal M_{\mathrm{arch}}$: Kompatible Definitionen zur Identifikation
+mit der globalen logarithmischen Krümmung fehlen. Weder das behauptete
+globale arithmetische Vorzeichen noch die archimedische Positivität
+wird hier bewiesen. Globale Krümmungsdominanz ist nicht als äquivalent
+zu RH bewiesen; Krümmungsidentifikation und diese Implikation bleiben offen.
+\end{remark}
+
+
+% =============================================================================
+\section{Strukturelle Ergebnisse}
+\label{sec:structural}
+% =============================================================================
+
+Wir trennen lokale analytische Tatsachen, berichtete Rechnungen, heuristische Motivation und offene globale Brücken; dieser Abschnitt beweist keine fünf unbedingten Ergebnisse.
+
+\subsection{Primsummen-Funktionale und der Gibbs-Rahmen}
+
+\begin{definition}[Arithmetisches Gibbs-Maß]
+Das Gibbs-Maß ist $\muG(p) = p^{-\sigma}/P(\sigma)$ mit $P(\sigma) = \sum_p p^{-\sigma}$. Die Primsummen-Funktionale sind:
+\begin{align*}
+A(\sigma) &:= \sum_p \frac{\log p}{p^\sigma(p^\sigma - 1)}, &
+B(\sigma) &:= \sum_p \frac{\log p}{p^\sigma},\\
+C(\sigma) &:= \sum_p \frac{(\log p)^2}{p^\sigma(p^\sigma - 1)}, &
+D(\sigma) &:= \sum_p \frac{(\log p)^2}{(p^\sigma - 1)^2}.
+\end{align*}
+\end{definition}
+
+\begin{lemma}[Konvergenz des endlichen Teils]
+\label{lem:convergence}
+$A(\sigma)$, $C(\sigma)$ und $D(\sigma)$ konvergieren absolut bei $\sigma=1$ und sind dort rechtsstetig. Für $\varepsilon\downarrow0$ gilt $P(1+\varepsilon)\sim\log(1/\varepsilon)$, während $B(1+\varepsilon)\sim1/\varepsilon$.
+\end{lemma}
+
+\begin{remark}[Gibbs-Normierungslücke]
+Für die explizit definierten Primsummen ist $A(1)$ endlich und $P(\sigma)\to\infty$ für $\sigma\downarrow1$, also $A(\sigma)/P(\sigma)\to0$. Dies identifiziert keine Gibbs-Observable mit den endlichen Li-Koeffizienten und beweist keine Annihilation von $\lambda_n^{(\mathrm{fin})}$ durch Normierung. Die undefinierten $X$, $h_1$, $f$ und $\Phi_n$ benötigen eigene Definitionen; siehe Abschnitt~\ref{sec:K1}.
+\end{remark}
+
+\subsection{Berichtete Nichtidentifikations- und Varianzbehauptungen}
+\begin{remark}[Ungeprüfte historische Nichtidentifikationsbehauptung]
+\label{prop:non-ident}
+Der historische Entwurf schlug die Überschuss-Freie-Energie
+$I_n := \lim_{\sigma \to 1^+}\Phi_n(\sigma)$ vor und behauptete
+$I_n \neq \lambda_n$. Dabei wurde die erste Größe als KL-Divergenz,
+die zweite als spektrale Spur von $\log\xi$ beschrieben.
+Dies sind berichtete Beschreibungen, keine gelieferten Definitionen
+oder Beweise. Da $\Phi_n$ und sein Grenzregime hier undefiniert bleiben,
+sind Existenz von $I_n$, seine KL-Deutung und universelle
+Nichtidentifikation nicht nachgewiesen.
+\end{remark}
+
+\begin{remark}[Ungeprüfte historische Varianzbehauptung]
+\label{prop:variance}
+Die historischen Formeln
+\[
+ I_1 \geq \frac{1}{2}V_1,\qquad
+ V_1 = \lim_{\sigma \to 1^+}\mathrm{Var}_{\muG}(H_{1,\sigma}) > 0
+\]
+und der Vergleich $I_1 \geq 0.034 > \lambda_1 \approx 0.023$
+bleiben als ungeprüfte Berichte erhalten. Definitionen von $\Phi_n$
+und $H_{1,\sigma}$, Grenzexistenz, Positivität von $V_1$,
+Varianzungleichung und numerische Fehlergrenzen sind nicht geliefert.
+Eine Li-Identifikation oder universelle Ungleichung folgt hier nicht.
+\end{remark}
+
+\subsection{Gewöhnliche Primkernpositivität; OS offen}
+\begin{remark}[Gewöhnliche Kernquadratform]
+\label{prop:os}
+Für $\sigma>1$ setze
+\[
+K(t,u)=\sum_{p\in\PP}w_p e^{-i(u-t)\log p},\qquad
+w_p=\frac{p^{-(\sigma+1)}}{P(\sigma)}>0.
+\]
+Für $f\in C_c^\infty(\mathbb R)$ erlaubt $\sum w_p<\infty$ die Vertauschung. Die Form ist $\sum_p w_p|\hat f(\log p)|^2\ge0$. Bei der Zeitspiegelung $t\mapsto-t$ hat dagegen $K(-t,t)$ für kleine $t>0$ einen nichtverschwindenden Imaginärteil, denn dessen Ableitung bei null ist $-2\sum_p w_p\log p<0$. Glatte Näherungen an die Punktmasse bei $t$ schließen daher Positivität dieser reflektierten Form aus. Jede andere OS-Konstruktion braucht einen eigenen Kern und Definitionsbereich.
+\end{remark}
+
+\subsection{Arithmetische Unschärferelation}
+
+\begin{remark}\label{heur:uncertainty}
+Für die normierte Folge $a_2=1$, $a_p=0$ sonst, hat die Zufallsvariable $\log p$ unter den Gewichten $|a_p|^2$ Streuung $\Delta_D=0$. Die Fourierreihe $\sum_p a_p e^{-it\log p}$ hat konstanten Betrag eins und ist auf $\mathbb R$ nicht quadratintegrierbar. Daher ist die in der historischen Forderung $\Delta_D\Delta_t\ge1/2$ verwendete Streuung $\Delta_t$ nicht definiert. Erst eine spezifizierte Einbettung mit neuen Streuungen erlaubt einen Vergleich mit der Heisenberg-Ungleichung.
+\end{remark}
+
+\subsection{Konkavität und spektrale Bestandsaufnahme}
+\paragraph{Konkavität von $F=-\log\zeta$.}
+Für reelles $\sigma>1$ ist $F(\sigma):=-\log\zeta(\sigma)$ streng konkav:
+\[
+F''(\sigma)=-\sum_p\frac{(\log p)^2p^{-\sigma}}{(1-p^{-\sigma})^2}<0.
+\]
+
+\begin{remark}[Numerische spektrale Bestandsaufnahme]
+\label{prop:spectral-census}
+Die berichtete Bestandsaufnahme ist numerisch für die genannten
+Trunkierungen. Sie beweist nicht Index $2$ für jedes $N\ge300$ und
+jedes $\sigma\in(1,5)$. Uniforme Indexrigidität bleibt unbewiesen.
+\end{remark}
+
+
+% =============================================================================
+\section{Der Eich-Äquivalenz-Rahmen}
+\label{sec:gauge}
+% =============================================================================
+
+Die numerische Bestandsaufnahme in \Cref{prop:spectral-census} motiviert einen Rang-2-Eichvorschlag; Kerndefinition, uniforme Trägheit und die Li-Brücke benötigen gesonderte Beweise.
+
+\begin{definition}[Zulässige Eichung]
+Ein symmetrischer Kern $G_\sigma$ auf $\PP \times \PP$ ist zulässig, wenn $\sum_{p,q}G_\sigma(p,q)\muG(p)\muG(q) = 0$ gilt.
+\end{definition}
+
+\begin{remark}[Offenes formales Eichschema]
+\label{thm:gauge}
+Für festes $\sigma > 1$ strebt der historische Vorschlag eine
+Äquivalenz zwischen den folgenden beiden Aussagen an:
+\begin{enumerate}[label=(\roman*)]
+  \item Das Ziel-Funktional $F(\sigma) = A(\sigma)B(\sigma) - P(\sigma)[C(\sigma)+D(\sigma)] \geq 0$.
+  \item Es existiert eine zulässige Eichung, die $\Ksym + G_\sigma \succeq 0$ macht.
+\end{enumerate}
+Dies ist ein offenes formales Schema, kein bewiesener Äquivalenzsatz.
+Der vorgeschlagene $\Ksym$, sein Bereich und die Konvergenz- und
+Zulässigkeitsbedingungen seiner Form- und Eichsummen sind zuerst
+anzugeben. Die obige Definition zulässiger Eichung bleibt erhalten,
+liefert aber weder diesen Kern noch Äquivalenz oder Anwendung.
+\end{remark}
+Abschnitt~\ref{sec:K2} entscheidet das Vorzeichen von $F$ vollständig. Die Verbindung mit einem Operator und die Konsequenz für alle Li-Koeffizienten bleiben offen.
+
+
+% =============================================================================
+\section{Zusammenfassung: Die Ausgangsposition}
+\label{sec:summary}
+% =============================================================================
+
+Am Ende der Landschaftsanalyse haben wir das folgende Rüstzeug zusammengestellt:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ll}
+\toprule
+\textbf{Ergebnis} & \textbf{Status} \\
+\midrule
+R1: Bombieri-Lagarias-Darstellung & bewiesen \\
+R2: Archimedisch-endliche Zerlegung & bewiesen \\
+R3: Historische Behauptung $I_n \neq \lambda_n$ & ungeprüft; Definitionen offen \\
+R4: Historische Behauptung $I_1 \geq \frac{1}{2}V_1$ & ungeprüft; Grenzwerte offen \\
+R5: Gedruckte Unschärferelation & Zeitstreuung undefiniert \\
+R6: Strikte Konkavität von $-\log\zeta$ & reelles $\sigma>1$ \\
+R7: Gewöhnliche Grampositivität; OS offen & begrenzter Testbereich \\
+R8: Berichteter Spektralindex $2$ & numerisch, uniforme Gültigkeit offen \\
+R9: Vorgeschlagene Eich-Äquivalenz & offenes formales Schema \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Eich- und Census-Rahmen sind Motivation, kein globales Zertifikat für Li-Koeffizienten. Weder berichtete Vorzeichenstichproben noch die formale Eich-Äquivalenz beweisen die benötigte Li-Implikation.
+
+
+% =============================================================================
+% =============================================================================
+%                     TEIL II: DIE SACKGASSEN
+% =============================================================================
+% =============================================================================
+
+\part*{Grenzen der untersuchten Formulierungen}
+\addcontentsline{toc}{part}{Grenzen der untersuchten Formulierungen}
+
+
+% =============================================================================
+\section{Die ursprüngliche Strategie}
+\label{sec:original-strategy}
+% =============================================================================
+
+Der historische Vorschlag versuchte, Census und Rang-2-Eichkorrektur zu verbinden:
+\begin{enumerate}
+  \item Kandidaten instabiler Moden aus endlicher Spektraldiagnostik bestimmen.
+  \item Eine Eichkorrektur für den definierten Kern suchen.
+  \item Eine gesonderte Implikation von der korrigierten Form zu allen Li-Koeffizienten liefern.
+\end{enumerate}
+Die dritte Implikation folgt nicht aus der angezeigten Eich-Äquivalenz.
+K1--K4 begrenzen vier konkrete Formulierungen und beweisen keine
+universelle Unmöglichkeit verwandter Strategien.
+
+
+% =============================================================================
+\section{Grenze der vorliegenden Gibbs-Formulierung (K1)}
+\label{sec:K1}
+% =============================================================================
+
+Die thermodynamische Formulierung definiert den renormalisierten Constraint $m_n(\sigma) = \EE_{\muG}[X_{n,\sigma}] - h_n(\sigma)$, in der Hoffnung, dass $\lim_{\sigma \to 1^+} m_n(\sigma) = \lambda_n$ gilt.
+
+\begin{remark}[K1: begrenzte Formulierung]
+K1 betrifft nur die hier genannte endliche Formulierung.
+Im früheren Ausdruck $-S/P$ ist $S$ in dieser Fassung nicht definiert;
+er liefert keine Abschätzung für $m_1\to\lambda_1$.
+$h_1$, $\Phi_n$, Variablen, Maße und Grenzübergänge müssen
+definiert und gerechtfertigt werden; der Grenzwert bleibt unbewiesen.
+Für die definierten Primsummen gilt $A/P\to0$. Unter einer tatsächlich
+gerechtfertigten Identität $m_1=-A/P-h_1$ ist $m_1\to\lambda_1$
+äquivalent zu $h_1\to-\lambda_1$. Für die undefinierte ursprüngliche
+Observable wird hier keine der Bedingungen bewiesen; aus $A/P\to0$
+allein folgt keine Nichtkonvergenz. Kein universeller Ausschluss
+anderer Gibbs-Formulierungen.
+\end{remark}
+
+\begin{remark}[Konsequenz]
+Nichtnegativität einer definierten KL-Divergenz impliziert allein keine Positivität aller Li-Koeffizienten. Die vorgeschlagenen $I_n$, $\Phi_n$, $X_{n,\sigma}$ und $h_n$ benötigen genaue Definitionen und eine gerechtfertigte Grenzidentifikation; weder Gleichheit mit Li-Koeffizienten noch universelle Nichtidentifikation wird durch diese Bemerkung bewiesen.
+\end{remark}
+
+
+% =============================================================================
+\section{K2. Das einzige Maximum der normierten Primsumme}
+\label{sec:K2}
+Wir entscheiden die Vorzeichenfrage für die in diesem Teil definierten Summen. Dazu setzen wir
+\[
+ H=C+D=-A',\qquad E=P''=-B',\qquad J=A'',\qquad F=AB-PH .
+\]
+\begin{proposition}[K2]\label{prop:gaugecross}
+Es gibt genau eine Nullstelle $\sigma_*$ von $F$ auf $(1,\infty)$,
+und es gilt $1.20686126624<\sigma_*<1.20686126626$.
+Links davon ist $F$ positiv, rechts negativ. Genau bei $\sigma_*$ hat
+$A/P$ sein globales Maximum.
+\end{proposition}
+\begin{proof}
+Alle sechs Größen $P,B,E,A,H,J$ sind positiv und fallend. Dies folgt durch gliedweises Differenzieren von $P$ und von
+$A=\sum_{p,k\ge2}(\log p)p^{-k\sigma}$, wobei $p$ über Primzahlen läuft. Die Reihen konvergieren lokal normal für $\Re\sigma>1$. Insbesondere gilt
+\[
+ F=P^2(A/P)',\qquad F'=PJ-AE .
+\]
+Für $0<\varepsilon=\sigma-1\le 10^{-3}$ liefern Integralvergleiche
+\[
+ \zeta(\sigma)\le1+\varepsilon^{-1},\qquad
+ -\zeta'(\sigma)\ge \int_3^\infty x^{-\sigma}\log x\,dx
+ >\varepsilon^{-2}-1 .
+\]
+Der Integrand fällt ab $3$, und das Integral von $1$ bis $3$ ist kleiner als $1$. Der Summand zu $2$ liefert die untere Schranke für $A$. Für die oberen Schranken genügt jeweils das Integral ab $1$ plus das Maximum des Summanden als Funktion einer reellen Variablen. So folgt
+\[
+ \tfrac3{10}<A\le 2\sum_{n\ge2}\frac{\log n}{n^2}<4,\qquad
+ H\le6\sum_{n\ge2}\frac{\log^2 n}{n^2}<18.
+\]
+Damit sind $B=-\zeta'/\zeta-A>\varepsilon^{-1}-5$ und
+$\varepsilon P\le\varepsilon\log(1+1/\varepsilon)<0.007$, also $F>0$.
+Am anderen Ende fällt $B/P$, denn seine Ableitung ist das Negative der Varianz von $\log p$ im Gibbs-Maß. Außerdem gilt $H/A\ge 2\log 2$ durch Vergleich der Summanden. Die unten beschriebene Rechnung liefert $B(3)/P(3)<0.863<2\log2$. Dies zeigt $F<0$ ab $3$.
+
+\smallskip\noindent\emph{Intervallnachweis auf dem kompakten Rest.}
+Mit $L=\log\zeta$ liefert Möbius-Inversion
+{\small
+\begin{align*}
+ P&=\sum_{k\ge1}\mu(k)L(k\sigma)/k,&
+ B&=-\sum_{k\ge1}\mu(k)L'(k\sigma),&
+ E&=\sum_{k\ge1}\mu(k)k L''(k\sigma),\\
+ A&=\sum_{k\ge2}\mu(k)L'(k\sigma),&
+ H&=-\sum_{k\ge2}\mu(k)kL''(k\sigma),&
+ J&=\sum_{k\ge2}\mu(k)k^2 L'''(k\sigma).
+\end{align*}}
+Wir verwenden Taylorreihen von $L(k\sigma+t)$ bis zum Grad drei an rationalen Endpunkten. Für $k>80$ und $0\le j\le3$ ergibt die Dirichletreihe von $L$ wegen $(\log n)^j\le n^2$
+\[
+ |L^{(j)}(k\sigma)|\le \sum_{n\ge2}n^{2-k}
+ \le 2^{2-k}\big(1+2/(k-3)\big)\le 2^{3-k}.
+\]
+Wir summieren bis $80$ und erweitern jedes der sechs Ergebnisintervalle auf beiden Seiten um
+\[
+ r=\sum_{k>80} k^2\,2^{3-k}
+   =8(80^2+4\cdot80+6)\,2^{-80}.
+\]
+Die Tabelle gibt für jedes Startintervall den Test auf einem Teilintervall $[a,b]$ an. Wir halbieren mit rationalem Mittelpunkt, bis die Untergrenze des Tests positiv ist. Die letzte Spalte ist eine abgerundete untere Schranke für alle akzeptierten Teilintervalle der Zeile.
+\[
+\begin{array}{clrc}
+ [a_0,b_0]&\text{untere Schranke}&\#&\text{Untergrenze}\\\hline
+ [1.001,1.19]& A(b)B(b)-P(a)H(a)&11&4\cdot10^{-4}\\
+ {}[1.19,1.22]& A(b)E(b)-P(a)J(a)&1&1.8\\
+ {}[1.22,3]& P(b)H(b)-A(a)B(a)&28&9\cdot10^{-5}
+\end{array}
+\]
+Durch Monotonie sind die Ausdrücke Schranken für $F,-F',-F$ in dieser Reihenfolge. Die zweite Zeile zeigt die Eindeutigkeit. An den beiden rationalen Dezimalgrenzen der Behauptung ergeben dieselben Summen $F>3.8\cdot10^{-11}$ bzw. $F<-3.9\cdot10^{-11}$. Die Rechnung \texttt{Gauge.py} verwendet \texttt{python-flint} 0.9.0 bei 128 und 224 Bit. Beide Läufe ergeben dieselbe Überdeckung.
+\end{proof}
+Die frühere Stichprobe mit $N=10000$ trägt diesen Schluss für sich genommen nicht. Das Ergebnis widerlegt die Forderung $F\ge0$ auf dem ganzen Bereich. Ihre Verbindung mit einem realisierten Kern oder mit der RH bleibt gesondert zu prüfen.
+
+
+% =============================================================================
+\section{K3. Strikte Logkonvexität auf der reellen Achse}
+\label{sec:K3}
+Das frühere Argument verlangte eine fallende logarithmische Ableitung. Tatsächlich gilt das Gegenteil. Die \href{https://arxiv.org/pdf/1801.05914\#page=1}{Theta-Darstellung von Rodgers und Tao, (1)--(2)}, liefert nach Spiegelung und Skalierung des Integrationsparameters
+\[
+ \xi(s)=\int_{\mathbb R}e^{(s-1/2)u}\,d\nu(u)
+\]
+mit einem positiven, geraden Maß mit schneller als exponentiell fallender Dichte. Im Kern auf der positiven Halbachse ist jeder Faktor $2\pi n^2e^{4v}-3$ positiv. Insbesondere liegt das Maß nicht in einem Punkt. Normieren wir das gekippte Maß $e^{(s-1/2)u}d\nu(u)$ für reelles $s$ zur Wahrscheinlichkeit $\nu_s$, ergibt Differenzieren
+\[
+ (\log\xi)''(s)=\operatorname{Var}_{\nu_s}(u)>0 .
+\]
+Also wächst $(\log\xi)'$ auf ganz $\mathbb R$ streng. Aus der Symmetrie folgt $\lambda_1=(\log\xi)'(1)>0$.
+
+
+% =============================================================================
+\section{Hausdorff-Momente und positive A8-Modelle (K4)}
+\label{sec:K4}
+% =============================================================================
+
+\subsection{Pfad D2. Hausdorff-Momente auf [0,1]}
+
+\begin{corollary}[K4a]
+Die Folge $c_n=\lambda_n/n$ besitzt keine Darstellung $c_n=\int_0^1 x^n\,d\mu(x)$ mit positivem Maß.
+\end{corollary}
+\begin{proof}
+Lis Ableitungsformel und Abschnitt~\ref{sec:K3} ergeben
+$c_2-c_1=\tfrac12(\log\xi)''(1)>0$.
+Dagegen wäre das Integral von $x^2-x$ nichtpositiv.
+\end{proof}
+Die Identität $|w_\rho|=1$ unter RH betrifft die Bilder der Nullstellen. Sie definiert für sich kein positives Momentmaß auf $[0,1]$.
+
+\subsection{K4b: Inkonsistenz des ursprünglichen A8}
+
+\begin{proposition}[Hardy-Widerspruch]
+\label{prop:hardy}
+Seien $\mathcal K_0$ positiv und von Spurklasse und $V_t$ beschränkt für jedes reelle $t$. Dann ist $V_t\mathcal K_0V_t^*$ positiv und von Spurklasse. Daher ist $\det(I+V_t\mathcal K_0V_t^*)\ge1$. Die Identität $\xi(1/2+it)=C\det(I+V_t\mathcal K_0V_t^*)$ für alle $t$ verlangte $C\ne0$ bei $t=0$ und widerspräche den von Hardy bewiesenen Nullstellen auf der Geraden.
+\end{proposition}
+
+\subsection{Das Spurklassen-Hindernis}
+
+Für das konkrete Eulerproduktmodell $\mathcal L_s=\operatorname{diag}(p^{-s})$ auf $\ell^2(\PP)$ gilt Spurklasse für $\Re(s)>1$ und $\det(I-\mathcal L_s)=\prod_p(1-p^{-s})=1/\zeta(s)$. Dies ist nicht $\xi(s)/\xi(0)$; eine solche Identifikation benötigt zusätzliche explizite Struktur. Der Befund betrifft nur dieses Modell. Die gesonderte Hardy-Proposition zum positiven Spurklassenaxiom A8 bleibt unter ihren angegebenen Voraussetzungen unverändert.
+
+In der Längenvariablen $T=\log x$ folgt $\pi(e^T)\sim e^T/T$. Die zitierte Geodätenzählung hat dieselbe führende Ordnung; daraus folgt keine Dichtelücke. Eine stärkere Trennung benötigt eine eigene Abschätzung.
+
+
+% =============================================================================
+\section{Routenanalyse: Was überlebt}
+\label{sec:routes}
+% =============================================================================
+
+Das Axiomensystem in Teil~II beschreibt vorgeschlagene Routen mit noch zu prüfenden Voraussetzungen und Anwendungen:
+\begin{description}[font=\bfseries,leftmargin=2em]
+  \item[Route 1 (A7 + A8$'$).] Im historischen Determinantenprogramm fragt A7 nach Reflexionspositivität und Rekonstruktion. Auf dem angegebenen Testbereich gilt gewöhnliche Grampositivität. Die untersuchte Zeitspiegelung scheitert. Für andere Realisierungen wäre ein eigener Nachweis nötig. A8$'$ verlangt zusätzlich eine nukleare Familie für die Xi-Determinante.
+  \item[Route 2 (A9):] Historischer Vorschlag mit offenen Definitionen und Grenzidentifikationen. A9(i--ii) werden hier nicht als geprüfte Voraussetzungen angenommen; K1 beweist nicht, dass A9(iii) gebrochen ist. Weder die genannte Konkavität von $-\log\zeta$ noch der begrenzte K1-Befund beweist einen universellen Routenausschluss.
+\end{description}
+
+
+% =============================================================================
+\section{Die Lokalisierungstabelle}
+\label{sec:localization}
+% =============================================================================
+
+Wir verfolgen die Logikkette von den Definitionen zu RH und identifizieren genau, wo sich die Schwierigkeit konzentriert.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|p{6.0cm}|p{3.2cm}|p{3.4cm}}
+\textbf{Schritt} & \textbf{Aussage} & \textbf{Status} & \textbf{Methode} \\\hline
+S1 & Definiere $\xi(s)$ & bewiesen & Definition \\
+S2 & $\lambda_n$ über Bombieri-Lagarias & bewiesen & \cite{BombieriLagarias1999} \\
+S3 & $\lambda_n = \lambda_n^{(\infty)} + \lambda_n^{(\mathrm{fin})}$ & bewiesen & Abschnitt~\ref{sec:li-coefficients} \\
+S4 & $\lambda_n^{(\infty)}=\tfrac n2\log n+O(n)$ & bewiesen & OP3, Proposition~\ref{prop:arch} \\
+\textbf{S5} & \textbf{$\lambda_n \geq 0$ für alle $n \geq 1$} & \textbf{Herleitung im Atlas offen}${}^{\ast}$ & \textbf{$\Longleftrightarrow$ RH} \\
+S6 & Alle nichttrivialen Nullstellen von $\zeta$ (äquivalent alle Nullstellen von $\xi$) auf $\Re(s) = 1/2$ & $\Leftrightarrow$ S5 & Li (1997) \\
+S7 & $\pi(x) = \mathrm{Li}(x) + O(\sqrt{x}\log x)$ & $\Leftarrow$ S6 & von Koch \\
+S8 & Spektrale Bestandsaufnahme (Index $= 2$) & numerisch & Abschnitt~\ref{sec:structural} \\
+S9 & Vorgeschlagene Eich-Äquivalenz & offenes Schema & Abschnitt~\ref{sec:gauge} \\
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Fazit:} S5 ist nach dem externen Li-Kriterium äquivalent zu RH. Lokale Definitionen und Li-Zerlegung bleiben erhalten. Die Tabelle beweist nicht jeden vorgeschlagenen Pfeil; Census und Eich-Anwendungen behalten die genannten Grenzen. ${}^{\ast}$\,S5 ist äquivalent zur RH (Li, 1997); über dieses Kriterium liefert die auf der Titelseite berichtete formal geprüfte externe RH-Aussage (Begutachtung ausstehend) die Nichtnegativität aller Li-Koeffizienten, falls der angekündigte Beweis hält. Ihre eigenständige Herleitung aus Atlas-Daten bleibt offen, und die Routen dieser Serie sind offene Programme.
+
+
+% =============================================================================
+\section{Fünf historische Probleme und ihr Status}
+\label{sec:open-problems}
+% =============================================================================
+
+Wir behalten die Nummerierung bei. OP2 ist widerlegt, OP3 und das endliche Ziel OP4 sind entschieden. OP1 und OP5 betreffen weiterführende Konstruktionen.
+
+\begin{conjecture}[OP1: Definitionsabhängiges Indexrigiditätsziel]
+Nach Angabe des vorgeschlagenen $\Ksym$, seines Form-/Operatorbereichs
+und seiner Trunkierungen lautet das historische Ziel: negativer
+Trägheitsindex genau~$2$ für alle hinreichend großen $N$ und
+$\sigma\in(1,\sigma_{\max})$. Weder eine solche Kerndefinition noch
+ein uniformer Indexbeweis wird hier geliefert. Der Rang-2-Hubvorschlag
+ist Motivation, keine Konstruktion oder Li-Folgerung.
+\end{conjecture}
+
+\begin{proposition}[OP2. Erstes Gegenbeispiel]\label{prop:lifin}
+Der endliche Anteil ist für $1\le n\le155$ positiv. Für $n=156$ gilt
+\[
+ -0.021703<\lambda_{156}^{(\mathrm{fin})}<-0.021701,\qquad
+ 218.28<\lambda_{156}<218.29 .
+\]
+\end{proposition}
+\begin{proof}
+\href{https://arxiv.org/pdf/math/0402168\#page=6}{Maślanka, (3.12) und Tabelle auf S.~7}, berichtet bereits einen negativen Wert bei $3000$. Für den ersten Wechsel berechnen wir mit $b(t)=\log(t\zeta(1+t))$ die beiden Ausdrücke
+\[
+ \lambda_n^{(\mathrm{fin})}
+ = n\sum_{j=1}^n\binom{n-1}{j-1}[t^j]b(t)
+ = n[z^n]b\big(z/(1-z)\big).
+\]
+Die erste Gleichung folgt aus der Ableitungsformel, die zweite aus der Binomialreihe. Wir verwenden $t\zeta(1+t)=1+t(\zeta(1+t)-1/t)$ mit regulärem Klammerausdruck. Für den archimedischen Teil ersetzen wir $b(t)$ durch $\log\Gamma(1+(1+t)/2)-(1+t)\log\pi/2$. Die Rechnung \texttt{ArbLi.py} wertet die Koeffizienten mit \texttt{python-flint} 0.9.0 bei 512 und 1024 Bit aus. Bei beiden Genauigkeiten liegen die ersten 155 endlichen Beiträge strikt über null. Die Einschließungen des 156.~Wertes liegen in den angegebenen Intervallen. Die abgeschnittenen Potenzreihen sind für diese Koeffizienten exakt bis auf die mitgeführten Rundungsintervalle.
+\end{proof}
+
+\begin{proposition}[OP3. Archimedischer Hauptterm mit explizitem Fehler]\label{prop:arch}
+Für $n\ge1$,
+\[
+ \left|\lambda_n^{(\infty)}-\frac n2
+ \big(\log n+\gamma-1-\log(2\pi)\big)\right|\le3 .
+\]
+Der archimedische Anteil ist bis $7$ negativ und ab $8$ positiv.
+\end{proposition}
+\begin{proof}
+Das lokal normal konvergente Weierstraßprodukt von $\Gamma(1+s/2)$ und die Koeffizientenregel aus OP2 geben mit $r_m=2m/(2m+1)$
+\[
+ \lambda_n^{(\infty)}=-\frac n2(\gamma+\log\pi)
+ +\sum_{m\ge1}\left(\frac{n}{2m}-1+r_m^n\right).
+\]
+Insbesondere ist die zweite Vorwärtsdifferenz $\sum_m(1-r_m)^2r_m^n>0$. Die in Abschnitt~\ref{sec:li-coefficients} angegebenen Intervalle für $7,8$ und die Rechnung für $1,\ldots,7$ genügen für die Vorzeichen.
+Schreiben wir die Summe als $\tfrac n2 H_n+\sum_{m\ge1}h(m)$, mit $H_n=\sum_{m=1}^n1/m$ und
+\[
+ h(x)=(1+1/(2x))^{-n}-1+\frac n{2x}\mathbf{1}_{x>n}.
+\]
+Die Funktion wächst links der Sprungstelle, springt um $1/2$ nach oben und fällt rechts gegen null. Ihre totale Variation ist höchstens $2$. Vergleich auf jedem Intervall $[m-1,m]$ begrenzt daher den Fehler der Integralersetzung durch $2$. Das Integral konvergiert wegen $h(x)=O_n(x^{-2})$ im Unendlichen. Mit $u=1/(2x)$ und partieller Integration auf beiden Seiten des Sprungs folgt
+\[
+ \int_0^\infty h(x)\,dx
+ =\frac n2\left(-1+\int_0^\infty
+ \frac{\mathbf{1}_{u<1/(2n)}-(1+u)^{-n-1}}{u}\,du\right)
+ =\frac n2(H_n-1-\log(2n)).
+\]
+Einfügen von $(1+u)^{-1}$ zerlegt das innere Integral in $-\log(2n)$ und $H_n$, letzteres durch eine endliche geometrische Summe. Nun gilt $0<H_n-\log n-\gamma\le 1/n$, woraus die Behauptung folgt.
+\end{proof}
+
+\begin{proposition}[OP4. Ein endlicher Bereich ohne globale RH]
+Liegen alle nichttrivialen Nullstellen mit $|\Im\rho|\le T$, $T\ge2$, auf der kritischen Geraden, so gilt $\lambda_n>0$ für $1\le n\le T$. Damit ist auch das frühere Ziel $10^4$ durch die \href{https://arxiv.org/pdf/2004.09765\#page=1}{Höhenprüfung von Platt und Trudgian bis $3\cdot10^{12}$} abgedeckt.
+\end{proposition}
+\begin{proof}
+Die unteren konjugierten Paare liefern jeweils $2(1-\cos(n\theta))\ge0$. Für $\rho=\beta+it$ mit $t>T$ sei $w_\rho=e^{a+i\theta}$. Dann gelten
+\[
+ |a|\le\tfrac12\log(1+t^{-2})\le\tfrac1{2t^2}
+ <\frac{t}{1+t^2}\le\theta
+ =\arctan\frac{\beta}{t}+\arctan\frac{1-\beta}{t}\le\frac1t .
+\]
+Da $0<n\theta<1$, folgt aus $\log\cos x\le-x^2/2$ für $|x|<\pi/2$ und $\log\cosh y\le y^2/2$, jeweils durch Differenzieren,
+$\cosh(na)\cos(n\theta)<1$.
+Das Quartett trägt $4(1-\cosh(na)\cos(n\theta))>0$ bei, bei einem Paar auf der Geraden die Hälfte. Die symmetrische Summe enthält solche Beiträge oberhalb jeder festen Höhe.
+\end{proof}
+Der lineare Bereich genügt hier. Der \href{https://aixiv.science/pdf/aixiv.261123.000011v1.0.pdf\#page=1}{Entwurf von OpenAI Codex mit David Yang vom 23.~November 2026} beansprucht einen wesentlich größeren Bereich mit Dichteabschätzungen. Wir verwenden diesen Anspruch nicht als Eingabe.
+
+\begin{conjecture}[OP5: Nuklearer Transferoperator für $\xi$]
+Konstruiere einen separablen Hilbertraum $\mathcal{V}$ und eine nukleare Familie $s \mapsto \mathcal{L}_s$ mit $\xi(s)/\xi(0) = \det(I - \mathcal{L}_s)$, Spektralradius $< 1$ für $\Re(s) > 1/2$ und Eigenwert $1$ an den Nullstellen.
+\end{conjecture}
+
+Für eine Rang-eins-Projektion $P_0$ liefert $\mathcal L_s=(1-\xi(s)/\xi(0))P_0$ bereits die Determinantenidentität. Die Spektralradiusforderung ist wesentlich. Bei Rang höchstens $r$ würde sie auf der reellen Halbachse $\sigma>1$ die Schranke $|\det(I-\mathcal L_\sigma)|\le 2^r$ erzwingen. Das widerspricht dem Wachstum von $\xi(\sigma)$ nach Stirling. Sogar $\|\mathcal L_\sigma\|_1\ge\log|\xi(\sigma)/\xi(0)|$ wäre für jede Spurklassenrealisierung nötig. Ein Zusammenhang mit den Programmen von Deninger und Connes \cite{Deninger2002,Connes1999} bedarf eigener Konstruktionen.
+
+
+% =============================================================================
+\section{Neuausrichtung auf Connes' Spektralprogramm}
+\label{sec:reorientation}
+% =============================================================================
+
+Connes' Spektralprogramm ist eine externe Forschungsrichtung
+\cite{Connes2026,ConnesvS2025}. Die vorgeschlagene Weil-Form-Realisierung
+und ihre tatsächliche Anwendbarkeit sind gesondert zu prüfen.
+\begin{remark}[Externe Connes-Aussage; Anwendung offen]
+Die zitierte Aussage betrifft ein isoliertes globales Minimum einer
+selbstadjungierten, nach unten halbbeschränkten Realisierung, einfach
+mit gerader Eigenfunktion, unter sämtlichen Voraussetzungen des
+externen Satzes. Nur dann darf dessen Fourier-Nullstellenfolgerung
+verwendet werden.
+\end{remark}
+Dies ist eine externe Programmbeschreibung, keine abgeschlossene
+lokale Reduktion. Zugehörige Form-/Kern- und Operatorrealisierung,
+Selbstadjungiertheit, untere Halbbeschränktheit, Paritätsinvarianz
+und sämtliche Voraussetzungen des zitierten Connes-Resultats
+sind zu prüfen. Strikte Sektorordnung beweist weder Einfachheit
+im geraden Sektor noch ein isoliertes globales Minimum mit
+gerader Eigenfunktion. Eine gegen unendlich gehende Cutoff-Folge
+liefert für sich ebenfalls keine Hurwitz-Passage. Normierung und
+Phase, Holomorphie und lokal gleichmäßige komplexe Konvergenz
+gegen einen nicht identisch verschwindenden, mit der Zielfunktion
+identifizierten Grenzwert sowie der benötigte Ausschluss
+außergeradiger Nullstellen bleiben gesonderte Pflichten.
+Endliche Diagnostiken und reelle punktweise Konvergenz schließen
+sie nicht.
+
+Teil~II ordnet die Rechnungen zur Parität und zu einzelnen Primzahlverschiebungen ein. Grenzen von Alternativargumenten beweisen keine Notwendigkeit dieses Mechanismus. A, B und Z bezeichnen die historischen Zweige mit den dort ausgewiesenen offenen Schritten.
+
+Der berichtete asymptotische Ausdruck
+$\lambda_{\min}(W^+-W^-)=-\Theta(\sqrt{\lambda})$
+wird im vorgelegten Part-I-Argument nicht bewiesen. Operatoren,
+gemeinsame Identifikation ihrer Paritätsräume, Form- und
+Operatorgebiete sowie der Bezug zu $A_\lambda$ sind zuerst
+anzugeben. Eine zweiseitige Asymptotik benötigt positive,
+oberhalb einer angegebenen Schwelle von $\lambda$ unabhängige
+Konstanten und uniforme Fehler-, Rand- und Tailkontrolle;
+dies wird hier nicht geliefert.
+
+Ein negativer Rayleighwert der Differenzform ordnet keine
+getrennt minimierten Sektoreigenwerte. Nachzuweisen wäre etwa
+eine gerade Testfunktions-Obergrenze und eine Untergrenze für
+den gesamten ungeraden Sektor desselben realisierten Operators,
+mit strikter Lücke im benötigten Parameterbereich.
+Die genaue Asymptotic Variational Gap Conjecture und ihre
+konditionale Folgerung sind bereitzustellen und zu prüfen.
+Gerade Sektoreinfachheit, Existenz und Isolation des globalen
+Minimums sowie der spätere komplexe Fourier-Grenzübergang
+bleiben gesonderte Anforderungen. Diese Beschreibung beweist
+weder eine solche Lücke noch die Reduktion.
+
+Die Serie berichtet 33 Diagnostiken an endlichen Parameterwerten
+bis $1{,}300{,}000$. Dies ist hier kein verifiziertes Zertifikat
+für alle Zwischenparameter und kein asymptotisches Resultat.
+Parameterwerte, Matrizen/Operatoren, getrennte Sektorschranken,
+Rundungs- und Trunkierungs-/Tailfehler, die Odd-Untergrenze und
+eine etwaige Intervallabdeckung sind vor einer stärkeren
+finite-range-Aussage bereitzustellen und unabhängig zu prüfen.
+Einzeln kontrollierte Fehlergrenzen der 33 berichteten Werte liegen nicht vor.
+
+Der frühere Autorenbericht, Shift Parity, Leading-Mode Cancellation,
+NE-A/NE-B und diese Diagnostiken seien unbeeinflusst, ist historisch;
+heute begründet Teil~II NE-A nicht, zertifiziert NE-B nicht und führt die
+Diagnostiken als berichtete endliche Stichproben. Historische Identität von Wortlaut, Voraussetzungen,
+Beweisabhängigkeiten und Artefakten benötigt getrennte Vergleiche
+fester Versionen. Unveränderter Wortlaut beweist weder
+mathematische Gültigkeit noch Unabhängigkeit von einem
+zurückgenommenen Schritt.
+
+% added 2026-05-24: Drei-Branch-Architektur
+\subsection*{Drei historische Branch-Programme}
+\label{sec:three-branches}
+
+Die folgenden Zweige sind historische Programmbeschreibungen mit gemeinsamen externen Referenzen. Ihre angekündigten Reduktionen und Unabhängigkeit werden in Teil I nicht unabhängig bewiesen; der gemeinsame Grenztransfer bleibt offen.
+
+\begin{itemize}
+  \item \textbf{Branch A --- Gerade Dominanz.} Offene Route, keine abgeschlossene RH-Reduktion allein aus Sektorordnung. Odd-Untergrenze, genaue AVG, gerade Einfachheit, isoliertes globales Minimum und vollständige Connes-Hypothesen bleiben getrennte Pflichten. Dazu kommen Normierung/Phase und lokal gleichmäßige komplexe Konvergenz gegen einen nicht verschwindenden identifizierten Grenzwert für Hurwitz. Teil~II und Begleitartikel~\cite{Geiger2026evendom} berichten das Programm.
+  \item \textbf{Branch~B --- I-1 Normal-Family / err-Kollaps.}
+In Teil~III ist die gedruckte Kosinussumme $F$ gerade. Damit ist $(2/\sqrt L)\sin(zL/2)F(z)$ ungerade und verschwindet bei null. Diese Funktion kann bereits dort nicht gegen die gerade Funktion $\Xi$ mit $\Xi(0)>0$ konvergieren. Für jedes $\delta>0$ ist das Supremum des B7-Quotienten unendlich. Für die sieben berichteten endlichen Werte ist die Messvorschrift ungeklärt.
+  \item \textbf{Branch~Z --- CCM-Mikrocluster-Programm.}
+Der Begleitartikel~\cite{Geiger2026zookeeper}, zusammengefasst in
+Teil~III, schlägt historisch eine RH-Reduktion über err-Kollaps-Kopplung,
+MS2-Schließung, C2ca.1, C2ca.2, C2ca.5 und eine
+Fixed-Waterline-Outer-Gap-Annahme $g_*\ge g_0$ vor.
+Namen und Annahmen bleiben Programmkontext; weder ihre Verifikation
+noch eine Reduktion auf nur diese Eingaben wird hier bewiesen.
+\end{itemize}
+
+Das Variationsprogramm nennt die asymptotische Sektorordnung A7. Diese Kennung hat im Determinantenprogramm eine andere Bedeutung. Die Streifenschranke (ii-a) und der Operatortransfer C2ca sind getrennte Aufgaben. Ihre logische Unabhängigkeit ist nicht nachgewiesen.
+
+
+% =============================================================================
+\section{Fazit}
+\label{sec:conclusion}
+% =============================================================================
+
+Die normierte Primzahlsumme besitzt ein eindeutiges Maximum. Das widerlegt die globale Vorzeichenforderung des Eichansatzes. Für die Li-Koeffizienten ist die Unterscheidung der beiden Teile entscheidend.
+\begin{enumerate}
+  \item Der archimedische Hauptterm ist unbedingt. Die Positivität des endlichen Anteils scheitert bei $156$. Die Abschätzung der vollen Summe für unbeschränktes $n$ bleibt die Aufgabe einer unabhängigen Route.
+  \item K1--K4 kartieren Grenzen konkreter Formulierungen, nicht jeder verwandten Strategie.
+  \item Connes' Programm bietet externen Spektralkontext; Anwendbarkeit und Grenztransfer bleiben offen.
+  \item Primzahlshift- und Zerlegungsmechanismen sind vorgeschlagene Erklärungen. Gescheiterte Methoden beweisen keine arithmetisch-statistische oder algebraische Notwendigkeit.
+\end{enumerate}
+
+Teil~II beweist den normierten Einzelshiftvergleich für $0<r<2$ und $\lambda_{\min}(D_{\rm cut}(\lambda))\sim-4\sqrt\lambda$ im abgeschnittenen Dreimodenmodell. Der historische Vergleich für $W^+-W^-$ bleibt offen. Weiter fehlen eine Untergrenze im ungeraden Sektor, die Mittelung, Einfachheit oder Isolation und der Übergang zu einem nichtverschwindenden komplexen Grenzwert.
+
+
+\section*{KI-Offenlegung}
+KI-Systeme trugen zur Konzeption, Quellenrecherche, mathematischen Analyse, Beweisarbeit, numerischen Prüfung, Textfassung, Übersetzung und zum Satz bei. Für die Dezemberfassung verglich Codex die archivierten Quellen mit den kompilierten Abhängigkeitsdaten und erstellte die Lean-Entwicklung. Gemini prüfte unabhängig die Lean-Spezifikationen und ausgewählte mathematische Argumente. Die Begleitdateien halten Fassungen, Rechnungen, Prüfsummen und den jeweiligen Prüfumfang fest. Claude unterstützte die Literatursuche und die fachliche Gegenprüfung. Externe Prüfberichte betreffen die drei veröffentlichten Entwicklungen.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Li1997}
+X.-J.~Li, \emph{The positivity of a sequence of numbers and the Riemann hypothesis}, J.~Number Theory~\textbf{65} (1997), 325--333.
+
+\bibitem{BombieriLagarias1999}
+E.~Bombieri and J.~C.~Lagarias, \emph{Complements to Li's criterion for the Riemann hypothesis}, J.~Number Theory~\textbf{77} (1999), 274--287.
+
+\bibitem{Ruelle1976}
+D.~Ruelle, \emph{Zeta-functions for expanding maps and Anosov flows}, Invent.~Math.~\textbf{34} (1976), 231--242.
+
+\bibitem{Keiper1992}
+J.~B.~Keiper, \emph{Power series expansions of Riemann's $\xi$ function}, Math.~Comp.~\textbf{58} (1992), 765--773.
+
+\bibitem{Connes1999}
+A.~Connes, \emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function}, Selecta Math.~\textbf{5} (1999), 29--106.
+
+\bibitem{Connes2026}
+A.~Connes, \emph{The Riemann Hypothesis: Past, Present and a Letter Through Time}, arXiv:2602.04022v1, 2026.
+
+\bibitem{ConnesvS2025}
+A.~Connes und W.~D. van Suijlekom, \emph{Quadratic Forms, Real Zeros and Echoes of the Spectral Action}, Commun.~Math.~Phys.~\textbf{406}, Article~312 (2025), DOI: 10.1007/s00220-025-05493-1.
+
+\bibitem{Deninger2002}
+C.~Deninger, \emph{On the nature of the ``explicit formulas'' in analytic number theory}, in: Number Theoretic Methods, Developments in Mathematics, vol.~\textbf{8}, Kluwer Academic Publishers (2002), 97--118.
+
+\bibitem{Geiger2026partII}
+L.~Geiger, \emph{Die Riemannsche Vermutung: Gerade Dominanz der quadratischen Weil-Form}, Teil~II dieser Serie, Zenodo (2026), Konzept-DOI 10.5281/zenodo.19035640.
+
+\bibitem{Geiger2026evendom}
+L.~Geiger, \emph{A Conditional Reduction of the Riemann Hypothesis to Even Dominance of the Weil Quadratic Form}, Zenodo (2026), Konzept-DOI 10.5281/zenodo.19764771 (früher als Version~1.9 zitiert, DOI 10.5281/zenodo.20479145).
+
+\bibitem{Geiger2026zookeeper}
+L.~Geiger, \emph{The Spectral Zookeeper: A Conditional Reduction toward the Riemann Hypothesis via Spectral Microcluster Closure in the Connes--Consani--Moscovici Framework}, Zenodo (2026), Konzept-DOI 10.5281/zenodo.19673126 (früher als Version~1.5 zitiert, DOI 10.5281/zenodo.20479223).
+
+\bibitem{Geiger2026partIII}
+L.~Geiger, \emph{Die Riemannsche Vermutung: Spektrale Wege und Sackgassen}, Teil~III dieser Serie, Zenodo (2026), Konzept-DOI 10.5281/zenodo.19035640.
+
+\bibitem{Geiger2026partIV}
+L.~Geiger, \emph{Die Riemannsche Vermutung: Cross-Route-Synthese}, Teil~IV dieser Serie, Zenodo (2026), Konzept-DOI 10.5281/zenodo.19035640.
+
+\bibitem{Geiger2026partV}
+L.~Geiger, \emph{Die Riemannsche Vermutung: Conclusio}, Teil~V dieser Serie, Zenodo (2026), Konzept-DOI 10.5281/zenodo.19035640.
+
+\bibitem{Alpoge2026remark}
+L.~Alpöge, Mitteilung ohne Titel über einen Beweis der Riemannschen Vermutung und der
+verallgemeinerten Riemannschen Vermutung für Dirichlet-$L$-Funktionen, 4~S., 20. November 2026,
+\url{https://alpo.ge/remark.pdf} (abgerufen am 22. November 2026).
+
+\bibitem{Sutherland2026grh}
+A.~Sutherland, \emph{Verification files for the Lean proof of the Riemann Hypothesis},
+\url{https://math.mit.edu/~drew/grh/} (Prüftabellen, abgerufen am 14. Dezember 2026).
+
+\bibitem{LeanMathlib2026rh}
+Lean- und Mathlib-Communities, \emph{Lean verification of the Riemann Hypothesis},
+gemeinsame Erklärung, unterstützt von der Lean FRO und der Mathlib Initiative,
+Lean community blog, 21. November 2026,
+\url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}
+(abgerufen am 22. November 2026).
+
+\bibitem{Vakil2026masullo}
+R.~Vakil, \emph{Hurried Announcement: Alessandro Masullo GRH}, Blogbeitrag mit Nachtrag,
+Math 216: Foundations of Algebraic Geometry, 20. November 2026,
+\url{https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/}
+(abgerufen am 22. November 2026).
+
+\bibitem{RodgersTao2020}
+B.~Rodgers and T.~Tao, \emph{The de Bruijn--Newman constant is non-negative},
+Forum Math.\ Pi~\textbf{8} (2020), e6.
+
+\bibitem{Alpoge2026claims}
+L.~Alpöge, \emph{\href{https://alpo.ge/statements_only.tar.gz}{Forty-one {Lean} statements}}. Statements only, December 2026.
+
+\bibitem{Sutherland2026zeros}
+A.~Sutherland, \emph{\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{Verification of the Alpöge--Anonymous--Claude Lean proofs}}.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html}{Project-zeros} and \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{source archives}. Report of 14 December 2026, source received 12 December, archive 12 of 14.
+
+\bibitem{Waterloo2026}
+Waterloo project hosted by Michael O. Rubinstein, \emph{\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/forty-one-statements-detective.pdf}{Forty-one statements and a missing definition}}. Collaborative reconstruction, sections 12 and 13.
+
+\bibitem{OpenAI2026family}
+OpenAI, \emph{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{The extended {R}iemann hypothesis for {D}edekind zeta functions}}. Manuscript dated 11 December 2026, sections 1--5.
+
+\bibitem{OpenAI2026formal}
+OpenAI, \emph{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{Family 384}}. Formal targets and scope, repository revision 0a7d702ba75d.
+
+\bibitem{Sutherland2026erh}
+A.~Sutherland, \emph{\href{https://math.mit.edu/~drew/erh/}{The extended {R}iemann hypothesis, verification status}}. Both formal challenges, 12 December 2026.
+
+\end{thebibliography}
+
+\end{document}

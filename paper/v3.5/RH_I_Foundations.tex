@@ -1,0 +1,970 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={The Riemann Hypothesis: Foundations, Obstructions, and Reorientation (Part I)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, December 2026},pdflang={en},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=1.5em
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{heuristic}[theorem]{Heuristic Principle}
+
+\newcommand{\Ksym}{K_\sigma^{\mathrm{sym}}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\muG}{\mu_\sigma}
+\newcommand{\PP}{\mathcal{P}}
+
+\title{The Riemann Hypothesis:\\
+Foundations, Obstructions, and Reorientation\\[4pt]
+\large Part~I of a Five-Part Series}
+\author{Lukas Geiger\\
+\small Bernau, Germany\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlas revision 3.5 --- 15 December 2026}
+
+\begin{document}
+\overfullrule=0pt
+\maketitle
+\begingroup\small
+\subsection*{Three selected developments with externally checked Lean targets}
+\textbf{Alpöge I.}
+On 20~November Levent Alpöge explained how a chain of automorphic theta lifts plays the role of multiplicity in Stepanov's method. For a von Mangoldt weighted sum of length $X$ he takes a chain of order $\sqrt X$. The five formal targets checked by Andrew Sutherland concern the Riemann zeta function and Dirichlet $L$-functions. His report records successful replay of all 175,187 modules and comparison with the prescribed statements. We count the shorter version released on 25~November under the same route \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Proofs are now available for the 41 challenges of 7~December. Sutherland reports that all checks passed for \texttt{project-zeros}, part of the work of Alpöge, an anonymous coauthor and Claude. The proof of the extended Riemann hypothesis (ERH) for number fields uses a two-scale estimate for Frobenius classes and a functional equation. Part~IV traces the estimate to modules \texttt{M40988} and \texttt{M29208} of source archive~12. The project also treats Artin holomorphy and two forms of Dedekind's conjecture \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Family~384 links an excess of primes in Frobenius classes to bounds on tensors. The verification report covers the two formal challenges on the extended Riemann hypothesis (ERH) and on Hecke and Artin functions. Checking the formal targets and interpreting them mathematically are separate tasks. In particular, the location of possible poles on the critical line alone does not imply Artin holomorphy \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{How to read the evidence.}
+We rely on external verification reports. An external proof may supply a consequence of RH. An independent route to RH has to establish the relevant bound from its own hypotheses. Part~IV compares the routes and their Lean evidence, and Part~V gives the summary. We retain Masullo's separate trace formula proposal as unresolved in view of the objections reported by Vakil \cite{Vakil2026masullo}.
+
+\subsection*{Reading this part}
+Li's criterion gives the coefficient signs on taking RH as input. For an independent approach one still has to derive the signs from the arithmetic or curvature data. The finite computations and gauge constructions below have their own indicated domains.
+\clearpage
+\endgroup
+
+
+\begin{abstract}\footnotesize
+We study the Li coefficients and three obstacles to an arithmetic derivation of their signs. The archimedean contribution has leading term $\tfrac12 n\log n$. The finite contribution first turns negative at $n=156$. Their sum is positive there. For the gauge functional we locate its unique change of sign by an analytic argument with a finite interval computation. Strict log convexity of $\xi$ excludes the proposed positive moment representation on $[0,1]$. Identifying the global curvatures and passing to all Li signs remain open.
+
+The prime-kernel Gram calculation and the numerical inertia count have limited scope. We reassess five historical problems. Part~II reports two named exclusion attempts, NE-A and NE-B,
+concerning specified total-positivity and commuting-operator
+constructions; Part~II finds that the previous proof does not establish NE-A
+and that the reported NE-B tests do not establish a universal exclusion. Their complete statements, object classes,
+quantifiers, domains and proofs are not supplied in this Part~I
+evidence package. No universal exclusion of these methods is
+established here. Any use of either attempt for a proposed route
+would first require established statements and a separate verified match
+of that route's objects to all hypotheses. The names or failure of two constructions do not
+establish an arithmetic-statistical explanation of even dominance.
+
+\medskip\noindent
+\textbf{Series status (v3.0 report; qualification 2026-10-18).}
+The reported asymptotic expression
+$\lambda_{\min}(W^+-W^-)=-\Theta(\sqrt{\lambda})$
+is not proved in the supplied Part~I argument. The operators,
+common identification of their parity spaces, form/operator
+domains and relation to $A_\lambda$ must first be specified.
+A two-sided asymptotic claim requires positive constants
+independent of $\lambda$ above a stated threshold, with uniform
+error, boundary and tail control; none is supplied here.
+
+A negative difference-form Rayleigh value does not order two
+separately minimized sector eigenvalues. A sufficient comparison
+to be established would be an even trial upper bound and a lower
+bound for the entire odd sector of the same realized operator,
+with a strict gap between them in the required parameter range.
+The precise Asymptotic Variational Gap Conjecture and its
+conditional implication must be provided and checked.
+Even-sector simplicity, existence and isolation of the global
+minimum, and the subsequent complex Fourier-limit transfer
+remain separate requirements. No such gap or reduction is
+proved by this description.
+
+The series reports 33 finite-parameter diagnostics up to
+$1{,}300{,}000$. This is not here a verified certificate covering
+every intermediate parameter, nor an asymptotic result.
+Parameter values, matrices/operators, separate sector bounds,
+rounding and truncation/tail errors, the odd-sector lower bound
+and any interval-cover argument must be supplied and independently
+validated before a stronger finite-range claim can be made.
+Individually controlled error bounds for the 33 reported values are not available.
+
+The earlier author report that Shift Parity, Leading-Mode Cancellation,
+NE-A/NE-B and these diagnostics were unaffected is historical; today
+Part~II does not establish NE-A, does not certify NE-B and treats the
+diagnostics as reported finite samples. Historical identity of wording, assumptions,
+proof dependencies and artifacts requires separate comparison
+of fixed versions. Unchanged wording is not proof of mathematical
+validity or independence from a withdrawn step.
+The present manuscript describes the v3.0 restructuring.
+No independent version-by-version audit of the earlier claimed unchanged
+conditional status (today: open programmes) or outsourced results is supplied here
+(Part~II and companion paper~\cite{Geiger2026evendom}).
+\emph{Research draft, 15~December 2026.} The three external developments are counted by the Lean target statements checked in the respective verification reports. This count does not measure independence of methods.
+\end{abstract}
+
+{\footnotesize
+\noindent\textbf{MSC 2020:} 11M26, 11M36, 37C30, 47A75, 82B05\\
+\textbf{Keywords:} Riemann Hypothesis, Li coefficients, Ruelle transfer operator, archimedean dominance, gauge positivity, obstructions, spectral analysis
+}
+
+\clearpage
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+
+% =============================================================================
+% =============================================================================
+%                     PART I: THE LANDSCAPE
+% =============================================================================
+% =============================================================================
+
+\part*{The Landscape}
+\addcontentsline{toc}{part}{The Landscape}
+
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+The Riemann Hypothesis (RH) asserts that all non-trivial zeros of the Riemann zeta function $\zeta(s)$ lie on the critical line $\Re(s) = 1/2$. Reformulated via Li's criterion \cite{Li1997}, RH is equivalent to the positivity of an infinite sequence of real numbers:
+\begin{equation}
+\label{eq:li-criterion}
+\text{RH} \quad \Longleftrightarrow \quad \lambda_n \geq 0 \text{ for all } n \geq 1,
+\end{equation}
+where $\lambda_n = \lim_{T\to\infty}\sum_{|\Im\rho|\le T} [1 - (1-1/\rho)^n]$ and the sum runs over the non-trivial zeros of $\zeta$, with multiplicity and symmetric truncation by height \cite{Li1997,BombieriLagarias1999}.
+
+This paper is the first in a five-part series:
+\begin{itemize}
+  \item \textbf{Part~I} (this paper): Foundations, specific obstructions, and open reorientation; no universal strategy exclusion.
+  \item \textbf{Part~II} \cite{Geiger2026partII} proves a negative direction for one normalized shift from three modes on, and an asymptotic formula for a specified truncated three-mode model. Ordering the full sectors remains open.
+  \item \textbf{Part~III} \cite{Geiger2026partIII}: Spectral routes --- Branch~B (I-1 normal-family / err-collapse) and Branch~Z (CCM microcluster programme), including spectral dead ends.
+  \item \textbf{Part~IV} \cite{Geiger2026partIV}: Cross-route synthesis and remaining paths --- inter-branch diagnostics, dormant and external routes, and methodological dead ends.
+  \item \textbf{Part~V} \cite{Geiger2026partV}: Conclusio --- what is proven, what is excluded, and what remains.
+\end{itemize}
+
+The series records the original gauge proposal and its limitations in the specific formulations examined below. References to subsequent parts identify outsourced research programs, not completed proofs or universal exclusions.
+
+\subsection{The Hope}
+
+The Hilbert--P\'olya and resonance interpretations motivate possible spectral models. No Ruelle-type operator realization or correspondence between its resonances and zeta zeros is constructed here. The proposed stability interpretation is a heuristic program, not a proved global criterion.
+
+
+% =============================================================================
+\section{The Thermodynamic Formalism}
+\label{sec:thermodynamic}
+% =============================================================================
+
+\subsection{Prime Hub Graph and the Vacuum Trace}
+
+To motivate a possible dynamical realization of the arithmetic
+Euler product $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ for $\Re(s)>1$,
+we postulate the following prime-orbit graph structure as a target
+for such a realization. A dynamical system with the required
+properties is sought, not constructed here.
+
+\begin{definition}[Prime Orbit Axiom]
+We postulate a topologically mixing directed graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ whose primitive cycles $\gamma_p$ are in bijection with the primes $p \in \PP$, with geometric length $\ell(\gamma_p) = \log p$.
+\end{definition}
+
+\begin{remark}[Motivation vs.\ logical dependency]
+For additive edge lengths this axiom is impossible for the usual mixing edge shift. A strongly connected graph with more than one primitive orbit has a vertex with two outgoing edges. They start distinct first-return loops, each primitive since the vertex does not occur in its interior. Their concatenation is primitive too. A proper power, with two visits to this vertex, would have to be the square of the same return loop. Its length would be $\log(pq)$ instead of the logarithm of a prime. Another dynamical model would require a change in the length rule. The arithmetic identities below are independent of this axiom.
+\end{remark}
+
+\begin{remark}[Arithmetic Euler product; operator realization open]
+\label{thm:vacuum-trace}
+For $\Re(s)>1$, absolute convergence gives the arithmetic identity
+\[
+ \prod_p(1-p^{-s})=\frac{1}{\zeta(s)},\qquad
+ -\sum_p\sum_{m\ge1}\frac{p^{-ms}}m
+   =\sum_p\log(1-p^{-s}).
+\]
+This does not identify a Fredholm determinant of the proposed
+vacuum-projected graph operator. The Banach/Hilbert space,
+operator family, holonomy filter, vacuum projection and its
+restriction/compression/invariance meaning remain undefined here.
+Trace or nuclearity hypotheses and convergence of the operator
+log-determinant series have not been checked. Ruelle's
+formula~\cite{Ruelle1976} is a source to be matched to a constructed
+model, not a construction supplied by its name.
+
+An exact orbit-trace formula must reconcile operator-power index,
+orbit repetitions, geometric length and multiplicity. Any proposed
+$\log p$ factor must be derived and matched to the arithmetic
+prime-power sum above. No such orbit-trace or compensating
+multiplicity normalization is supplied here.
+The separately defined diagonal Euler-product model is not
+silently substituted for this graph/vacuum family.
+\end{remark}
+
+\subsection{The MEPP Heuristic}
+
+\begin{heuristic}[MEPP motivation; no zero-location implication]
+A connection between optimal stability of a proposed prime-gas
+model, detailed balance and RH is heuristically conjectured.
+No state space, optimization functional, precise PNT constraints,
+Gibbs measure or time-reversal map for this model is constructed
+here. In particular, time-reversal or reflection symmetry alone
+does not force zeros onto its fixed line: reflected off-line
+pairs are compatible with symmetry. Any exclusion of such zeros
+requires additional structure and a separate proof.
+\end{heuristic}
+The later Gibbs normalization for $\sigma>1$ is not a proved
+bridge to a model on the critical line. This motivation remains
+HEURISTIC, not a conditional theorem or an RH proof.
+
+
+% =============================================================================
+\section{The Li Coefficients: Analytical Framework}
+\label{sec:li-coefficients}
+% =============================================================================
+
+\subsection{Bombieri--Lagarias Representation}
+
+The completed xi function $\xi(s) = \frac{1}{2}s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ provides the definitive representation:
+
+\begin{theorem}[Li's definition and the zero sum {\cite{Li1997,BombieriLagarias1999}}]
+\label{thm:bombieri-lagarias}
+For $n \geq 1$:
+\[
+\lambda_n = \frac{1}{(n-1)!}\,\frac{\partial^n}{\partial s^n}\Big[s^{n-1}\log\xi(s)\Big]_{s=1}.
+\]
+Since $\xi(s)$ is entire of order~$1$ with $\xi(1) = 1/2 \neq 0$, $\log\xi(s)$ is holomorphic near $s = 1$ and the derivative is well-defined.
+\end{theorem}
+
+\subsection{Archimedean--Finite Decomposition}
+
+\begin{proposition}[Archimedean--Finite Decomposition]
+\label{prop:decomposition}
+Each Li coefficient decomposes as $\lambda_n = \lambda_n^{(\infty)} + \lambda_n^{(\mathrm{fin})}$, where:
+\begin{align}
+\lambda_n^{(\infty)} &= \frac{1}{(n-1)!}\frac{\partial^n}{\partial s^n}\Big[s^{n-1}\log\!\big(\tfrac{1}{2}s\,\pi^{-s/2}\,\Gamma(s/2)\big)\Big]_{s=1}, \label{eq:arch-part} \\
+\lambda_n^{(\mathrm{fin})} &= \frac{1}{(n-1)!}\frac{\partial^n}{\partial s^n}\Big[s^{n-1}\log g(s)\Big]_{s=1}, \quad g(s) := (s-1)\zeta(s). \label{eq:fin-part}
+\end{align}
+Both parts are individually computable; $g(s)$ is holomorphic at $s=1$ with $g(1) = 1$.
+\end{proposition}
+
+\begin{remark}[Three-regime structure]
+\label{rem:three-regime}
+OP2 and OP3 below supplement the historical table.
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Small $n$ ($1\le n\le7$):} $\lambda_n^{(\infty)} < 0$, compensated by $\lambda_n^{(\mathrm{fin})} > 0$. Positivity is a delicate cancellation.
+  \item \textbf{Transition.} $\lambda_7^{(\infty)}\in(-0.35574,-0.35572)$, $\lambda_8^{(\infty)}\in(0.02089,0.02091)$, see OP2.
+  \item \textbf{Large $n$:} The archimedean asymptotic by itself does not control the finite part or prove positivity of the complete Li coefficient.
+\end{enumerate}
+The finite observations do not localize all hard instances to small $n$. The entries in Table~\ref{tab:li-coefficients} are reported values at the listed indices, not an all-$n$ certificate.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{r|r|r|r|r}
+$n$ & $\lambda_n$ & $\lambda_n^{(\infty)}$ & $\lambda_n^{(\mathrm{fin})}$ & $c_n = \lambda_n/n$ \\\hline
+1 & $0.023$ & $-0.554$ & $0.577$ & $0.023$ \\
+2 & $0.092$ & $-0.875$ & $0.967$ & $0.046$ \\
+3 & $0.208$ & $-1.013$ & $1.221$ & $0.069$ \\
+5 & $0.576$ & $-0.883$ & $1.458$ & $0.115$ \\
+8 & $1.466$ & $+0.021$ & $1.445$ & $0.183$ \\
+10 & $2.279$ & $+0.956$ & $1.324$ & $0.228$ \\
+13 & $3.817$ & $+2.725$ & $1.093$ & $0.294$ \\
+\end{tabular}
+\caption{Reported finite values of the archimedean--finite decomposition. Neither all-$n$ monotonicity nor a certified positive-measure exclusion follows from this table without error bounds.}
+\label{tab:li-coefficients}
+\end{table}
+
+
+% Literature review, December 2026
+\paragraph{An earlier construction in the same coordinates.}
+\href{https://github.com/ktynski/rh_proof/blob/a0c9c88a79142452abfd82a69b9ecd41d752acaa/spectral_identification_rigorous.py\#L185-L214}{K.~Tynski's spectral argument of December 2025, steps 1--5}, illustrates two separate questions. For $w_\rho=1-1/\rho$ the functional equation pairs $w_\rho w_{1-\rho}=1$. An independent bound $|w_\rho|\leq 1$ for \emph{every} nontrivial zero would imply $|w_\rho|=1$ and hence $\Re\rho=1/2$. The cited positivity of a quadratic form does not give that bound. The positive definite matrix $G=\operatorname{diag}(2,1/2)$ has a reciprocal pair of eigenvalues and $\|G\|=2$. Moreover, $\Im w_\rho=\Im\rho/|\rho|^2$. A self-adjoint operator cannot have such nonreal spectral values. An operator $T$ with $T^*T\le I$ whose spectrum contains every $w_\rho$ would suffice. Both properties would need independent proofs.
+
+The \emph{Li criterion} \cite{Li1997,BombieriLagarias1999} asks a different question. For every index a sum over zeros must have the prescribed sign. Our separation of Archimedean and finite contributions locates this requirement in the coefficients. Neither an initial segment of the table nor a positive form alone supplies it. Part~III discusses spectral identification and Part~IV the related torus construction.
+
+
+% =============================================================================
+\section{The Archimedean Dominance Paradox}
+\label{sec:dominance}
+% =============================================================================
+
+\begin{remark}[Open curvature comparison]
+\label{prop:stability}
+The valid archimedean--finite decomposition of the Li coefficients in
+\Cref{prop:decomposition} is retained. It is distinct from the proposed
+curvature decomposition $\mathcal M=\mathcal M_{\mathrm{arith}}+
+\mathcal M_{\mathrm{arch}}$: compatible definitions identifying these
+terms with the stated global logarithmic curvature have not been supplied.
+The claimed global arithmetic sign and archimedean positivity are not
+established here. Global curvature dominance is not proved equivalent
+to RH; both the curvature identification and that implication remain open.
+\end{remark}
+
+
+% =============================================================================
+\section{Structural Results}
+\label{sec:structural}
+% =============================================================================
+
+We separate local analytical facts, reported calculations, heuristic motivation and open global bridges; this section does not establish five unconditional results.
+
+\subsection{Prime-Sum Functionals and the Gibbs Framework}
+
+\begin{definition}[Arithmetic Gibbs Measure]
+The Gibbs measure is $\muG(p) = p^{-\sigma}/P(\sigma)$ with $P(\sigma) = \sum_p p^{-\sigma}$. The prime-sum functionals are:
+\begin{align*}
+A(\sigma) &:= \sum_p \frac{\log p}{p^\sigma(p^\sigma - 1)}, &
+B(\sigma) &:= \sum_p \frac{\log p}{p^\sigma},\\
+C(\sigma) &:= \sum_p \frac{(\log p)^2}{p^\sigma(p^\sigma - 1)}, &
+D(\sigma) &:= \sum_p \frac{(\log p)^2}{(p^\sigma - 1)^2}.
+\end{align*}
+\end{definition}
+
+\begin{lemma}[Finite-Part Convergence]
+\label{lem:convergence}
+$A(\sigma)$, $C(\sigma)$, and $D(\sigma)$ converge absolutely at $\sigma=1$. As $\varepsilon\downarrow0$, $P(1+\varepsilon)\sim\log(1/\varepsilon)$, while $B(1+\varepsilon)\sim1/\varepsilon$. The convergent sums are right-continuous at $1$.
+\end{lemma}
+
+\begin{remark}[Gibbs normalization gap]
+For the explicitly defined prime sums, $A(1)$ is finite and $P(\sigma)\to\infty$ as $\sigma\downarrow1$, so $A(\sigma)/P(\sigma)\to0$. This statement does not identify a Gibbs observable with the finite Li coefficients and does not prove that normalization annihilates $\lambda_n^{(\mathrm{fin})}$. The undefined $X$, $h_1$, $f$ and $\Phi_n$ require separate definitions; see Section~\ref{sec:K1}.
+\end{remark}
+
+\subsection{Reported Non-Identification and Variance Claims}
+\begin{remark}[Unverified historical non-identification claim]
+\label{prop:non-ident}
+The historical draft proposed the excess free energy
+$I_n := \lim_{\sigma \to 1^+}\Phi_n(\sigma)$ and asserted
+$I_n \neq \lambda_n$, describing the former as a KL divergence
+(tilt cost) and the latter as a spectral trace of $\log\xi$.
+These are reported descriptions, not supplied definitions or a proof.
+Since $\Phi_n$ and its limiting regime remain undefined here, existence
+of $I_n$, its KL interpretation and universal non-identification
+are not established.
+\end{remark}
+
+\begin{remark}[Unverified historical variance claim]
+\label{prop:variance}
+The historical formulas
+\[
+ I_1 \geq \frac{1}{2}V_1,\qquad
+ V_1 = \lim_{\sigma \to 1^+}\mathrm{Var}_{\muG}(H_{1,\sigma}) > 0
+\]
+and the comparison $I_1 \geq 0.034 > \lambda_1 \approx 0.023$
+are retained as unverified reports. Definitions of $\Phi_n$ and
+$H_{1,\sigma}$, existence of the limits, positivity of $V_1$,
+the variance inequality and numerical error bounds are not supplied.
+No Li identification or universal inequality follows here.
+\end{remark}
+
+\subsection{Ordinary Prime-Kernel Positivity; OS Open}
+\begin{remark}[Ordinary kernel quadratic form]
+\label{prop:os}
+For $\sigma>1$, set
+\[
+K(t,u)=\sum_{p\in\mathbb{P}}w_p e^{-i(u-t)\log p},
+\qquad
+w_p=\frac{p^{-(\sigma+1)}}{P(\sigma)}>0.
+\]
+For $f\in C_c^\infty(\mathbb R)$ summability of the weights justifies interchange. The form equals $\sum_p w_p|\hat f(\log p)|^2\ge0$. Under time reflection $t\mapsto-t$, however, $K(-t,t)$ has nonzero imaginary part for small $t>0$, since the derivative of that imaginary part at zero is $-2\sum_p w_p\log p<0$. Smooth approximations to the point mass at $t$ therefore exclude positivity of this reflected form. Any other OS construction needs its own kernel and domain.
+\end{remark}
+
+\subsection{Arithmetic Uncertainty Relation}
+
+\begin{remark}\label{heur:uncertainty}
+Consider the unit vector $a_2=1$, $a_p=0$ otherwise. The standard deviation of $\log p$ under weights $|a_p|^2$ is $\Delta_D=0$. The Fourier series $\sum_p a_p e^{-it\log p}$ has constant modulus one and is not square integrable on $\mathbb R$. Thus the historical proposal $\Delta_D\Delta_t\ge1/2$ uses an undefined spread $\Delta_t$. A comparison with the Heisenberg inequality requires a specified embedding and new measures of spread.
+\end{remark}
+
+\subsection{Concavity and the Spectral Census}
+
+\paragraph{Concavity of $F=-\log\zeta$.}
+For real $\sigma>1$, $F(\sigma):=-\log\zeta(\sigma)$ is strictly concave:
+\[
+F''(\sigma)=-\sum_p\frac{(\log p)^2p^{-\sigma}}{(1-p^{-\sigma})^2}<0.
+\]
+
+\begin{remark}[Numerical spectral census]
+\label{prop:spectral-census}
+The spectral census reported here is numerical for its stated truncations. The computations do not establish that the negative inertia index equals $2$ for every $N\geq300$ and every $\sigma\in(1,5)$. Uniform index rigidity over these ranges remains unproved.
+\end{remark}
+
+
+% =============================================================================
+\section{The Gauge Equivalence Framework}
+\label{sec:gauge}
+% =============================================================================
+
+The numerical census in \Cref{prop:spectral-census} motivates a rank-2 gauge proposal; its kernel definition, uniform inertia and the proposed Li bridge require separate proofs.
+
+\begin{definition}[Admissible Gauge]
+A symmetric kernel $G_\sigma$ on $\PP \times \PP$ is admissible if $\sum_{p,q}G_\sigma(p,q)\muG(p)\muG(q) = 0$.
+\end{definition}
+
+\begin{remark}[Open formal gauge schema]
+\label{thm:gauge}
+For fixed $\sigma > 1$, the historical proposal seeks an equivalence
+between the following two assertions:
+\begin{enumerate}[label=(\roman*)]
+  \item The target functional $F(\sigma) = A(\sigma)B(\sigma) - P(\sigma)[C(\sigma)+D(\sigma)] \geq 0$.
+  \item There exists an admissible gauge making $\Ksym + G_\sigma \succeq 0$.
+\end{enumerate}
+This is an open formal schema, not a proved equivalence theorem.
+The proposed $\Ksym$, its domain and the convergence and admissibility
+conditions for its form and gauge sums must first be specified.
+The definition of an admissible gauge above is retained, but supplies
+neither this kernel nor the equivalence or its application.
+\end{remark}
+Section~\ref{sec:K2} determines the sign of $F$ throughout its domain. The connection to an operator and the implication for all Li coefficients remain open.
+
+
+% =============================================================================
+\section{Summary: The Starting Position}
+\label{sec:summary}
+% =============================================================================
+
+At the end of the landscape analysis, we have assembled the following toolkit:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ll}
+\toprule
+\textbf{Result} & \textbf{Status} \\
+\midrule
+R1: Bombieri--Lagarias representation & proven \\
+R2: Archimedean--finite decomposition & proven \\
+R3: Historical $I_n \neq \lambda_n$ claim & unverified; definitions open \\
+R4: Historical $I_1 \geq \frac{1}{2}V_1$ claim & unverified; limits open \\
+R5: Printed uncertainty relation & time spread undefined \\
+R6: Concavity of $-\log\zeta$ & real $\sigma>1$ \\
+R7: Gram positivity; OS open & stated test domain \\
+R8: Reported spectral index $2$ & numerical; uniformity open \\
+R9: Proposed gauge equivalence & open formal schema \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The gauge and census framework is a motivation, not a global certificate for the Li coefficients. Neither the sampled sign changes nor the formal gauge equivalence prove the required Li implication.
+
+
+% =============================================================================
+% =============================================================================
+%                     PART II: THE DEAD ENDS
+% =============================================================================
+% =============================================================================
+
+\part*{Limits of the Examined Formulations}
+\addcontentsline{toc}{part}{Limits of the Examined Formulations}
+
+
+% =============================================================================
+\section{The Original Strategy}
+\label{sec:original-strategy}
+% =============================================================================
+
+The historical proposal attempted to use the census and a rank-2 gauge correction:
+\begin{enumerate}
+  \item Identify candidate unstable modes from finite spectral diagnostics.
+  \item Seek a gauge correction for the defined kernel.
+  \item Supply a separate implication from that corrected form to every Li coefficient.
+\end{enumerate}
+The third implication is not supplied by the displayed gauge equivalence.
+The K1--K4 discussion limits four specific formulations; it proves no
+universal impossibility of related strategies.
+
+
+% =============================================================================
+\section{Limit of the Present Gibbs Formulation (K1)}
+\label{sec:K1}
+% =============================================================================
+
+The thermodynamic formulation defines the renormalized constraint $m_n(\sigma) = \EE_{\muG}[X_{n,\sigma}] - h_n(\sigma)$, with the hope that $\lim_{\sigma \to 1^+} m_n(\sigma) = \lambda_n$.
+
+\begin{remark}[K1: finite-level formulation]
+K1 concerns only the finite-level formulation stated here.
+The earlier expression $-S/P$ has no defined $S$ in this version
+and supplies no estimate for $m_1\to\lambda_1$.
+Before a limiting claim can be made, $h_1$, $\Phi_n$, all variables
+and measures and the limiting operations must be defined and justified.
+The proposed limit remains unproved. This does not establish
+incompatibility with every Gibbs-type formulation.
+For the defined prime sums $A/P\to0$. Conditional on an actually justified
+identity $m_1=-A/P-h_1$, the limit $m_1\to\lambda_1$ is equivalent to
+$h_1\to-\lambda_1$. Neither condition is proved for the undefined original
+observable here; no nonconvergence is inferred from $A/P\to0$ alone.
+\end{remark}
+
+\begin{remark}[Consequence]
+Nonnegativity of a defined KL divergence alone does not imply positivity of all Li coefficients. The proposed $I_n$, $\Phi_n$, $X_{n,\sigma}$ and $h_n$ need precise definitions and a justified limiting identification; neither their equality with Li coefficients nor universal nonidentification is established by this remark.
+\end{remark}
+
+
+% =============================================================================
+\section{K2. The unique maximum of the normalized prime sum}
+\label{sec:K2}
+We settle the sign question for the sums defined in this part. Put
+\[
+ H=C+D=-A',\qquad E=P''=-B',\qquad J=A'',\qquad F=AB-PH .
+\]
+\begin{proposition}[K2]\label{prop:gaugecross}
+The function $F$ has exactly one zero $\sigma_*$ on $(1,\infty)$,
+with $1.20686126624<\sigma_*<1.20686126626$. It is positive to the left and negative to the right.
+The global maximum of $A/P$ occurs precisely at $\sigma_*$.
+\end{proposition}
+\begin{proof}
+The six quantities $P,B,E,A,H,J$ are positive and decreasing. Indeed we may differentiate the series for $P$ and
+$A=\sum_{p,k\ge2}(\log p)p^{-k\sigma}$ term by term, with $p$ running over primes. They converge normally on compact subsets of $\Re\sigma>1$. In particular,
+\[
+ F=P^2(A/P)',\qquad F'=PJ-AE .
+\]
+For $0<\varepsilon=\sigma-1\le 10^{-3}$ integral comparison gives
+\[
+ \zeta(\sigma)\le1+\varepsilon^{-1},\qquad
+ -\zeta'(\sigma)\ge \int_3^\infty x^{-\sigma}\log x\,dx
+ >\varepsilon^{-2}-1 .
+\]
+The integrand decreases beyond $3$, and its integral from $1$ to $3$ is less than $1$. The term at $2$ gives the lower bound for $A$. For each upper bound we use the integral from $1$ to infinity plus the maximum of the summand as a function of a real variable. This gives
+\[
+ \tfrac3{10}<A\le 2\sum_{n\ge2}\frac{\log n}{n^2}<4,\qquad
+ H\le6\sum_{n\ge2}\frac{\log^2 n}{n^2}<18.
+\]
+Hence $B=-\zeta'/\zeta-A>\varepsilon^{-1}-5$ and
+$\varepsilon P\le\varepsilon\log(1+1/\varepsilon)<0.007$, giving $F>0$.
+At the other end $B/P$ is decreasing since its derivative is minus the variance of $\log p$ under the Gibbs measure. Also $H/A\ge 2\log 2$ by termwise comparison. The calculation below gives $B(3)/P(3)<0.863<2\log2$. Thus $F<0$ from $3$ onwards.
+
+\smallskip\noindent\emph{Interval verification on the remaining compact interval.}
+Write $L=\log\zeta$. Möbius inversion gives
+{\small
+\begin{align*}
+ P&=\sum_{k\ge1}\mu(k)L(k\sigma)/k,&
+ B&=-\sum_{k\ge1}\mu(k)L'(k\sigma),&
+ E&=\sum_{k\ge1}\mu(k)k L''(k\sigma),\\
+ A&=\sum_{k\ge2}\mu(k)L'(k\sigma),&
+ H&=-\sum_{k\ge2}\mu(k)kL''(k\sigma),&
+ J&=\sum_{k\ge2}\mu(k)k^2 L'''(k\sigma).
+\end{align*}}
+We use Taylor expansions of $L(k\sigma+t)$ to degree three at rational endpoints. For $k>80$ and $0\le j\le3$ the Dirichlet series of $L$ and $(\log n)^j\le n^2$ give
+\[
+ |L^{(j)}(k\sigma)|\le \sum_{n\ge2}n^{2-k}
+ \le 2^{2-k}\big(1+2/(k-3)\big)\le 2^{3-k}.
+\]
+Sum through $80$ and enlarge each of the six resulting intervals in both directions by
+\[
+ r=\sum_{k>80} k^2\,2^{3-k}
+   =8(80^2+4\cdot80+6)\,2^{-80}.
+\]
+For each initial interval the table gives the test on a subinterval $[a,b]$. Bisect at the rational midpoint until the lower endpoint of the test is positive. The final column rounds down a lower bound valid for every accepted subinterval in that row.
+\[
+\begin{array}{clrc}
+ [a_0,b_0]&\text{test}&\#&\text{lower bound}\\\hline
+ [1.001,1.19]& A(b)B(b)-P(a)H(a)&11&4\cdot10^{-4}\\
+ {}[1.19,1.22]& A(b)E(b)-P(a)J(a)&1&1.8\\
+ {}[1.22,3]& P(b)H(b)-A(a)B(a)&28&9\cdot10^{-5}
+\end{array}
+\]
+By monotonicity these expressions bound $F,-F',-F$ from below, respectively. The middle row gives uniqueness. At the two rational decimal endpoints in the statement, the same sums give $F>3.8\cdot10^{-11}$ and $F<-3.9\cdot10^{-11}$, respectively. The calculation in \texttt{Gauge.py} uses \texttt{python-flint} 0.9.0 at 128 and 224 bits. Both runs yield the same cover.
+\end{proof}
+The historical sample at $N=10000$ alone cannot give this conclusion. The result refutes $F\ge0$ on the whole domain. Its proposed connection with a realized kernel or with RH needs separate justification.
+
+
+% =============================================================================
+\section{K3. Strict log convexity on the real axis}
+\label{sec:K3}
+The earlier argument required a decreasing logarithmic derivative. In fact the reverse holds. Reflecting and rescaling the integration variable in the \href{https://arxiv.org/pdf/1801.05914\#page=1}{theta representation of Rodgers and Tao, (1)--(2)}, gives
+\[
+ \xi(s)=\int_{\mathbb R}e^{(s-1/2)u}\,d\nu(u)
+\]
+with a positive even measure whose density decays faster than any exponential. On the positive half-axis every factor $2\pi n^2e^{4v}-3$ in the kernel is positive. In particular the measure is not supported at a single point. Normalize the tilted measure $e^{(s-1/2)u}d\nu(u)$ for real $s$ to a probability $\nu_s$. Differentiation gives
+\[
+ (\log\xi)''(s)=\operatorname{Var}_{\nu_s}(u)>0 .
+\]
+Thus $(\log\xi)'$ is strictly increasing on the whole real axis. Symmetry implies $\lambda_1=(\log\xi)'(1)>0$.
+
+
+% =============================================================================
+\section{Hausdorff moments and positive A8 models (K4)}
+\label{sec:K4}
+% =============================================================================
+
+\subsection{Path D2. Hausdorff moments on [0,1]}
+
+\begin{corollary}[K4a]
+The sequence $c_n=\lambda_n/n$ admits no representation $c_n=\int_0^1 x^n\,d\mu(x)$ by a positive measure.
+\end{corollary}
+\begin{proof}
+Li's derivative formula and Section~\ref{sec:K3} give
+$c_2-c_1=\tfrac12(\log\xi)''(1)>0$.
+The integral of $x^2-x$ would be nonpositive.
+\end{proof}
+Under RH the equality $|w_\rho|=1$ concerns the images of the zeros. It does not define a positive moment measure on $[0,1]$.
+
+\subsection{K4b: Inconsistency of the Original A8}
+
+\begin{proposition}[Hardy Contradiction]
+Suppose $\mathcal K_0$ is positive trace class and $V_t$ is bounded for each real $t$. Then $V_t\mathcal K_0V_t^*$ is positive trace class, giving $\det(I+V_t\mathcal K_0V_t^*)\ge1$. The identity $\xi(1/2+it)=C\det(I+V_t\mathcal K_0V_t^*)$ for all $t$ would require $C\ne0$ at $t=0$ and contradict Hardy's theorem on zeros on the line.
+\end{proposition}
+
+\subsection{The Trace-Class Obstruction}
+
+For the specific Euler-product model $\mathcal{L}_s=\operatorname{diag}(p^{-s})$ on $\ell^2(\mathbb{P})$, $\mathcal{L}_s$ is trace class for $\operatorname{Re}(s)>1$ and $\det(I-\mathcal{L}_s)=\prod_p(1-p^{-s})=1/\zeta(s)$. This determinant is not $\xi(s)/\xi(0)$; identifying it with the completed xi function requires additional, explicitly stated structure. This replacement concerns only that model. The separate Hardy-Contradiction proposition for the original positive trace-class axiom A8 is retained unchanged under its stated assumptions.
+
+In the length variable $T=\log x$, the cited prime-counting asymptotic gives $\pi(e^T)\sim e^T/T$. The cited geodesic-count asymptotic has the same leading order $e^T/T$; this comparison alone therefore does not establish a density gap. Any stronger separation requires a separate estimate.
+
+
+% =============================================================================
+\section{Route Analysis: What Survives}
+\label{sec:routes}
+% =============================================================================
+
+The axiom system in Part~II describes proposed routes, whose hypotheses and
+applications remain to be checked:
+\begin{description}[font=\bfseries,leftmargin=2em]
+  \item[Route 1 (A7 + A8$'$).] In the historical determinant programme A7 asks for reflection positivity and reconstruction. Ordinary Gram positivity holds on the given test domain. The specified time reflection fails. Other realizations would need their own proof. A8$'$ additionally requires a nuclear family realizing the xi determinant.
+  \item[Route 2 (A9):] This is a historical proposal with open definitions and limiting identifications. A9(i--ii) are not accepted here as verified hypotheses, and K1 does not establish that A9(iii) is broken. Neither the stated concavity of $-\log\zeta$ nor the limited K1 observation establishes a universal route exclusion.
+\end{description}
+
+
+% =============================================================================
+\section{The Localization Table}
+\label{sec:localization}
+% =============================================================================
+
+We trace the logical chain from definitions to RH, identifying exactly where the difficulty concentrates.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|p{6.0cm}|p{3.2cm}|p{3.4cm}}
+\textbf{Step} & \textbf{Statement} & \textbf{Status} & \textbf{Method} \\\hline
+S1 & Define $\xi(s)$ & proven & definition \\
+S2 & $\lambda_n$ via Bombieri--Lagarias & proven & \cite{BombieriLagarias1999} \\
+S3 & $\lambda_n = \lambda_n^{(\infty)} + \lambda_n^{(\mathrm{fin})}$ & proven & Section~\ref{sec:li-coefficients} \\
+S4 & $\lambda_n^{(\infty)}=\tfrac n2\log n+O(n)$ & proved & OP3, Proposition~\ref{prop:arch} \\
+\textbf{S5} & \textbf{$\lambda_n \geq 0$ for all $n \geq 1$} & \textbf{Atlas derivation open}${}^{\ast}$ & \textbf{$\Longleftrightarrow$ RH} \\
+S6 & All nontrivial zeros of $\zeta$ (equivalently all zeros of $\xi$) on $\Re(s) = 1/2$ & $\Leftrightarrow$ S5 & Li (1997) \\
+S7 & $\pi(x) = \mathrm{Li}(x) + O(\sqrt{x}\log x)$ & $\Leftarrow$ S6 & von Koch \\
+S8 & Spectral census (index $= 2$) & numerical & Section~\ref{sec:structural} \\
+S9 & Proposed gauge equivalence & open schema & Section~\ref{sec:gauge} \\
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Conclusion:} S5 is equivalent to RH by the external Li criterion.
+The local definitions and Li decomposition are retained. The table is not a
+proof of every proposed arrow; numerical census and gauge applications have
+the limitations stated above. ${}^{\ast}$\,S5 is equivalent to RH (Li, 1997); via this criterion the formally checked external RH statement reported on the title page (peer review pending) gives the nonnegativity of all Li coefficients, if the announced proof holds. Their independent derivation from Atlas data remains open, and the routes of this series are open programmes.
+
+
+% =============================================================================
+\section{Five historical problems and their status}
+\label{sec:open-problems}
+% =============================================================================
+
+We retain the numbering. OP2 is refuted. OP3 and the finite target OP4 are settled. OP1 and OP5 concern further constructions.
+
+\begin{conjecture}[OP1: Definition-dependent index-rigidity target]
+After the proposed $\Ksym$, its form/operator domain and truncations
+have been specified, the historical target is negative inertia index
+exactly~$2$ for all sufficiently large $N$ and
+$\sigma\in(1,\sigma_{\max})$. No such kernel definition or uniform
+index-rigidity proof is supplied here. The rank-2 hub proposal is
+motivation, not a construction or a Li implication.
+\end{conjecture}
+
+\begin{proposition}[OP2. First counterexample]\label{prop:lifin}
+The finite part is positive for $1\le n\le155$. At $n=156$ we have
+\[
+ -0.021703<\lambda_{156}^{(\mathrm{fin})}<-0.021701,\qquad
+ 218.28<\lambda_{156}<218.29 .
+\]
+\end{proposition}
+\begin{proof}
+\href{https://arxiv.org/pdf/math/0402168\#page=6}{Maślanka, (3.12) and the table on p.~7}, already reports a negative value at $3000$. To locate the first change we compute, with $b(t)=\log(t\zeta(1+t))$, both expressions
+\[
+ \lambda_n^{(\mathrm{fin})}
+ = n\sum_{j=1}^n\binom{n-1}{j-1}[t^j]b(t)
+ = n[z^n]b\big(z/(1-z)\big).
+\]
+The first equality follows from the derivative formula and the second from the binomial series. We use $t\zeta(1+t)=1+t(\zeta(1+t)-1/t)$ with regular parenthesis. For the archimedean part replace $b(t)$ by $\log\Gamma(1+(1+t)/2)-(1+t)\log\pi/2$. The computation in \texttt{ArbLi.py} evaluates the coefficients with \texttt{python-flint} 0.9.0 at 512 and 1024 bits. At both precisions the first 155 finite contributions are strictly positive. The enclosures at 156 lie inside the stated intervals. Truncation of these power series introduces no error in the required coefficients. Ball arithmetic accounts for rounding.
+\end{proof}
+
+\begin{proposition}[OP3. Archimedean main term with explicit error]\label{prop:arch}
+For $n\ge1$,
+\[
+ \left|\lambda_n^{(\infty)}-\frac n2
+ \big(\log n+\gamma-1-\log(2\pi)\big)\right|\le3 .
+\]
+The archimedean part is negative through $7$ and positive from $8$ onwards.
+\end{proposition}
+\begin{proof}
+The locally normally convergent Weierstrass product for $\Gamma(1+s/2)$ and the coefficient rule in OP2 give, with $r_m=2m/(2m+1)$,
+\[
+ \lambda_n^{(\infty)}=-\frac n2(\gamma+\log\pi)
+ +\sum_{m\ge1}\left(\frac{n}{2m}-1+r_m^n\right).
+\]
+In particular the second forward difference is $\sum_m(1-r_m)^2r_m^n>0$. The intervals for $7,8$ in Section~\ref{sec:li-coefficients} and the calculation through $7$ give the signs.
+Write the sum as $\tfrac n2 H_n+\sum_{m\ge1}h(m)$, with $H_n=\sum_{m=1}^n1/m$ and
+\[
+ h(x)=(1+1/(2x))^{-n}-1+\frac n{2x}\mathbf{1}_{x>n}.
+\]
+The function increases up to the jump, jumps up by $1/2$ and then decreases to zero. Its total variation is at most $2$. Comparison on each $[m-1,m]$ thus bounds the error of replacing the sum by the integral by $2$. The integral converges since $h(x)=O_n(x^{-2})$ at infinity. Substitute $u=1/(2x)$ and integrate by parts on either side of the jump to obtain
+\[
+ \int_0^\infty h(x)\,dx
+ =\frac n2\left(-1+\int_0^\infty
+ \frac{\mathbf{1}_{u<1/(2n)}-(1+u)^{-n-1}}{u}\,du\right)
+ =\frac n2(H_n-1-\log(2n)).
+\]
+Inserting $(1+u)^{-1}$ splits the inner integral into $-\log(2n)$ and $H_n$, the latter by a finite geometric sum. Now use $0<H_n-\log n-\gamma\le 1/n$.
+\end{proof}
+
+\begin{proposition}[OP4. A finite range without global RH]
+If every nontrivial zero with $|\Im\rho|\le T$, $T\ge2$, lies on the critical line, then $\lambda_n>0$ for $1\le n\le T$. In particular the former target $10^4$ is covered by the \href{https://arxiv.org/pdf/2004.09765\#page=1}{verification by Platt and Trudgian up to $3\cdot10^{12}$}.
+\end{proposition}
+\begin{proof}
+Conjugate pairs below the cutoff each give $2(1-\cos(n\theta))\ge0$. For $\rho=\beta+it$ with $t>T$ write $w_\rho=e^{a+i\theta}$. Then
+\[
+ |a|\le\tfrac12\log(1+t^{-2})\le\tfrac1{2t^2}
+ <\frac{t}{1+t^2}\le\theta
+ =\arctan\frac{\beta}{t}+\arctan\frac{1-\beta}{t}\le\frac1t .
+\]
+Since $0<n\theta<1$, the bounds $\log\cos x\le-x^2/2$ for $|x|<\pi/2$ and $\log\cosh y\le y^2/2$, both by differentiation, give
+$\cosh(na)\cos(n\theta)<1$.
+The quartet contributes $4(1-\cosh(na)\cos(n\theta))>0$, or half that for a pair on the line. The symmetric sum contains such contributions above every fixed height.
+\end{proof}
+The linear range suffices here. A \href{https://aixiv.science/pdf/aixiv.261123.000011v1.0.pdf\#page=1}{draft by OpenAI Codex with David Yang dated 23 November 2026} claims a much larger range using density estimates. Our argument does not depend on that claim.
+
+\begin{conjecture}[OP5: Nuclear Transfer Operator for $\xi$]
+Construct a separable Hilbert space $\mathcal{V}$ and a nuclear family $s \mapsto \mathcal{L}_s$ with $\xi(s)/\xi(0) = \det(I - \mathcal{L}_s)$, spectral radius $< 1$ for $\Re(s) > 1/2$, and eigenvalue $1$ at the zeros.
+\end{conjecture}
+
+For a rank-one projection $P_0$, the family $\mathcal L_s=(1-\xi(s)/\xi(0))P_0$ already gives the determinant identity. The spectral radius condition is essential. At uniformly bounded rank $r$ it would force $|\det(I-\mathcal L_\sigma)|\le2^r$ for real $\sigma>1$, contrary to the growth of $\xi(\sigma)$ by Stirling's formula. Every trace-class realization even requires $\|\mathcal L_\sigma\|_1\ge\log|\xi(\sigma)/\xi(0)|$. A link to the programmes of Deninger and Connes \cite{Deninger2002,Connes1999} would require further constructions.
+
+
+% =============================================================================
+\section{Reorientation: Connes' Spectral Program}
+\label{sec:reorientation}
+% =============================================================================
+
+Connes' spectral program is an external research direction
+\cite{Connes2026,ConnesvS2025}. The proposed Weil-form realization and
+its actual applicability require separate verification.
+\begin{remark}[External Connes statement; application open]
+The cited statement concerns an isolated global minimum of a
+self-adjoint, lower-semibounded realization, simple with even eigenfunction,
+under the full hypotheses of the external theorem. Only under those
+hypotheses may its Fourier-zero conclusion be invoked.
+\end{remark}
+This is an external program description, not a completed local
+reduction. The relevant form/kernel and operator realization,
+self-adjointness, lower semiboundedness, parity invariance and
+the full hypotheses of the cited Connes result must be checked.
+Strict sector ordering alone does not prove simplicity within
+the even sector, nor an isolated global minimum with an even
+eigenfunction. A cutoff sequence tending to infinity by itself
+also supplies no Hurwitz passage. Normalization and phase,
+holomorphy and locally uniform complex convergence to a
+non-identically-zero limit identified with the target function,
+and the required off-line zero exclusion remain separate duties.
+Finite diagnostics and real pointwise convergence do not close them.
+
+Part~II reviews the parity calculations and single-prime shifts. Limitations of other arguments do not prove this mechanism necessary. A, B and Z denote the historical branches with the open steps specified there.
+
+The reported asymptotic expression
+$\lambda_{\min}(W^+-W^-)=-\Theta(\sqrt{\lambda})$
+is not proved in the supplied Part~I argument. The operators,
+common identification of their parity spaces, form/operator
+domains and relation to $A_\lambda$ must first be specified.
+A two-sided asymptotic claim requires positive constants
+independent of $\lambda$ above a stated threshold, with uniform
+error, boundary and tail control; none is supplied here.
+
+A negative difference-form Rayleigh value does not order two
+separately minimized sector eigenvalues. A sufficient comparison
+to be established would be an even trial upper bound and a lower
+bound for the entire odd sector of the same realized operator,
+with a strict gap between them in the required parameter range.
+The precise Asymptotic Variational Gap Conjecture and its
+conditional implication must be provided and checked.
+Even-sector simplicity, existence and isolation of the global
+minimum, and the subsequent complex Fourier-limit transfer
+remain separate requirements. No such gap or reduction is
+proved by this description.
+
+The series reports 33 finite-parameter diagnostics up to
+$1{,}300{,}000$. This is not here a verified certificate covering
+every intermediate parameter, nor an asymptotic result.
+Parameter values, matrices/operators, separate sector bounds,
+rounding and truncation/tail errors, the odd-sector lower bound
+and any interval-cover argument must be supplied and independently
+validated before a stronger finite-range claim can be made.
+Individually controlled error bounds for the 33 reported values are not available.
+
+The earlier author report that Shift Parity, Leading-Mode Cancellation,
+NE-A/NE-B and these diagnostics were unaffected is historical; today
+Part~II does not establish NE-A, does not certify NE-B and treats the
+diagnostics as reported finite samples. Historical identity of wording, assumptions,
+proof dependencies and artifacts requires separate comparison
+of fixed versions. Unchanged wording is not proof of mathematical
+validity or independence from a withdrawn step.
+
+% added 2026-05-24: three-branch attack
+\subsection*{Three Historical Branch Programs}
+\label{sec:three-branches}
+
+The following branches are historical program descriptions sharing external references. Their announced reductions and independence are not independently established in this Part I; the common limit-transfer problem remains open.
+
+\begin{itemize}
+  \item \textbf{Branch A --- Even Dominance.} This is an open route, not a completed RH reduction from sector ordering alone. The odd-sector lower bound, exact AVG, even simplicity, isolated global minimum and the full Connes hypotheses remain separate duties, as do normalization/phase and locally uniform complex convergence to a nonzero identified limit for Hurwitz. Part~II and the companion~\cite{Geiger2026evendom} report the proposed program.
+  \item \textbf{Branch B --- I-1 Normal-Family / err-Collapse.}
+In Part~III the printed cosine sum $F$ is even. Hence $(2/\sqrt L)\sin(zL/2)F(z)$ is odd and vanishes at zero. Even there it cannot converge to the even function $\Xi$ with $\Xi(0)>0$. For each $\delta>0$ the supremum of the B7 quotient is infinite. The seven reported finite readings have no identified measurement rule.
+  \item \textbf{Branch Z --- CCM Microcluster Programme.}
+The companion~\cite{Geiger2026zookeeper}, summarized in Part~III,
+historically proposes an RH reduction through err-collapse coupling,
+MS2-closure, the named inputs C2ca.1, C2ca.2, C2ca.5 and a
+fixed-waterline outer-gap assumption $g_*\ge g_0$.
+These names and assumptions are retained as program context;
+neither their verification nor a reduction to only these inputs
+is established here.
+\end{itemize}
+
+The variational programme uses A7 for asymptotic sector ordering. This label is distinct from A7 in the determinant programme. The strip estimate (ii-a) and operator transfer C2ca are separate tasks. Their logical independence has not been established.
+
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =============================================================================
+
+The normalized prime sum has a unique maximum. This refutes the global sign requirement in the gauge approach. For Li coefficients, separating the two contributions is essential.
+\begin{enumerate}
+  \item The archimedean main term is unconditional. Positivity of the finite part fails at $156$. Controlling the full sum for unbounded $n$ remains the task for an independent route.
+\item The K1--K4 discussion maps limitations in four specific formulations; it does not establish that every related strategy fails.
+  \item Connes' program offers an external spectral research context; its applicability and limit transfer remain open.
+  \item Prime-shift and decomposition mechanisms are proposed explanations. Failed methods do not establish arithmetic-statistical or algebraic necessity.
+\end{enumerate}
+
+Part~II proves a normalized single-shift estimate for $0<r<2$ and $\lambda_{\min}(D_{\rm cut}(\lambda))\sim-4\sqrt\lambda$ in the truncated three-mode model. These results leave the historical comparison for $W^+-W^-$ open. We still need a lower bound in the odd sector, the averaging step, simplicity or isolation and transfer to a nonzero complex limit.
+
+
+\section*{AI disclosure}
+AI systems contributed to the design, source research, mathematical analysis, proofs, numerical checks, writing, translation and typesetting. For the December update, Codex compared the archived sources and compiled dependency data and prepared the Lean development. Gemini independently reviewed the Lean specifications and selected mathematical arguments. The supporting files record the versions, computations, checksums and scope of each verification. Claude assisted with the literature search and mathematical review. External verification reports cover the three released developments.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Li1997}
+X.-J.~Li, \emph{The positivity of a sequence of numbers and the Riemann hypothesis}, J.~Number Theory~\textbf{65} (1997), 325--333.
+
+\bibitem{BombieriLagarias1999}
+E.~Bombieri and J.~C.~Lagarias, \emph{Complements to Li's criterion for the Riemann hypothesis}, J.~Number Theory~\textbf{77} (1999), 274--287.
+
+\bibitem{Ruelle1976}
+D.~Ruelle, \emph{Zeta-functions for expanding maps and Anosov flows}, Invent.~Math.~\textbf{34} (1976), 231--242.
+
+\bibitem{Keiper1992}
+J.~B.~Keiper, \emph{Power series expansions of Riemann's $\xi$ function}, Math.~Comp.~\textbf{58} (1992), 765--773.
+
+\bibitem{Connes1999}
+A.~Connes, \emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function}, Selecta Math.~\textbf{5} (1999), 29--106.
+
+\bibitem{Connes2026}
+A.~Connes, \emph{The Riemann Hypothesis: Past, Present and a Letter Through Time}, arXiv:2602.04022v1, 2026.
+
+\bibitem{ConnesvS2025}
+A.~Connes and W.~D. van Suijlekom, \emph{Quadratic Forms, Real Zeros and Echoes of the Spectral Action}, Commun.~Math.~Phys.~\textbf{406}, Article~312 (2025), DOI: 10.1007/s00220-025-05493-1.
+
+\bibitem{Deninger2002}
+C.~Deninger, \emph{On the nature of the ``explicit formulas'' in analytic number theory}, in: Number Theoretic Methods, Developments in Mathematics, vol.~\textbf{8}, Kluwer Academic Publishers (2002), 97--118.
+
+\bibitem{Geiger2026partII}
+L.~Geiger, \emph{The Riemann Hypothesis: Even Dominance of the Weil Quadratic Form}, Part~II of this series, Zenodo (2026), concept DOI 10.5281/zenodo.19035640.
+
+\bibitem{Geiger2026evendom}
+L.~Geiger,
+\emph{A Conditional Reduction of the Riemann Hypothesis to Even Dominance of the Weil Quadratic Form},
+Zenodo (2026), concept DOI 10.5281/zenodo.19764771 (formerly cited as version~1.9, DOI 10.5281/zenodo.20479145).
+
+\bibitem{Geiger2026zookeeper}
+L.~Geiger,
+\emph{The Spectral Zookeeper: A Conditional Reduction toward the Riemann Hypothesis via Spectral Microcluster Closure in the Connes--Consani--Moscovici Framework},
+Zenodo (2026), concept DOI 10.5281/zenodo.19673126 (formerly cited as version~1.5, DOI 10.5281/zenodo.20479223).
+
+\bibitem{Geiger2026partIII}
+L.~Geiger, \emph{The Riemann Hypothesis: Spectral Routes and Dead Ends}, Part~III of this series, Zenodo (2026), concept DOI 10.5281/zenodo.19035640.
+
+\bibitem{Geiger2026partIV}
+L.~Geiger, \emph{The Riemann Hypothesis: Cross-Route Synthesis}, Part~IV of this series, Zenodo (2026), concept DOI 10.5281/zenodo.19035640.
+
+\bibitem{Geiger2026partV}
+L.~Geiger, \emph{The Riemann Hypothesis: Conclusio}, Part~V of this series, Zenodo (2026), concept DOI 10.5281/zenodo.19035640.
+
+\bibitem{Alpoge2026remark}
+L.~Alpöge, untitled announcement of a proof of the Riemann Hypothesis and of the
+Generalized Riemann Hypothesis for Dirichlet $L$-functions, 4~pp., 20 November 2026,
+\url{https://alpo.ge/remark.pdf} (accessed 22 November 2026).
+
+\bibitem{Sutherland2026grh}
+A.~Sutherland, \emph{Verification files for the Lean proof of the Riemann Hypothesis},
+\url{https://math.mit.edu/~drew/grh/} (verification tables, accessed 14 December 2026).
+
+\bibitem{LeanMathlib2026rh}
+Lean and Mathlib communities, \emph{Lean verification of the Riemann Hypothesis},
+joint statement endorsed by the Lean FRO and the Mathlib Initiative, Lean community
+blog, 21 November 2026,
+\url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}
+(accessed 22 November 2026).
+
+\bibitem{Vakil2026masullo}
+R.~Vakil, \emph{Hurried Announcement: Alessandro Masullo GRH}, blog post with update,
+Math 216: Foundations of Algebraic Geometry, 20 November 2026,
+\url{https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/}
+(accessed 22 November 2026).
+
+\bibitem{RodgersTao2020}
+B.~Rodgers and T.~Tao, \emph{The de Bruijn--Newman constant is non-negative},
+Forum Math.\ Pi~\textbf{8} (2020), e6.
+
+\bibitem{Alpoge2026claims}
+L.~Alpöge, \emph{\href{https://alpo.ge/statements_only.tar.gz}{Forty-one {Lean} statements}}. Statements only, December 2026.
+
+\bibitem{Sutherland2026zeros}
+A.~Sutherland, \emph{\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{Verification of the Alpöge--Anonymous--Claude Lean proofs}}.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html}{Project-zeros} and \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{source archives}. Report of 14 December 2026, source received 12 December, archive 12 of 14.
+
+\bibitem{Waterloo2026}
+Waterloo project hosted by Michael O. Rubinstein, \emph{\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/forty-one-statements-detective.pdf}{Forty-one statements and a missing definition}}. Collaborative reconstruction, sections 12 and 13.
+
+\bibitem{OpenAI2026family}
+OpenAI, \emph{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{The extended {R}iemann hypothesis for {D}edekind zeta functions}}. Manuscript dated 11 December 2026, sections 1--5.
+
+\bibitem{OpenAI2026formal}
+OpenAI, \emph{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{Family 384}}. Formal targets and scope, repository revision 0a7d702ba75d.
+
+\bibitem{Sutherland2026erh}
+A.~Sutherland, \emph{\href{https://math.mit.edu/~drew/erh/}{The extended {R}iemann hypothesis, verification status}}. Both formal challenges, 12 December 2026.
+
+\end{thebibliography}
+
+\end{document}

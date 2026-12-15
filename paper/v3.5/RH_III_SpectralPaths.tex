@@ -1,0 +1,1271 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={The Riemann Hypothesis: Spectral Routes and Dead Ends (Part III)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, December 2026},pdflang={en},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=3em
+\usepackage{enumitem}
+\usepackage{booktabs,array,ragged2e}
+\newcolumntype{Y}[1]{>{\RaggedRight\arraybackslash\hspace{0pt}}p{#1}}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Riemann Hypothesis: Spectral Routes and Dead Ends\\[4pt]
+\large Part~III of a Five-Part Series}
+\author{Lukas Geiger\\
+\small Bernau, Germany\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlas revision 3.5 --- 15 December 2026}
+
+\begin{document}
+\overfullrule=0pt
+\maketitle
+\begingroup\small
+\subsection*{Three selected developments with externally checked Lean targets}
+\textbf{Alpöge I.}
+On 20~November Levent Alpöge explained how a chain of automorphic theta lifts plays the role of multiplicity in Stepanov's method. For a von Mangoldt weighted sum of length $X$ he takes a chain of order $\sqrt X$. The five formal targets checked by Andrew Sutherland concern the Riemann zeta function and Dirichlet $L$-functions. His report records successful replay of all 175,187 modules and comparison with the prescribed statements. We count the shorter version released on 25~November under the same route \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Proofs are now available for the 41 challenges of 7~December. Sutherland reports that all checks passed for \texttt{project-zeros}, part of the work of Alpöge, an anonymous coauthor and Claude. The proof of the extended Riemann hypothesis (ERH) for number fields uses a two-scale estimate for Frobenius classes and a functional equation. Part~IV traces the estimate to modules \texttt{M40988} and \texttt{M29208} of source archive~12. The project also treats Artin holomorphy and two forms of Dedekind's conjecture \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Family~384 links an excess of primes in Frobenius classes to bounds on tensors. The verification report covers the two formal challenges on the extended Riemann hypothesis (ERH) and on Hecke and Artin functions. Checking the formal targets and interpreting them mathematically are separate tasks. In particular, the location of possible poles on the critical line alone does not imply Artin holomorphy \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{How to read the evidence.}
+We rely on external verification reports. An external proof may supply a consequence of RH. An independent route to RH has to establish the relevant bound from its own hypotheses. Part~IV compares the routes and their Lean evidence, and Part~V gives the summary. We retain Masullo's separate trace formula proposal as unresolved in view of the objections reported by Vakil \cite{Vakil2026masullo}.
+
+\subsection*{Reading this part}
+The normal family still needs an identified limit. In the CCM model let $P$ project onto a spectral cluster of the same self-adjoint operator $A$. With $R=\|(A-\mu I)k\|$ and a proved exterior distance $d=\mathrm{dist}(\mu,\sigma(A|_{\operatorname{ran}(I-P)}))>0$, one has $\|(I-P)k\|\le R/d$. The selection within the cluster, concentration in the proposed minimal target space and the limit remain open.
+\clearpage
+\endgroup
+
+
+\begin{abstract}\footnotesize
+How closely can real cosine sums approximate the Riemann $\Xi$-function while retaining nonreal zeros? We sample its positive theta kernel at prime logarithms. The resulting sums $G_N$ converge locally uniformly to $\Xi/\Xi(0)$ and eventually satisfy a uniform strip bound of $1.0063$. Yet their simple nonreal zeros reach arbitrarily far to the right. Their heights are dense in $(0,N^\alpha]$ for fixed $0<\alpha<38/59$ and large $N$. With RH as external input the upper endpoint can be replaced by $N^{2/3}/(\log N)^2$. We bound the real distance to a zero near a prescribed height. For fixed $N$ and height bound $H$, classical logarithmic estimates yield a power bound. The external subspace theorem for curve periods allows exponent $d-1+\epsilon$ for $d$ terms, in the reciprocal tolerance measured in squared height. With complex Schanuel, all the sums together have at most one pair of algebraic zeros, necessarily real and simple.
+
+This is Part~III of a five-part study \cite{Geiger2026partI,Geiger2026partII,Geiger2026partIV,Geiger2026partV}. We also identify the divergence of the earlier B7 quotient and determine the strip amplification and curvature of $\Xi$. The spectral programmes B and Z remain open. No property of distant zeros is passed to the limit.
+\emph{Research draft, 15~December 2026.} The three external developments are counted by the Lean target statements checked in the respective verification reports. This count does not measure independence of methods.
+\end{abstract}
+
+{\footnotesize
+\noindent\textbf{MSC 2020:} 11M26, 11M36, 47A75, 30D15\\
+\textbf{Keywords:} Riemann Hypothesis, spectral routes, normal family,
+Hadamard strip bound, CCM microcluster, open routes,
+excluded paths
+}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+
+% =============================================================================
+\section{Introduction: The Spectral Sector}
+\label{sec:intro}
+% =============================================================================
+
+This paper covers the spectral sector of an ongoing multi-route
+investigation of the Riemann Hypothesis:
+\begin{description}[font=\bfseries,leftmargin=2em]
+  \item[Part~I \cite{Geiger2026partI}:] Foundations and Obstructions ---
+    structural results (R1--R9), four critical obstructions (K1--K4),
+    reorientation to Connes' spectral program.
+  \item[Part~II \cite{Geiger2026partII}:] Even Dominance (Branch~A) ---
+    three-mode proof, equality of spectra for the shift part, open PNT and resolvent transfer, GF1 benchmark.
+  \item[Part~III (this paper):] Spectral Routes (Branches~B and~Z) ---
+    Hadamard strip / I-1 normal-family reframe, CCM microcluster
+    programme, excluded spectral and CCM paths.
+  \item[Part~IV \cite{Geiger2026partIV}:] Cross-Route Synthesis ---
+    combined analysis, dormant routes, external lines, methodical dead
+    ends.
+  \item[Part~V \cite{Geiger2026partV}:] Conclusio --- condensed atlas,
+    open problems, assessment and outlook.
+\end{description}
+
+We use MS2 for the internal goal $k_\Lambda\approx\xi_\Lambda$ in Wall~(ii). In \href{https://arxiv.org/pdf/2602.04022v1\#page=30}{\S6.6 of Connes}~\cite{Connes2026} the objects are $k_\lambda$ and $\theta_x$, with $\lambda=\sqrt x$. The required identification of $\xi_\Lambda$ with that target is open. Fact~6.4 on the same page compares the \emph{Fourier transform} of $k_\lambda$ to $\Xi$. On $\Im z=\alpha$, $-\tfrac12<\alpha<\tfrac12$, its error is bounded by $c\lambda^{-1/2-\alpha}/(1-2\alpha)$. This yields convergence on closed inner substrips. It leaves the comparison to $\theta_x$ unresolved. Branches B and Z still require control of the finite projector, of (ii-c) and of the passage to the limit. Their independence from A is open.
+
+
+% =============================================================================
+\section{Branch B: Hadamard Strip / I-1 Normal-Family}
+\label{sec:branch-b}
+% =============================================================================
+
+Branch B needs two different theorems. For the application of \href{https://arxiv.org/pdf/2602.04022v1\#page=26}{Connes' survey, Theorem~6.1}, we use the precise \href{https://www.waltervansuijlekom.nl/wp-content/uploads/2025/12/Araki-publCMP.pdf\#page=17}{original statement of Connes and van Suijlekom, Theorem~6.1}. Let $D$ be a real distribution on $[0,L]$, $L>0$. Their equation (6) defines the form $Q$ on trigonometric polynomials. The operator defined there must be bounded below and essentially self-adjoint on that domain. If its spectral minimum is a simple isolated eigenvalue with even eigenfunction $\eta$, then $\widehat\eta$ has only real zeros. Remark~4.3 with $\delta'_0$ explains why naive symmetrization can lose boundary information. Our application still needs the realization, operator core and spectral hypotheses.
+
+In the finite \href{https://www.waltervansuijlekom.nl/wp-content/uploads/2025/12/Araki-publCMP.pdf\#page=15}{Theorem~5.6} of Connes and van Suijlekom~\cite{ConnesvS2025}, take a real symmetric positive semidefinite matrix on $-N,\ldots,N$ with a one-dimensional kernel spanned by an even vector $\xi\ne0$. Equation~(11) also requires
+\[
+ Q_{ii}=a_i,\qquad Q_{ij}=\frac{b_i-b_j}{i-j}\quad(i\ne j),
+ \qquad a_{-i}=a_i,\quad b_{-i}=-b_i.
+\]
+Then $P_\xi(s)=\sum_k\xi_k\prod_{j\ne k}(j-s)$ has only real roots. The same holds for the zeros of the Fourier transform of $\mathbf{1}_{[0,1]}(x)\sum_k\xi_k e^{2\pi ikx}$.
+
+\emph{Why the matrix matters.}
+For $N=1$ take $\xi=(1,-1,1)^t$ and $Q=I-\xi\xi^t/3$. This orthogonal projection has the required even kernel. The two adjacent slopes equal $1/3$ while the outer slope is $-1/3$, violating the divided difference identity. Indeed $P_\xi(s)=s^2+1$. Thus positivity and parity alone fail. Even for a matrix satisfying (11), the reported errors near $10^{-25\lambda}$ for at least fifteen sampled zeros give no uniform estimate. The error limit and the normal-family argument remain open.
+
+
+\subsection{The Reduction Chain (B1--B11)}
+\label{sec:branch-b-chain}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.088\linewidth}Y{.418\linewidth}Y{.242\linewidth}Y{.199\linewidth}@{}}\toprule
+\textbf{Step} & \textbf{Statement} & \textbf{Status} & \textbf{Source} \\\midrule
+B1 & Thm.~6.1, even ground state of the specified convolution form gives real zeros of $\widehat\eta$ & application open & \cite{Connes2026} \\
+B2 & Thm.~5.6, finite divided difference matrix with the stated symmetry, positivity and simple even kernel. Identification of our matrix pending & application open & \cite{ConnesvS2025} \\
+B3 & err-collapse equivalence: error, norms, quantifiers and both implications not supplied & open & companion proof notes \S1 \\
+B4 & Historical finite error samples, at least fifteen zeros/four $\lambda$ points & numerical report only & companion proof notes \S9 \\
+B5 & Normality and limit identification are separate; no equivalence proved & open application & \S E.2 \\
+B6 & No absorption of (ii-c) from simplicity/parity; divisor, entire growth and nonzero normalization missing & open & \S E.14 \\
+B7 & For $L>0$ and finite $N$, printed $(2/\sqrt L)\sin(zL/2)F(z)$ with $F(z)=\sum_{n\le N}\Lambda(n)n^{-1/2}\cos(z\log n/2)$ is entire, real-on-real, odd and zero at $0$; not identified with $\Xi$ & inconsistent target identification; original object pending & \S E.11, \S E.15 \\
+B8 & Seven historical readings at $\delta=0.4$ & printed quotient infinite & \Cref{tab:route-b-empirics} \\
+B9 & Uniform growth-adapted strip control for a consistently defined, normalized family & open, not the only gate & \S E.7, this paper \\
+B10 & Delegated programme for the historical MS2 target $k_\lambda\approx\xi_\lambda$ with three C2ca inputs plus gap, truncation, leakage, target and limit gates & open delegation & \cite{Geiger2026zookeeper} \\
+B11 & Intended B9/B10-to-RH chain; complete hypotheses, coupling, limit and zero-location steps not proved & open programme, no reduction theorem here & this paper + \cite{Geiger2026evendom, Geiger2026zookeeper} \\
+\bottomrule\end{tabular}}
+\end{center}
+
+
+\subsection{The I-1 Normal-Family Reframe and the Foundation-Lock}
+\label{sec:i1-reframe}
+
+The proposed decomposition $(ii)\Leftrightarrow(ii\hbox{-}a)\wedge(ii\hbox{-}c)$ and the err-collapse equivalence are not established in this snapshot. The actual error, normalized family, domain, norms and order or coupling of $N\to\infty$ and $\lambda\to\infty$ must first be specified; each implication needs its own proof. Local normality alone does not identify a subsequential limit, ensure its nonvanishing, or prove the global growth estimate in the reverse direction.
+The fixed O010 correction applies: simple zeros do not identify the complete zero divisor, and parity does not determine the remaining nonzero multiplicative constant. A Hadamard comparison requires independently matched divisors with multiplicities, global entire extensions of the needed order and a compatible nonzero normalization.
+The fixed O011 correction applies to the printed B7 expression: for the displayed finite cosine sum it is odd and vanishes at zero. Its intended even, nonzero-normalized target cannot be inferred from it. The missing original definitions in \S E.11/E.15 are not reconstructed here. No division by $z$, change to $F_N$, corrected formula, or convergence to $\Xi$ is supplied. B9, (Z), external applicability and B10/coupling remain separate open duties.
+The earlier comparison $\le1.9\times10^{-52}$ at $\lambda=5,7$,
+$\mathrm{dps}=50$, is retained as an unverified historical numerical
+report. Agreement at those samples does not identify the criterion
+object or remove its parity/origin conflict.
+
+
+\subsection{Divergence of the quotient and historical measurements}
+\label{sec:branch-b-empirics}
+
+\begin{proposition}\label{prop:b7ref}
+For the printed B7 function $J(z)=(2/\sqrt L)\sin(zL/2)F(z)$ with $L>0$, $N\ge2$, and each $\delta>0$,
+\[
+ A_\lambda(\delta)=\sup_{x\in\mathbb R,\, J(x)\ne0}
+ \frac{|J(x+i\delta)|}{|J(x)|}=+\infty .
+\]
+\end{proposition}
+\begin{proof}
+Since $\Lambda(2)>0$ and $\Lambda(n)\ge0$, both $F(0)$ and $F(i\delta)$ are positive. As $x\to0$, the denominator is asymptotic to $\sqrt L F(0)|x|$. The numerator tends to $(2/\sqrt L)\sinh(\delta L/2)F(i\delta)>0$.
+\end{proof}
+Simply deleting the sine and using a ratio of suprema does not fix the problem either. At fixed $0<\delta<1/2$ the B7 cosine sum with argument $z\log n/2$ satisfies
+\[
+ \frac{\sup_x|F(x+i\delta)|}{\sup_x|F(x)|}
+ =\frac{F(i\delta)}{F(0)}
+ \sim\frac{N^{\delta/2}}{2(1+\delta)}.
+\]
+Positivity and the triangle inequality give equality. Partial summation with $\sum_{n\le x}\Lambda(n)\sim x$ gives $F(0)\sim 2\sqrt N$ and $N^{(1+\delta)/2}/(1+\delta)$ for the leading half of the hyperbolic cosine. The old table therefore cannot measure the printed pointwise ratio.
+The original metadata report $\delta=0.4$, a Mac Studio producer,
+$\mathrm{dps}_{\min}\approx30\lambda$--$50\lambda$, and bit-identical
+values at two tested precisions for $\lambda=11,13,15$. These metadata
+are preserved as unverified history, not as a certificate of the
+printed observable or of a uniform limit.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{r r r r r}
+\toprule
+$\lambda$ & $\sup|\hat\xi_\lambda|_{\mathbb R}$ & $A_{\rm hist}$ & $B_\lambda(0.4)$ & $B_\lambda(0.4)/\lambda^{0.4}$ \\
+\midrule
+ 3 & 0.858 & 1.0033  & 1.151 & 0.74 \\
+ 5 & 0.879 & 1.0037  & 1.340 & 0.70 \\
+ 7 & 0.886 & 1.0038  & 1.505 & 0.69 \\
+ 9 & 0.890 & 1.0039  & 1.649 & 0.68 \\
+11 & 0.890 & 1.0039  & 1.778 & 0.68 \\
+13 & 0.891 & 1.0039  & 1.895 & 0.68 \\
+15 & 0.892 & 1.00394 & 2.003 & 0.68 \\
+\bottomrule
+\end{tabular}
+\caption{Historical data at $\delta=0.4$ (\S E.18). $A_{\rm hist}$ denotes the old column. Its measurement rule remains unidentified.}
+\label{tab:route-b-empirics}
+\end{table}
+
+The finite samples, including the retraction of earlier dps=30 runs and the reported corrected dps range, are retained as history. They prove neither finiteness of the printed observable, local boundedness of a holomorphic family, a uniform strip bound, nor a $\lambda$-limit. The exact producer, measured object and comparison norm remain to be bound before analytical interpretation. The retracted dps=30 runs are historically located in \S E.16--E.17, and corrected reports in \S E.18 of the companion notes~\cite{Geiger2026evendom}; these unchecked locators do not supply the missing producer/object/norm identification.
+
+
+\subsection{Multiplicative Canonical Form}
+\label{sec:canonical-form}
+
+The historical strip-amplification fit uses the distinct baseline
+\begin{equation}\label{eq:A-Xi}
+ A_\Xi(\delta)=
+ \frac{\sup_{x\in\mathbb R}|\Xi(x+i\delta)|}
+      {\sup_{x\in\mathbb R}|\Xi(x)|},
+\end{equation}
+where $\Xi(z)=\xi(\tfrac12+iz)$. This quotient of two suprema is not
+the printed supremum of pointwise quotients $A_\lambda$.
+\begin{proposition}\label{prop:xibaseline}
+For real $\delta$,
+\[
+ A_\Xi(\delta)=\frac{\xi(1/2-\delta)}{\xi(1/2)},\qquad
+ \sup_{0\le\delta<1/2}A_\Xi(\delta)=B_\Xi=\frac{\xi(0)}{\xi(1/2)} .
+\]
+We have $A_\Xi(\delta)=1+c_\Xi\delta^2+O(\delta^4)$ with
+\begin{equation}\label{eq:c-Xi}
+ c_\Xi=\tfrac12(\log\xi)''(1/2)=-\frac12\sum_\rho\frac1{(\rho-\tfrac12)^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the positive theta representation from Part~I, displayed in Section~\ref{sec:primetheta} below, $|\cos((x+i\delta)u)|\le\cosh(\delta u)$ with equality at $x=0$. The integral increases for $\delta\ge0$. Taylor expansion and symmetry give the first coefficient formula. Two logarithmic derivatives remove the linear term in the genus-one Hadamard product. Since $N(T)=O(T\log T)$ the resulting sum converges locally normally around $1/2$, where $\xi$ is positive. All zeros are counted with multiplicity.
+\end{proof}
+For a quantity still to be identified the proposed fit was as follows.
+\begin{equation}\label{eq:canonical-form}
+  A_{\rm hist}(\lambda,\delta)\ \stackrel{?}{=}\ A_\Xi(\delta)(1+\kappa(\lambda)\delta^2).
+\end{equation}
+A fitted residual may depend on both parameters. The data alone cannot establish the following historical prediction.
+\begin{equation}\label{eq:kappa-inf}
+  \lim_{\lambda\to\infty}\kappa(\lambda)\ \stackrel{?}{\in}\ [1.6,1.8]\times10^{-3}.
+\end{equation}
+The earlier six-window series lists $1.527\times10^{-3}$ at $\lambda=20$. The later fit at fixed $\lambda=11$ with $N=137,160,200,220$ reports $|\kappa_\infty(11)|\lesssim10^{-4}$. The two calculations concern different limits.
+
+
+\subsection{B-1. What the strip bound requires}
+\label{sec:theorem-b1}
+\begin{definition}\label{def:H-lambda}
+For a separately specified finite positive observable $A$ put $H(\delta)=\log(A(\delta)/A_\Xi(\delta))$. This excludes the infinite B7 quotient.
+\end{definition}
+\begin{remark}\label{thm:B1}
+If $H(\delta)\le K\delta^2$ with $K\ge0$ on $[0,1/2]$, then
+\begin{equation}\label{eq:B1-bound}
+ A(\delta)\le B_\Xi e^{K\delta^2}\le B_\Xi e^{K/4}.
+\end{equation}
+The old argument used the reciprocal $\Xi(0)/\Xi(i/2)$ and the false bound $e^{0.00045}\le1.00045$. We use the exact supremum above and the following enclosures.
+\[
+ \begin{split}
+  1.005791795350&< B_\Xi <1.005791795351,\\
+  1.006244503509&< B_\Xi e^{0.0018/4}<1.006244503510 .
+ \end{split}
+\]
+The calculation in \texttt{ArbLi.py} from Part~I evaluates the power series of $\xi(1/2+t)$ with \texttt{python-flint} 0.9.0 at 512 and 1024 bits. The constant term gives $B_\Xi$ using $\xi(0)=1/2$. For the new family below the bound applies with $K=0.0018$.
+\end{remark}
+\subsection{Prime samples of the theta kernel}
+\label{sec:primetheta}
+We now change the frequencies and the weights. This family shows why even successful approximation with strip control can leave the zero question open. We do not use the historical measurements.
+
+By the \href{https://arxiv.org/pdf/1801.05914\#page=2}{representation of Rodgers and Tao, (1)--(3)}, including the Fourier formula preceding (3),
+\[
+ \frac{\Xi(z)}{\Xi(0)}
+ =\int_0^\infty h(u)\cos(zu)\,du,\qquad
+ h(u)=\frac{4}{\Xi(0)}\sum_{n\ge1}
+ (2\pi^2n^4 e^{9u/2}-3\pi n^2 e^{5u/2})e^{-\pi n^2e^{2u}} .
+\]
+Each summand is positive for $u\ge0$. The first term and a summable majorant for the ratios of the others to it give
+\begin{equation}\label{eq:thetasize}
+ h(u)\asymp \exp(9u/2-\pi e^{2u}),\qquad u\ge0 .
+\end{equation}
+For an integer $N$ use the primes $\sqrt N<p<N$ with $p\nmid N$. Put
+\[
+ u_p=\log(N/p),\qquad w_p=\frac{\log p}{p}h(u_p),\qquad
+ G_N(z)=\frac{\sum_p w_p\cos(u_p z)}{\sum_p w_p}
+\]
+for every $N\ge3$ with nonempty prime set. The definition uses the target kernel as input. It does not derive $\Xi$ independently from primes.
+
+\begin{theorem}\label{thm:theta-sampling}
+We have $G_N\to\Xi/\Xi(0)$ locally uniformly on $\mathbb C$. For every fixed $K>0$ and all sufficiently large $N$, uniformly on $0\le\delta\le1/2$,
+\[
+ \left|\log\frac{\sup_{x\in\mathbb R}|G_N(x+i\delta)|}
+ {A_\Xi(\delta)}\right|\le K\delta^2 .
+\]
+In particular the supremum here is bounded by $1.0063$.
+\end{theorem}
+\begin{proof}
+On any fixed interval $0\le a<b$, the prime number theorem and partial summation give
+\[
+ \sum_{a\le u_p<b}\frac{\log p}{p}\longrightarrow b-a.
+\]
+The endpoints and at most one excluded prime divisor do not affect the limit. The estimate $\sum_{p\le x}\log p\ll x$ bounds the mass of each unit interval uniformly. On $|\Im z|\le H$, \eqref{eq:thetasize} gives a majorant for $h(u)\cos(zu)$ summable over these intervals. On each compact set of $z$ truncate in $u$ and use uniform approximation on the remaining fixed interval. The denominator tends to one.
+
+Positivity gives $\sup_x |G_N(x+i\delta)|=G_N(i\delta)$, attained at $x=0$. The logarithm in the assertion and its first derivative vanish at zero. Its second derivative tends uniformly to zero by local holomorphic convergence, since $G_N(i\delta)$ and $A_\Xi(\delta)$ are at least one. Integrate twice. The last assertion uses $K=0.0018$ and the preceding enclosure of $B_\Xi e^{K/4}$.
+\end{proof}
+
+\subsection{Nonreal zeros of the finite sums}
+\href{https://www.carpathian.cunbm.utcluj.ro/wp-content/uploads/2022_vol_38_2/carpathian_2022_38_2_489_501.pdf\#page=1}{Sepulcre and Vidal (2022)} study closures of projections of zeros of almost periodic functions. For cosine sums the two exponents in each pair are dependent. We use a winding number on the phase torus to handle these pairs.
+
+\begin{lemma}\label{lem:torus}
+Let $g(z)=\sum_{j=1}^d a_j\cos(t_jz)$ with $a_j>0$ and $0<t_1<\cdots<t_d$ linearly independent over $\mathbb Q$. Put $A_j=a_j\cosh(yt_j)$ for $y>0$. If
+\[
+ 2\max_j A_j\le\sum_j A_j ,
+\]
+then every horizontal strip $|\Im z-y|<\epsilon$, $\epsilon>0$, contains zeros of $g$ with arbitrarily large real part. All zeros are real if and only if $a_d\ge\sum_{j<d}a_j$.
+\end{lemma}
+\begin{proof}
+On the torus consider
+\[
+ T(\theta)=\sum_j(A_j\cos\theta_j-iB_j\sin\theta_j),
+ \qquad B_j=a_j\sinh(yt_j).
+\]
+If $T$ never vanished, each coordinate circle based at the zero angles would have winding number zero about the complex origin under the stated bound. Indeed its ellipse has centre $\sum_{k\ne j} A_k$ and horizontal semiaxis $A_j$. Equality already gives a zero. The diagonal circle has winding number $-1$, contradicting additivity on the fundamental group. Thus $T(\theta)=0$ for some $\theta$.
+
+By Kronecker there are $x_m\to+\infty$ with $t_jx_m\to\theta_j$ modulo $2\pi$ for every $j$. Thus $g(z+x_m)$ tends locally uniformly to $\sum a_j\cos(t_jz+\theta_j)$. This function vanishes at $iy$ and is not identically zero because the frequencies are distinct. Hurwitz gives the zeros in the strip.
+
+If $a_d<\sum_{j<d}a_j$, there is a positive height at which $A_d=\sum_{j<d}A_j$, since each ratio $A_j/A_d$ decreases strictly to zero. Apply the first part there. Otherwise $A_d>\sum_{j<d}A_j$ for every $y>0$. In coordinates $(\Re/A_d,\Im/B_d)$ the last summand has norm one and every other summand norm at most $A_j/A_d$, since $B_j/B_d\le A_j/A_d$. This rules out a zero above the axis and by conjugation below it.
+\end{proof}
+
+\begin{theorem}[Heights from prime gaps]\label{thm:heights}
+For every fixed $0<\alpha<38/59$ and all sufficiently large $N$,
+\[
+ (0,N^\alpha]\subset
+ \overline{\{\Im z:G_N(z)=0,\ \Re z>R\}}\qquad(R>0).
+\]
+With RH as input one may replace $N^\alpha$ by $N^{2/3}/(\log N)^2$. Take the closure for each individual $N$.
+\end{theorem}
+\begin{proof}
+The $u_p$ are rationally independent. In an integer relation $\prod (N/p)^{m_p}=1$ the $p$-valuation gives $m_p=0$, since $p\nmid N$. We verify the hypothesis of Lemma~\ref{lem:torus}. With $v=y+11/2$ we have uniformly
+\[
+ w_p\cosh(yu_p)\asymp \frac{\log N}N\exp(f_v(u_p)),\qquad
+ f_v(u)=vu-\pi e^{2u}.
+\]
+The maximum on $[0,\infty)$ occurs at $u_*=\max(0,\frac12\log(v/(2\pi)))$. For $X=Ne^{-u_*}\asymp N/\sqrt v$ consider
+\[
+ X e^{-1/\sqrt v}<p<X .
+\]
+On this interval $f_v(u_p)\ge f_v(u_*)-O(1)$ by Taylor's formula, since $|f_v''|=O(v)$ on the corresponding $u$-interval and $|f_v'(0)|=O(1)$ in the boundary maximum case. The prime interval lies above $\sqrt N$ throughout the stated height ranges. Its length is comparable to $X/\sqrt v$. It suffices that the number of primes in it tend uniformly to infinity. Each corresponding term is within a fixed factor of the maximum possible value, and at most one prime divisor of $N$ is omitted.
+
+A prime-gap bound $O(X^\vartheta)$ at this scale suffices as soon as
+\[
+ \frac{X^{1-\vartheta}}{\sqrt v}
+ \asymp N^{1-\vartheta} v^{-(2-\vartheta)/2}\longrightarrow\infty .
+\]
+Taking $\vartheta=21/40$ from \href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf\#page=1}{Baker, Harman and Pintz, Theorem~1}, gives the boundary $2(1-\vartheta)/(2-\vartheta)=38/59$. Under RH, \href{https://arxiv.org/pdf/1708.04122\#page=5}{Carneiro, Milinovich and Soundararajan, Theorem~5}, give the gap bound $O(\sqrt X\log X)$. The ratio of the interval length to this bound is then
+$\gg\sqrt N/(v^{3/4}\log N)\gg\sqrt{\log N}$.
+In the interior choose $m$ disjoint subintervals each longer than the guaranteed gap bound, with $m\gg N^{(38-59\alpha)/80}$ in the first case and $m\gg\sqrt{\log N}$ in the second. Each contains a prime. After excluding at most one prime divisor we obtain $\max_p A_p/\sum_p A_p\ll 1/(m-1)$ for $A_p=w_p\cosh(yu_p)$. The hypothesis of the torus lemma thus holds beyond an $N_0$ independent of $y$ and $R$. This gives the asserted closure for each such fixed $N$.
+\end{proof}
+
+The second height bound uses RH as an input, for example by specializing external ERH to $\mathbb Q$. The first range is independent of it. Compact convergence does not control these distant zeros. An approach requiring \emph{every} zero of each finite sum to be real fails. For transfer by Hurwitz a local exclusion along an exhaustion off the real axis would suffice. We have no such proof here.
+
+\subsection{How far away is a zero in a prescribed height window?}
+\label{sec:returns}
+Existence of distant zeros by itself says little about the gaps between them. Near the real axis the natural variable is the square of the height.
+
+\begin{theorem}\label{thm:returns}
+Write $A_j=a_j\cosh(yt_j)$ for $a_j=w_{p_j}$ and $t_j=u_{p_j}$. Fix $N$ and $H>0$ such that the $d$ terms of $G_N$ satisfy $2\max A_j<\sum A_j$ throughout $[0,H]$. This holds in both ranges of Theorem~\ref{thm:heights} for sufficiently large $N$ under the respective hypotheses, since the same bound applies at zero. Let
+\[
+ 0\le y\le H,\quad 0<\delta<\min(1,H),\quad \eta=\delta(y+\delta).
+\]
+Every real interval of length $\exp(C/\eta)$ contains the real part of a simple zero $z$ with $\Im z>0$ and $|\Im z-y|<\delta$. Using the external subspace theorem for curve periods, for each $\epsilon>0$ it suffices to take length
+\[
+ C_\epsilon\,\eta^{-(d-1+\epsilon)} .
+\]
+Positive constants may depend on $N,H$. The bound with exponent $d-1+\epsilon$ is ineffective here. With classical logarithmic estimates the same conclusion holds with exponent $\nu_N=2\cdot30^{d+3}d^{9/2}(\log N)^d$ and a different constant.
+\end{theorem}
+\begin{proof}
+\textit{Regular phases.} Put $t_j=u_{p_j}$ and $a_j=w_{p_j}$ and drop the normalization. At fixed height $y$ put
+\[
+ F_\theta(z)=\sum_j a_j\cos(\theta_j+t_jz),\qquad
+ T_y(\theta)=\sum_j (A_j\cos\theta_j-iD_j\sin\theta_j),
+\]
+where $D_j=a_j\sinh(yt_j)/y$ and $D_j=a_j t_j$ at $y=0$. The ratio $D_j/A_j$ increases strictly with $t_j$.
+
+Only finitely many phase zeros of $T_y$ can have real differential of rank below two. At any such zero the tangents to the ellipses are parallel. Projecting each summand onto a common unit normal $(\cos\varphi,\sin\varphi)$ gives
+\[
+ \sum_j \epsilon_j A_j\sqrt{1-\big(1-(D_j/A_j)^2\big)\sin^2\varphi}=0,\qquad
+ \epsilon_j\in\{-1,1\}.
+\]
+For each choice of signs the left side is real analytic and not identically zero. Otherwise powers $0,\ldots,d-1$ in the expansion in $\sin^2\varphi$ would give a Vandermonde system with nontrivial kernel. The normal and the signs determine the points of contact.
+
+There must be a regular zero as well. Otherwise the zero set would be finite. Strict balance implies $d\ge3$. The diagonal path from $0$ to $2\pi(1,\ldots,1)$ and the polygonal path along the coordinate axes avoid zero under $T_y$ and have winding numbers $-1$ and $0$. Take a piecewise linear homotopy between these paths with fixed endpoints, made of finitely many triangles. An arbitrarily small common translation of this surface avoids the finitely many points on projection to the torus since every triangle has measure zero in dimension $d\ge3$. Small translations preserve the two winding numbers, a contradiction.
+
+At some regular zero the constant vector $t=(t_j)$ does not lie in the tangent space to the level set. Otherwise a short segment of the straight flow through each regular point would stay in the zero set. Even the real part $\sum_j A_j\cos(\theta_j+t_j x)$ cannot vanish on an interval, by distinctness of the positive frequencies.
+
+\textit{Varying the height.} At such a phase solve for the real variables $x,v$, starting at $(0,y^2)$, in
+\[
+ \left(\Re F_\theta(x+i\sqrt v),\
+       \Im F_\theta(x+i\sqrt v)/\sqrt v\right)=(0,0).
+\]
+The two power series extend real analytically across $v=0$. At $y>0$ the Jacobian determinant is $|F_\theta'(iy)|^2/(2y^2)$, and at zero it is $F_\theta''(0)^2/2$ because $F_\theta(0)=F_\theta'(0)=0$. Both are positive in their respective cases by nontangency. At the endpoint the derivative of $T_0$ along $t$ at the zero is $+iF_\theta''(0)$.
+
+Since the phase differential has full rank, the implicit function theorem also gives suitable phases for nearby target heights by varying two angles at fixed $x=0$. A finite cover of the compact height interval therefore gives a uniform lower bound on the radii of the phase neighborhoods and a uniform upper bound on the derivatives of the solutions $(x,v)$. The determinant stays bounded away from zero. Choose target height $b=\max(y,\delta/2)$. A phase error of at most $c\eta$ for a sufficiently small $c>0$ gives
+\[
+ |x|<1,\qquad |v-b^2|<\delta b/8 .
+\]
+Indeed $\eta\le3\delta b$. Thus $v>0$, $|\sqrt v-y|<\delta$, and the zero is simple.
+
+\textit{Time to reach a phase.} The flow $\theta=st$ gives $F_{st}(z)=F_0(z+s)$. By \href{https://arxiv.org/pdf/1506.06469\#page=2}{Bounemoura, Theorem~1}, a time of at most
+\[
+ C_1\max_{0<\|k\|_\infty\le C_2/\eta}|k\cdot t|^{-1},\qquad k\in\mathbb Z^d,
+\]
+suffices to come within $c\eta$ of every phase from any starting point. The normalization of $t$ and period $2\pi$ are absorbed into the constants. For larger tolerances use a fixed small radius. Reserve a unit at either end of the interval for $x$. The absolute value of the logarithm of a positive rational other than one with numerator and denominator at most $N^{d\|k\|_\infty}$ is at least $N^{-d\|k\|_\infty}$. This gives the first bound.
+
+Classically apply \href{https://hrcak.srce.hr/file/377107\#page=3}{Matveev's estimate in Alahmadi et al., Theorem~2.1}, to $\exp(k\cdot t)-1$. Use the positive rationals $N/p_j$ with nonzero exponents, degree one, $B=\|k\|_\infty$ and all height parameters equal to $\log N>1$. The product differs from one by the prime valuations. This gives
+$\log|\exp(k\cdot t)-1|>-\nu_N(1+\log B)$.
+Since $|e^u-1|\le e|u|$ for real $|u|\le1$, we obtain $|k\cdot t|\gg_N B^{-\nu_N}$.
+
+For exponent $d-1+\epsilon$ use \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodSubspace.lean\#L84-L94}{family 382, \texttt{integer\_subspace}} with empty set of finite places, as covered by the \href{https://math.mit.edu/~drew/leopoldt/\#CurvePeriodSubspace}{verification of \texttt{CurvePeriodSubspace}}. The linked file specifies the target. For the proof see the \href{https://math.mit.edu/~drew/leopoldt/logs/CurvePeriodSubspace.olean-compare.log}{comparison to the separate solution}. The logarithms are curve periods by integration of $du/u$ on the multiplicative group between positive rational endpoints. For rationally independent real elements of the curve period field $\tau_1,\ldots,\tau_m$ this gives
+\[
+ |k\cdot\tau|\gg_{\tau,\epsilon}\|k\|_\infty^{-(m-1+\epsilon)}
+ \quad(0\ne k\in\mathbb Z^m).
+\]
+For $m=1$ this is immediate. Otherwise complete $k\cdot\tau$ by $m-1$ coordinate forms. Whenever the bound with constant one fails, the product of absolute values is below $\|k\|_\infty^{-\epsilon}$. The subspace theorem gives finitely many proper rational subspaces. On each positive-dimensional one take a basis of its integer lattice. The restricted coefficients remain rationally independent elements of that field and the norms are comparable. Induction completes the proof. Apply this with $\tau=t$.
+\end{proof}
+
+\subsection{One bound for algebraic zeros across the family}
+\label{sec:trans}
+Another result of family 382 concerns \emph{which} numbers can occur as zeros. We use \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/Schanuel.lean\#L35-L42}{complex Schanuel} in precisely the \href{https://math.mit.edu/~drew/schanuel/\#Schanuel}{externally checked form}. For $m$ complex numbers linearly independent over $\mathbb Q$, these numbers together with their exponentials have transcendence degree at least $m$ over $\mathbb Q$. We give the deductions below separately. They are outside the scope of the external Lean check.
+
+\begin{theorem}\label{thm:algebraic}
+Assume the stated Schanuel input. All nonreal zeros of all $G_N$ are transcendental. Among all indices $N\ge3$ with nonempty prime set, at most one $G_N$ has any algebraic zeros. At such an index they form at most one simple real pair $\pm x$.
+\end{theorem}
+
+For comparison, \href{https://arxiv.org/abs/0910.2989}{Shkop} treats finiteness of algebraic solutions for exponential polynomials over the algebraic numbers. \href{https://arxiv.org/abs/2612.14963}{Yao} studies common zeros of coprime exponential polynomials. Here even the coefficients contain logarithms and theta values. The bound across the entire family comes from needing only one shared parameter in addition to the logarithms.
+
+\begin{lemma}\label{lem:theta-parameter}
+Put $f(s)=\sum_{n\in\mathbb Z} e^{-\pi n^2s}$, $L(s)=\lambda(is)$ with the modular function $\lambda$, and $\kappa=L'(1)^2$. Then
+\[
+ \frac{\Xi(0)h(\log r)}{4\sqrt r\, f(1)}
+       \in\overline{\mathbb Q}+\kappa\overline{\mathbb Q}
+       \qquad(r>1\text{ rational}).
+\]
+\end{lemma}
+\begin{proof}
+Put $U(u)=2K(\sqrt u)/\pi$, using the complete elliptic integral of the first kind. The \href{https://dlmf.nist.gov/22.2}{Jacobi formulas (22.2.1--2)} and \href{https://dlmf.nist.gov/19.5\#E1}{hypergeometric series (19.5.1)} give
+\[
+ f(s)^2=U(L(s)),\qquad s=\frac{U(1-L(s))}{U(L(s))},\qquad
+ u(1-u)U''+(1-2u)U'-U/4=0 .
+\]
+The two solutions $U(u),U(1-u)$ are independent since their ratio varies. Their Wronskian is a nonzero constant multiple of $1/(u(1-u))$. Hence $L'=C L(1-L) f^4$ with $C\ne0$. Interchanging the solutions gives $L(1/s)=1-L(s)$ and $f(1/s)=\sqrt s f(s)$. Writing $\alpha=L'(1)$ we get
+\[
+ L(1)=1/2,\quad L''(1)=-\alpha,\quad
+ \frac{f'(1)}{f(1)}=-\frac14,\quad
+ \frac{f''(1)}{f(1)}=\frac{\alpha^2}{2}+\frac3{16}.
+\]
+For the last identity differentiate $f^2=U(L)$ twice and use $U''(1/2)=U(1/2)$.
+
+For $t=r^2$ write locally $L(ts)=H_t(L(s))$ and $f(ts)/f(s)=R_t(L(s))$. The germ $H_t$ is algebraic over $\overline{\mathbb Q}(u)$. Indeed $j$ is a nonconstant rational function of $\lambda$ over $\mathbb Q$, by \href{https://dlmf.nist.gov/23.19\#E2}{(23.19.2)} $(j=1728J)$. For $t=a/b$ relate $j(is)$ and $j(its)$ through $j(is/b)$ using the classical \href{https://math.mit.edu/classes/18.783/2023/LectureNotes20.pdf\#page=2}{modular equations for integer multipliers}. Differentiating $L$ gives
+\[
+ R_t(u)^4=\frac{H_t'(u)\,u(1-u)}{t H_t(u)(1-H_t(u))}.
+\]
+Thus $R_t$ too is algebraic. Both functions are analytic at $1/2$ since $L'(1)\ne0$. Their Taylor coefficients are algebraic. To see this recursively, subtract the known terms from an algebraic germ, divide by the appropriate power of $u-1/2$ and evaluate the polynomial equation at $1/2$ after removing common factors.
+
+The left side of the lemma is $[t^2 f''(t)+3t f'(t)/2]/f(1)$. Differentiating $f(ts)=f(s)R_t(L(s))$ at $s=1$ makes the terms in $R_t'$ cancel in this combination. What remains is
+\[
+ \kappa\left(R_t''(1/2)+\tfrac12 R_t(1/2)\right)-\tfrac3{16}R_t(1/2).
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:laurent}
+Let $k$ be an algebraically closed subfield of $\mathbb C$. For rationally independent $v_1,\ldots,v_d\in\mathbb Z^m$, positive $a_j\in k$ and $b_j\in k^\times$, the polynomial
+\[
+ \sum_j a_j(b_jX^{v_j}+b_j^{-1}X^{-v_j})
+\]
+is irreducible in the Laurent ring over $k$ for $d\ge3$, and also for $d=2$ if $a_1\ne a_2$.
+\end{lemma}
+\begin{proof}
+Extend the $v_j$ to a rational basis and divide the basis vectors by a common denominator $M\ge1$ so that the resulting lattice contains $\mathbb Z^m$. Nonunits remain nonunits since distinct monomials remain distinct. In the new variables $X^{v_j}$ becomes $X_j^M$. Scaling removes the $b_j$. Over the rational function field $E=k(X_2,\ldots,X_m)$ put
+\[
+ A=\sum_{j=2}^d(a_j/a_1)(X_j^M+X_j^{-M}).
+\]
+As functions of $X_2$, both $A\pm2$ have only simple zeros over the algebraic closure of the remaining coefficient field. The discriminants of the two quadratics in $X_2^M$ are nonzero, because of $X_3$ or, with two terms, because $a_1\ne a_2$. Their roots are neither zero nor infinite. Thus $U^2+AU+1$ is irreducible over $E$.
+
+Let $U$ be a root and $V^M=U$. Over $E(U)$ the extension by $V$ is Galois with group in the $M$-th roots of unity. If its degree were $k_0<M$, we would have $W=V^{k_0}\in E(U)$ and $W^\ell=U$ for $\ell=M/k_0\ge2$. For the quadratic conjugation $\sigma$ we have $\zeta=W\sigma W$ with $\zeta^\ell=1$. Then $B=W+\zeta/W\in E$ and
+\[
+ -A=D_\ell(B),\qquad D_\ell(w+\zeta/w)=w^\ell+(\zeta/w)^\ell .
+\]
+The polynomial in $w+\zeta/w$ on the right is given by the recurrence $D_0=2$, $D_1(X)=X$, $D_j=XD_{j-1}-\zeta D_{j-2}$. Choose $w^{2\ell}=1$ with $w^2\ne\zeta$. At that point the right side has zero derivative with respect to $w$, while the inner variable has nonzero derivative. Thus $D_\ell$ has a critical value $\pm2$. The nonconstant rational function $B$ of $X_2$ attains the corresponding critical point on the projective line. There $A-2$ or $A+2$ would have a multiple zero. This contradiction gives degree $2M$ over $E$. Thus $X_1^{2M}+AX_1^M+1$ is irreducible. The leading coefficient one permits passage back to the Laurent ring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:algebraic}]
+Consider one or two algebraic zeros, possibly at different indices. Positivity excludes the imaginary axis. By evenness take $\Re z>0$. Let $L_0$ be the rational span of the logarithms of all primes involved, including the prime divisors of the indices. These prime logarithms are rationally independent and hence algebraically independent by Schanuel. Let $B$ be the field they generate over $\overline{\mathbb Q}$ and $k$ the algebraic closure of $B(\kappa)$ in $\mathbb C$. By Lemma~\ref{lem:theta-parameter} all weights belong to $k$ after a common scaling.
+
+In $\mathbb C/L_0$ take the additive group generated by the classes of the exponents $\beta=iz\log(N/p)$ for the chosen zeros. This group is finitely generated and torsion free. For representatives $\gamma_1,\ldots,\gamma_m$ of an integral basis write
+\[
+ \beta=v\cdot\gamma+l,\qquad v\in\mathbb Z^m,\quad l\in L_0 .
+\]
+The $\gamma_j$ are integer combinations of the exponents up to elements of $L_0$. Hence they lie in $B$ and are rationally independent together with the prime logarithms. Since the exponentials of the prime logarithms are algebraic, Schanuel gives
+\[
+ \operatorname{trdeg}_B B(e^{\gamma_1},\ldots,e^{\gamma_m})=m .
+\]
+Over $k$ the transcendence degree is still at least $m-1$. Thus the kernel of evaluation at $X_j=e^{\gamma_j}$ in the Laurent ring over $k$ is a prime ideal of height at most one. If nonzero it is generated by an irreducible element.
+
+For each individual zero the corresponding $v$ are rationally independent. Take imaginary parts and use $\Re z>0$ and the prime valuations. The coefficients $b=e^l$ are positive algebraic numbers. For one term or two equally weighted terms, division by the common weight would give a nontrivial relation over $B$, which is impossible. Otherwise each zero gives an irreducible polynomial by Lemma~\ref{lem:laurent}. Two such polynomials must be associates.
+
+The symmetric finite supports have center zero. A monomial translation is therefore excluded. Matching vectors have matching signs since the positive exponents have positive imaginary parts. For a second zero $w$ at index $M$ we get
+\[
+ \Re z\log(N/p)=\Re w\log(M/q).
+\]
+Since the real parts are algebraic, the prime valuation vectors agree up to a positive factor. Each has exactly one negative entry $-1$. Hence $p=q$, the factor is one and $N=M$. Comparing coefficient ratios at $v,-v$ gives $e^{2l}=e^{2l'}$, so $l=l'$ and $z=w$. Conjugation shows that the only possible algebraic zero in the right half-plane is real.
+
+A multiple zero would also put the derivative polynomial in the kernel. It has the same exponents. The width of the support in each coordinate direction adds under multiplication, so the quotient would be a monomial and by the center condition constant. The derivative factors $\pm i\log(N/p)$ contradict this.
+\end{proof}
+
+The single possible exception remains open. The proof transfers no algebraic property of the zeros to the limit $\Xi$.
+
+
+
+% =============================================================================
+\section{Branch Z: CCM Microcluster Programme}
+\label{sec:branch-z}
+% =============================================================================
+
+Branch Z is an unfinished MS2 programme, not a proved three-input reduction. Its named inputs are C2ca.1 Scalar Secular Cancellation, C2ca.2 Projected Poisson Quasimode, and C2ca.5 Coercive Complement; its historical target is $k_\lambda\approx\xi_\lambda$. The independent outer-gap hypothesis $g_*\ge g_0$ remains open; no proof or complete embedding in C2ca.5 is asserted. The finite self-adjoint Galerkin matrix, Hilbert space, prescribed spectral window, residual, normalized comparison vector, phase and all $(\lambda,N)$ quantifiers must be fixed. A separate H-spectral-gap/fixed-waterline or collar hypothesis must remain explicit until independently proved or fully embedded in C2ca.5. Uniform truncation, boundary and leakage control, identification of the selected subspace with the intended target, the $N\to\infty$ and $\lambda\to\infty$ passage, weighted Fourier transfer and all external/Hurwitz hypotheses are additional gates. Branch-B and Branch-Z row labels are distinct local labels, not interchangeable theorems.
+
+\subsection{Historical Proposed Conditional Reduction Chain (B1--B11, CCM-Branch; Open Test Chain)}
+\label{sec:branch-z-chain}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.088\linewidth}Y{.367\linewidth}Y{.24\linewidth}Y{.252\linewidth}@{}}\toprule
+\textbf{Step} & \textbf{Statement (CCM-Branch reading)} & \textbf{Status} & \textbf{Source} \\\midrule
+B1 & Reported rank-one W02$_{\rm even}$ finding at $(3,30)$; $\tilde C=4.864$, nullspace dimension $30$ & finite report, no uniform theorem & historical 2026 run (project script; no public locator given) \\
+B2 & Reported PHP/cluster spectral agreement $10^{-14}$ & finite numerical comparison & historical 2026 run (project log; no public locator given) \\
+B3 & Reported $F(\gamma)\approx0$, $10^{-14}$ to $10^{-17}$ & finite diagnostic, no zero identity & historical 2026 run (project log; no public locator given) \\
+B4 & Reported fifteen-digit pole/null cancellation & finite diagnostic, no limit proof & historical 2026 run (project log; no public locator given) \\
+B5 & Reported overlaps $10^{-21}$ to $10^{-10}$ & finite diagnostic, no exact orthogonality theorem & historical 2026 run (project log; no public locator given) \\
+B6 & Reported sampled $10^{13}$ separation & finite samples, not exclusion of all other zeros & historical 2026 run (project log; no public locator given) \\
+B7 & Reported relative-positivity trend & no uniform $\lambda$-decay established & historical 2026 run (project log; no public locator given) \\
+B8 & Reported fixed-$N$ behaviour near $-2.36$ & finite data, not a proved asymptote & historical 2026 run (project log; no public locator given) \\
+B9 & Reported $N$-study & no Galerkin/$\lambda$ limit inferred; no running-job claim & historical 2026 run (project log; no public locator given) \\
+B10 & Resolvent identity $F(\gamma)=\beta[\alpha(\gamma)-R(\gamma,w)]$; reported $10^{-13}$ finite check & finite fixed model; resolvents/denominators must exist; no MS2 closure & historical 2026 run (project script; no public locator given) \\
+B11 & Historical intended MS2 target $k_\lambda\approx\xi_\lambda$ with C2ca.1/.2/.5, independent $g_*\ge g_0$ hypothesis and the hypotheses in \Cref{sec:branch-z} & open programme, target identification and limits unproved & \cite{Geiger2026zookeeper}, C2ca chain \\
+\bottomrule\end{tabular}}
+\end{center}
+
+
+\subsection{The Three C2ca-Inputs}
+\label{sec:c2ca-inputs}
+
+C2ca.1 Scalar Secular Cancellation, C2ca.2 Projected Poisson Quasimode, and C2ca.5 Coercive Complement are named obligations, not a completed MS2 theorem. The reported finite secular and transfer identities, including $h=(1/n)P_0\Pi(E+B)$, remain conditional on their actual algebraic hypotheses and nonzero denominators. The historical 2026-06 report additionally describes $|\mu/\alpha|\approx(4.1\to4.9)\times10^{-7}$ as mildly increasing in $\lambda$; this is an unverified finite report, not a certified Galerkin limit or decay. The samples $|\mu/\alpha|\approx4$--$5\times10^{-7}$ at $\lambda=3,5,7,9$, $N\le80$, drift at most $6\%$, and $p_\lambda\approx2$--$3\times10^{-6}$ remain unverified finite reports: smallness and finite precision stability do not prove $s_\lambda\to0$ or a Galerkin limit.
+The historical C2cf.1 Fixed-Waterline Quasimode Projection estimate is preserved: for a self-adjoint matrix, a specified spectral window and a vector whose residual and complement spectral distance are controlled, the stated estimate $\|(I-P_{\lambda,g_0})k\|\le R_0/g_0$ is a conditional finite helper. The window, centre, normalization and relation of the residual to the same matrix must be explicit before use. It gives subspace proximity, not the needed direction inside the cluster or proximity to the MS2 target. Cauchy interlacing does not supply the independent outer-gap hypothesis. Coherent phase/norm, target-projector identification, leakage/boundary control and uniform two-parameter limits remain open.
+
+
+\subsection{Empirical Convergence and the Effective Microcluster}
+\label{sec:branch-z-empirics}
+
+The historical mass-selected diagnostic is
+\[
+ g_{\rm eff}(\varepsilon)=u_{J_\varepsilon+1}-u_0,\qquad
+ J_\varepsilon=\min\{J:M(J)\ge1-\varepsilon\}.
+\]
+The source reports $g_{\rm eff}(10^{-12})\approx5$--$6$ and
+$R_0/g_{\rm eff}\approx5\times10^{-7}$, and an earlier unstable
+fixed-tolerance choice cutting into the cluster. These are unverified
+finite observations, not a proved $\lambda$-independent macroscopic gap.
+A selection using the tested vector's mass does not provide an
+independent outer complement distance. Internal splitting and an outer
+gap are different quantities. The Zookeeper C2by/C2bz reference
+\cite{Geiger2026zookeeper} remains a source pointer, not an MS2,
+uniformity or Galerkin-limit proof.
+
+
+\subsection{The Determinant Channel: Zero-Counting Reformulation and
+Normalisation Ledger}
+\label{sec:det-channel}
+
+The determinant channel studies the distinct CCM rational function
+\[
+ F_N(z)=\sum_{j=-N}^{N}\frac{\xi_j}{z-p_j},\qquad
+ p_j=\frac{2\pi j}{\log c}.
+\]
+Here $\xi$ denotes the even Galerkin ground-state candidate, subject to
+its actual finite-matrix existence and normalization. This $F_N$ is
+not the B7 cosine sum or a repair of its parity/origin conflict.
+For $c>1$ and $\xi_{-j}=\xi_j$, both $F_N$ and $\prod_j(z-p_j)$ are odd. Their product $P_N(z)$ is an even polynomial of degree at most $2N$, with coefficient $\sum_j\xi_j$ at $z^{2N}$. Its zeros pair under $z\mapsto-z$ by algebra. This gives neither reality nor full degree nor exclusion of zeros on the frequency grid.
+The historical 2026-06 campaign used three project scripts (no public locator given)
+(determinant zero counting, Newton power-sum balance and a Cartwright
+ledger); its audit trail is referenced in
+\cite{Geiger2026zookeeper}. The reported runs at $c=9,14,25$, $N\le48$
+are finite numerical reports, not a proof of MS1/MS2, global
+zero-counting or a replacement criterion.
+
+\begin{itemize}
+\item \textbf{Root anatomy (historical finite runs).} The runs reported all
+$2N$ roots real in $\pm$-pairs, $K_h$ hit pairs matching $\gamma_k$ to
+$\ge30$ decimal digits inside the comb range, and earlier $\sim10^{-15}$
+reference-zero floors. The reported degradation scale was
+$p_N=2\pi N/\log c$; the proposed $T^*=2\pi c$ left no signature in six
+runs. No comb-shadow roots and $5/7/10$ outer tail pairs at $c=9/14/25$
+were reported. These finite observations settle neither reality nor exhaustion for arbitrary $N,c$.
+\item \textbf{Far field.} The reported rounded ratios
+$S_m(\mathrm{tail})/c_m=1.000$ for $m=4,6$ at three $c$ are numerical
+observations, not exact defect identities. A thinned outer node cloud
+was compared descriptively with Gaussian quadrature; neither that
+analogy nor the rounded ratios prove a Hadamard-envelope realization.
+\item \textbf{Near field.} A logarithmic pairing ratio on contours around
+$\{\gamma_1,\gamma_2\}$ was split into hit mismatch, tail cloud,
+uncancelled zeros and comb. A finite factorization can yield this ledger
+only with specified nonzero factors and consistent logarithm branches.
+Reconstruction to 3--4 digits in 35 configurations and the reported
+hierarchy comb $\gg$ uncancelled zeros $\gg$ tail $\gg$ hit mismatch are
+unverified finite diagnostics, not a uniform contour estimate.
+\item \textbf{Candidate pairing.} The scanned bare $P$ versus $C\,\Xi$
+pairing reported margins $1.56/1.65/1.73$ at $c=9/14/25$, $N=40$.
+The formal infinite-comb expression
+$\prod_{j\ge1}(1-z^2/p_j^2)=\operatorname{sinc}(z\log c/2)$ has
+exponential type $(\log c)/2$ in $\operatorname{Im}z$; its use as an
+infinite reference additionally requires convergence and normalization.
+It was reported worse in the tested comparisons. This does not settle
+the regularized-determinant normalization or prove a universal
+Cartwright obstruction.
+\item \textbf{Candidate local rate.} The reported bare-pairing margin
+fell from $3.86$ at $N=16$ to $1.65$ at $N=40$, nearly independent of
+$c$ at fixed $N$, with $T_{\mathrm{hit}}\approx50/100$, respectively.
+A measured spread ratio matched within $1\%$ a
+$\sigma_1(\gamma>T_{\mathrm{hit}})$ prediction based on
+Riemann--von Mangoldt density~\cite{Titchmarsh1986}.
+These finite data do not prove a rate or a limit.
+\end{itemize}
+\noindent\textbf{Open limit problem.}
+We seek nonzero constants $C_N$ such that $P_N/C_N\to\Xi$ locally uniformly on $\mathbb C$ along a specified parameter sequence. A separate classical tail concerns positive ordinates counted with multiplicity. Partial summation of the Riemann--von Mangoldt formula gives
+\[
+ \sigma_1(T)=\sum_{\gamma>T}\gamma^{-2}
+ =-\frac{N(T)}{T^2}+2\int_T^\infty\frac{N(u)}{u^3}\,du
+ \sim\frac{\log T}{2\pi T}.
+\]
+This describes the zero-counting tail. It gives no rate in the polynomial comparison.
+
+
+% =============================================================================
+\section{Spectral Convergence Constants}
+\label{sec:spectral-constants}
+% =============================================================================
+
+The two spectral programmes report candidate constants for comparison,
+not evidence of established reductions through identification or saturation.
+The comparison with Branch A's $C^*=64\pi^2/3$
+(Part~II~\cite{Geiger2026partII}, \S\,GF1) remains a cross-route topic
+of Part~IV~\cite{Geiger2026partIV}; no claim of another part is promoted here.
+\subsection{Curvature of the reference function}
+In \eqref{eq:c-Xi} the absolutely convergent sum ranges over every zero. Under RH the heights $\pm\gamma$ contribute $1/\gamma^2$ together per multiplicity. Thus
+\begin{equation}\label{eq:c-Xi-def}
+ c_\Xi=\frac{\xi''(1/2)}{2\xi(1/2)}
+ \ \stackrel{\mathrm{RH}}{=}\ \sum_{\gamma>0}\frac{m_\gamma}{\gamma^2}
+\end{equation}
+with distinct positive ordinates and multiplicities $m_\gamma$. The first equality is unconditional. The quadratic coefficient of $\log\xi(1/2+t)$ gives, in the same interval computation as above,
+$0.0231049931154<c_\Xi<0.0231049931155$.
+
+\subsection{\texorpdfstring{Residual Curvature $\kappa_\infty$ (Branch~B)}{Residual Curvature kappa-infinity (Branch B)}}
+
+The multiplicative display~\eqref{eq:canonical-form} remains a historical
+fit ansatz, not a pointwise or strip-supremum decomposition. The initial
+$[1.6,1.8]\times10^{-3}$ values and a four-point exponential $N$-fit at
+$\lambda=11$, $N\in\{137,160,200,220\}$ reporting
+$|\kappa_\infty(11)|\lesssim10^{-4}$, approximately $15$ times smaller,
+are preserved as unverified historical data. The interpretation as a
+transient correction is likewise a reported interpretation, not a
+certified $N$-limit. The reported
+$\kappa_\infty(3)\approx-2.3\times10^{-3}$ was negative and flat;
+no uniform sign or bound follows. Neither the relevant-topology limit
+$\hat\xi_\lambda\to\Xi$ nor a strip bound has been proved here.
+A proposed condition $\sup_\lambda|\kappa(\lambda)|<\infty$ requires a
+defined observable, domain and independent proof; the finite fits do
+not establish Branch B (ii-a).
+
+\subsection{\texorpdfstring{Hecke-Normalised Gap $g_0(m)$ (Branch~Z)}{Hecke-Normalised Gap g0(m) (Branch Z)}}
+
+For the scale used here, differentiate only the smooth main term $(T/2\pi)\log(T/2\pi e)$ of the zero count. Its reciprocal density $2\pi/\log(T/2\pi)$ is asymptotic to $2\pi/\log T$. In \href{https://public.websites.umich.edu/~hlm/paircor1.pdf\#page=1}{\S1 of Montgomery} RH is an explicit assumption of the pair-correlation analysis. We use no such correlation estimate.
+
+The mean-spacing comparison scale $2\pi/\log\gamma_m$
+\cite{Montgomery1973} is a comparison scale, not a certified
+microcluster or complementary spectral gap; its assignment to the gap
+$g_0(m)$ is heuristic. The claimed consistency of
+$g_{\mathrm{eff}}$ is a finite diagnostic with separate normalization
+and model-identification obligations.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{0.27\linewidth}p{0.22\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Branch & Constant & Value & Status \\
+\midrule
+B & $c_\Xi$ & $\approx0.0231$ & derived analytically \\
+B & $\kappa_\infty$ & $|\kappa_\infty(11)|\lesssim10^{-4}$ & fixed-$\lambda=11$ $N$-fit; earlier range historical \\
+B & $B_\Xi=\xi(0)/\xi(1/2)$ & $1.00579\ldots$ & exact supremum \\
+Z & $g_0(m)$ vs.\ mean spacing $2\pi/\log\gamma_m$ & varies & comparison scale; assignment to $g_0$ heuristic, no complement-gap theorem \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+% =============================================================================
+\section{Common Wall and Spectral-Sector Outlook}
+\label{sec:common-wall}
+% =============================================================================
+
+The table compares programme mechanisms at Wall (ii), not completed
+B/Z reductions. The Branch A row is a cross-reference to Part II and
+is not newly accepted by this preparation package.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.158\linewidth}Y{.254\linewidth}Y{.285\linewidth}Y{.25\linewidth}@{}}\toprule
+Branch & Programme chain & Open duties & Status \\\midrule
+A --- Even Dominance & proposed even/odd bound comparison (A1, A2, A7) & A7 (Asymp.~Variational Gap Conj.) + A3 (Odd-sector lower bound), operator identification, transfers & open comparison and transfer task, no proved reduction \\
+B --- I-1 Normal-Family & proposed B9/B10 coupling, external/object/normalization gates & (ii-a), (Z), separate (ii-c), full MS2 and limits & open programme, no proved reduction \\
+Z --- CCM Microcluster & C2ca.1/.2/.5 plus separate open H-gap/fixed-waterline $g_*\ge g_0$ & target identification, uniform Galerkin/weighted strip transfer & open programme, no proved MS2 closure \\
+\bottomrule\end{tabular}}
+\end{center}
+\noindent\textbf{Shared-input obligations.}
+A1 and B1 are not identified by their names or by a bare citation
+to Connes--van Suijlekom~\cite{ConnesvS2025}. Exact versioned theorem
+hypotheses, criterion function and operator realization must be
+matched. The printed
+$\hat\xi(z)=(2/\sqrt L)\sin(zL/2)F(z)$ has the reviewed parity/origin
+conflict and is not a shared verified B/Z criterion.
+\noindent\textbf{Distinct proposed mechanisms.}
+Branch A studies ordering $\lambda_1^+<\lambda_1^-$
+(Part~II~\cite{Geiger2026partII}); ordering alone supplies neither
+sector simplicity nor an isolated global spectral minimum.
+Branch B proposes a strip-uniform Hurwitz/normal-family passage.
+Branch Z proposes a microcluster quasimode-to-projector estimate
+(this paper and Zookeeper~\cite{Geiger2026zookeeper}).
+Each retains its full assumptions and separate identification/limit gates.
+The new family in Section~\ref{sec:primetheta} satisfies the strip bound yet has nonreal zeros. The seven historical readings cannot rank the routes by proximity to completion.
+
+\noindent\textbf{Promotion protocol and future scenarios} are discussed
+in Part~V (\Cref{sec:summary} gives a brief forward reference).
+
+
+% Literature review, December 2026
+\paragraph{What must a Gram model identify?}
+In \href{https://github.com/ktynski/rh-proof-forcing-lemma/blob/7d1d31f1f5713962b4f2d8600db54398285f9aa0/COMPLETE_GRAM_PROOF.md\#L63-L102}{Tynski's argument of 27 December 2025, steps 3 and 3b}, a sum over pairs of primes is meant to represent an energy built from $\zeta'/\zeta$. One can test the proposed comparison at finite height. If a zero $\rho=\beta+i\gamma$ of order $m$ has ordinate in the interior of the interval of integration, then on $\sigma=\beta$
+\[
+ \left|\frac{\zeta'}{\zeta}(\beta+it)\right|^2
+   = \frac{m^2}{(t-\gamma)^2}
+     +O\!\left(\frac1{|t-\gamma|}\right).
+\]
+The integral over every neighbourhood of $\gamma$ diverges. A finite sum of Gram entries with bounded integration interval stays finite there. The unregularised comparison fails even for zeros on the critical line. Subtracting a principal part changes the object. A new identity, its minima and the limiting operations would then need justification.
+
+For branch~Z this gives a practical test. Before comparing spectra, specify the two spectral measures, the treatment of poles, the order of limits and the norm used to measure error. In C2ca the outer gap and the match with the intended block of zeros in particular need separate proofs. This local obstruction concerns the proposed integral formula. It leaves regularised trace formulae open.
+
+
+% =============================================================================
+\section{Excluded Spectral Paths}
+\label{sec:excluded-spectral}
+% =============================================================================
+
+The post-v2.0 programme (Connes--van Suijlekom reformulation,
+I-1 normal-family reframe, err-collapse diagnostic) recorded six
+historical spectral difficulties in named models and finite tests.
+The main conditional programme remains unfinished.
+\begin{itemize}
+\item \textbf{Eigenvalue-ordering via a uniform spectral gap.}
+$\lambda_{\min}(W^+-W^-)<0$ does not imply $\lambda_1^+<\lambda_1^-$.
+Kato--Temple, Davis--Kahan and Lehmann require their actual isolation
+hypotheses. Reported even/odd splittings $\sim10^{-65}$ at $\lambda=5$
+and $\sim10^{-84}$ at $\lambda=7$ are unverified finite data, not a
+uniform gap or a disproof of pointwise simplicity. Internal splitting
+and an outer cluster gap remain different obligations.
+\item \textbf{Localization hypothesis for (ii-a).}
+Reported $r_{99}\approx L/2$ and $|\xi_\lambda(0)|\approx0$ challenge
+concentration near $t=0$ in those finite runs, not every localization
+method. A growth-adapted normalization $\Phi$ remains a proposal with
+independent definition and proof, not a necessary solution.
+\item \textbf{Edge-profile factorization for (ii-a).}
+With the defining edge integrals the algebraic identity
+\[
+F_\lambda(z)=2\cos(zL/2)C_\lambda(z)+2\sin(zL/2)S_\lambda(z)
+\]
+isolates the explicit $\lambda^\delta$ modulation. Reported
+$r_{50}\approx1$ and $r_{99}\approx L/2$ concern finite profiles and
+prove neither uniform type control nor universal absence of type gain.
+\item \textbf{Literal MS1 (cluster ladder).}
+Shrinking positive splitting of the minimum eigenvalue of $QW_N$
+does not disprove simplicity at fixed $(\lambda,N)$. No uniform
+positive lower gap has been supplied, and pointwise simplicity is
+not proved by samples. Cluster/quotient reformulation is a separate
+proposal, not the only structurally possible route.
+\item \textbf{Strip amplification at $\mathrm{dps}=30$ (retracted).}
+Early sub-generic-growth and non-monotone-instability readings are
+withdrawn. The later report used
+$\mathrm{dps}\approx30\text{--}50\cdot\lambda$ and found
+$A_\lambda(0.4)\approx1.004$ flat. These unverified finite precision
+comparisons validate neither the printed supremum observable nor a
+universal precision law or strip bound.
+\item \textbf{Raw-$L^2$ Hurwitz attempt (2026-05-15).}
+The old archimedean $O(\lambda^{-1/2})$ statement, labelled boundary
+exponent $\alpha=0$, is an unverified historical rate, not a proved
+weighted operator error. The prime-Dirac $m=1$ atomic tail obstructs
+that naive raw-$L^2$ model, not a regularized Weil form.
+Negative-Sobolev spaces have not been proved either to repair all
+gates or to be universally impossible. Operator-norm topology
+(Branch B) is one unfinished proposal, not the only viable replacement.
+The Connes--Hurwitz-Passage project re-scoped on 2026-05-17 to an
+expositorial role (\texttt{Geiger2026hurwitz}, in preparation).
+\end{itemize}
+\begin{remark}[Scope of the common pattern]\label{rem:spectral-pattern}
+Finite diagnostics motivate study of the minimum-eigenvector cluster.
+They exclude neither every gap/localization/function-class method
+nor the independent proof gates of waterline, cluster-quotient or
+growth-adapted normalization proposals.
+\end{remark}
+
+
+% =============================================================================
+\section{Excluded CCM Paths (Branch~Z Heritage)}
+\label{sec:excluded-ccm}
+% =============================================================================
+
+These thirteen historical CCM difficulties concern named models and
+finite reports. Branch Z retains its complete independent hypotheses.
+\begin{itemize}
+\item \textbf{Mass-based microcluster definition.} A mass definition used
+to conclude MS2 would be circular. Zookeeper v1.2+ proposed a spectral
+low-energy eigenspace bounded by an outer gap $g_*$ of order one;
+existence and uniformity of that gap remain unproved.
+\item \textbf{Naive Hurwitz passage.} Direct Hurwitz use without approximation
+quality does not close err-collapse. The Slepian--Pollak/PSWF proposal
+still needs model/target identification, phase, normalization, weighted
+global tails, holomorphic nonvanishing factors and uniform convergence.
+\item \textbf{Anchor perturbation / Banach contraction (C2br$'$).}
+The historical $C_{\max}<M$ test reportedly failed by factors 55--7000
+on twelve configurations. This unverified finite result concerns that
+criterion, not every perturbation argument.
+\item \textbf{Projected frontier cancellation $S_{bulk}\approx-S_{bd}$ (C2bs).}
+The tested terms reportedly had the same sign and size $\sim10^{-7}$.
+The alternative $(A-w_0)k\approx0$ is a finite eigen-equation diagnostic,
+not a uniform error or closure proof.
+\item \textbf{Uniform mass criterion C2ak.}
+The bounds $6.68\to15.3\to1865$ at $\lambda=3,5,7$ were reported for
+off-cluster mass after discarding internal cancellation.
+Three finite values do not prove divergence as $\lambda\to\infty$.
+\item \textbf{Canonical local geometry C2al (directional defect).}
+The corrected local inequality $g_R/d_m\le T_m^\beta/\beta_0$, with
+positive denominators, gives a lower bound on $d/g$, not the required
+upper bound. This direction does not close C2.
+\item \textbf{Cluster selection via $\Delta$-projection.}
+At $\lambda=5,N=55$ the reported $\delta_N$ projection selected
+\texttt{best\_zero=k=16}, while two others selected $k=17$.
+This unverified finite discrepancy concerns that selector, not every
+possible cluster definition.
+\item \textbf{Log-concavity / detailed balance (C2cc H1/H2/H4).}
+Proposed log-concavity of $\beta_n$ or $|b_n|$ (H1), residue-chain
+detailed balance (H2), and Mertens anchor (H4) were reportedly falsified
+at $\lambda=3,N=30,\mathrm{dps}=50$, with prime-driven arithmetic
+oscillation. These scoped finite counterreports do not exclude every
+modified hypothesis.
+\item \textbf{Direct Frontier-Dominance v2.1 (Killer 0, 2026-05-14).}
+The identification $\Delta_{low}=\lambda_{\min}(D_{tot})
+=\Delta=\lambda_1^+-\lambda_1^-$ follows neither from a common Rayleigh
+test nor from $\lambda_{\min}(D_{tot})<0$. For
+$A=\mathrm{diag}(0,10)$, $B=\mathrm{diag}(5,-5)$,
+$\lambda_{\min}(A-B)=-5$ but
+$\lambda_{\min}(A)-\lambda_{\min}(B)=5$.
+Even dominance still needs a separate odd-sector lower bound.
+Part~II~\cite{Geiger2026partII} documents this Even-specific
+counterexample; comparative B/Z use proves no replacement reduction.
+\item \textbf{Euler-diagonal determinant\\(Z1, historical Schatten trichotomy, 2026-06-09).}
+The named Euler-diagonal model is reported in
+$\mathcal S_3\setminus\mathcal S_2$ on $\operatorname{Re}s=1/2$:
+$\det_2$ has the stated Mertens obstruction; $\det_3$ removes the
+arithmetic $k=1,2$ kernel. These model-specific obligations are not a
+no-go for every regularized counting object. A Ruelle-transfer
+singular-value class is another unexplored proposal, not the only option.
+\item \textbf{Contour counting inside $\Omega_E$ alone (F3, 2026-06-09).}
+The cited convexity-lemma argument concerns its specified region and
+convergence/positivity hypotheses. Closure there requires the missing
+positivity/tightness input; no prohibition of other contours or models follows.
+\item \textbf{Constant-$C$ packet Rouch\'e / infinite-comb reference
+(2026-06-10/11).} Reported finite margins include a plateau reading
+$1.541$ at $c=9$ and values rising through $\approx0.95$ at $c=14$.
+They do not prove failure in the $N\to\infty$ limit.
+Sinc completion was reported worse in those comparisons, consistent
+with a type mismatch, not a universal no-go. The $z$-dependent
+normalization remains open in \Cref{sec:det-channel}.
+\item \textbf{Root-pairing bulk models ($B_K$, PolyB, 2026-06-09/10).}
+Outer secular roots reportedly hit outer zeros below the measurement
+floor, recorded as $B_K\equiv1$ at that precision, not an exact identity.
+A bare local root polynomial versus $C\,\Xi$ had reported margin $35$
+(described as two orders of magnitude). These finite diagnostics do
+not prove exclusive bulk realization by the compensation polynomial
+and $\Xi$ envelope.
+\end{itemize}
+\begin{remark}[Scope of the CCM pattern]\label{rem:ccm-pattern}
+Several tested magnitude bounds lose cancellation. This proves neither
+failure of every norm bound nor necessity of projector identities or
+scalar secular equations for every viable route.
+\end{remark}
+
+
+% =============================================================================
+\section{Methodical Dead Ends}
+\label{sec:methodical}
+% =============================================================================
+
+These five historical methodical attempts are scoped diagnostics;
+their missing hypotheses are not universal structural exclusions.
+\begin{itemize}
+\item \textbf{Dobrushin--Zegarlinski uniqueness $\to$ RH-CAP.}
+The historical embedding supplied neither the required localized
+Gibbs measure nor lattice/coupling structure or contraction hypotheses.
+Its nonlocal prime coupling and lack of assumed multiplicative
+independence obstruct that argument, not every Gibbs representation
+or uniqueness route to RH.
+\item \textbf{Sturm node-counting (naive).}
+Finite-dimensional $QW_N$ and a small even/odd gap alone do not
+disprove Sturm methods. An exact self-adjoint differential realization
+with domain, boundary conditions and nodal theorem is missing here.
+The proposed count is unjustified, not universally impossible on a
+precision scale.
+\item \textbf{Naive Abel summation for far tails.}
+The sums $\sum_{p>\lambda}(\log p)^k/p^s$ require control of
+$\theta(x)-x$ and actual convergence/error hypotheses.
+The prime number theorem and resolvent transfer in Part~II remains open. Its limit theorem for a cut-off matrix does not suffice here.
+\item \textbf{Naive superdeterminant form for M\"obius-$\mathbb Z_2$.}
+For a finite set of primes $P$ take $L_s^+=\operatorname{diag}(p^{-s}:p\in P)$ and $L_s^-=0$. The denominator is one, giving
+\[
+ \frac{\det(I-L_s^+)}{\det(I-L_s^-)}
+   =\prod_{p\in P}(1-p^{-s})=1/\zeta_P(s).
+\]
+Here $\zeta_P$ denotes the finite Euler product. This yields no infinite trace-class realization on $\Re s=1/2$.
+\item \textbf{Friedrichs + Petersson as Hilbert--P\'olya lever.}
+The historical plan did not establish semiboundedness on the domain
+needed for its zero-encoding interpretation. A Friedrichs construction
+needs a specified densely defined semibounded form and closed
+realization; no such operator or Riemann-zero spectrum follows here.
+This is a gap in that plan, not a universal Hilbert--P\'olya no-go.
+\end{itemize}
+
+
+% =============================================================================
+\section{Update (v3.2): Closed Units, June--August 2026}
+\label{sec:v32-update}
+% =============================================================================
+
+All following accounts of completed calculations, verification counts and remaining steps report the respective internal records from June to August 2026. They refer to the objects and parameters used then. This edition does not reproduce every interval log or a complete dependency proof. Statements about a sole outstanding step are relative to the list in question. In particular any density argument requires continuous extension of the form to the relevant closure.
+
+\begin{remark}[Reading the counts in this section]
+\label{rem:v32-counts}
+Two kinds of ratio appear below and must not be read alike. A
+\emph{verification quota} --- ``producer $18/18$'', ``independent verifier
+$22/22$'' --- reports checks that were carried out and passed. A
+\emph{shortfall count} reports how many required items are \emph{absent}:
+where the text below says that none of fifteen prerequisites is met, that
+none of fourteen proof-carrying categories is present, or that none of
+twenty-one packages exists, these are missing-item statements and
+emphatically not pass rates. For that reason every shortfall is written
+out in words, while genuine verification quotas are given as ratios and
+named as such.
+\end{remark}
+
+\subsection{Block A: The Freedman/Weyl Continuum Route}
+\label{sec:v32-block-a}
+
+\begin{itemize}
+  \item \textbf{Quotient-to-Weyl commitment contract V1 (exact finite
+    contract with counter-model).} The unit fixes contractually what a
+    lift from finite quotient positivity to the Weyl/continuum statement
+    must deliver, and secures this by a counter-model that blocks the
+    inference from positivity on $\ker R$ to full positivity. Verification:
+    producer $14/14$, independent $16/16$, with a byte-level attack on the
+    bound sources failing closed. A later reading of the project register
+    (state~V1.1, more recent than the plan state) sharpens the picture: the
+    source discharges the boundary obligations itself ---
+    $\beta_{\mathrm{bdy}} = 0$ and $D_{\mathrm{bdy}} = 0$ by a primitive
+    endpoint computation, and $D_q|_Y = 0 \Longleftrightarrow D_q = 0$ on
+    $X_R$ by density --- and states the equivalence
+    $D_q = 0 \Longleftrightarrow \Gamma^*\Gamma \le C
+    \Longleftrightarrow Q_\Phi \ge 0$ as a direct lift theorem of the
+    original. For the route map this means that, on register state~V1.1,
+    the Weyl lift is no longer a diffuse list of seven continuum
+    obligations, but is concentrated on a
+    single analytical residual obligation: $\Gamma^*\Gamma \le C$ on $X_R$,
+    uniformly in $\omega$, together with the framing obligations. The
+    finite quotient finding alone still does not carry the lift. Claim
+    boundary: no PASS is asserted for $\Gamma^*\Gamma \le C$, for the lift,
+    for Weyl, for KLM or for RH, and the earlier formulation ``seven
+    continuum obligations open'' is superseded by register state~V1.1.
+
+  \item \textbf{Uniform-$\omega$ reweighting audit V1 (finite negative
+    finding).} Positive and locally uniformly integrable branch weights do
+    \emph{not} preserve the aggregated square domination without an
+    additional hypothesis. Verification: producer $15/15$, independent
+    $17/17$, fail-closed. Because the finding is finite and exact rather
+    than numerical evidence, it is usable directly as a route decision. Its
+    consequence is that the obvious reweighting strategy for
+    $|\omega| < 1/2$ dies; what remains open is the operator-bound
+    alternative (branchwise domination, a uniformly weighted intertwiner, a
+    conjugated contraction, and a parameter cover with positive margin).
+    Claim boundary: this is \emph{no} counterexample to the actual Freedman
+    kernel --- what is refuted is the strategy, not the statement.
+
+  \item \textbf{Endpoint-to-continuum follow-on chain validation and DAG
+    audit (negative).} Eleven dashboard rows were reduced to four
+    source-coherence cuts, and the follow-on chain endpoint $\to$ rank
+    $\to$ Green $\to$ unique continuation $\to$ active range was validated
+    negatively. The bound sources carry no mutation counts for this unit,
+    and none are supplied here. The result is not a universal no-go: it is
+    a negative finding for exactly this chain and for no wider claim. As a
+    by-product, the orphan-file cross-reference was closed as a finite
+    diagnostic instrument. Claim boundary: neither the endpoint layer nor
+    the continuum target is refuted; what fails is the specific chaining of
+    the two.
+
+  \item \textbf{All-time/continuum and pullback readiness audit V1
+    (fail-closed).} Fifteen prerequisites of an all-time-capable,
+    continuum-capable and non-circular KLM $\to$ de~Branges route were
+    audited, and \emph{none of the fifteen is met} --- a shortfall count in
+    the sense of \Cref{rem:v32-counts}, not a pass rate. The audit itself
+    is clean and carries its own quotas: producer $18/18$, independent
+    verifier $22/22$, terminal status
+    \texttt{NOT\_\allowbreak READY\_\allowbreak MISSING\_\allowbreak
+    BOUND\_\allowbreak CONTINUUM\_\allowbreak AND\_\allowbreak
+    PULLBACK\_\allowbreak OBJECTS\_\allowbreak NEW\_\allowbreak
+    MATHEMATICAL\_\allowbreak INPUT\_\allowbreak REQUIRED}. In this path no
+    autonomously executable static or finite computational step remains, so
+    movement requires new mathematical input rather than further
+    computation. Claim boundary: the bridge is unfinished, not refuted ---
+    the audit measures readiness, not truth.
+\end{itemize}
+
+\subsection{Block B: The KLM/de~Branges Route}
+\label{sec:v32-block-b}
+
+\begin{itemize}
+  \item \textbf{KLM $\to$ de~Branges pullback-obligation audit V1
+    (cross-term counter-model).} From separately nonnegative tail and
+    boundary differences, full signed Gram positivity does \emph{not}
+    follow. Verification: producer $17/17$, independent $19/19$,
+    fail-closed. The route consequence is that the ``separately nonnegative
+    suffices'' strategy dies, and the untreated cross terms are thereby
+    identified as the decision locus for any successor attempt. Claim
+    boundary: the actual shifted-$\Xi$ kernel is not refuted; what falls is
+    the sufficiency argument, and it falls to an explicit counter-model
+    rather than to a numerical margin.
+
+  \item \textbf{KLM support, isometry and defect-lift layer (four closed
+    findings).} On the positive side, a weighted full-line support $H_\rho$
+    realises both Mellin halves (producer $28/28$, independent $34/34$),
+    and a target-independent fixed-trace support $\mathrm{Mu}$ was
+    constructed (producer $19/19$; verifier with $49$ direct checks plus
+    $21/21$). On the negative side, no scalar $a_t T_t$ is isometric for
+    $t \neq 0$ and an exact weight cocycle destroys the $k_z$ eigenrelation
+    (producer $22/22$, independent $28/28$); a universal joint cross-Gram
+    repair of the defect lifts $J_{(\sigma,u)}$ is refuted (producer
+    $26/26$, independent $31/31$, with $126+378$ controls); and the
+    $(\Lambda_a, \mathrm{Mu}_z)$ nullspace annihilation is vacuous from
+    saturation onwards (producer $17/17$, independent $21/21$). The route
+    reading is that the supports exist, while the isometry route and the
+    universal defect-lift repair route are closed --- which also devalues
+    an earlier item that had been recorded as progress. Claim boundary:
+    each negative statement is bound to its stated class (scalar
+    isometries, exact cocycles, universal joint repairs), and none of them
+    refutes the KLM pullback target itself.
+
+  \item \textbf{Complete normalised KLM residual block --- directed
+    non-PSD (final finding).} Five preregistered Hardy nodes and all ten
+    Riesz vectors were taken from directed normalised $79\times 10$ branch
+    maps, and the Hardy target block was re-enclosed with Arb/Acb ($20$
+    modes, majorants below $2^{-120}$). For the residual block
+    $\Delta = H - C$ all ten real diagonal boxes have strictly negative
+    upper bounds, the largest being $\approx -0.2665171987\ldots$.
+    Verification: $26/26$ sources byte-bound, $384$-bit producer $17/17$,
+    independent $512$-bit verifier $20/20$, fail-closed. This joint
+    branch-symmetric five-node polar and graph normalisation therefore dies
+    rigorously as a positive pullback candidate, as an endpoint finding
+    rather than a provisional one; two coarser variants had already been
+    excluded numerically beforehand (plus-matching $(5,0,5)$ with
+    $\lambda_{\min} \approx -0.11543$, unit direct sums $(4,1,5)$ with
+    $\lambda_{\min} = -12.2767\ldots$). Claim boundary: the result binds
+    this one finite candidate; the Mellin split is not refuted by it.
+
+  \item \textbf{Operator-semantic alternatives audit V1.} Three admitted
+    classes were examined for a target-free alternative: branch-weighted
+    graph metrics, fixed trace augmentations, and coupled defect channels.
+    None of the three yields a unique target-free choice, and no matrix was
+    produced. Verification: producer $15/15$, verifier $17/17$, terminal
+    status \texttt{NO\_\allowbreak TARGET\_\allowbreak FREE\_\allowbreak
+    UNIQUE\_\allowbreak FINITE\_\allowbreak ALTERNATIVE\_\allowbreak
+    MATERIALIZED\_\allowbreak SWITCH\_\allowbreak TO\_\allowbreak
+    CONTINUUM\_\allowbreak PULLBACK}. The route consequence is that the
+    finite matrix path is exhausted, which is what routes this line into
+    the readiness audit of Block~A above. Claim boundary: exhaustion is
+    asserted for the three admitted classes only --- a class outside that
+    admission is untested rather than excluded.
+\end{itemize}
+
+\subsection{Block C: Weil/CvS Numerics}
+\label{sec:v32-block-c}
+
+\begin{itemize}
+  \item \textbf{RH-V4R foreign-operator run (terminal, independently
+    verified).} One authorised run of a foreign operator returned code~$0$
+    with checkpoints at $N = 48/56/64$. Its terminal result is
+    \texttt{C13\_\allowbreak FIXED\_\allowbreak LADDER\_\allowbreak
+    COMPLETE\_\allowbreak TAIL\_\allowbreak GATES\_\allowbreak
+    NOT\_\allowbreak REACHED}: the Rayleigh tail passes, the fit tail fails
+    ($0.1273\ldots > 0.0005$). Verification was independent on two levels
+    --- the result verifier discarded $10/10$ mutations, the
+    terminal-envelope verifier $17/17$, including a checkpoint byte
+    mutation. The route reading is that this line has been measured, not
+    confirmed; the open item \texttt{CVS\_\allowbreak N\_\allowbreak
+    RESOLUTION\_\allowbreak UNRESOLVED} stands unchanged. Claim boundary:
+    the failed fit tail is a gate result rather than a refutation of the
+    underlying route, and no retry is admissible without a new contract.
+
+  \item \textbf{K1 scalar audit, transitive source audit, and fail-closed
+    full-replay input contract.} K1 remains open at the level of causes.
+    The scalar audit ($256$-bit Arb) gives a fit-error quotient of
+    $3.9533\ldots$, while the Rayleigh side spans only
+    $1.4489\times 10^{-8}$. The transitive source audit shows that the
+    wrapper does execute the V4 kernel but leaves a provenance gap, since
+    path and SHA are missing from the manifests --- a historical defect
+    that does not invalidate the run automatically. A fail-closed
+    full-replay input contract now specifies exactly fourteen
+    proof-carrying categories for $N = 40,\dots,64$, and \emph{none of
+    these fourteen categories is currently present}; in the sense of
+    \Cref{rem:v32-counts} the fourteen are the missing items, not passed
+    checks. Claim boundary: the unit prices the resumption of K1 exactly,
+    but it neither resumes it nor upgrades any claim.
+
+  \item \textbf{Matrix production run D-20260813-003 (terminally verified,
+    candidate missing).} A singly authorised Arb matrix production run
+    ($c = 13$, $N = 48/56/64$, $T = 200$, $3225.75$~s) returned code~$0$
+    and passed verification. The verifier reconstructed the
+    $49\times 49$, $57\times 57$ and $65\times 65$ matrices, confirmed
+    $10/10$ prime components and discarded $12/12$ mutations; the package
+    is byte-identical (SHA \texttt{78ba72b5\ldots aab0e7}). The terminal
+    status is \texttt{RIGOROUS\_\allowbreak MATRIX\_\allowbreak
+    PRIMITIVES\_\allowbreak READY\_\allowbreak CANDIDATE\_\allowbreak
+    MISSING}, recorded with \texttt{candidate\_\allowbreak
+    verified\_\allowbreak here=false} and \texttt{claim\_\allowbreak
+    upgrade=false}. What the run delivers is rigorous matrix primitives;
+    what it does not deliver is the candidate --- candidate realisation,
+    angle control, and the sector condition
+    $\mu_{1,g^+} < \min(\mu_{2,g^-},\, \mu_{1,u^-})$ are separate gates
+    that were not executed here. Claim boundary: primitives ready is not
+    candidate verified, and the run explicitly upgrades no claim.
+\end{itemize}
+
+\subsection{Block D: Diagnostics and Hygiene}
+\label{sec:v32-block-d}
+
+\begin{itemize}
+  \item \textbf{CCM--Groskin metadata package.} Twenty-one normalised
+    cells of the metadata package were audited. The bound sources record no
+    producer or verifier quotas for this unit, and none are supplied here.
+    The package is explicitly \texttt{DIAGNOSTIC\_\allowbreak
+    ONLY\_\allowbreak NOT\_\allowbreak VALIDATED}: it carries diagnostic
+    value but no evidence level, and its negative blocks are warning
+    signals rather than demonstrated spectral pollution. Open items include
+    the $c = 100$ runner binding, the raw spectra, the smallest-positive
+    branch selection, the classification, the spectral-pollution test, the
+    operator realisation, the limit topology, and the $c/N/T$ transition.
+    Claim boundary: nothing in this package supports or refutes a spectral
+    statement, and reading its negative blocks as established pollution
+    would over-read the material.
+
+  \item \textbf{Residue/determinant hygiene gate (three-axis label
+    audit).} A three-axis label audit covering $13/13$ claim lines, $7/7$
+    active files and $21/21$ axes, with $14/14$ independent mutations
+    discarded, established a bookkeeping rule that has kill effect. The
+    rule keeps three channels strictly separate: the numerical
+    eigenresidue, the meromorphic zero residue, and the determinant channel
+    of \Cref{sec:det-channel}. New spectral files must continue this
+    contract rather than restate it. Its operative consequence is the
+    distinction that a technical PASS is not an analytical channel PASS ---
+    a label conflating the three is void under the gate regardless of the
+    numbers behind it. Claim boundary: the gate is a hygiene instrument, so
+    it decides the admissibility of labels and not the truth of any
+    spectral statement.
+\end{itemize}
+
+\subsection{Active Fronts (Status Lines Only)}
+\label{sec:v32-fronts}
+
+The following fronts are open at the time of this update. Each is given one
+status line and no further detail; the working registers carry the
+substance.
+
+\begin{itemize}
+  \item \textbf{Congruence reduction / residual gate G-A/G-B.} The
+    structure theorem is available and the gate is defined but not
+    executed, and a new contract with directed arithmetic is required.
+  \item \textbf{21-node production run.} None of the twenty-one packages
+    exists, and a separate production contract and authorisation are
+    outstanding (the design uses $21$ collocation nodes at order $200$, not
+    $200$ nodes).
+  \item \textbf{N1/$\Phi_T$ front.} A separate front with its own register;
+    not summarized here.
+  \item \textbf{KLM branch maps.} Advanced as far as the normalised
+    residual finding above, with no autonomously executable step available
+    without new mathematical construction input.
+\end{itemize}
+
+
+% =============================================================================
+\section{Summary}
+\label{sec:summary}
+% =============================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.367\linewidth}Y{.397\linewidth}Y{.192\linewidth}@{}}\toprule
+\textbf{Contribution} & \textbf{Status} & \textbf{Location} \\\midrule
+I-1 Normal-Family Reframe & proposed; both directions/application open & \Cref{sec:i1-reframe} \\
+(ii-c) absorption under (Z) & not established; separate duty & \Cref{sec:i1-reframe} \\
+Printed B7 & infinite quotient for $\delta>0$ & \Cref{prop:b7ref} \\
+Seven readings & measurement rule open & \Cref{tab:route-b-empirics} \\
+Multiplicative canonical form & reported historical fit quality $0.012\%$; no uniform error, identity or limit & \Cref{sec:canonical-form} \\
+New prime sum & bound $1.0063$ for large $N$ & \Cref{thm:theta-sampling} \\
+Nonreal zeros & heights from prime gaps & \Cref{thm:heights} \\
+Simple zeros & return bounds, sharper exponent via curve periods & \Cref{thm:returns} \\
+Algebraic zeros & at most one pair across all sums via Schanuel & \Cref{thm:algebraic} \\
+$c_\Xi,\ B_\Xi$ & both derived analytically & \Cref{prop:xibaseline} \\
+Three C2ca inputs plus separate gap/target/limits & MS2 closure open & \Cref{sec:c2ca-inputs} \\
+Effective $g_{\rm eff}\approx5\text{--}6$ & finite mass-dependent diagnostic & \Cref{sec:branch-z-empirics} \\
+Separate determinant channel & finite ledger; no limit theorem & \Cref{sec:det-channel} \\
+6 excluded spectral paths + 13 excluded CCM paths & historical model-scoped reports & \Cref{sec:excluded-spectral,sec:excluded-ccm} \\
+5 methodical dead ends & historical class-scoped reports & \Cref{sec:methodical} \\
+\bottomrule\end{tabular}}
+\end{center}
+\noindent The spectral sector records two unfinished programmes,
+not two proved independent conditional reductions. No single-hypothesis
+reduction or privileged closure ranking follows. External criteria,
+object/observable consistency, (Z), B9/B10 coupling, complete MS2
+hypotheses, limits and final zero-location arguments remain open.
+The cross-route synthesis is in Part~IV~\cite{Geiger2026partIV};
+the condensed atlas and outlook in Part~V~\cite{Geiger2026partV}.
+No route activation follows.
+
+
+\bigskip
+\noindent\textbf{Acknowledgments.} Computations were performed on a
+Mac~Studio (Apple M1~Max, 32~GB). The interval arithmetic library mpmath
+was developed by Fredrik Johansson.
+
+
+\section*{AI disclosure}
+AI systems contributed to the design, source research, mathematical analysis, proofs, numerical checks, writing, translation and typesetting. For the December update, Codex compared the archived sources and compiled dependency data and prepared the Lean development. Gemini independently reviewed the Lean specifications and selected mathematical arguments. The supporting files record the versions, computations, checksums and scope of each verification. Claude assisted with the literature search and mathematical review. External verification reports cover the three released developments.
+
+
+\begingroup\footnotesize\raggedright
+\let\atlasbiblist\thebibliography
+\renewcommand{\thebibliography}[1]{\atlasbiblist{#1}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}
+\bibliographystyle{plain}
+\bibliography{fst-rh-references}
+\endgroup
+
+\end{document}

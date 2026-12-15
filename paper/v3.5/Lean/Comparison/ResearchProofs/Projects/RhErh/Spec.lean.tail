@@ -1,0 +1,60 @@
+end ExtendedRiemannHypothesis
+
+/- Definitions below adapted from the comparator challenge, without a theorem or proof.
+Copyright 2026 The Formal Conjectures Authors. Apache License, Version 2.0.
+See LICENSE-APACHE and NOTICE.md in the offline package.
+The namespace is local. Both public definitions retain their original universes. -/
+namespace ErhComparison.PublicTest
+
+def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop :=
+  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s : ℂ, 1 < s.re → Z s = NumberField.dedekindZeta K s
+
+/-- The **Extended Riemann Hypothesis** for a number field $K$: every zero of (the analytic
+continuation of) the Dedekind zeta function $\zeta_K$ in the critical strip
+$0 < \operatorname{Re} s < 1$ has real part $\frac{1}{2}$. -/
+def ExtendedRiemannHypothesis (K : Type*) [Field K] [NumberField K] : Prop :=
+  ∀ Z : ℂ → ℂ, IsDedekindZeta K Z → ∀ s : ℂ, 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2
+
+end ErhComparison.PublicTest
+
+namespace ErhComparison
+
+open NumberField IsDedekindDomain
+
+/-- Target type in the internal Main module of OpenAI family 384. -/
+def Main384 : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K],
+    ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧
+      (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧
+      (∀ s : ℂ, 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2)
+
+/-- Restrict the public strip predicate to the exact universe of the December file. -/
+def Strip : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K], PublicTest.ExtendedRiemannHypothesis K
+
+/-- The extra existence condition, intentionally with no nonvanishing hypothesis. -/
+def Continuation : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K],
+    ∃ G : ℂ → ℂ, Differentiable ℂ G ∧
+      ∀ s : ℂ, 1 < s.re → G s = (s - 1) * NumberField.dedekindZeta K s
+
+/-- Product over the height-one primes of the ring of integers. -/
+def PrimeProduct : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K] (s : ℂ), 1 < s.re →
+    HasProd (fun v : HeightOneSpectrum (𝓞 K) =>
+      (1 - (Ideal.absNorm v.asIdeal : ℂ) ^ (-s))⁻¹) (NumberField.dedekindZeta K s)
+
+/-- Pole removal fixes the value at one and excludes every zero on and to its right. -/
+def ClosedHalfPlane : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K] (G : ℂ → ℂ), Differentiable ℂ G →
+    (∀ s : ℂ, 1 < s.re → G s = (s - 1) * NumberField.dedekindZeta K s) →
+    G 1 = (NumberField.dedekindZeta_residue K : ℂ) ∧
+    ∀ s : ℂ, 1 ≤ s.re → G s ≠ 0
+
+/-- No hypothesis about the truth of ERH is an input. -/
+def Bridge : Prop :=
+  PrimeProduct ∧ ClosedHalfPlane ∧
+  (ExtendedRiemannHypothesis.Statement ↔ Main384) ∧
+  (ExtendedRiemannHypothesis.Statement ↔ Continuation ∧ Strip)
+
+end ErhComparison

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -57,7 +58,9 @@ def test_citation_cff_integrity() -> None:
     assert 'family-names: "Geiger"' in content
     assert 'given-names: "Lukas"' in content
     assert "https://orcid.org/0009-0005-7296-1534" in content
-    assert 'doi: "10.5281/zenodo.20479302"' in content
+    assert 'doi: "10.5281/zenodo.25223490"' in content
+    assert 'version: "3.5"' in content
+    assert 'date-released: "2026-12-15"' in content
     assert 'repository-code: "https://github.com/research-line/rh-even-dominance"' in content
     assert 'license: "CC-BY-4.0"' in content
 
@@ -69,11 +72,11 @@ def test_llms_txt_integrity() -> None:
 
     assert "research-line/rh-even-dominance" in content
     assert "https://doi.org/10.5281/zenodo.19035640" in content
-    assert "https://doi.org/10.5281/zenodo.20479302" in content
+    assert "https://doi.org/10.5281/zenodo.25223490" in content
     assert "SECURITY.md" in content
     assert "README_de.md" in content
     assert ".github/workflows/tests.yml" in content
-    assert "Last-checked: 2026-08-23" in content
+    assert "Last-checked: 2026-12-15" in content
 
 
 def test_security_policy_integrity_and_bilingual_parity() -> None:
@@ -212,7 +215,7 @@ def test_version_parity() -> None:
     assert f"## [{current_ver}]" in changelog_content
     assert f"Version-{current_ver}-blue.svg" in readme_content
     assert f"Version-{current_ver}-blue.svg" in readme_de_content
-    assert "Last-checked: 2026-08-23" in llms_content
+    assert "Last-checked: 2026-12-15" in llms_content
 
 
 def test_utf8_encoding_no_mojibake() -> None:
@@ -234,3 +237,63 @@ def test_utf8_encoding_no_mojibake() -> None:
                 assert "\ufffd" not in text, f"Mojibake (replacement char) detected in {p}"
             except UnicodeDecodeError as e:
                 raise AssertionError(f"File {p} is not valid UTF-8: {e}") from e
+
+
+def test_atlas_35_manifest() -> None:
+    root = ROOT / "paper" / "v3.5"
+    lines = (root / "SHA256.tsv").read_text(encoding="utf-8").splitlines()
+    assert lines[0] == "SHA256\tBytes\tDatei"
+    seen = set()
+    for line in lines[1:]:
+        digest, size, name = line.split("\t")
+        assert name not in seen
+        path = (root / name).resolve()
+        assert path.is_relative_to(root) and path.relative_to(root).as_posix() == name
+        payload = path.read_bytes()
+        assert len(payload) == int(size), name
+        assert hashlib.sha256(payload).hexdigest() == digest, name
+        seen.add(name)
+    assert len(seen) == 90
+    assert {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts} == (
+        seen | {"SHA256.tsv"}
+    )
+
+
+def test_atlas_35_matches_zenodo_25223490() -> None:
+    """Compare with the ten public downloads verified on 2026-12-15, entirely offline."""
+    published = {
+        "RH_III_SpectralPaths.pdf": "3ba37884e74af6d99ff34c5b76f4304213c452a0170c6556edccfc3d7b6de60a",
+        "RH_III_SpectralPaths_DE.pdf": "6187764d55eaedb39486d2b8a4447576a6b5fd555098e7ce1d2416d492e1285d",
+        "RH_II_Even_Dominance.pdf": "67d206a07b2066cdac01b30c76a8d9c7df16b5ac8aaadd698e039f45fa1d3111",
+        "RH_II_Even_Dominance_DE.pdf": "c6a815e4ebdd03b20923e116267415907192eb9a5a831178fc294a92bbd86257",
+        "RH_IV_CrossRoute.pdf": "a4546c029b0255907918caed3d12df52c21d87907189e79360e6b931bd32025d",
+        "RH_IV_CrossRoute_DE.pdf": "a19aa44db49c6072eff6bebd30fe89517971529d128350f408c5ffcc1a3680f4",
+        "RH_I_Foundations.pdf": "0210eaf564cc196fc1a9e64fe7a9bcc49a121dd0386f10d1d2396bbbfd5976b9",
+        "RH_I_Foundations_DE.pdf": "596755e5bdd2f25783d9c0cfd7d2fa9f305309f6ce6d4f964493881ab9d0e89e",
+        "RH_V_Conclusio.pdf": "b44af6034f98e8bb740616a5d5d0fc3716a10a549a0f5bbf00260081541692c9",
+        "RH_V_Conclusio_DE.pdf": "d2b0717fd0ecd05c971c6b425e126a7f599cd55be029ee5c7b78d7cb2363e996",
+    }
+    root = ROOT / "paper" / "v3.5"
+    assert {p.name for p in root.glob("*.pdf")} == set(published)
+    for name, digest in published.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest
+        assert (root / name).with_suffix(".tex").is_file()
+    for name in ("README.md", "README_de.md", "llms.txt", "pyproject.toml", "CITATION.cff", "CHANGELOG.md"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        assert "10.5281/zenodo.25223490" in text
+        if name.startswith("README"):
+            for pdf in published:
+                assert f"](paper/v3.5/{pdf})" in text
+
+
+def test_even_dominance_23_matches_zenodo_24449282() -> None:
+    root = ROOT / "paper" / "even-dominance-2.3"
+    expected = {
+        "RH_Even_Dominance_Proof_en": "8f39040d0c939efe54b2956224a893ad5088c5c7edafce5f2ebf5860cb8207b2",
+        "RH_Even_Dominance_Proof_ger": "93495ff94ca99ba67480c85218ee7e36ce1bc459c8f74238e6d142c2020e3abc",
+    }
+    for stem, digest in expected.items():
+        assert hashlib.sha256((root / (stem + ".pdf")).read_bytes()).hexdigest() == digest
+        source = (root / (stem + ".tex")).read_text(encoding="utf-8")
+        assert "Version 2.3" in source and "_templates/" not in source
+    assert (root / "references.bib").is_file()

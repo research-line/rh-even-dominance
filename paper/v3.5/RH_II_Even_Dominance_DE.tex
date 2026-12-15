@@ -1,0 +1,673 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[ngerman]{babel}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={Die Riemannsche Vermutung: Gerade Dominanz der quadratischen Weil-Form (Teil II)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, Dezember 2026},pdflang={de-DE},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=3em
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[capitalise,noabbrev]{cleveref}
+\crefname{section}{Abschnitt}{Abschnitte}
+\Crefname{section}{Abschnitt}{Abschnitte}
+\crefname{subsection}{Abschnitt}{Abschnitte}
+\Crefname{subsection}{Abschnitt}{Abschnitte}
+\crefname{subsubsection}{Abschnitt}{Abschnitte}
+\Crefname{subsubsection}{Abschnitt}{Abschnitte}
+\crefname{theorem}{Satz}{Sätze}
+\Crefname{theorem}{Satz}{Sätze}
+\crefname{lemma}{Lemma}{Lemmata}
+\Crefname{lemma}{Lemma}{Lemmata}
+\crefname{proposition}{Proposition}{Propositionen}
+\Crefname{proposition}{Proposition}{Propositionen}
+\crefname{corollary}{Korollar}{Korollare}
+\Crefname{corollary}{Korollar}{Korollare}
+\crefname{definition}{Definition}{Definitionen}
+\Crefname{definition}{Definition}{Definitionen}
+\crefname{remark}{Bemerkung}{Bemerkungen}
+\Crefname{remark}{Bemerkung}{Bemerkungen}
+
+\newtheorem{theorem}{Satz}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Korollar}
+\newtheorem{conjecture}[theorem]{Vermutung}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\newcommand{\Ksym}{K_\sigma^{\mathrm{sym}}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\muG}{\mu_\sigma}
+\newcommand{\PP}{\mathcal{P}}
+
+\title{Die Riemannsche Vermutung:\\ Gerade Dominanz der quadratischen Weil-Form\\[4pt]
+\large Teil~II einer fünfteiligen Serie}
+\author{Lukas Geiger\\
+\small Bernau, Deutschland\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlasfassung 3.5 --- 15. Dezember 2026}
+
+\begin{document}
+\overfullrule=0pt
+\maketitle
+\begingroup\small
+\subsection*{Drei ausgewählte Entwicklungen mit extern geprüften Lean-Zielen}
+\textbf{Alpöge I.}
+Am 20.~November beschrieb Levent Alpöge, wie eine Kette automorpher Theta-Lifts die Vielfachheit im Verfahren von Stepanov ersetzt. Für eine mit der von-Mangoldt-Funktion gewichtete Summe der Länge $X$ wählt er eine Kette der Größenordnung $\sqrt X$. Die fünf von Andrew Sutherland geprüften formalen Ziele betreffen die Zetafunktion von Riemann und Dirichlet-$L$-Funktionen. Sein Bericht dokumentiert die erfolgreiche Prüfung aller 175\,187 Module sowie den Vergleich mit den vorgegebenen Aussagen. Die kürzere Fassung vom 25.~November bleibt dieser Route zugeordnet \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Die 41 Aufgaben vom 7.~Dezember liegen nun mit Beweisen vor. Für das von Alpöge, einem anonymen Mitautor und Claude entwickelte Projekt \texttt{project-zeros} meldet Sutherland den erfolgreichen Abschluss aller Prüfungen. Die erweiterte Riemannsche Vermutung (ERH) für Zahlkörper folgt dort aus einer Abschätzung für Frobeniusklassen auf zwei Skalen und einer Funktionalgleichung. Teil~IV verfolgt die Abschätzung bis zu den Modulen \texttt{M40988} und \texttt{M29208} in Quellarchiv~12. Das Projekt behandelt auch die Holomorphie der Artin-Funktionen und zwei Fassungen der Dedekind-Vermutung \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Die Familie~384 verbindet einen Primzahlüberschuss in bestimmten Frobeniusklassen mit Abschätzungen an Tensoren. Der Prüfbericht umfasst die beiden formalen Aufgaben zur erweiterten Riemannschen Vermutung (ERH) und zu Hecke- und Artin-Funktionen. Der Vergleich der formalen Ziele und ihre mathematische Interpretation sind getrennte Prüfschritte. Insbesondere reicht die Lageaussage über mögliche Pole auf der kritischen Geraden allein für die Artin-Holomorphie nicht aus \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{Lesart.}
+Wir verwenden diese Prüfberichte als externe Quellen. Eine Folgerung aus RH lässt sich mit einem externen Beweis gewinnen. Für einen unabhängigen Weg zur RH muss die betreffende Abschätzung aus den eigenen Voraussetzungen folgen. Teil~IV vergleicht die Wege und die Lean-Spuren, Teil~V fasst sie zusammen. Den separaten Spurformelentwurf von Masullo führen wir wegen der von Vakil gemeldeten Einwände weiterhin als ungeklärt \cite{Vakil2026masullo}.
+
+\subsection*{Bedeutung für diesen Teil}
+Eine obere Schranke im geraden Sektor strikt unter einer unteren Schranke im ungeraden Sektor desselben identifizierten Weil-Operators im Grenzraum würde die Minima ordnen. Aus den Quellen oben ergibt sich dieser Operatorvergleich nicht. Einfachheit, Isolation und Transfer brauchen jeweils eigene Argumente. Das Vorzeichen einer einzelnen Shiftmatrix reicht dafür nicht aus.
+\clearpage
+\endgroup
+
+
+\begin{abstract}
+
+Bei der festgelegten Zuordnung von Kosinus- und Sinusmoden hat die Differenz der getrennt normierten Verschiebungsmatrizen für $0<r<2$ ab drei Moden eine negative Richtung. Ein ganzzahliges Zertifikat liefert die Schranke $-r(2-r)^5/100$ mit scharfen Randexponenten. Für das abgeschnittene Dreimodenmodell ist der kleinste Differenzeigenwert asymptotisch $-4\sqrt\lambda$. Auf dem ganzen Fenster stimmen die Spektren der geraden und ungeraden Einschränkungen jeder endlichen Summe symmetrisierter Primzahlverschiebungen überein. Das erklärt eine Grenze der Primzahlroute. Für den vollständigen Weil-Operator bleibt ein Vergleich mit dem archimedischen Teil nötig. Der lineare Koeffizient der Profilkombination ist $-(2+\sqrt2)$. Die GF1-Integralidentität ist bewiesen, der Grenzwert der gewichteten Modellgröße offen.
+
+\emph{Forschungsentwurf, 15.~Dezember 2026.} Für die drei externen Entwicklungen beziehen wir uns auf die laut den jeweiligen Prüfberichten in Lean geprüften Zielaussagen. Wie weit ihre Methoden unabhängig sind, ist eine eigene Frage.
+\end{abstract}
+
+\section{Reichweite und berichteter Kontext}
+\label{sec:intro}
+
+Dies ist der zweite Teil der Serie \cite{Geiger2026partI,Geiger2026partIII,Geiger2026partIV,Geiger2026partV}. Teil~I behandelt die Aussagen R1--R9 einzeln und präzisiert die Hindernisse K1--K4. Hier trennen wir die Basiszuordnung endlicher Matrizen von der Minimierung auf ganzen Paritätsräumen.
+
+Version 2.1 beanspruchte eine unbedingte A1--A8-Kette. Mit der späteren Bezeichnung als bedingte Reduktion wurde dieser Anspruch erstmals korrigiert. Wir führen die Kette heute als offenes Programm. Die $33$ berichteten Diagnostikwerte zwischen $100$ und $1\,300\,000$ lassen Zwischenparameter offen. Eine validierte untere Schranke für $\lambda_1^-(\lambda)$ sowie die Operator- und Grenzargumente fehlen weiterhin.
+
+Die allgemeine Sektorpräferenz und die früheren Ausschlussargumente bleiben zurückgenommen. Für die neu normierte Matrix geben wir einen eigenen Beweis einschließlich beider Ränder.
+
+\section{Operatorhypothesen und Realisierung}
+\label{sec:connes}
+
+Der zitierte Rahmen von Connes und Connes--van Suijlekom \cite{Connes2026,ConnesvS2025} ist eine externe Eingabe. Für einen Spektralvergleich sind zunächst der tatsächliche $A_\lambda$, Hilbertraum, Formbereich, Normierung, Vorzeichen und Paritätssektoren zu identifizieren. Selbstadjungiertheit, untere Beschränktheit, kompakter Resolvent und ein Realnullstellenkriterium sind bei ihrer Verwendung ausdrückliche externe Hypothesen, keine Folgerungen aus den endlichen Matrizen. Das folgende nullfortgesetzte Modell ist damit weder mit dem vollständigen Operator noch mit der korrigierten $U_n$-Frequenzreflexionsrealisierung identifiziert. Ein späterer Transfer muss alle zulässigen Primshifts, den archimedischen Anteil und die Regularisierung einschließen.
+
+In \href{https://arxiv.org/pdf/2602.04022v1\#page=28}{Connes, Abschnitt~6.4, (16)}, steht der Operator auf $L^2([\lambda^{-1},\lambda],du/u)$. Die Substitution $t=\log u$ ergibt die Halbbreite $\log\lambda$. Für die Reichweite der Resultate zum vollständigen Operator sind vier Fenster zu unterscheiden.
+\begin{itemize}
+\item \href{https://arxiv.org/pdf/2606.09096\#page=5}{Suzuki, Satz~1.4}, behandelt einen einfachen positiven kleinsten Eigenwert für hinreichend kleine Halbbreiten $a$.
+\item \href{https://arxiv.org/pdf/2608.24827\#page=1}{Zhu} berichtet bei $a=0.8$ einen einfachen geraden Grundzustand mit beidseitigen Schranken. \href{https://rstation.ai/problems/riemann_hypothesis/papers/45}{lihongmin, v3}, beansprucht strikte Positivität beider Sektoren bis $a=(\log11)/2$. Positivität allein ordnet die Minima nicht.
+\item \href{https://arxiv.org/pdf/2612.11934\#page=1}{Connes und Kastoris} geben für große Fenster eine obere Schranke $C(1-\chi_4(\lambda))(\log\lambda)^3$ für das globale Minimum. Zur strikten Sektorordnung braucht man weiterhin einen geraden Testwert und eine untere Schranke für den gesamten ungeraden Sektor.
+\end{itemize}
+Die numerische \href{https://rstation.ai/r/riemann_hypothesis/posts/21}{Variation der Primzahl $2$ durch spectral\_bench} variiert einen Term innerhalb der vollen Trunkierung. Unser Satz~\ref{thm:modulation} isoliert dagegen den gesamten Verschiebungsanteil im unkomprimierten Raum. Die referierten externen Rechenzertifikate wurden hier nicht erneut ausgeführt.
+
+\section{Normierter endlicher Shiftvergleich}
+\label{sec:shift-parity}
+
+\label{t307:O001}\label{t307:O011}\label{def:D-matrix}
+
+Wir fixieren vor der Subtraktion eine Zuordnung orthonormierter Basen. Die negative Richtung unten bezieht sich genau auf diese Wahl.
+
+Für $L>0$:
+\[
+H_L=L^2([-L,L],dt),\quad (T_sf)(t)=\mathbf1_{[-L,L]}(t-s)f(t-s),\quad K_s=T_s+T_{-s}.
+\]
+\[
+\varphi_n=L^{-1/2}\cos(n\pi t/L),\quad
+\psi_n=L^{-1/2}\sin((n+1)\pi t/L),\quad
+G^+=\operatorname{diag}(2,1,\ldots),\quad G^-=I.
+\]
+\[
+\begin{gathered}
+e_0=(2L)^{-1/2},\quad e_n=\varphi_n\ (n\ge1),\quad f_n=\psi_n,\\
+H^+_{nm}=\langle e_n,K_{rL}e_m\rangle,\qquad H^-_{nm}=\langle f_n,K_{rL}f_m\rangle,\\
+\widehat D_N=H^+-H^-.
+\end{gathered}
+\]
+
+Äquivalent wird die gerade Rohmatrix durch $(G^+)^{-1/2}M^+(G^+)^{-1/2}$ normiert, die ungerade durch $M^-$. Eine Kongruenz einer bereits subtrahierten Rohdifferenz ist nicht dieselbe Operation. Die Koeffizientenidentifikation $e_j\leftrightarrow f_j$ wird vor der Subtraktion festgelegt. Die Substitution $t=Lx$ entfernt $L$ bei festem $r$.
+
+\label{prop:closed-form}\label{lem:L-indep}
+\[
+J(q,\theta;r)=\begin{cases}
+[\sin(q\pi+\theta)-\sin(q\pi(r-1)+\theta)]/(q\pi),&q\ne0,\\
+(2-r)\cos\theta,&q=0,
+\end{cases}
+\]
+\[
+a_0=1/\sqrt2,\quad a_n=1\ (n\ge1).
+\]
+\[
+H^+_{nm}=a_na_m[J(n-m,m\pi r;r)+J(n+m,-m\pi r;r)],
+\]
+\[
+H^-_{nm}=J(n-m,(m+1)\pi r;r)-J(n+m+2,-(m+1)\pi r;r),
+\quad 0\le r\le2.
+\]
+\[
+\widehat D_{00}=(2-r)(1-\cos\pi r)-\sin\pi r/\pi.
+\]
+
+Die Formeln folgen durch Produkt-zu-Summe auf dem Überlappungsintervall $[r-1,1]$; Parität liefert den Faktor zwei der symmetrisierten Shifts. Die konstante Mode ist konsistent behandelt. Es gilt $T_s^*=T_{-s}$ und als $L^2$-Operator $T_s=0$ für $|s|\ge2L$, einschließlich des Berührungspunkts vom Maß null.
+
+\label{cor:r-one}
+\[
+\widehat D_N(1)=\operatorname{diag}(2,-2,2,-2,\ldots),\quad
+(n_+,n_-,n_0)=(\lceil N/2\rceil,\lfloor N/2\rfloor,0).
+\]
+
+Bei $r=1$ hat der normierte Vergleich für $N\ge2$ den Minimalwert $-2$. Orthogonalität auf der halben Überlappung liefert die Diagonale und verschwindende Nebendiagonalen. Stetigkeit ergibt für jedes feste $N$ eine Umgebung, ohne effektive Breite.
+
+\label{thm:shift-parity}\label{cor:universal}
+
+\begin{theorem}[Drei Moden genügen und sind notwendig]\label{thm:three}
+Bei der festgelegten Identifikation der normierten Basen gilt für $N\ge3$ und $0<r<2$
+\[
+ \lambda_{\min}(\widehat D_N(r))<-\frac{r(2-r)^5}{100}.
+\]
+Die führenden Blöcke der Größen eins und zwei sind bei $r=1/3$ positiv definit. Die beiden Randexponenten sind für jedes feste $N\ge3$ scharf.
+\end{theorem}
+\begin{proof}
+Bei $r=1/3$ hat der führende Zweierblock Diagonaleinträge $5/6-\sqrt3/(2\pi)>1/2$ und $5/3-3\sqrt3/(4\pi)>1$. Sein Nebendiagonaleintrag $(\sqrt2+2/3)\sqrt3/(2\pi)$ liegt zwischen null und $2/3$. Für den Rest genügt wegen der Verschachtelung der Hauptblöcke der Fall $N=3$.
+
+Setze $\delta=2-r$, $x=\pi\delta$, $q=x^2$, $c_j=\cos(jx)$ und $s_j=\sin(jx)/x$ mit stetiger Ergänzung bei null. Für $M=\widehat D_3/\delta$ ergibt Einsetzen in die obigen Einträge
+\begin{align*}
+ M_{00}&=1-c_1+s_1,& M_{01}&=-\sqrt2 s_1+2(s_2-2s_1)/3,\\
+ M_{11}&=c_1-c_2+s_1+s_2/2,& M_{02}&=s_2/\sqrt2+(3s_1-s_3)/4,\\
+ M_{22}&=c_2-c_3+s_2/2+s_3/3,&
+ M_{12}&=-2(2s_2-s_1)/3+2(2s_3-3s_2)/5.
+\end{align*}
+Für $q\ge37$ gilt $0<t=\pi r<0.21$. Daher
+\[
+ \widehat D_{00}\le r\left(\pi t-1+t^2/6\right)<-0.32r
+ \le-r\delta^5/100.
+\]
+Für $0<q\le37$ betrachten wir $R=M+\eta I$, $\eta=q^2(40-q)/150000$. Dann ist
+\[
+ \delta\eta>\frac{\pi^6(4-r)}{150000}r\delta^5>r\delta^5/100,
+\]
+da $40>4\pi^2$ und $\pi>3.1$. Es genügt, eine negative Richtung von $R$ nachzuweisen.
+
+\smallskip\noindent\emph{Polynomzertifikat.}
+Ersetze $c_j,s_j$ in $R$ durch ihre Taylorpolynome vom Grad $40$ in $q$, mit Koeffizient von $q^h$ gleich
+\[
+ \frac{(-1)^h j^{2h}}{(2h)!},\qquad
+ \frac{(-1)^h j^{2h+1}}{(2h+1)!}.
+\]
+Das Ergebnis heiße $P$. Der Taylorfehler beider Funktionen ist höchstens $e=3^{82}q^{41}/82!$, da im Sinus der Term vom Grad $82$ verschwindet. Der Eintragsfehler ist höchstens $4e$. Aus dem Überlappungsintegral und den durch eins beschränkten Basisfunktionen bei $L=1$ folgt $|M_{ij}|\le4$. Wegen $0\le\eta<1$ sind die Einträge von $R,P$ durch $6$ beschränkt. Teleskopieren der sechs Dreifachprodukte liefert
+\[
+ |\det R-\det P|\le 6\cdot3\cdot 6^2\cdot 4e
+ <11000e,\qquad
+ 11000e<10^{-13},\quad 11000e/q^3<10^{-18}.
+\]
+Im Körper $\mathbb Q(\sqrt2)$ verschwinden die drei niedrigsten Koeffizienten von $\det P$ exakt. Die Tabelle gibt strikte obere Schranken für \emph{jeden} Bernstein-Koeffizienten in der angegebenen Darstellung.
+\[
+\begin{array}{cclc}
+ [a,b]&d& f(q)&\max\beta_k\ \text{kleiner als}\\\hline
+ {}[0,15]&117&\det P/q^3&-10^{-4}\\
+ {}[15,20]&40&P_{22}&-10^{-1}\\
+ {}[20,37]&117&\det P/q^3&-10^{-8}
+\end{array}
+\]
+Zur vollständigen Reproduktion genügen für $f(q)=\sum_{j=0}^d f_jq^j$ die folgenden endlichen Summen, $0\le k\le d$
+\[
+ \beta_k=\sum_{h=0}^k\frac{\binom{k}{h}}{\binom{d}{h}}(b-a)^h
+ \sum_{j=h}^d\binom{j}{h}a^{j-h}f_j .
+\]
+Die Datei \texttt{ShiftBernstein.py} multipliziert die Einträge mit $60\cdot81!$ und die umgerechneten Koeffizienten zusätzlich mit $d!$. Die Tests auf das Vorzeichen von $u+v\sqrt2$ verwenden nur ganze Zahlen, bei verschiedenen Vorzeichen den Vergleich von $u^2$ mit $2v^2$. Auf dem jeweiligen Intervall ist der Polynomwert eine konvexe Kombination der $\beta_k$. Somit gilt auf den beiden äußeren Intervallen bei $q>0$ trotz des Fehlers $\det R<0$ und im mittleren $R_{22}<0$. Dies liefert in allen Fällen die behauptete negative Richtung.
+
+\smallskip\noindent\emph{Randexponenten.}
+Bei $r=0$ verschwindet die Matrix und hat beschränkte rechtsseitige Ableitungen für festes $N$. Beim anderen Rand sei $L=1$. Für einen reellen Einheitsvektor $v$ setze $E(y)=\sum v_ne_n(1-y)$ und $O(y)=\sum v_nf_n(1-y)$. Aus der Spiegelung des ungeraden Anteils folgt
+\[
+ v^t\widehat D_N v
+ =2\int_0^\delta [E(y)E(\delta-y)+O(y)O(\delta-y)]\,dy .
+\]
+Sowohl $E(y)$ als auch $O(y)/y$ mit stetiger Ergänzung sind gerade und haben auf $[0,\delta]$ Oszillation $O_N(\delta^2)$, gleichmäßig in $v$. Die Identität $2ab=a^2+b^2-(a-b)^2$ gibt für das erste Integral eine untere Schranke $-O_N(\delta^5)$, für das zweite mit Zusatzgewicht $y(\delta-y)$ die Schranke $-O_N(\delta^7)$. Zusammen mit der oberen Schranke beweist dies die Schärfe beider Potenzen.
+\end{proof}
+
+\section{Differenzrichtungen und abgeschnittenes Primzahlmodell}
+\label{sec:direct-frontier}
+
+\label{t307:O005}\label{prop:direct-frontier}\label{eq:direct-bound}
+
+Das Direct-Frontier-Argument betrifft ausschließlich das folgende ausdrücklich abgeschnittene normierte Dreimodenmodell $D_{\rm cut}$; es ist keine Aussage über den vollständigen Weiloperator oder getrennt minimierte Sektoren.
+
+\[
+L=\log\lambda,\quad\lambda>1,\qquad
+D_{\rm cut}(\lambda)=\sum_{p\le\lambda}\ \sum_{m\ge1:\,m\log p<2L}
+\frac{\log p}{p^{m/2}}\widehat D_3(m\log p/L).
+\]
+
+Die drei Basismoden und die Koeffizientenidentifikation sind diejenigen des vorigen Abschnitts. Vor der Subtraktion werden positive Primgewichte verwendet. $D_{\rm cut}$ enthält keinen archimedischen Beitrag. Die erste Shiftordnung des vollständigen nullfortgesetzten Modells erlaubt auch $\lambda<p<\lambda^2$; diese ausgelassenen Primzahlen gehören nicht zum Rest höherer Potenzen innerhalb $p\le\lambda$. Die Vorzeichen im vollen Operator, sein Formbereich und die Identifikation der gewählten Matrizen mit den entsprechenden Kompressionen sind noch nachzuweisen.
+
+Beim ersten Shift unterscheiden wir $p\le\lambda^{0.7}$ von $\lambda^{0.7}<p\le\lambda$. Unter PNT und partieller Summation hat das Frontiergewicht die nicht effektive Form $2(\sqrt\lambda-\lambda^{0.35})+o(\sqrt\lambda)$, das kleine Primzahlgewicht $2\lambda^{0.35}+o(\lambda^{0.35})$. Ein effektiver $O(1)$-Rest liegt nicht vor. Höhere Potenzen besitzen den folgenden endlichen Majoranten. Die entsprechende unbeschränkte Primzahlsumme divergiert.
+
+\[
+\sum_{p\le\lambda}\sum_{m\ge2}\frac{\log p}{p^{m/2}}
+=\sum_{p\le\lambda}\frac{\log p}{p(1-p^{-1/2})}=O(\log\lambda),
+\qquad \|\widehat D_N(r)\|\le4.
+\]
+\[
+\|D_{\rm cut}\|\le4\sum_{p\le\lambda,m:\,m\log p<2L}(\log p)p^{-m/2}
+=O(\sqrt\lambda).
+\]
+
+\begin{proposition}[Asymptotik des abgeschnittenen Modells]\label{prop:cutlim}
+In Matrixnorm gilt
+\[
+ \frac{D_{\rm cut}(\lambda)}{2\sqrt\lambda}
+ \longrightarrow\widehat D_3(1),\qquad
+ \lambda_{\min}(D_{\rm cut}(\lambda))\sim-4\sqrt\lambda .
+\]
+\end{proposition}
+\begin{proof}
+Die höheren Potenzen kosten $O(\log\lambda)$. Für jedes feste $0<\epsilon<1$ ist das Gewicht der ersten Potenzen bis $\lambda^{1-\epsilon}$ nach dem Primzahlsatz $o(\sqrt\lambda)$. Der Rest hat Gesamtgewicht $(2+o(1))\sqrt\lambda$ und Argument in $[1-\epsilon,1]$. Stetigkeit bei eins und dann $\epsilon\downarrow0$ liefern den ersten Grenzwert. Der zweite folgt aus der Signatur bei eins. Bereits der feste Vektor zur zweiten Koordinate hat in führender Ordnung denselben Rayleigh-Quotienten.
+\end{proof}
+
+\subsection{Warum die Primzahlverschiebungen allein die Parität nicht trennen}
+\begin{theorem}\label{thm:modulation}
+Sei $S$ ein beschränkter selbstadjungierter Operator auf $H_L$, der mit der Spiegelung kommutiert und Normgrenzwert endlicher Summen $M_bT_s$ mit $b\in L^\infty([-L,L])$ ist. Dabei bezeichnet $M_b$ die Multiplikation mit $b$. Für seine Einschränkungen auf die beiden Paritäten gilt
+\[
+ \operatorname{spec} S_+=\operatorname{spec}_{\rm ess} S_+
+ =\operatorname{spec}_{\rm ess} S_-=\operatorname{spec} S_- .
+\]
+\end{theorem}
+\begin{proof}
+Sei $\alpha$ im Spektrum einer Parität. Zu $\epsilon>0$ wähle einen Einheitsvektor $f$ dieser Parität mit $\|(S-\alpha)f\|<\epsilon$ und eine endliche Summe $B=\sum M_{b_j} T_{s_j}$ mit $\|S-B\|<\epsilon$. Durch simultane Approximation gibt es beliebig große $u$ mit $e^{iu s_j}$ gleichzeitig beliebig nahe an eins. Dies folgt auch durch Anwendung des Schubfachprinzips auf die Vielfachen von $(s_j/2\pi)_j$ im Torus, bei exakter Wiederkehr durch Vielfache einer Periode. Für $U_u f(t)=\sqrt2\sin(ut)f(t)$ gilt
+\[
+ \|[B,U_u]\|\le\sqrt2\sum_j\|b_j\|_\infty |1-e^{iu s_j}|,
+ \qquad
+ \|[S-B,U_u]\|\le2\sqrt2\epsilon .
+\]
+Für festes $f$ gilt $U_uf\rightharpoonup0$ und $\|U_uf\|\to1$ nach Riemann--Lebesgue. Wähle für $\epsilon=1/n$ jeweils erst $f_n,B_n$ und dann $u_n$, sodass der erste Kommutator kleiner als $1/n$ ist, die Norm um weniger als $1/n$ von eins abweicht und die Skalarprodukte mit den ersten $n$ Gliedern einer festen dichten Folge betragsmäßig kleiner als $1/n$ sind. Die normierten Vektoren $U_{u_n}f_n$ bilden eine singuläre Weyl-Folge der anderen Parität für $\alpha$. Dasselbe Argument gilt in umgekehrter Richtung.
+\end{proof}
+
+Auf dem ganzen Fenster hat somit jede endliche reelle Linearkombination symmetrisierter Primzahlverschiebungen in beiden Paritäten dasselbe Spektralinfimum. Das gilt bei jedem festen $\lambda$ auch mit allen im Fenster vorkommenden Primzahlpotenzen. Für Verschiebungen in $s\mathbb Z$, $s>0$, vertauscht schon die unitäre Multiplikation mit $\operatorname{sgn}(\sin(2\pi t/s))$ die Sektoren und kommutiert mit allen diesen Verschiebungen. Modulation erhält die endlichen Galerkinräume im Allgemeinen nicht. Der Beweis liefert keine gleichmäßige Schranke für die archimedische Form entlang dieser Folgen. Daher widerspricht das Resultat weder Satz~\ref{thm:three} noch einer möglichen strikten Ordnung des vollständigen Weil-Operators.
+
+Zwei endliche Gegenbeispiele illustrieren die davon getrennte Frage der Minima.
+
+\[
+\begin{gathered}
+A=\operatorname{diag}(0,10),\quad B=\operatorname{diag}(5,-5),\\
+\lambda_{\min}(A-B)=-5<0,\qquad
+\lambda_{\min}(A)=0>-5=\lambda_{\min}(B).
+\end{gathered}
+\]
+\[
+\operatorname{diag}(-1,2)+\operatorname{diag}(2,-1)=I.
+\]
+
+Das erste Beispiel widerlegt den behaupteten Schluss von einer negativen Differenzeigenzahl auf getrennte Minima. Das zweite zeigt, dass negative Minima der Summanden keine negative Summe garantieren. Diese ungültigen Schlüsse werden aus der Architektur und allen nachfolgenden Primzahl-Updateargumenten entfernt.
+
+Für eine feste Primzahl $p$ lautet der Majorant höherer Shifts am gemeinsamen Vektor $4\log p/[p(1-p^{-1/2})]$. Ist der erste Shiftquotient an diesem Vektor $-\gamma$, würde Negativität aus diesem Majoranten $\gamma>4/(\sqrt p-1)$ verlangen. Diese hinreichende Reserve ist nicht uniform in allen beanspruchten Parametern belegt. Sie ist weder ein Tailbound über alle Primzahlen noch ein Sektorenordnungsargument.
+
+\section{Methodische Diagnostik: NE-A und NE-B}
+\label{sec:methods}
+
+\label{t307:O004}\label{thm:NE-A}\label{rem:NE-A-distribution}
+
+NE-A ist durch seinen bisherigen Beweis nicht nachgewiesen; die berichteten NE-B-Tests begründen keinen universellen Ausschluss kommutierender Operatoren. Aus dieser Diagnostik folgt keine notwendige arithmetisch-statistische Erklärung.
+
+\[
+s=\tfrac12+i\xi,\quad\rho=\tfrac12+i\gamma,\quad\xi\ne\gamma:
+\qquad \frac1{s-\rho}=-\frac{i}{\xi-\gamma},\qquad\Re\frac1{s-\rho}=0.
+\]
+
+Der singuläre Term liefert also keinen Realteilvorzeichenwechsel. Die Quantifizierung über jedes $L>0$ wird nicht durch die Annahme gerechtfertigt, jedes kurze Intervall enthalte eine passende Nullstellenordinate. Ein Ersatz benötigt den tatsächlichen komprimierten beziehungsweise distributionellen Operator und seine Fourieridentität, ein unabhängiges Vorzeichenargument, die genaue Positivitätsimplikation mit Voraussetzungen und einen gesonderten Transfer vom Primanteil zum gesamten Operator einschließlich Archimedes. Das Ausschneiden einer Polmenge vom Maß null beweist diese Identifikationen nicht. Sampling ist nur berichtete Diagnostik; totale Positivität, positive Definitheit und Fourierpositivität sind ohne Voraussetzungen nicht austauschbar. Der fehlerhafte Beweis widerlegt nicht jede mögliche Nicht-$\mathrm{PF}_\infty$-Aussage.
+
+\label{thm:NE-B}\label{rem:NE-B-svd}\label{conj:NE-B-full}
+
+Die berichteten Kommutantenrechnungen betreffen nur $N\in\{3,5,7,10,15\}$, nicht jedes $N\le15$ oder jede Dimension. Dreizehn Punkte sind keine topologisch dichte Teilmenge von $(0,2)$. Die Identitätsmatrix kommutiert exakt. Ein eindimensionaler exakter symmetrischer Kommutant erfordert zusätzlich die tatsächlichen Samplepunkte, normierte Matrizen, Vectorisierung und Skalierung, rigorose Eingabebounds sowie eine positive untere Einschließung der zweitkleinsten Singularzahl unter allen Eingabe- und SVD-Fehlern. Die berichteten Quotienten über $0{,}6$ beziehungsweise $0{,}70$ werden hier nicht als Rangzertifikate angenommen; allgemeine Rückwärtsstabilität genügt nicht. Ohne diese Artefakte zertifiziert dieser Text keinen Testfall. Die Vollraumerweiterung bleibt eine Vermutung mit eigenen Domänen- und Grenzpflichten. Auch ein zertifizierter Samplebefund würde nicht alle algebraischen Methoden oder einen nur mit einer gewichteten Summe kommutierenden Operator ausschließen.
+
+\section{Lokale Profile und offener Resolventenvergleich}
+\label{sec:leading-mode}
+
+\label{t307:O003}\label{t307:O013}\label{lem:leading-cancel}
+
+Die folgenden Profile entsprechen $G_0=H^+_{10}$, $G_2=H^+_{12}$, $F_1=H^-_{01}$ und $F_2=H^-_{02}$. Ihre angegebene Kombination hat den rechtsseitigen Koeffizienten $-(2+\sqrt2)$.
+
+\begin{align}
+G_0(u)&=\sqrt2\sin(\pi u)/\pi, &G_2(u)&=2(4\cos\pi u-1)\sin\pi u/(3\pi),\\
+F_1(u)&=2(-2\sin\pi u+\sin2\pi u)/(3\pi), &F_2(u)&=(3\sin\pi u-\sin3\pi u)/(4\pi).
+\end{align}
+\label{eq:pairwise-cancel}
+\[
+(F_1-G_0)(u)+(F_2-G_2)(u)=-(2+\sqrt2)u+O(u^3),\quad u\downarrow0.
+\]
+
+Alle vier Profile verschwinden bei null; die Kosinusableitungen sind $\sqrt2$ und $2$, beide Sinusprofile beginnen kubisch. Dies ist ein exakter linearer Taylorkoeffizient dieser Profile, keine exakte Aufhebung für jedes $u$, keine Identität quadrierter Primzahlsummen und kein Vergleich von Resolventenergien mit unterschiedlichen Nennern. Eine festmodige $O_j(u)$-Aussage ist nicht uniform im Modenindex. Die Primzahlsummenregion nahe $u=1$ wird durch diese Entwicklung bei null nicht kontrolliert.
+
+\label{sec:resolvent-M1}\label{def:resolvent-energies}\label{prop:resolvent-M1}
+
+Die frühere Resolventenroute ist ein offenes Ziel, keine abgeschlossene Reduktion auf Standardargumente aus Fourieranalyse und PNT. Kandidaten für PT2-Energien mit Diagonalnennern sind nur bei nichtverschwindenden und für positive Energien strikt positiven Nennern definiert. Gerade und ungerade Indexmengen sind explizit zu paaren; ungepaarte Moden bilden einen eigenen Rest. Diagonalabstände sind nicht bereits Spektrallücken gekoppelter Blöcke. Für jedes tatsächliche Paar gilt die exakte Identität
+
+\label{eq:direct-decomp}\label{rem:gap-asymmetry}
+\[
+\frac{|B_j^-|^2}{g_j^-}-\frac{|B_{j'}^+|^2}{g_{j'}^+}
+=\frac{|B_j^-|^2-|B_{j'}^+|^2}{g_j^-}
++|B_{j'}^+|^2\frac{g_{j'}^+-g_j^-}{g_j^-g_{j'}^+}.
+\]
+
+Der zweite Term benötigt eine eigene quantitative Kontrolle. Sein Vorzeichen setzt die behauptete Nennerordnung voraus; ungefähre Paritätsneutralität ist kein Beweis. Entartete führende Niveaus verlangen Clusterstörung und einen validierten Komplementresolventen statt ungeprüfter skalarer PT2-Lücken.
+
+\label{lem:higher-mode-decay}\label{cor:explicit-gap}\label{lem:resolvent-truncation}\label{lem:galerkin-error}\label{prop:euler-maclaurin}\label{lem:pnt-transfer}\label{cor:M1-proved}
+
+Der erforderliche PNT-Maßstab ist $\sum_{p\le\lambda}(\log p)^2/\sqrt p\sim2\sqrt\lambda\log\lambda$. Im früheren Maßstab $4\sqrt\lambda$ fehlte $L=\log\lambda$; daher folgt die behauptete Kopplungsschranke $O(\sqrt\lambda/L)$ nicht auf diesem Weg. Alle abhängigen Gap- und Fehlerabschätzungen sind neu zu begründen. Festmodige Asymptotiken sind keine uniformen Bounds in $j,L$. Der frühere Tailsummenweg ergibt höchstens bedingt $O(1/N_0)$ statt des behaupteten $O(1/N_0^2)$; seine zugrunde liegenden uniformen Bounds sind selbst unbewiesen. Der angegebene ungewichtete Schurmajorant enthält die divergente Summe $\sum_{k\ne j}1/|j-k|$. Ein fester kleiner relativer Tail bei $N_0=40$ ist kein $o(D)$-Fehler für $\lambda\to\infty$.
+
+Die Funktion $x^{-1/2}e^{-c\sqrt{\log x}}$ ist auf $[2,\infty)$ nicht integrierbar; die frühere $O(1)$-Behauptung für das Transferintegral wird zurückgenommen. Der Primzahl-Integral\-transfer muss alle Zähler-, Nenner- und Quadraturfehler mit quantitativen unteren Lückenbounds kontrollieren. Endliche Tabellen beweisen weder Monotonie für jedes $L\ge7$ noch eine uniforme Schwelle bei $L=13$. Die vorgeschlagene Schwelle $442413$ ist hier nicht zertifiziert. Auch Maßstab und Positivität von $D$ sind vor jeder Fehlernormierung durch $D$ zu validieren.
+
+Für den Übergang von PT2-Kandidaten zu tatsächlichen Verschiebungen braucht man kontrollierte Reste $\sigma^+=-E_{\cos}+R^+$ und $\sigma^-=-E_{\sin}+R^-$, insbesondere $R^+-R^-=o(D)$ einschließlich Vollraumfehlern. Endlich beobachtete PT2-Genauigkeit beweist solche Reste nicht; selbst $o(E)$ muss nicht $o(D)$ sein. Uniforme Moden-, Tail-, Cluster- und Transferpflichten bleiben offen.
+
+\section{Voller Sektorvergleich und quantitatives AVG-Ziel}
+\label{sec:meta-theorem}
+
+\label{t307:O007}\label{prop:A6}\label{rem:M1-status}\label{sec:certificates}
+
+Ein hinreichender voller Sektorvergleich lautet $\lambda_1^+(\lambda)\le U^+(\lambda)<L^-(\lambda)\le\lambda_1^-(\lambda)$ in derselben vollständigen Operatorrealisierung; konkrete validierte Bounds mit ausreichender Reserve bleiben offen.
+
+Genauer sind $\lambda_0>1$, explizite reelle Funktionen $U^+,L^-$, eine positive Funktion $\delta(\lambda)$ und für jedes reelle $\lambda\ge\lambda_0$ ein Einheitsvektor $v_\lambda^+$ im geraden geschlossenen Formbereich gesucht, sodass für alle diese $\lambda$ und alle $g$ im ungeraden Formbereich gilt:
+
+\[
+a_\lambda^+[v_\lambda^+]\le U^+(\lambda),\qquad
+a_\lambda^-[g]\ge L^-(\lambda)\|g\|^2,\qquad
+L^-(\lambda)-U^+(\lambda)\ge\delta(\lambda)>0.
+\]
+\[
+(L_0^--\varepsilon^-)-(U_0^++\varepsilon^+)>0,\qquad\varepsilon^\pm\ge0.
+\]
+
+Die zweite Zeile gibt die erforderliche Reserve bei approximativen Bounds mit getrennten validierten Fehlern an. Alle auftretenden Galerkin-, Komplement-, Tail-, PT2-, PNT-, Quadratur- und Rundungsfehler sind einzuschließen. Die Variationsimplikation ist elementar; die Existenz dieser Funktionen, Konstanten und Reserven ist hier nicht bewiesen. Ein beliebiger ungerader Unterbound genügt nicht. Die entartete Störungsskizze im Begleitpaper \cite{Geiger2026evendom} wird nur extern berichtet und hier nicht geprüft. Ein tatsächlicher asymptotischer AVG-Satz, ein offenes Ziel und eine hinreichende Implikation sind verschiedene Aussagen.
+
+Die früheren Blockwachstums-, L2-Hochmoden-, gewichteten Kompaktheits-, Prolat/Jentzsch- und Eigenvektorstabilitätsrouten schließen diese Pflichten nicht. Insbesondere ist ein skalarer Diagonalabstand keine gekoppelte Spektrallücke; umgekehrtes Interlacing liefert keinen unteren Hochblockbound, und Sobolev-Fits in fester Dimension sind keine uniforme Kontrolle bei wachsender Dimension. Ihre früheren Beweisabschluss- und Primzahl-Updatefolgerungen werden als abhängige Argumente zurückgenommen. Strikte Sektorordnung allein beweist weder Einfachheit noch Isolation innerhalb des geraden Sektors und identifiziert auch nicht die Transformation und den nichttrivialen lokal uniformen Grenzwert für eine Realnullstellen-/Hurwitz-Anwendung. Dies sind zusätzliche offene Hypothesen, keine bereits etablierten Konsequenzen.
+
+\section{Positiv verschobene Inverse und N1}
+\label{sec:n1}
+
+\label{t307:O009}
+
+Für jeden festen Parameter bildet eine strikt positiv verschobene Inverse einen isolierten Grundzustandscluster auf den größten inversen Cluster mit gleicher Multiplizität ab; N1 ist ohne validierte Approximation und Trennung dieses Volloperatorclusters kein Grundzustandszertifikat.
+
+\[
+A_\lambda=A_\lambda^*,\quad\inf\sigma(A_\lambda)>-\infty,\quad
+M_\lambda>-\inf\sigma(A_\lambda),\quad
+\delta_\lambda=M_\lambda+\inf\sigma(A_\lambda)>0,
+\]
+\[
+A_\lambda+M_\lambda I\ge\delta_\lambda I,\qquad
+B_\lambda=(A_\lambda+M_\lambda I)^{-1},\qquad
+\beta_j=(\alpha_j+M_\lambda)^{-1}.
+\]
+
+Zusätzlich wird kompakter Resolvent vorausgesetzt. Dann ist $B_\lambda$ beschränkt, positiv, kompakt und selbstadjungiert. Auf diesem positiv verschobenen Spektralbereich ist die Abbildung strikt fallend. Ein isolierter Grundzustand $\alpha_1$ der Multiplizität $m$ entspricht dem größten isolierten $B_\lambda$-Eigenwert gleicher Multiplizität, nicht einem kleinsten positiven inversen Eigenwert, der nicht existieren muss. Ohne positiven Shift verhindert der Pol eine globale Ordnungsumkehr. Eine Familienaussage muss angeben, ob $M_\lambda$ variiert. Eine uniforme positive Shiftreserve ist keine uniforme Trennung des oberen inversen Clusters vom Rest. Solche Lücken und der Finite-Sections-/Volloperatortransfer benötigen eigene Validierung. Ein N1-Zertifikat wird hier nicht geliefert.
+
+\section{Bedingte Hilfsabschätzungen}
+
+\label{sec:conditional-auxiliary}
+
+Die folgenden vier Hilfsresultate werden mit ihren ausdrücklichen Voraussetzungen beibehalten. Keines liefert die fehlenden uniformen Bounds oder Operatoridentifikationen für die zurückgenommenen globalen Anwendungen.
+
+\subsection{Modenkonzentration mittels Schurkomplement}
+
+\begin{proposition}[Bedingter endlichdimensionaler Massenbound]
+
+\label{prop:mode-concentration}
+
+Sei $W$ eine reelle symmetrische $N\times N$-Matrix, $1\le k<N$, und $v=(x,y)^T$ ein euklidischer Einheitseigenvektor zum Eigenwert $\mu=\lambda_{\min}(W)$. Die folgende Zerlegung habe $A\in\mathbb R^{k\times k}$. Es gelte strikt $\mu<\lambda_{\min}(C)$. Alle Matrixnormen sind induzierte euklidische Operatornormen. Dann gilt
+
+\[
+W=\begin{pmatrix}A&B\\B^T&C\end{pmatrix},\qquad
+\|x\|^2+\|y\|^2=1,
+\]
+\begin{equation}\label{eq:schur-bound}
+\|y\|^2\le
+\frac{\|B\|_{\rm op}^2}{(\lambda_{\min}(C)-\mu)^2+\|B\|_{\rm op}^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+
+Aus der unteren Blockgleichung folgt $y=(\mu I-C)^{-1}B^Tx$. Setze $d=\lambda_{\min}(C)-\mu>0$. Die Symmetrie von $C$ ergibt $\|(\mu I-C)^{-1}\|=1/d$, also $\|y\|^2\le\|B\|^2\|x\|^2/d^2$. Einsetzen von $\|x\|^2=1-\|y\|^2$ und Umstellen liefert \eqref{eq:schur-bound}.
+
+\end{proof}
+
+Dieser Bound setzt die tatsächliche Blocktrennung voraus. Weder diese Trennung noch uniforme Parameterkontrolle oder eine Abschätzung des vollständigen Weiloperators werden hier zertifiziert. Frühere Fits in fester Dimension machen daraus keine uniforme Sobolev-Schranke.
+
+\subsection{Präkompaktheit unter einer uniformen Sobolev-Hypothese}
+
+\begin{proposition}[Bedingte Präkompaktheit]
+
+\label{prop:precompact}
+
+Für eine Familie $\psi_\lambda\in H^1([-1,1])$, $\lambda\ge\lambda_0$, werde die tatsächliche uniforme Schranke vorausgesetzt:
+
+\[\sup_{\lambda\ge\lambda_0}\|\psi_\lambda\|_{H^1([-1,1])}<\infty.\]
+
+Dann ist diese Familie relativ kompakt in $L^2([-1,1])$. Jede Parameterfolge besitzt eine Teilfolge, entlang derer die Funktionen stark in $L^2$ konvergieren; insbesondere gilt dies für jede Folge $\lambda_n\to\infty$.
+
+\end{proposition}\begin{proof}
+
+Nach Rellich--Kondrachov ist die Einbettung $H^1([-1,1])\hookrightarrow L^2([-1,1])$ kompakt. Die vorausgesetzte beschränkte Familie besitzt daher entlang jeder Folge eine stark konvergente $L^2$-Teilfolge.
+
+\end{proof}
+
+Die uniforme $H^1$-Prämisse ist hier für die vorgeschlagene Eigenfunktionsfamilie oder wachsende Galerkin-Dimension nicht bewiesen. Bei der Reskalierung einer Funktion auf $[-L,L]$ auf dieses Intervall lautet die unitäre Normierung $\psi(u)=\sqrt L\,\varphi(Lu)$. Ein konjugierter Operator wird nicht behauptet. Teilfolgenkonvergenz liefert weder eine Eigenfunktionsidentifikation noch Eindeutigkeit des Grenzwerts oder Konvergenz der Gesamtfamilie. Eine Hurwitz- oder RH-Folgerung ergibt sich nicht.
+
+\subsection{Endliche hermitesche Eigenwertspreizung}
+
+\begin{proposition}[Normierte Spur- und Nebendiagonalschranke]
+
+\label{prop:finite-spread}
+
+Sei $M\in\mathbb C^{N\times N}$ hermitesch und $N\ge2$. Seine Diagonaleinträge und Eigenwerte sind reell. Frobenius- und Nebendiagonalnorm seien definiert durch
+
+\[
+\|M\|_F^2=\sum_{i,j}|M_{ij}|^2,\quad
+\|M\|_{\rm off}^2=\|M\|_F^2-\sum_i M_{ii}^2,
+\quad m=\frac{\operatorname{tr}M}{N},\quad
+s^2=\frac{\|M\|_F^2}{N}-m^2.
+\]
+\[
+\lambda_{\min}(M)\le m-\frac{s}{\sqrt{N-1}}
+\le \frac{\operatorname{tr}M}{N}
+-\frac{\|M\|_{\rm off}}{\sqrt{N(N-1)}},\qquad s\ge0.
+\]
+\end{proposition}\begin{proof}
+
+Setze $a=m-\lambda_{\min}(M)\ge0$ und $b_i=\lambda_i(M)-\lambda_{\min}(M)\ge0$. Dann gilt $\sum_i b_i=Na$ und $\sum_i b_i^2\le(\sum_i b_i)^2=N^2a^2$. Somit ist $Ns^2=\sum_i b_i^2-Na^2\le N(N-1)a^2$, woraus die erste Ungleichung folgt. Cauchy--Schwarz für die reelle Diagonale liefert $\sum_iM_{ii}^2\ge Nm^2$, also $s^2\ge\|M\|_{\rm off}^2/N$ und damit die zweite Ungleichung.
+
+\end{proof}
+
+Die frühere stärkere Nebendiagonalfassung mit Nenner $\sqrt{N-1}$ wird zurückgenommen: Für $M=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ gilt $\lambda_{\min}=-1$, $m=0$ und $\|M\|_{\rm off}=\sqrt2$; jene Fassung würde fälschlich $-1\le-\sqrt2$ verlangen. Beim korrekten Bound gilt Gleichheit. Dieses endliche algebraische Resultat validiert keine frühere Zahlentabelle oder CAP-Aussage. Zwei Oberbounds liefern keine Ordnung getrennter Sektorminima. Ein bestimmter externer bibliografischer Quellenbezug benötigt eine eigene Prüfung; der angegebene algebraische Beweis hängt nicht von einem neuen Zitat ab.
+
+\subsection{Eine regulierte Perron--Jentzsch-Implikation}
+
+Der zuvor betrachtete regulierte Primkernkandidat hat für $\varepsilon>0$ die formale Gaußreihenform; $p$ durchläuft die Primzahlen:
+
+\[
+K_\varepsilon(t,t')=\sum_p\sum_{m\ge1}\frac{\log p}{p^{m/2}}\,
+g_\varepsilon(t-t';m\log p),
+\qquad t,t'\in[-L,L],
+\]
+\[
+g_\varepsilon(u;s)=\frac{e^{-((u-s)/\varepsilon)^2}+e^{-((u+s)/\varepsilon)^2}}
+{\varepsilon\sqrt\pi}.
+\]
+
+Die folgende allgemeine Implikation behauptet nicht, dass diese Reihe bereits als die benötigte Operatorrealisierung gerechtfertigt wäre. Wohldefiniertheit, Kompaktheit und die übrigen Anwendungsvoraussetzungen dieses Kandidaten bleiben in der gewählten Realisierung nachzuweisen.
+
+\begin{proposition}[Bedingter regulierter Perronmodus]
+
+\label{prop:jentzsch-conditional}
+
+Sei $K$ ein wohldefinierter kompakter selbstadjungierter Integraloperator auf $L^2([-L,L])$, $L>0$, mit fast überall strikt positivem Kern, sodass er positivitätsverbessernd ist. Zusätzlich kommutiere $K$ mit der Reflexion $R\phi(t)=\phi(-t)$. Dann liefert der Perron--Jentzsch-Satz einen einfachen positiven Eigenwert am Spektralradius mit strikt positiver normierter Eigenfunktion. Diese Eigenfunktion ist gerade.
+
+\end{proposition}\begin{proof}
+
+Wende den Perron--Jentzsch-Satz unter den genannten Kompaktheits- und Positivitätsverbesserungsvoraussetzungen an. Sei $K\phi=r\phi$ sein positiver Perron-Einheitsvektor. Die Kommutation ergibt $K(R\phi)=R(K\phi)=rR\phi$. Reflexion erhält Positivität und Norm. Einfachheit und Eindeutigkeit des positiven normierten Perronvektors liefern deshalb $R\phi=\phi$. Positivität allein auf einem symmetrischen Intervall würde Geradheit nicht implizieren; Eindeutigkeit und Kommutation sind wesentlich.
+
+\end{proof}
+
+Eine universelle gaußsche Kernuntergrenze auf dem gesamten Differenzintervall wird nicht behauptet. Es fehlen ein validierter Übergang $\varepsilon\to0$, die Zuordnung dieses maximalen regulierten Primkernmodus zum minimalen $\mathrm{QW}_\lambda$-Zustand und der Archimedestransfer. Insbesondere liefert diese Implikation kein Einfachheits- oder Paritätszertifikat für den vollen Weil-Grundzustand und setzt die zurückgenommene globale Route nicht wieder ein.
+
+\section{GF1-Boundary-Moment-Benchmark (v3.0)}
+\label{sec:gf1}
+% =============================================================================
+
+Zum Vergleich mit früheren Fassungen behalten wir die Bezeichnungen für die beiden $L^1$-gewichteten Chebyshev-Momentsummen und die Normierung $\Gamma(\lambda)$ bei. In diesem Abschnitt ist $L=2\log\lambda$ die volle Fensterlänge. Die überlieferte Rechenvorschrift lautet
+\begin{equation}\label{eq:sLI}
+ \mathrm{sLI}(\lambda,N)=
+ \frac{I_2^{\mathrm{ladder}}(\lambda,N)}{I_1^{\mathrm{ladder}}(\lambda,N)}
+ \Gamma(\lambda)^{-1/4}.
+\end{equation}
+Die konkrete Wahl der Eigenmoden, Gewichte und Normierung ist aus diesen Symbolen allein nicht reproduzierbar. Die folgenden historischen Messwerte wurden nicht unabhängig nachgerechnet.
+
+\subsection{Vergleichswert und beobachtete Abweichungen}
+Für die vier berichteten Datenpunkte vergleichen wir
+\begin{equation}\label{eq:gf1-scaling}
+ C_{\lambda,N}=\frac{NL}{\lambda}\,\mathrm{sLI}(\lambda,N)
+\end{equation}
+mit dem Wert
+\begin{equation}\label{eq:Cstar}
+ C^*=16\int_0^\infty \frac{t^2}{\sinh^2(t/2)}\,dt
+ =\frac{64\pi^2}3=210.5515\ldots .
+\end{equation}
+\begin{remark}\label{rem:cstar-derivation}
+Die Integralidentität folgt aus $1/\sinh^2(t/2)=4\sum_{m\ge1}me^{-mt}$ und monotoner Konvergenz. Das Integral ohne Vorfaktor ist $8\sum m^{-2}=4\pi^2/3$. Der Faktor $16$ ist Teil des gewählten Vergleichswerts. Um ihn für das Modell herzuleiten, genügt die frühere Faktorisierung nicht. Der dort angesetzte gepaarte Cauchy-Kern
+\[
+ K(t)=\frac{e^t\cosh t}{2\sinh^2 t},\qquad t=\log(\gamma/p),
+\]
+hat bei null einen Pol zweiter Ordnung. Dagegen hat $t^2/\sinh^2(t/2)$ dort den Grenzwert vier. Die Eigenmodengewichte müssen gesondert behandelt werden.
+\end{remark}
+
+\begin{table}[h]
+\centering
+\caption{Historisch berichtete Stichprobe. Vergleich von $C_{\lambda,N}=\mathrm{sLI}\cdot NL/\lambda$ mit dem Integralvergleichswert $C^*=64\pi^2/3\approx210{,}55$ des Modells. Die Prozente beruhen auf den angezeigten Werten von $C_{\lambda,N}$.}
+\label{tab:gf1-data}
+\begin{tabular}{cccccc}
+\toprule
+$\lambda$ & $N$ & $\xi=NL/\lambda$ & $C_{\lambda,N}$ & Abweichung & Status \\
+\midrule
+5 & 110 & 70{,}8 & 211{,}5 & $+0{,}5\,\%$ & Benchmark \\
+5 & 150 & 96{,}6 & 211{,}0 & $+0{,}2\,\%$ & Benchmark \\
+7 & 200 & 111{,}2 & 208{,}8 & $-0{,}8\,\%$ & Benchmark \\
+11 & 200 & 87{,}2 & 167{,}6 & $-20{,}4\,\%$ & offen \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[GF1. Offene Grenzwertfrage]\label{thm:GF1}
+Die drei Einträge bei $\lambda=5,7$ liegen nahe am Vergleichswert. Die Frage, ob nach vollständiger Festlegung der Messgröße bei jedem dieser beiden festen $\lambda$ der Grenzwert $\lim_{N\to\infty} C_{\lambda,N}=C^*$ gilt, bleibt offen. Der frühere Satz setzte die Reduktion auf das Integral bereits voraus. Eine Fehlerordnung oder ein gemeinsames Grenzregime folgt aus den Daten nicht.
+\end{remark}
+\begin{remark}\label{rem:gf1-lambda3}\label{rem:NL-regime}
+Für $\lambda=3$ ergab eine historische Reihe in der älteren $C_m$-Normierung Werte um $7$ statt $1.5$ bis $2$. Für $(\lambda,N)=(11,200)$ weicht $C_{\lambda,N}$ um etwa $-20.4\%$ ab, obwohl $NL/\lambda>80$. Weitere Werte von $N$ könnten die Abhängigkeit prüfen. Die beobachteten Skalen belegen keine Konvergenzschwelle.
+\end{remark}
+
+\subsection{Hypothesen-Korrekturkette}
+\label{sec:gf1-corrections}
+
+Am 24.~Mai 2026 motivierte ein einzelner Bereich bei $\lambda=5$ die Hypothese $C_m\approx8$. Am 25.~Mai zeigte die Variation von $N$ den Einfluss der Dimension. Weitere Vergleiche bei $5$ und $7$ legten am 26.~Mai die oben genannte Skala nahe. Am 27.~Mai scheiterten die universelle Lesart bei $3$ und das Argument über die Faktorisierung des Endpunktkerns. Die Tabelle ermöglicht weiterhin den Vergleich mit diesen Arbeitshypothesen.
+
+
+% Literature review, December 2026
+\paragraph{Welche Positivität wird getestet?}
+Im \href{https://zenodo.org/records/17956251}{Statusvermerk zu \emph{Operator Methods for the Weil Criterion}, v6}, vom 25.~Oktober 2026 zieht E.~Malamutmann den Beweisanspruch seines Vorhabens von 2025 zurück. Nach seiner Darstellung bleibt die benötigte Positivität auf Faltungsquadraten offen. Wir geben die Einschätzung des Autors wieder. Der Statusvermerk veranlasst die folgende Unterscheidung in unserem eigenen Argument.
+
+Schreibt man auf der additiven Achse $\widetilde\psi(x)=\overline{\psi(-x)}$, so gilt $\widehat{\psi*\widetilde\psi}=|\widehat\psi|^2$. Dieses Vorzeichen liegt auf der Fourierseite. Ist $h$ eine nichtnegative, gerade, glatte Beule mit Träger in $(-1/4,1/4)$ und $h(0)>0$, so hat das Faltungsquadrat von $h(x)-h(x-1)$ bei $x=1$ den Wert $-\|h\|_2^2$. Umgekehrt ist $h(x-1)+h(x+1)$ gerade und nichtnegativ, verschwindet aber im Ursprung. Es kann kein nichttriviales Faltungsquadrat sein, denn dessen Wert im Ursprung ist $\|\psi\|_2^2$. Keiner der beiden Tests ersetzt den anderen durch bloße Mengeninklusion.
+
+Für die Route~A ist deshalb auch bei positiver verschobener Inverser (\cref{sec:n1}) die genaue Klasse der Testvektoren zu nennen. Zum Vergleich der geraden und ungeraden Sektoren fehlen weiterhin die Fehlerkontrolle für die ausgelassenen Moden und der Übergang zum vollen Operator.
+
+\subsection{Warum ein Primzahlbeitrag bei Konzentration erhalten bleibt}
+\label{sec:atomic-concentration}
+
+Eine eigene Rechnung beantwortet eine Frage zu den
+\href{https://github.com/Malaeu/Q3_RH_Lean_Proof/blob/37b07dd08ada2c6d346d72a6425338d3c41f9af6/Q3/Basic/Defs.lean\#L31-L104}{Definitionen im Q3-Code vom Dezember 2025}.
+Für eine Testfunktion $\Phi$ mit Träger in $(-K,K)$ lautet das Funktional in dieser Fassung
+\begin{align*}
+ \mathcal Q_b(\Phi)&=\int_{-K}^K b(x)\Phi(x)\,dx
+   -\sum_{n=p^j,\ j\ge1,\ s_n<K} w_n\Phi(s_n),\\
+ s_n&=\frac{\log n}{2\pi},\quad w_{p^j}=\frac{2\log p}{p^{j/2}},\qquad
+ b(x)=2\pi\left(\log\pi-\Re\frac{\Gamma'}{\Gamma}
+                      \left(\tfrac14+i\pi x\right)\right).
+\end{align*}
+Dabei durchläuft $p$ die Primzahlen. Beide Terme greifen im Code auf dieselbe Funktion in derselben Variablen zu. Wir prüfen diese konkrete Formel. Die Beziehung zur RH ist als
+\href{https://github.com/Malaeu/Q3_RH_Lean_Proof/blob/37b07dd08ada2c6d346d72a6425338d3c41f9af6/Q3/Axioms.lean\#L40-L51}{Axiom deklariert}.
+Die Rechnung trifft weder die gewöhnliche Weil-Distribution noch eine anders normierte Fassung des Aufsatzes.
+
+Sei $0\le h\in C_c^\infty(0,K)$ mit $\|h\|_2=1$ und $\Phi_h=h*\widetilde h$. Dann ist $0\le\Phi_h\le1$, $\Phi_h(0)=1$, und $\Phi_h$ ist gerade und positiv definit. Sei $s=s_2<K$. Wir setzen zwei gleiche, disjunkte Beulen mit gleicher $L^2$-Masse im Abstand $s$. Gehen ihre Breiten gegen null, so bleibt $\Phi_h(s)=1/2$, während $\int\Phi_h=\|h\|_1^2\to0$ gilt. Bei hinreichend schmalen Beulen trägt nur $s$ zur Summe bei. Damit folgt
+\[
+  \mathcal Q_b(\Phi_h)\longrightarrow-\frac{\log 2}{\sqrt2}.
+\]
+Die \href{https://github.com/Malaeu/Q3_RH_Lean_Proof/blob/37b07dd08ada2c6d346d72a6425338d3c41f9af6/Q3/Main.lean\#L93-L97}{behauptete Nichtnegativität für $K\ge1$}
+scheitert bereits auf dieser gemeinsamen Teilklasse. Wir haben die Aussage mathematisch geprüft. Den Q3-Code haben wir hier nicht neu kompiliert.
+
+\paragraph{Das Extremum bei mehreren Atomen.}
+Die Extremalfrage an einem Punkt für positiv definite Funktionen mit vorgegebenem Träger geht auf das Carathéodory--Fejér-Problem zurück. Siehe
+\href{https://arxiv.org/abs/math/0302193}{Kolountzakis und Révész}.
+Hier behalten wir die gleichzeitigen Verschiebungen zu Primzahlpotenzen, den einseitigen Träger des Faktors $h$ und das Integral bei. Für endliches nichtleeres $F\subset(0,K)$ verwenden wir die symmetrische Matrix
+\[
+ (G_F)_{xy}=\frac12\sum_{n:\,s_n<K} w_n\,{\bf1}_{|x-y|=s_n},
+ \qquad L_K=\sup_F\lambda_{\max}(G_F).
+\]
+Die Summe läuft weiter über Primzahlpotenzen. Jede Zeilensumme ist höchstens $\sum w_n$.
+
+\begin{theorem}\label{thm:atomic-concentration}
+Für $K>0$, reelles $b\in L^1(-K,K)$ und $b_-=\max(-b,0)$ gilt
+\[
+ -L_K-\|b_-\|_1\ \le\ \inf_h\mathcal Q_b(\Phi_h)\ \le\ -L_K,
+ \qquad
+ \sup_h\sum_n w_n\Phi_h(s_n)=L_K .
+\]
+Für den Kern im Code und $s_2<K\le s_3$ ist das Infimum genau $-\log(2)/\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+Ein normierter Eigenvektor zum größten Eigenwert von $G_F$ lässt sich durch Betragsbildung im Rayleigh-Quotienten nichtnegativ wählen. In die Punkte von $F$ setzen wir dieselbe $L^2$-normierte glatte nichtnegative Beule, jeweils multipliziert mit der zugehörigen Koordinate. Bei hinreichend kleiner Breite tragen an den vorgegebenen Verschiebungen nur exakte Treffer bei. Die atomare Summe stimmt deshalb mit dem Rayleigh-Quotienten überein. Die Autokorrelationen sind durch eins beschränkt und liegen in schrumpfenden Umgebungen der endlichen Menge $F-F$. Aus der absoluten Stetigkeit des Integrals folgt $\int b\Phi_h\to0$.
+
+Für die Gegenrichtung zählen wir die $r$ beteiligten Primzahlen $p$ auf und schreiben $u_p=s_p$. Falls keine Primzahl beteiligt ist, folgen die Aussagen bereits. Die Abbildung $k\mapsto k\cdot u$ ist auf $\mathbb Z^r$ wegen der eindeutigen Primfaktorzerlegung injektiv. Als $L_{K,M}$ bezeichnen wir den größten Matrixeigenwert über die nichtleeren Mengen
+\[
+ F_t=(t+\{1,\ldots,M\}^r\cdot u)\cap(0,K),\qquad t\in\mathbb R.
+\]
+Nur endlich viele Belegungen kommen vor. Auf dem Würfel wählen wir als Einheitsvektor $a(k)$ das Tensorprodukt der normierten Faktoren $\sin(\pi l/(M+1))$, fortgesetzt durch null. Wir wenden die Matrixschranke auf die Einträge $a(k)h(t+k\cdot u)$ an und integrieren über $t$. Das Integral der quadrierten Norm ist eins. Der Term $w_{p^j}\Phi_h(s_{p^j})$ erhält den Faktor
+\[
+ \sum_k a(k)a(k+je_p)
+ =1-\tfrac12\|\tau_{je_p}a-a\|_2^2
+ \ge 1-j^2(1-\cos(\pi/(M+1))) .
+\]
+Dabei bezeichnet $\tau$ die Verschiebung auf dem ganzzahligen Gitter. Die Abschätzung folgt durch Teleskopieren, weil das Skalarprodukt bei einem Schritt nach dem Additionstheorem für den Sinus gleich dem Kosinus ist. Alle Summanden im gewichteten Vergleich sind nichtnegativ. Für $M\to\infty$ folgt die Gegenrichtung. Genauer erhalten wir mit $J=\max\{j:s_{p^j}<K\}$ die Schranken
+\[
+ (1-J^2(1-\cos(\pi/(M+1))))L_K\le L_{K,M}\le L_K .
+\]
+Die untere Schranke für das Funktional folgt jetzt aus $\Phi_h\le1$.
+
+Für $s_2<K\le s_3$ besteht der Graph wegen $s_3<2s_2$ aus disjunkten Kanten und gegebenenfalls isolierten Punkten. Eine einzelne Kante ist möglich. Daher ist $L_K=w_2/2$. Für $z=1/4+i\pi x$ und $|x|\le s_3$ gilt $(\pi x)^2\le(\log 3)^2/4<15/16$. Für jedes ganzzahlige $m\ge1$ folgt
+$\Re(1/(m+z))\ge1/(m+1)$, denn $(3/4)(m+1/4)\ge15/16$.
+Die \href{https://dlmf.nist.gov/5.7\#E6}{Digamma-Entwicklung (5.7.6)}
+liefert damit $\Re(\Gamma'/\Gamma)(z)\le1-\gamma<\log\pi$.
+Folglich verschwindet $b_-$ in diesem Fenster.
+\end{proof}
+
+
+% =============================================================================
+\section{Schlussfolgerung und offene Verpflichtungen}
+\label{sec:conclusion}
+
+Die negative Richtung ab drei Moden, der Grenzwert im abgeschnittenen Modell und die spektrale Gleichheit der reinen Verschiebungsanteile haben verschiedene Quantoren. Eine strikte Ordnung des vollständigen Operators folgt aus keinem dieser Resultate allein. Die fehlenden Abschätzungen betreffen vor allem den gemeinsamen Definitionsbereich und eine untere Schranke für den gesamten ungeraden Sektor.
+
+\section*{KI-Offenlegung}
+KI-Systeme trugen zur Konzeption, Quellenrecherche, mathematischen Analyse, Beweisarbeit, numerischen Prüfung, Textfassung, Übersetzung und zum Satz bei. Für die Dezemberfassung verglich Codex die archivierten Quellen mit den kompilierten Abhängigkeitsdaten und erstellte die Lean-Entwicklung. Gemini prüfte unabhängig die Lean-Spezifikationen und ausgewählte mathematische Argumente. Die Begleitdateien halten Fassungen, Rechnungen, Prüfsummen und den jeweiligen Prüfumfang fest. Claude unterstützte die Literatursuche und die fachliche Gegenprüfung. Externe Prüfberichte betreffen die drei veröffentlichten Entwicklungen.
+
+
+\bibliographystyle{plain}\bibliography{fst-rh-references}\end{document}

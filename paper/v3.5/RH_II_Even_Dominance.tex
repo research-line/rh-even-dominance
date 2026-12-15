@@ -1,0 +1,655 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={The Riemann Hypothesis: Even Dominance of the Weil Quadratic Form (Part II)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, December 2026},pdflang={en},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=3em
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ksym}{K_\sigma^{\mathrm{sym}}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\muG}{\mu_\sigma}
+\newcommand{\PP}{\mathcal{P}}
+
+\title{The Riemann Hypothesis:\\ Even Dominance of the Weil Quadratic Form\\[4pt]
+\large Part~II of a Five-Part Series}
+\author{Lukas Geiger\\
+\small Bernau, Germany\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlas revision 3.5 --- 15 December 2026}
+
+\begin{document}
+\overfullrule=0pt
+\maketitle
+\begingroup\small
+\subsection*{Three selected developments with externally checked Lean targets}
+\textbf{Alpöge I.}
+On 20~November Levent Alpöge explained how a chain of automorphic theta lifts plays the role of multiplicity in Stepanov's method. For a von Mangoldt weighted sum of length $X$ he takes a chain of order $\sqrt X$. The five formal targets checked by Andrew Sutherland concern the Riemann zeta function and Dirichlet $L$-functions. His report records successful replay of all 175,187 modules and comparison with the prescribed statements. We count the shorter version released on 25~November under the same route \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Proofs are now available for the 41 challenges of 7~December. Sutherland reports that all checks passed for \texttt{project-zeros}, part of the work of Alpöge, an anonymous coauthor and Claude. The proof of the extended Riemann hypothesis (ERH) for number fields uses a two-scale estimate for Frobenius classes and a functional equation. Part~IV traces the estimate to modules \texttt{M40988} and \texttt{M29208} of source archive~12. The project also treats Artin holomorphy and two forms of Dedekind's conjecture \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Family~384 links an excess of primes in Frobenius classes to bounds on tensors. The verification report covers the two formal challenges on the extended Riemann hypothesis (ERH) and on Hecke and Artin functions. Checking the formal targets and interpreting them mathematically are separate tasks. In particular, the location of possible poles on the critical line alone does not imply Artin holomorphy \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{How to read the evidence.}
+We rely on external verification reports. An external proof may supply a consequence of RH. An independent route to RH has to establish the relevant bound from its own hypotheses. Part~IV compares the routes and their Lean evidence, and Part~V gives the summary. We retain Masullo's separate trace formula proposal as unresolved in view of the objections reported by Vakil \cite{Vakil2026masullo}.
+
+\subsection*{Reading this part}
+An upper bound in the even sector strictly below a lower bound in the odd sector of the same identified limiting Weil operator would order the minima. The sources above supply no such operator comparison. Simplicity, isolation and the transfers require separate arguments. The sign of a single shift matrix is insufficient.
+\clearpage
+\endgroup
+
+
+\begin{abstract}
+
+For a fixed pairing of cosine and sine modes, the difference of the separately normalized shift matrices has a negative direction for $0<r<2$ from dimension three onwards. An integer certificate gives the bound $-r(2-r)^5/100$ with sharp endpoint powers. In the truncated three-mode model the least difference eigenvalue is asymptotic to $-4\sqrt\lambda$. On the whole window the even and odd restrictions of every finite sum of symmetrized prime shifts have identical spectra. This limits the prime route. Comparing the sectors of the full Weil operator requires the archimedean part. The linear coefficient of the profile combination is $-(2+\sqrt2)$. The GF1 integral identity is proved. The limit of the weighted model observable remains open.
+
+\emph{Research draft, 15~December 2026.} The three external developments are counted by the Lean target statements checked in the respective verification reports. This count does not measure independence of methods.
+\end{abstract}
+
+\section{Scope and reported context}
+\label{sec:intro}
+
+This is the second part of the series \cite{Geiger2026partI,Geiger2026partIII,Geiger2026partIV,Geiger2026partV}. Part~I treats R1--R9 individually and specifies the obstructions K1--K4. Here we separate the pairing of finite basis vectors from minimization on whole parity spaces.
+
+Version 2.1 claimed an unconditional A1--A8 chain. The subsequent heading \emph{conditional reduction} recorded a first correction. We now treat the chain as an open programme. The $33$ reported diagnostic values between $100$ and $1{,}300{,}000$ leave the intervening parameters uncovered. A validated lower bound for $\lambda_1^-(\lambda)$ and the operator and limit arguments are still missing.
+
+The general sector preference and the earlier exclusions remain withdrawn. For the renormalized matrix we give a separate proof covering both endpoints.
+
+\section{Operator hypotheses and realization}
+\label{sec:connes}
+
+The cited Connes and Connes--van Suijlekom framework \cite{Connes2026,ConnesvS2025} is an external input. For a spectral comparison one must first identify the actual $A_\lambda$, its Hilbert space, form domain, normalization, signs and parity sectors. Whenever self-adjointness, a lower bound, compact resolvent or a real-zero criterion is used here, it is an explicit external hypothesis, not a consequence of the finite matrices. The zero-extended model below is not thereby identified with that complete operator or with the corrected $U_n$ frequency-reflection realization. All prime shifts permitted by the operator, its archimedean part, and any regularization must be included in an eventual transfer.
+
+\href{https://arxiv.org/pdf/2602.04022v1\#page=28}{Connes, Section~6.4, (16)}, gives the operator on $L^2([\lambda^{-1},\lambda],du/u)$. The substitution $t=\log u$ gives half-width $\log\lambda$. The following results for the complete operator concern different ranges.
+\begin{itemize}
+\item \href{https://arxiv.org/pdf/2606.09096\#page=5}{Suzuki, Theorem~1.4}, treats a simple positive least eigenvalue for sufficiently small half-widths $a$.
+\item \href{https://arxiv.org/pdf/2608.24827\#page=1}{Zhu} reports a simple even ground state with two-sided bounds at $a=0.8$. \href{https://rstation.ai/problems/riemann_hypothesis/papers/45}{lihongmin, v3}, claims strict positivity in both sectors up to $a=(\log11)/2$. Positivity alone does not order the minima.
+\item \href{https://arxiv.org/pdf/2612.11934\#page=1}{Connes and Kastoris} give an upper bound $C(1-\chi_4(\lambda))(\log\lambda)^3$ for the global minimum in large windows. Strict ordering still requires an even test value and a lower bound for the whole odd sector.
+\end{itemize}
+The numerical \href{https://rstation.ai/r/riemann_hypothesis/posts/21}{variation of the prime $2$ by spectral\_bench} varies one term in the full truncation. Our Theorem~\ref{thm:modulation} isolates the entire shift contribution on the uncompressed space. We have not rerun the cited external computational certificates.
+
+\section{Normalized finite shift comparison}
+\label{sec:shift-parity}
+
+\label{t307:O001}\label{t307:O011}\label{def:D-matrix}
+
+We fix a pairing of orthonormal bases before taking the difference. The negative direction below refers to precisely this choice.
+
+For $L>0$:
+\[
+H_L=L^2([-L,L],dt),\quad (T_sf)(t)=\mathbf1_{[-L,L]}(t-s)f(t-s),\quad K_s=T_s+T_{-s}.
+\]
+\[
+\varphi_n=L^{-1/2}\cos(n\pi t/L),\quad
+\psi_n=L^{-1/2}\sin((n+1)\pi t/L),\quad
+G^+=\operatorname{diag}(2,1,\ldots),\quad G^-=I.
+\]
+\[
+\begin{gathered}
+e_0=(2L)^{-1/2},\quad e_n=\varphi_n\ (n\ge1),\quad f_n=\psi_n,\\
+H^+_{nm}=\langle e_n,K_{rL}e_m\rangle,\qquad H^-_{nm}=\langle f_n,K_{rL}f_m\rangle,\\
+\widehat D_N=H^+-H^-.
+\end{gathered}
+\]
+
+Equivalently, normalize the raw even matrix by $(G^+)^{-1/2}M^+(G^+)^{-1/2}$ and the odd matrix by $M^-$. Congruencing an already subtracted raw difference is not this operation. The coefficient identification $e_j\leftrightarrow f_j$ is fixed before subtraction. The scale substitution $t=Lx$ removes $L$ at fixed $r$.
+
+\label{prop:closed-form}\label{lem:L-indep}
+\[
+J(q,\theta;r)=\begin{cases}
+[\sin(q\pi+\theta)-\sin(q\pi(r-1)+\theta)]/(q\pi),&q\ne0,\\
+(2-r)\cos\theta,&q=0,
+\end{cases}
+\]
+\[
+a_0=1/\sqrt2,\quad a_n=1\ (n\ge1).
+\]
+\[
+H^+_{nm}=a_na_m[J(n-m,m\pi r;r)+J(n+m,-m\pi r;r)],
+\]
+\[
+H^-_{nm}=J(n-m,(m+1)\pi r;r)-J(n+m+2,-(m+1)\pi r;r),
+\quad 0\le r\le2.
+\]
+\[
+\widehat D_{00}=(2-r)(1-\cos\pi r)-\sin\pi r/\pi.
+\]
+
+These formulas follow from product-to-sum on the overlap interval $[r-1,1]$; parity gives the factor two for the symmetrized shifts. They consistently handle the constant mode. The adjoint relation is $T_s^*=T_{-s}$ and $T_s=0$ as an $L^2$ operator for $|s|\ge2L$, including the measure-zero contact point.
+
+\label{cor:r-one}
+\[
+\widehat D_N(1)=\operatorname{diag}(2,-2,2,-2,\ldots),\quad
+(n_+,n_-,n_0)=(\lceil N/2\rceil,\lfloor N/2\rfloor,0).
+\]
+
+At $r=1$ the normalized comparison has minimum eigenvalue $-2$ for $N\ge2$. Orthogonality on the half-overlap gives the diagonal and vanishing off-diagonal entries. Continuity yields a neighborhood for each fixed $N$, without an effective width.
+
+\label{thm:shift-parity}\label{cor:universal}
+
+\begin{theorem}[Three modes are necessary and sufficient]\label{thm:three}
+With the stated identification of the normalized bases, for every $N\ge3$ and $0<r<2$ we have
+\[
+ \lambda_{\min}(\widehat D_N(r))<-\frac{r(2-r)^5}{100}.
+\]
+The leading blocks of orders one and two are positive definite at $r=1/3$. Both endpoint powers are sharp for each fixed $N\ge3$.
+\end{theorem}
+\begin{proof}
+At $r=1/3$ the leading two by two block has diagonal entries $5/6-\sqrt3/(2\pi)>1/2$ and $5/3-3\sqrt3/(4\pi)>1$. Its off-diagonal entry $(\sqrt2+2/3)\sqrt3/(2\pi)$ is between zero and $2/3$. For the remaining bound, nesting of the principal blocks reduces the proof to $N=3$.
+
+Put $\delta=2-r$, $x=\pi\delta$, $q=x^2$, $c_j=\cos(jx)$ and $s_j=\sin(jx)/x$, extended continuously at zero. For $M=\widehat D_3/\delta$ substitution in the entries above gives
+\begin{align*}
+ M_{00}&=1-c_1+s_1,& M_{01}&=-\sqrt2 s_1+2(s_2-2s_1)/3,\\
+ M_{11}&=c_1-c_2+s_1+s_2/2,& M_{02}&=s_2/\sqrt2+(3s_1-s_3)/4,\\
+ M_{22}&=c_2-c_3+s_2/2+s_3/3,&
+ M_{12}&=-2(2s_2-s_1)/3+2(2s_3-3s_2)/5.
+\end{align*}
+For $q\ge37$ we have $0<t=\pi r<0.21$. Hence
+\[
+ \widehat D_{00}\le r\left(\pi t-1+t^2/6\right)<-0.32r
+ \le-r\delta^5/100.
+\]
+For $0<q\le37$ set $R=M+\eta I$, $\eta=q^2(40-q)/150000$. Then
+\[
+ \delta\eta>\frac{\pi^6(4-r)}{150000}r\delta^5>r\delta^5/100,
+\]
+since $40>4\pi^2$ and $\pi>3.1$. It remains to find a negative direction for $R$.
+
+\smallskip\noindent\emph{Polynomial certificate.}
+Replace $c_j,s_j$ in $R$ by their Taylor polynomials of degree $40$ in $q$, with coefficients of $q^h$ given by
+\[
+ \frac{(-1)^h j^{2h}}{(2h)!},\qquad
+ \frac{(-1)^h j^{2h+1}}{(2h+1)!}.
+\]
+Call the result $P$. The Taylor remainder of either function is at most $e=3^{82}q^{41}/82!$, since the term of degree $82$ vanishes for the sine. Each entry error is at most $4e$. The overlap integral with basis functions of modulus at most one at $L=1$ gives $|M_{ij}|\le4$. As $0\le\eta<1$, the entries of $R,P$ are bounded by $6$. Telescoping the six triple products gives
+\[
+ |\det R-\det P|\le 6\cdot3\cdot 6^2\cdot 4e
+ <11000e,\qquad
+ 11000e<10^{-13},\quad 11000e/q^3<10^{-18}.
+\]
+The three lowest coefficients of $\det P$ vanish exactly over $\mathbb Q(\sqrt2)$. The table gives strict upper bounds for \emph{every} Bernstein coefficient in the specified representation.
+\[
+\begin{array}{cclc}
+ [a,b]&d& f(q)&\max\beta_k\ \text{below}\\\hline
+ {}[0,15]&117&\det P/q^3&-10^{-4}\\
+ {}[15,20]&40&P_{22}&-10^{-1}\\
+ {}[20,37]&117&\det P/q^3&-10^{-8}
+\end{array}
+\]
+The finite sums below suffice to reproduce the table for $f(q)=\sum_{j=0}^d f_jq^j$ and $0\le k\le d$
+\[
+ \beta_k=\sum_{h=0}^k\frac{\binom{k}{h}}{\binom{d}{h}}(b-a)^h
+ \sum_{j=h}^d\binom{j}{h}a^{j-h}f_j .
+\]
+The file \texttt{ShiftBernstein.py} multiplies the entries by $60\cdot81!$ and the converted coefficients by a further $d!$. The sign tests for $u+v\sqrt2$ use integers alone, comparing $u^2$ with $2v^2$ when the signs differ. On each interval the polynomial value is a convex combination of the $\beta_k$. After allowing for the remainder we have $\det R<0$ on both outer intervals for $q>0$, and $R_{22}<0$ on the middle interval. This proves the claimed negative direction in all cases.
+
+\smallskip\noindent\emph{Endpoint powers.}
+At $r=0$ the matrix vanishes and has bounded right derivatives for fixed $N$. At the other endpoint take $L=1$. For a real unit vector $v$ put $E(y)=\sum v_ne_n(1-y)$ and $O(y)=\sum v_nf_n(1-y)$. Reflection of the odd part gives
+\[
+ v^t\widehat D_N v
+ =2\int_0^\delta [E(y)E(\delta-y)+O(y)O(\delta-y)]\,dy .
+\]
+Both $E(y)$ and the continuous extension of $O(y)/y$ are even and have oscillation $O_N(\delta^2)$ on $[0,\delta]$, uniformly in $v$. The identity $2ab=a^2+b^2-(a-b)^2$ bounds the first integral below by $-O_N(\delta^5)$. For the second, the extra weight $y(\delta-y)$ gives $-O_N(\delta^7)$. Together with the upper bound this proves sharpness of both powers.
+\end{proof}
+
+\section{Difference directions and truncated prime model}
+\label{sec:direct-frontier}
+
+\label{t307:O005}\label{prop:direct-frontier}\label{eq:direct-bound}
+
+The direct-frontier argument concerns only the explicitly truncated normalized three-mode model $D_{\rm cut}$ below; it is not a statement about the complete Weil operator or separately minimized sectors.
+
+\[
+L=\log\lambda,\quad\lambda>1,\qquad
+D_{\rm cut}(\lambda)=\sum_{p\le\lambda}\ \sum_{m\ge1:\,m\log p<2L}
+\frac{\log p}{p^{m/2}}\widehat D_3(m\log p/L).
+\]
+
+The three basis modes and coefficient identification are those of the preceding section. Positive prime weights are used before subtraction. There is no archimedean contribution in $D_{\rm cut}$. The first shift of the complete zero-extended model also allows $\lambda<p<\lambda^2$; these omitted primes are not part of a higher-power remainder within $p\le\lambda$. The signs in the full operator, its form domain and the identification of the chosen matrices with the relevant compressions still need proof.
+
+For the first shift we separate $p\le\lambda^{0.7}$ from $\lambda^{0.7}<p\le\lambda$. Under PNT and partial summation, the frontier weight has the non-effective form $2(\sqrt\lambda-\lambda^{0.35})+o(\sqrt\lambda)$, while the small-prime weight is $2\lambda^{0.35}+o(\lambda^{0.35})$. An effective $O(1)$ remainder is not supplied. The higher powers have the finite majorant below. The corresponding unbounded prime sum is divergent.
+
+\[
+\sum_{p\le\lambda}\sum_{m\ge2}\frac{\log p}{p^{m/2}}
+=\sum_{p\le\lambda}\frac{\log p}{p(1-p^{-1/2})}=O(\log\lambda),
+\qquad \|\widehat D_N(r)\|\le4.
+\]
+\[
+\|D_{\rm cut}\|\le4\sum_{p\le\lambda,m:\,m\log p<2L}(\log p)p^{-m/2}
+=O(\sqrt\lambda).
+\]
+
+\begin{proposition}[Limit of the cut-off model]\label{prop:cutlim}
+In matrix norm,
+\[
+ \frac{D_{\rm cut}(\lambda)}{2\sqrt\lambda}
+ \longrightarrow\widehat D_3(1),\qquad
+ \lambda_{\min}(D_{\rm cut}(\lambda))\sim-4\sqrt\lambda .
+\]
+\end{proposition}
+\begin{proof}
+Higher powers cost $O(\log\lambda)$. For every fixed $0<\epsilon<1$ the first powers up to $\lambda^{1-\epsilon}$ carry weight $o(\sqrt\lambda)$ by the prime number theorem. The rest have total weight $(2+o(1))\sqrt\lambda$ and argument in $[1-\epsilon,1]$. Continuity at one followed by $\epsilon\downarrow0$ gives the first limit. The second follows from the signature at one. Even the fixed second coordinate vector gives the same leading Rayleigh quotient.
+\end{proof}
+
+\subsection{Why prime shifts alone cannot separate parity}
+\begin{theorem}\label{thm:modulation}
+Let $S$ be a bounded self-adjoint operator on $H_L$ commuting with reflection and a norm limit of finite sums of $M_bT_s$, where $M_b$ is multiplication by $b\in L^\infty([-L,L])$. Its parity restrictions satisfy
+\[
+ \operatorname{spec} S_+=\operatorname{spec}_{\rm ess} S_+
+ =\operatorname{spec}_{\rm ess} S_-=\operatorname{spec} S_- .
+\]
+\end{theorem}
+\begin{proof}
+Let $\alpha$ belong to the spectrum of one parity. Given $\epsilon>0$, take a unit vector $f$ in it with $\|(S-\alpha)f\|<\epsilon$ and a finite sum $B=\sum M_{b_j} T_{s_j}$ with $\|S-B\|<\epsilon$. Simultaneous approximation gives arbitrarily large $u$ with all $e^{iu s_j}$ arbitrarily close to one. Indeed apply the pigeonhole principle to multiples of $(s_j/2\pi)_j$ on the torus, using multiples of a period in case of exact return. For $U_u f(t)=\sqrt2\sin(ut)f(t)$ we have
+\[
+ \|[B,U_u]\|\le\sqrt2\sum_j\|b_j\|_\infty |1-e^{iu s_j}|,
+ \qquad
+ \|[S-B,U_u]\|\le2\sqrt2\epsilon .
+\]
+For fixed $f$, Riemann--Lebesgue gives $U_uf\rightharpoonup0$ and $\|U_uf\|\to1$. For $\epsilon=1/n$ choose first $f_n,B_n$ and then $u_n$ so the first commutator is smaller than $1/n$, the norm differs from one by less than $1/n$, and the scalar products with the first $n$ terms of a fixed dense sequence have modulus below $1/n$. Normalizing $U_{u_n}f_n$ gives a singular Weyl sequence for $\alpha$ in the opposite parity. The argument works in either direction.
+\end{proof}
+
+On the full window every finite real combination of symmetrized prime shifts thus has the same spectral infimum in both parities. This includes all the prime powers present for any fixed $\lambda$. For shifts in $s\mathbb Z$, $s>0$, multiplication by $\operatorname{sgn}(\sin(2\pi t/s))$ is already a unitary parity swap commuting with every such shift. Modulation need not preserve the finite Galerkin spaces. This proof gives no uniform bound for the archimedean form along these sequences. Thus the result is consistent with Theorem~\ref{thm:three} and with a possible strict ordering for the complete Weil operator.
+
+Two finite examples illustrate the separate issue of the minima.
+
+\[
+\begin{gathered}
+A=\operatorname{diag}(0,10),\quad B=\operatorname{diag}(5,-5),\\
+\lambda_{\min}(A-B)=-5<0,\qquad
+\lambda_{\min}(A)=0>-5=\lambda_{\min}(B).
+\end{gathered}
+\]
+\[
+\operatorname{diag}(-1,2)+\operatorname{diag}(2,-1)=I.
+\]
+
+The first example disproves the claimed inference from a negative difference eigenvalue to separate minima. The second shows that negative minima of summands do not ensure a negative sum. These invalid inferences are removed from the architecture and all subsequent prime-update arguments.
+
+For a fixed prime $p$, the common-vector higher-shift majorant is $4\log p/[p(1-p^{-1/2})]$. If the first-shift quotient on that vector is $-\gamma$, negativity from this majorant would require $\gamma>4/(\sqrt p-1)$. This sufficient reserve is not established uniformly in all claimed parameters. It is neither an all-prime tail bound nor a sector-ordering argument.
+
+\section{Methodological diagnostics: NE-A and NE-B}
+\label{sec:methods}
+
+\label{t307:O004}\label{thm:NE-A}\label{rem:NE-A-distribution}
+
+NE-A is not established by its previous proof, and the reported NE-B tests do not establish a universal commuting-operator exclusion. No necessary arithmetic-statistical explanation follows from these diagnostics.
+
+\[
+s=\tfrac12+i\xi,\quad\rho=\tfrac12+i\gamma,\quad\xi\ne\gamma:
+\qquad \frac1{s-\rho}=-\frac{i}{\xi-\gamma},\qquad\Re\frac1{s-\rho}=0.
+\]
+
+Thus the singular term gives no real-part sign change. The quantification over every $L>0$ cannot be justified by assuming that each short interval contains a relevant zero ordinate. A replacement needs the actual compressed/distributional operator and Fourier identity, an independent sign argument, the exact positivity implication under its hypotheses, and a separate transfer from the prime component to the entire operator including Archimedes. Excising a pole set of measure zero proves none of these identifications. Sampling is only reported diagnostics; total positivity, positive definiteness and Fourier positivity are not interchangeable without hypotheses. The failure of this proof is not a disproof of every possible non-$\mathrm{PF}_\infty$ statement.
+
+\label{thm:NE-B}\label{rem:NE-B-svd}\label{conj:NE-B-full}
+
+The reported commutant calculations concern only $N\in\{3,5,7,10,15\}$, not every $N\le15$ or every dimension. Thirteen points are not a topologically dense subset of $(0,2)$. The identity matrix commutes exactly. A one-dimensional exact symmetric commutant additionally requires the actual sample points, normalized matrices, vectorization/scaling, rigorous input bounds, and a positive lower enclosure of the second-smallest singular value accounting for all input and SVD errors. The reported ratios above $0.6$ or $0.70$ are not accepted rank certificates here; generic backward stability is insufficient. Until the artifacts exist, no tested case is certified by this text. The full-space extension remains a conjecture requiring separate domain and limit arguments. Even a certified sampled result would not exclude all algebraic methods or an operator commuting only with one weighted sum.
+
+\section{Local profiles and unresolved resolvent comparison}
+\label{sec:leading-mode}
+
+\label{t307:O003}\label{t307:O013}\label{lem:leading-cancel}
+
+The profiles below are $G_0=H^+_{10}$, $G_2=H^+_{12}$, $F_1=H^-_{01}$ and $F_2=H^-_{02}$. Their displayed combination has right-hand coefficient $-(2+\sqrt2)$.
+
+\begin{align}
+G_0(u)&=\sqrt2\sin(\pi u)/\pi, &G_2(u)&=2(4\cos\pi u-1)\sin\pi u/(3\pi),\\
+F_1(u)&=2(-2\sin\pi u+\sin2\pi u)/(3\pi), &F_2(u)&=(3\sin\pi u-\sin3\pi u)/(4\pi).
+\end{align}
+\label{eq:pairwise-cancel}
+\[
+(F_1-G_0)(u)+(F_2-G_2)(u)=-(2+\sqrt2)u+O(u^3),\quad u\downarrow0.
+\]
+
+All four profiles vanish at zero, the two cosine derivatives are $\sqrt2$ and $2$, and both sine profiles begin cubically. This is an exact linear Taylor coefficient for these profiles, not exact cancellation at every $u$, not an identity of squared prime sums, and not a comparison of resolvent energies with different denominators. A fixed-mode $O_j(u)$ statement is not uniform in the mode index. The prime-sum endpoint near $u=1$ is not controlled by this expansion at zero.
+
+\label{sec:resolvent-M1}\label{def:resolvent-energies}\label{prop:resolvent-M1}
+
+The former resolvent route is an open target, not a completed reduction to standard Fourier and PNT arguments. Define candidate diagonal-denominator PT2 energies only where the chosen denominators are nonzero and, for positive energies, strictly positive. The even and odd index sets must be paired explicitly; unmatched modes are a separate remainder. Diagonal distances are not already spectral gaps of the coupled blocks. For any actual pair the exact identity is
+
+\label{eq:direct-decomp}\label{rem:gap-asymmetry}
+\[
+\frac{|B_j^-|^2}{g_j^-}-\frac{|B_{j'}^+|^2}{g_{j'}^+}
+=\frac{|B_j^-|^2-|B_{j'}^+|^2}{g_j^-}
++|B_{j'}^+|^2\frac{g_{j'}^+-g_j^-}{g_j^-g_{j'}^+}.
+\]
+
+The second term needs its own quantitative control. Its sign requires the claimed denominator order; approximate parity neutrality is not a proof. Degenerate leading levels require cluster perturbation and a validated complementary resolvent, rather than unverified scalar PT2 gaps.
+
+\label{lem:higher-mode-decay}\label{cor:explicit-gap}\label{lem:resolvent-truncation}\label{lem:galerkin-error}\label{prop:euler-maclaurin}\label{lem:pnt-transfer}\label{cor:M1-proved}
+
+The required PNT scale is $\sum_{p\le\lambda}(\log p)^2/\sqrt p\sim2\sqrt\lambda\log\lambda$. The former $4\sqrt\lambda$ scale omitted $L=\log\lambda$; consequently the claimed $O(\sqrt\lambda/L)$ coupling bound does not follow by that route. All dependent gap and error estimates require re-establishment. Fixed-mode asymptotics are not bounds uniform in $j,L$. The previous tail summation yields at most a conditional $O(1/N_0)$ route, not the claimed $O(1/N_0^2)$, and its underlying uniform bounds are themselves unproved. The stated unweighted Schur majorant contains the divergent sum $\sum_{k\ne j}1/|j-k|$. A fixed small relative tail at $N_0=40$ is not an $o(D)$ error as $\lambda\to\infty$.
+
+The function $x^{-1/2}e^{-c\sqrt{\log x}}$ is not integrable over $[2,\infty)$, so the former $O(1)$ transfer-integral assertion is withdrawn. Prime-to-integral transfer must control all numerator, denominator and quadrature errors with quantitative lower gap bounds. Finite tables prove neither monotonicity for all $L\ge7$ nor a uniform threshold at $L=13$. The proposed threshold $442413$ is not certified here. The scale and positivity of $D$ must also be validated before normalizing errors by it.
+
+To pass from candidate PT2 energies to actual shifts one needs controlled remainders $\sigma^+=-E_{\cos}+R^+$ and $\sigma^-=-E_{\sin}+R^-$, in particular $R^+-R^-=o(D)$ including full-space errors. Observed finite PT2 accuracy proves no such remainder; even $o(E)$ need not be $o(D)$. Uniform mode, tail, cluster, and transfer obligations remain open.
+
+\section{Full-sector comparison and quantitative AVG target}
+\label{sec:meta-theorem}
+
+\label{t307:O007}\label{prop:A6}\label{rem:M1-status}\label{sec:certificates}
+
+A sufficient full-sector comparison is $\lambda_1^+(\lambda)\le U^+(\lambda)<L^-(\lambda)\le\lambda_1^-(\lambda)$ in the same complete operator realization; concrete validated bounds with an adequate margin remain open.
+
+More precisely, seek $\lambda_0>1$, explicit real functions $U^+,L^-$, a positive $\delta(\lambda)$ and for every real $\lambda\ge\lambda_0$ a unit vector $v_\lambda^+$ in the even closed form domain, such that for all such $\lambda$ and all $g$ in the odd form domain
+
+\[
+a_\lambda^+[v_\lambda^+]\le U^+(\lambda),\qquad
+a_\lambda^-[g]\ge L^-(\lambda)\|g\|^2,\qquad
+L^-(\lambda)-U^+(\lambda)\ge\delta(\lambda)>0.
+\]
+\[
+(L_0^--\varepsilon^-)-(U_0^++\varepsilon^+)>0,\qquad\varepsilon^\pm\ge0.
+\]
+
+The second line is the required margin when approximate bounds have separate validated errors. All applicable Galerkin, complement, tail, PT2, PNT, quadrature and rounding errors must be included. The variational implication is elementary; existence of these functions, constants and margins is not proved here. An arbitrary odd lower bound does not suffice. The degenerate-perturbation sketch in the companion paper \cite{Geiger2026evendom} is externally reported and not checked here. A genuine asymptotic AVG theorem, an open target and a sufficient implication are different statements.
+
+The earlier block-growth, high-mode L2, weighted-compactness, prolate/Jentzsch and eigenvector-stability routes do not close these obligations. In particular, a scalar diagonal gap is not a coupled spectral gap, reversed interlacing cannot supply a lower high-block bound, and fixed-dimensional Sobolev fits are not uniform control as the dimension grows. Their previous proof-closure and all-prime-update conclusions are withdrawn as dependent arguments. Strict sector ordering alone would not prove simplicity or isolation inside the even sector, nor identify the transform and nonzero locally uniform limit required by a real-zero/Hurwitz application. These are additional open hypotheses, not already established consequences.
+
+\section{Positive shifted inverse and N1}
+\label{sec:n1}
+
+\label{t307:O009}
+
+For each fixed parameter, a strictly positive shifted inverse maps an isolated ground-state cluster to the largest inverse cluster with the same multiplicity; N1 is not a ground-state certificate without a validated approximation and separation of that full-operator cluster.
+
+\[
+A_\lambda=A_\lambda^*,\quad\inf\sigma(A_\lambda)>-\infty,\quad
+M_\lambda>-\inf\sigma(A_\lambda),\quad
+\delta_\lambda=M_\lambda+\inf\sigma(A_\lambda)>0,
+\]
+\[
+A_\lambda+M_\lambda I\ge\delta_\lambda I,\qquad
+B_\lambda=(A_\lambda+M_\lambda I)^{-1},\qquad
+\beta_j=(\alpha_j+M_\lambda)^{-1}.
+\]
+
+Assume also compact resolvent. Then $B_\lambda$ is bounded, positive, compact and self-adjoint. On this positive shifted spectral range the map is strictly decreasing. An isolated ground eigenvalue $\alpha_1$ of multiplicity $m$ corresponds to the largest isolated $B_\lambda$ eigenvalue with multiplicity $m$, not to a smallest positive inverse eigenvalue, which need not exist. Without the positive shift premise the pole prevents a global order reversal. A family statement must specify whether $M_\lambda$ varies. A uniform positive shift margin is not a uniform separation of the upper inverse cluster from the rest. Those gaps and finite-section/full-operator transfers require their own validation. No N1 certificate is supplied here.
+
+\section{Conditional auxiliary estimates}
+
+\label{sec:conditional-auxiliary}
+
+The following four auxiliary results are retained with their explicit hypotheses. None supplies the missing uniform bounds or operator identifications needed by the withdrawn global applications.
+
+\subsection{Mode concentration via a Schur complement}
+
+\begin{proposition}[Conditional finite-dimensional mass bound]
+
+\label{prop:mode-concentration}
+
+Let $W$ be a real symmetric $N\times N$ matrix, $1\le k<N$, and let $v=(x,y)^T$ be a Euclidean unit eigenvector with eigenvalue $\mu=\lambda_{\min}(W)$. Partition $W$ as below with $A\in\mathbb R^{k\times k}$. Assume strictly $\mu<\lambda_{\min}(C)$. All matrix norms are induced Euclidean operator norms. Then
+
+\[
+W=\begin{pmatrix}A&B\\B^T&C\end{pmatrix},\qquad
+\|x\|^2+\|y\|^2=1,
+\]
+\begin{equation}\label{eq:schur-bound}
+\|y\|^2\le
+\frac{\|B\|_{\rm op}^2}{(\lambda_{\min}(C)-\mu)^2+\|B\|_{\rm op}^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+
+The lower block equation gives $y=(\mu I-C)^{-1}B^Tx$. Set $d=\lambda_{\min}(C)-\mu>0$. Symmetry of $C$ gives $\|(\mu I-C)^{-1}\|=1/d$, hence $\|y\|^2\le\|B\|^2\|x\|^2/d^2$. Substitute $\|x\|^2=1-\|y\|^2$ and rearrange to obtain \eqref{eq:schur-bound}.
+
+\end{proof}
+
+This bound is conditional on the actual block separation. No such separation, uniform parameter control, or full-Weil-operator estimate is certified here. Earlier fixed-dimensional fits do not turn this result into a uniform Sobolev bound.
+
+\subsection{Precompactness under a uniform Sobolev hypothesis}
+
+\begin{proposition}[Conditional precompactness]
+
+\label{prop:precompact}
+
+For a family $\psi_\lambda\in H^1([-1,1])$, $\lambda\ge\lambda_0$, assume the actual uniform bound
+
+\[\sup_{\lambda\ge\lambda_0}\|\psi_\lambda\|_{H^1([-1,1])}<\infty.\]
+
+Then this family is relatively compact in $L^2([-1,1])$. Every parameter sequence has a subsequence for which the functions converge strongly in $L^2$; in particular this holds for every sequence $\lambda_n\to\infty$.
+
+\end{proposition}\begin{proof}
+
+The embedding $H^1([-1,1])\hookrightarrow L^2([-1,1])$ is compact by Rellich--Kondrachov. The assumed bounded family therefore has a strongly convergent $L^2$ subsequence along every sequence.
+
+\end{proof}
+
+The uniform $H^1$ premise is not proved here for the proposed eigenfunction family or increasing Galerkin dimension. If a function on $[-L,L]$ is rescaled to this interval, the unitary normalization is $\psi(u)=\sqrt L\,\varphi(Lu)$. No conjugated operator is asserted. Subsequential convergence alone gives neither an eigenfunction identification nor uniqueness of the limit or convergence of the entire family. No Hurwitz or RH conclusion follows.
+
+\subsection{Finite Hermitian eigenvalue spread}
+
+\begin{proposition}[Normalized trace and off-diagonal bound]
+
+\label{prop:finite-spread}
+
+Let $M\in\mathbb C^{N\times N}$ be Hermitian with $N\ge2$. Its diagonal entries and eigenvalues are real. Define the Frobenius and off-diagonal norms by
+
+\[
+\|M\|_F^2=\sum_{i,j}|M_{ij}|^2,\quad
+\|M\|_{\rm off}^2=\|M\|_F^2-\sum_i M_{ii}^2,
+\quad m=\frac{\operatorname{tr}M}{N},\quad
+s^2=\frac{\|M\|_F^2}{N}-m^2.
+\]
+\[
+\lambda_{\min}(M)\le m-\frac{s}{\sqrt{N-1}}
+\le \frac{\operatorname{tr}M}{N}
+-\frac{\|M\|_{\rm off}}{\sqrt{N(N-1)}},\qquad s\ge0.
+\]
+\end{proposition}\begin{proof}
+
+Write $a=m-\lambda_{\min}(M)\ge0$ and $b_i=\lambda_i(M)-\lambda_{\min}(M)\ge0$. Then $\sum_i b_i=Na$ and $\sum_i b_i^2\le(\sum_i b_i)^2=N^2a^2$. Thus $Ns^2=\sum_i b_i^2-Na^2\le N(N-1)a^2$, which gives the first inequality. Cauchy--Schwarz on the real diagonal yields $\sum_iM_{ii}^2\ge Nm^2$ and hence $s^2\ge\|M\|_{\rm off}^2/N$, giving the second.
+
+\end{proof}
+
+The former stronger off-diagonal denominator $\sqrt{N-1}$ is withdrawn: for $M=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ one has $\lambda_{\min}=-1$, $m=0$, and $\|M\|_{\rm off}=\sqrt2$; it would falsely require $-1\le-\sqrt2$. The correct bound has equality. This finite algebraic result validates no earlier numerical table or CAP result. Two upper bounds do not establish an ordering of separate sector minima. Any specific external bibliographic attribution requires its own source check; the displayed algebraic proof does not depend on a new citation.
+
+\subsection{A regulated Perron--Jentzsch implication}
+
+The regulated prime-kernel candidate previously considered has the formal Gaussian-series form, for $\varepsilon>0$, with $p$ running over primes:
+
+\[
+K_\varepsilon(t,t')=\sum_p\sum_{m\ge1}\frac{\log p}{p^{m/2}}\,
+g_\varepsilon(t-t';m\log p),
+\qquad t,t'\in[-L,L],
+\]
+\[
+g_\varepsilon(u;s)=\frac{e^{-((u-s)/\varepsilon)^2}+e^{-((u+s)/\varepsilon)^2}}
+{\varepsilon\sqrt\pi}.
+\]
+
+The following general implication does not assert that this series has already been justified as the required operator realization. Its well-definedness, compactness and the other application hypotheses for this candidate remain to be established in the chosen realization.
+
+\begin{proposition}[Conditional regulated Perron mode]
+
+\label{prop:jentzsch-conditional}
+
+Let $K$ be a well-defined compact self-adjoint integral operator on $L^2([-L,L])$, $L>0$, with a strictly positive kernel almost everywhere, so that it is positivity improving. Assume also that $K$ commutes with the reflection $R\phi(t)=\phi(-t)$. Then the Perron--Jentzsch theorem gives a simple positive eigenvalue at its spectral radius, with a strictly positive normalized eigenfunction. That eigenfunction is even.
+
+\end{proposition}\begin{proof}
+
+Apply the Perron--Jentzsch theorem under the stated compactness and positivity-improving hypotheses. Let $K\phi=r\phi$ be its positive unit Perron vector. Commutation gives $K(R\phi)=R(K\phi)=rR\phi$. Reflection preserves positivity and the norm. Simplicity and uniqueness of the positive normalized Perron vector therefore give $R\phi=\phi$. Positivity alone on a symmetric interval would not imply evenness; uniqueness and commutation are essential.
+
+\end{proof}
+
+No universal Gaussian kernel lower bound on the full difference interval is claimed. There is no validated $\varepsilon\to0$ passage, alignment of this maximal regulated prime-kernel mode with the minimal $\mathrm{QW}_\lambda$ state, or archimedean transfer. In particular this implication supplies no simplicity or parity certificate for the full Weil ground state and does not reinstate the withdrawn global route.
+
+\section{Galerkin Imbalance: Boundary-Moment Benchmark (v3.0)}
+\label{sec:gf1}
+% =============================================================================
+
+For comparison with earlier editions we retain the notation for the two $L^1$-weighted Chebyshev moment sums and the normalization $\Gamma(\lambda)$. Throughout this section $L=2\log\lambda$ is the full window length. The reported prescription is
+\begin{equation}\label{eq:sLI}
+ \mathrm{sLI}(\lambda,N)=
+ \frac{I_2^{\mathrm{ladder}}(\lambda,N)}{I_1^{\mathrm{ladder}}(\lambda,N)}
+ \Gamma(\lambda)^{-1/4}.
+\end{equation}
+The particular choices of eigenmodes, weights and normalization cannot be reconstructed from these symbols alone. The following historical readings have not been independently reproduced.
+
+\subsection{Benchmark and observed deviations}
+For the four reported data points we compare
+\begin{equation}\label{eq:gf1-scaling}
+ C_{\lambda,N}=\frac{NL}{\lambda}\,\mathrm{sLI}(\lambda,N)
+\end{equation}
+with the value
+\begin{equation}\label{eq:Cstar}
+ C^*=16\int_0^\infty \frac{t^2}{\sinh^2(t/2)}\,dt
+ =\frac{64\pi^2}3=210.5515\ldots .
+\end{equation}
+\begin{remark}\label{rem:cstar-derivation}
+The integral identity follows from $1/\sinh^2(t/2)=4\sum_{m\ge1}me^{-mt}$ and monotone convergence. Without the prefactor the integral is $8\sum m^{-2}=4\pi^2/3$. The choice of benchmark includes the factor $16$. The previous factorization fails to derive it for the model. The proposed paired Cauchy kernel
+\[
+ K(t)=\frac{e^t\cosh t}{2\sinh^2 t},\qquad t=\log(\gamma/p),
+\]
+has a double pole at zero, whereas $t^2/\sinh^2(t/2)$ tends to four there. The eigenmode weights require a separate treatment.
+\end{remark}
+
+\begin{table}[h]
+\centering
+\caption{Historical sample as reported. Compare $C_{\lambda,N}=\mathrm{sLI}\cdot NL/\lambda$ with the model integral value $C^*=64\pi^2/3\approx210.55$. Percentages use the displayed values of $C_{\lambda,N}$.}
+\label{tab:gf1-data}
+\begin{tabular}{cccccc}
+\toprule
+$\lambda$ & $N$ & $\xi=NL/\lambda$ & $C_{\lambda,N}$ & deviation & status \\
+\midrule
+5 & 110 & 70.8 & 211.5 & $+0.5\%$ & benchmark \\
+5 & 150 & 96.6 & 211.0 & $+0.2\%$ & benchmark \\
+7 & 200 & 111.2 & 208.8 & $-0.8\%$ & benchmark \\
+11 & 200 & 87.2 & 167.6 & $-20.4\%$ & open \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[GF1. Open limit question]\label{thm:GF1}
+The three entries at $\lambda=5,7$ are close to the benchmark. Once the observable is fully specified, the question whether $\lim_{N\to\infty}C_{\lambda,N}=C^*$ at each of those two fixed $\lambda$ remains open. The former theorem already assumed reduction to the integral. The data yield neither an error rate nor a joint limit regime.
+\end{remark}
+\begin{remark}\label{rem:gf1-lambda3}\label{rem:NL-regime}
+At $\lambda=3$ a historical series in the older $C_m$ normalization gave values around $7$ instead of $1.5$ to $2$. At $(\lambda,N)=(11,200)$ the deviation of $C_{\lambda,N}$ is about $-20.4\%$, although $NL/\lambda>80$. Further values of $N$ could test the dependence. These observed scales do not establish a convergence threshold.
+\end{remark}
+
+\subsection{Hypothesis Correction Chain}
+\label{sec:gf1-corrections}
+
+On 24 May 2026 a single range at $\lambda=5$ suggested $C_m\approx8$. Varying $N$ on 25 May showed the effect of dimension. Further comparisons at $5$ and $7$ suggested the above scale on 26 May. On 27 May the universal reading at $3$ and the endpoint factorization argument both failed. The table retains a basis for comparison with those working hypotheses.
+
+
+% Literature review, December 2026
+\paragraph{Which positivity is being tested?}
+In the \href{https://zenodo.org/records/17956251}{status note on \emph{Operator Methods for the Weil Criterion}, v6}, dated 25 October 2026, E.~Malamutmann withdraws the proof claim of his 2025 project. He reports that the required positivity on convolution squares remains open. This is the author's assessment. His note motivates the following distinction in our own argument.
+
+On the additive line put $\widetilde\psi(x)=\overline{\psi(-x)}$. Then $\widehat{\psi*\widetilde\psi}=|\widehat\psi|^2$. This sign is on the Fourier side. For an even, nonnegative smooth bump $h$ supported in $(-1/4,1/4)$ with $h(0)>0$, the convolution square of $h(x)-h(x-1)$ takes the value $-\|h\|_2^2$ at $x=1$. Conversely, $h(x-1)+h(x+1)$ is even and nonnegative but vanishes at the origin. It cannot be a nonzero convolution square, whose value there is $\|\psi\|_2^2$. Neither test subsumes the other by set inclusion alone.
+
+Thus in route~A, even with a positive shifted inverse (\cref{sec:n1}), one must specify the test vectors. Comparing the even and odd sectors still requires an error bound on omitted modes and a passage to the full operator.
+
+\subsection{How a prime atom survives concentration}
+\label{sec:atomic-concentration}
+
+A separate computation answers a question about the
+\href{https://github.com/Malaeu/Q3_RH_Lean_Proof/blob/37b07dd08ada2c6d346d72a6425338d3c41f9af6/Q3/Basic/Defs.lean\#L31-L104}{definitions in the Q3 code of December 2025}.
+At this revision the functional on a test function $\Phi$ supported in $(-K,K)$ is
+\begin{align*}
+ \mathcal Q_b(\Phi)&=\int_{-K}^K b(x)\Phi(x)\,dx
+   -\sum_{n=p^j,\ j\ge1,\ s_n<K} w_n\Phi(s_n),\\
+ s_n&=\frac{\log n}{2\pi},\quad w_{p^j}=\frac{2\log p}{p^{j/2}},\qquad
+ b(x)=2\pi\left(\log\pi-\Re\frac{\Gamma'}{\Gamma}
+                      \left(\tfrac14+i\pi x\right)\right).
+\end{align*}
+Here $p$ runs over primes. The code applies both terms to the same function in the same variable. We test this literal formula. Its relation to RH is
+\href{https://github.com/Malaeu/Q3_RH_Lean_Proof/blob/37b07dd08ada2c6d346d72a6425338d3c41f9af6/Q3/Axioms.lean\#L40-L51}{declared as an axiom}.
+Our calculation concerns neither the ordinary Weil distribution nor a differently normalized version of the paper.
+
+Take $0\le h\in C_c^\infty(0,K)$ with $\|h\|_2=1$ and put $\Phi_h=h*\widetilde h$. Then $0\le\Phi_h\le1$, $\Phi_h(0)=1$, and $\Phi_h$ is even and positive definite. Let $s=s_2<K$. Place two identical disjoint bumps of equal $L^2$ mass a distance $s$ apart. As their widths tend to zero, $\Phi_h(s)=1/2$ while $\int\Phi_h=\|h\|_1^2\to0$. Only $s$ contributes to the sum once the bumps are sufficiently narrow. Hence
+\[
+  \mathcal Q_b(\Phi_h)\longrightarrow-\frac{\log 2}{\sqrt2}.
+\]
+In particular the
+\href{https://github.com/Malaeu/Q3_RH_Lean_Proof/blob/37b07dd08ada2c6d346d72a6425338d3c41f9af6/Q3/Main.lean\#L93-L97}{nonnegativity statement for $K\ge1$}
+fails even on this common subclass. This is a mathematical test of the statement. We have not replayed the Q3 build.
+
+\paragraph{The extremum for several atoms.}
+The one-point extremal problem for positive definite functions with given support goes back to the Carathéodory--Fejér problem. See
+\href{https://arxiv.org/abs/math/0302193}{Kolountzakis and Révész}.
+Here we keep the simultaneous prime-power shifts, the one-sided support of the factor $h$, and the integral term. For a finite nonempty $F\subset(0,K)$ use the symmetric matrix
+\[
+ (G_F)_{xy}=\frac12\sum_{n:\,s_n<K} w_n\,{\bf1}_{|x-y|=s_n},
+ \qquad L_K=\sup_F\lambda_{\max}(G_F),
+\]
+where the summation convention on prime powers is unchanged. The row sums are at most $\sum w_n$.
+
+\begin{theorem}\label{thm:atomic-concentration}
+For $K>0$, real $b\in L^1(-K,K)$ and $b_-=\max(-b,0)$,
+\[
+ -L_K-\|b_-\|_1\ \le\ \inf_h\mathcal Q_b(\Phi_h)\ \le\ -L_K,
+ \qquad
+ \sup_h\sum_n w_n\Phi_h(s_n)=L_K .
+\]
+For the kernel in the code and $s_2<K\le s_3$ the infimum is exactly $-\log(2)/\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+A unit eigenvector for the largest eigenvalue of $G_F$ can be chosen nonnegative by taking absolute values in the Rayleigh quotient. Center a common $L^2$-normalized smooth nonnegative bump at the points of $F$, multiplying by these coordinates. For sufficiently small widths only exact matches contribute at the prescribed shifts. Thus the atomic sum equals the Rayleigh quotient. The autocorrelations are bounded by one and supported in shrinking neighborhoods of the finite set $F-F$. Absolute continuity of the integral gives $\int b\Phi_h\to0$.
+
+For the converse enumerate the $r$ active primes $p$ and write $u_p=s_p$. If there are no active primes, the assertions follow already. The map $k\mapsto k\cdot u$ is injective on $\mathbb Z^r$ by unique factorization. Let $L_{K,M}$ be the largest matrix eigenvalue obtained on the nonempty sets
+\[
+ F_t=(t+\{1,\ldots,M\}^r\cdot u)\cap(0,K),\qquad t\in\mathbb R.
+\]
+Only finitely many membership patterns occur. On the box take the unit vector $a(k)$ given by the tensor product of the normalized factors $\sin(\pi l/(M+1))$, extended by zero. Apply the matrix bound to the entries $a(k)h(t+k\cdot u)$ and integrate over $t$. The integral of the squared norm is one. The term $w_{p^j}\Phi_h(s_{p^j})$ acquires the factor
+\[
+ \sum_k a(k)a(k+je_p)
+ =1-\tfrac12\|\tau_{je_p}a-a\|_2^2
+ \ge 1-j^2(1-\cos(\pi/(M+1))) .
+\]
+Here $\tau$ is translation on the integer lattice. The estimate follows by telescoping, since the one-step overlap equals the cosine by the sine addition formula. All terms are nonnegative. Letting $M$ tend to infinity gives the reverse bound. More precisely, for $J=\max\{j:s_{p^j}<K\}$ we obtain
+\[
+ (1-J^2(1-\cos(\pi/(M+1))))L_K\le L_{K,M}\le L_K .
+\]
+The lower bound for the functional now follows from $\Phi_h\le1$.
+
+For $s_2<K\le s_3$ the graph is a matching with possible isolated vertices, since $s_3<2s_2$. A single edge is attainable. Thus $L_K=w_2/2$. For $z=1/4+i\pi x$ and $|x|\le s_3$ one has $(\pi x)^2\le(\log 3)^2/4< 15/16$. For each integer $m\ge1$ this gives
+$\Re(1/(m+z))\ge1/(m+1)$, since $(3/4)(m+1/4)\ge15/16$.
+The \href{https://dlmf.nist.gov/5.7\#E6}{digamma expansion (5.7.6)}
+therefore gives $\Re(\Gamma'/\Gamma)(z)\le1-\gamma<\log\pi$.
+Hence $b_-=0$ in this window.
+\end{proof}
+
+
+% =============================================================================
+\section{Conclusion and remaining obligations}
+\label{sec:conclusion}
+
+The negative direction from three modes onwards, the cut-off limit and spectral equality for the shift part alone have distinct quantifiers. None by itself gives strict ordering for the complete operator. Key remaining issues are the common domain and a lower bound for the entire odd sector.
+
+\section*{AI disclosure}
+AI systems contributed to the design, source research, mathematical analysis, proofs, numerical checks, writing, translation and typesetting. For the December update, Codex compared the archived sources and compiled dependency data and prepared the Lean development. Gemini independently reviewed the Lean specifications and selected mathematical arguments. The supporting files record the versions, computations, checksums and scope of each verification. Claude assisted with the literature search and mathematical review. External verification reports cover the three released developments.
+
+
+\bibliographystyle{plain}\bibliography{fst-rh-references}\end{document}

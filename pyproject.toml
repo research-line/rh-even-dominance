@@ -48,7 +48,7 @@ Changelog = "https://github.com/research-line/rh-even-dominance/blob/master/CHAN
 Security = "https://github.com/research-line/rh-even-dominance/blob/master/SECURITY.md"
 Umbrella = "https://github.com/open-bricks"
 "Zenodo Concept" = "https://doi.org/10.5281/zenodo.19035640"
-"Zenodo Record" = "https://doi.org/10.5281/zenodo.20479302"
+"Zenodo Record" = "https://doi.org/10.5281/zenodo.25223490"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

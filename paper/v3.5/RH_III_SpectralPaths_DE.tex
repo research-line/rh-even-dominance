@@ -1,0 +1,1294 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={Die Riemannsche Vermutung: Spektrale Wege und Sackgassen (Teil III)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, Dezember 2026},pdflang={de-DE},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=3em
+\usepackage{enumitem}
+\usepackage{booktabs,array,ragged2e}
+\newcolumntype{Y}[1]{>{\RaggedRight\arraybackslash\hspace{0pt}}p{#1}}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Korollar}
+\newtheorem{conjecture}[theorem]{Vermutung}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\title{Die Riemannsche Vermutung: Spektrale Wege und Sackgassen\\[4pt]
+\large Teil~III einer fünfteiligen Serie}
+\author{Lukas Geiger\\
+\small Bernau, Deutschland\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlasfassung 3.5 --- 15. Dezember 2026}
+
+\begin{document}
+\overfullrule=0pt
+\maketitle
+\begingroup\small
+\subsection*{Drei ausgewählte Entwicklungen mit extern geprüften Lean-Zielen}
+\textbf{Alpöge I.}
+Am 20.~November beschrieb Levent Alpöge, wie eine Kette automorpher Theta-Lifts die Vielfachheit im Verfahren von Stepanov ersetzt. Für eine mit der von-Mangoldt-Funktion gewichtete Summe der Länge $X$ wählt er eine Kette der Größenordnung $\sqrt X$. Die fünf von Andrew Sutherland geprüften formalen Ziele betreffen die Zetafunktion von Riemann und Dirichlet-$L$-Funktionen. Sein Bericht dokumentiert die erfolgreiche Prüfung aller 175\,187 Module sowie den Vergleich mit den vorgegebenen Aussagen. Die kürzere Fassung vom 25.~November bleibt dieser Route zugeordnet \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Die 41 Aufgaben vom 7.~Dezember liegen nun mit Beweisen vor. Für das von Alpöge, einem anonymen Mitautor und Claude entwickelte Projekt \texttt{project-zeros} meldet Sutherland den erfolgreichen Abschluss aller Prüfungen. Die erweiterte Riemannsche Vermutung (ERH) für Zahlkörper folgt dort aus einer Abschätzung für Frobeniusklassen auf zwei Skalen und einer Funktionalgleichung. Teil~IV verfolgt die Abschätzung bis zu den Modulen \texttt{M40988} und \texttt{M29208} in Quellarchiv~12. Das Projekt behandelt auch die Holomorphie der Artin-Funktionen und zwei Fassungen der Dedekind-Vermutung \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Die Familie~384 verbindet einen Primzahlüberschuss in bestimmten Frobeniusklassen mit Abschätzungen an Tensoren. Der Prüfbericht umfasst die beiden formalen Aufgaben zur erweiterten Riemannschen Vermutung (ERH) und zu Hecke- und Artin-Funktionen. Der Vergleich der formalen Ziele und ihre mathematische Interpretation sind getrennte Prüfschritte. Insbesondere reicht die Lageaussage über mögliche Pole auf der kritischen Geraden allein für die Artin-Holomorphie nicht aus \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{Lesart.}
+Wir verwenden diese Prüfberichte als externe Quellen. Eine Folgerung aus RH lässt sich mit einem externen Beweis gewinnen. Für einen unabhängigen Weg zur RH muss die betreffende Abschätzung aus den eigenen Voraussetzungen folgen. Teil~IV vergleicht die Wege und die Lean-Spuren, Teil~V fasst sie zusammen. Den separaten Spurformelentwurf von Masullo führen wir wegen der von Vakil gemeldeten Einwände weiterhin als ungeklärt \cite{Vakil2026masullo}.
+
+\subsection*{Bedeutung für diesen Teil}
+Bei der normalen Familie bleibt die Grenzfunktion zu identifizieren. Im CCM-Modell projiziere $P$ auf einen spektralen Cluster desselben selbstadjungierten Operators $A$. Für $R=\|(A-\mu I)k\|$ und einen nachgewiesenen äußeren Abstand $d=\mathrm{dist}(\mu,\sigma(A|_{\operatorname{ran}(I-P)}))>0$ gilt $\|(I-P)k\|\le R/d$. Die Auswahl innerhalb des Clusters, die Konzentration im vorgeschlagenen kleinsten Zielraum und der Grenzübergang bleiben offen.
+\clearpage
+\endgroup
+
+
+\begin{abstract}\footnotesize
+Wie genau lassen sich reelle Kosinussummen an die Riemannsche $\Xi$-Funktion annähern, wenn die Summen nichtreelle Nullstellen behalten? Wir werten den positiven Theta-Kern an logarithmischen Primzahlstützstellen aus. Die Summen $G_N$ konvergieren lokal gleichmäßig gegen $\Xi/\Xi(0)$ und erfüllen schließlich eine gleichmäßige Streifenschranke von $1{,}0063$. Dennoch haben sie einfache nichtreelle Nullstellen mit beliebig großem Realteil. Für festes $0<\alpha<38/59$ und große $N$ liegen deren Höhen dicht in $(0,N^\alpha]$. Mit RH als externer Voraussetzung kann man die obere Grenze durch $N^{2/3}/(\log N)^2$ ersetzen. Wir beschränken den horizontalen Abstand bis zu einer Nullstelle nahe einer vorgegebenen Höhe. Für festes $N$ und feste Höhenobergrenze $H$ ergeben klassische Logarithmenschranken eine Potenzschranke. Der externe Unterraumsatz für Kurvenperioden erlaubt bei $d$ Summanden den Exponenten $d-1+\epsilon$ in der reziproken Toleranz für das Höhenquadrat. Unter der komplexen Schanuel-Aussage gibt es für alle Summen zusammen höchstens ein Paar algebraischer Nullstellen, das dann reell und einfach ist.
+
+Dies ist Teil~III einer fünfteiligen Untersuchung \cite{Geiger2026partI,Geiger2026partII,Geiger2026partIV,Geiger2026partV}. Wir weisen auch die Divergenz des früheren B7-Quotienten nach und bestimmen Streifenverstärkung und Krümmung von $\Xi$. Die spektralen Programme B und Z bleiben offen. Die Aussagen über ferne Nullstellen übertragen sich hier nicht auf den Grenzwert.
+\emph{Forschungsentwurf, 15.~Dezember 2026.} Für die drei externen Entwicklungen beziehen wir uns auf die laut den jeweiligen Prüfberichten in Lean geprüften Zielaussagen. Wie weit ihre Methoden unabhängig sind, ist eine eigene Frage.
+\end{abstract}
+
+{\footnotesize
+\noindent\textbf{MSC 2020:} 11M26, 11M36, 47A75, 30D15\\
+\textbf{Schlüsselwörter:} Riemannsche Vermutung, spektrale Wege,\\
+Normal-Family, Hadamard-Streifen, CCM-Mikrocluster, offene Routen,\\
+ausgeschlossene Wege
+}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+
+% =============================================================================
+\section{Einleitung: Der spektrale Sektor}
+\label{sec:intro}
+% =============================================================================
+
+Dieses Paper behandelt den spektralen Sektor einer laufenden
+Multi-Routen-Untersuchung der Riemannschen Vermutung:
+\begin{description}[font=\bfseries,leftmargin=2em]
+  \item[Teil~I \cite{Geiger2026partI}:] Grundlagen und Obstruktionen ---
+    strukturelle Resultate (R1--R9), vier kritische Obstruktionen (K1--K4),
+    Neuausrichtung auf Connes' spektrales Programm.
+  \item[Teil~II \cite{Geiger2026partII}:] Even Dominance (Branch~A) ---
+    Dreimodenbeweis, spektrale Gleichheit der reinen Verschiebungsanteile, offener PNT- und Resolvententransfer, GF1-Vergleichswert.
+  \item[Teil~III (dieses Paper):] Spektrale Wege (Branches~B und~Z) ---
+    Hadamard-Streifen / I-1 Normal-Family Reframe, CCM-Mikrocluster-Programm,
+    ausgeschlossene spektrale und CCM-Wege.
+  \item[Teil~IV \cite{Geiger2026partIV}:] Routenübergreifende Synthese ---
+    kombinierte Analyse, ruhende Routen, externe Linien, methodische
+    Sackgassen.
+  \item[Teil~V \cite{Geiger2026partV}:] Conclusio --- kondensierter Atlas,
+    offene Probleme, Bewertung und Ausblick.
+\end{description}
+
+MS2 bezeichnet hier das interne Ziel $k_\Lambda\approx\xi_\Lambda$ in Wand~(ii). In \href{https://arxiv.org/pdf/2602.04022v1\#page=30}{\S6.6 bei Connes}~\cite{Connes2026} stehen $k_\lambda$ und $\theta_x$ mit $\lambda=\sqrt x$. Wie $\xi_\Lambda$ mit diesem Ziel zusammenhängt, ist offen. Fact~6.4 auf derselben Seite vergleicht die \emph{Fouriertransformierte} von $k_\lambda$ mit $\Xi$. Auf $\Im z=\alpha$, $-\tfrac12<\alpha<\tfrac12$, ist der Fehler durch $c\lambda^{-1/2-\alpha}/(1-2\alpha)$ beschränkt. Es folgt Konvergenz auf abgeschlossenen inneren Teilstreifen. Der Vergleich mit $\theta_x$ bleibt offen. In B und Z fehlen weiterhin die Kontrolle des endlichen Projektors, der Schritt (ii-c) und der Grenzübergang. Auch die Unabhängigkeit von A ist offen.
+
+
+% =============================================================================
+\section{Branch B: Hadamard-Streifen / I-1 Normal-Family}
+\label{sec:branch-b}
+% =============================================================================
+
+Zweig~B benötigt zwei verschiedene Sätze. Für die Anwendung der \href{https://arxiv.org/pdf/2602.04022v1\#page=26}{Übersicht von Connes, Satz~6.1}, ist die präzise \href{https://www.waltervansuijlekom.nl/wp-content/uploads/2025/12/Araki-publCMP.pdf\#page=17}{Originalfassung von Connes und van Suijlekom, Satz~6.1}, maßgeblich. Sei $D$ eine reelle Distribution auf $[0,L]$, $L>0$. Die Form $Q$ wird dort nach (6) auf trigonometrischen Polynomen definiert. Der dort definierte Operator muss nach unten beschränkt und auf diesem Bereich wesentlich selbstadjungiert sein. Ist sein Spektralminimum ein einfacher isolierter Eigenwert mit gerader Eigenfunktion $\eta$, so hat $\widehat\eta$ nur reelle Nullstellen. Bemerkung~4.3 mit $\delta'_0$ zeigt, warum eine naive Symmetrisierung Randinformation verlieren kann. Für unsere Anwendung bleiben die Realisierung, der Operatorbereich und die Spektralhypothesen nachzuweisen.
+
+Im endlichen \href{https://www.waltervansuijlekom.nl/wp-content/uploads/2025/12/Araki-publCMP.pdf\#page=15}{Satz~5.6} von Connes und van Suijlekom~\cite{ConnesvS2025} sei die reelle symmetrische Matrix auf $-N,\ldots,N$ positiv semidefinit. Ihr eindimensionaler Kern werde vom geraden Vektor $\xi\ne0$ erzeugt. Gleichung~(11) verlangt zusätzlich
+\[
+ Q_{ii}=a_i,\qquad Q_{ij}=\frac{b_i-b_j}{i-j}\quad(i\ne j),
+ \qquad a_{-i}=a_i,\quad b_{-i}=-b_i.
+\]
+Dann hat $P_\xi(s)=\sum_k\xi_k\prod_{j\ne k}(j-s)$ nur reelle Wurzeln. Gleiches gilt für die Nullstellen der Fouriertransformierten von $\mathbf{1}_{[0,1]}(x)\sum_k\xi_k e^{2\pi ikx}$.
+
+\emph{Warum die Matrixform zählt.}
+Für $N=1$ setze $\xi=(1,-1,1)^t$ und $Q=I-\xi\xi^t/3$. Diese Orthogonalprojektion hat den geforderten geraden Kern. Beide benachbarten Steigungen sind $1/3$, die äußere ist $-1/3$. Das verletzt die Identität für dividierte Differenzen. Tatsächlich gilt $P_\xi(s)=s^2+1$. Positivität und Parität allein reichen also nicht. Selbst für eine Matrix der Form (11) liefern die berichteten Fehler um $10^{-25\lambda}$ an mindestens fünfzehn untersuchten Nullstellen keine gleichmäßige Abschätzung. Fehlergrenzwert und Argument über normale Familien bleiben offen.
+
+
+\subsection{Die Reduktionskette (B1--B11)}
+\label{sec:branch-b-chain}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.088\linewidth}Y{.418\linewidth}Y{.242\linewidth}Y{.199\linewidth}@{}}\toprule
+\textbf{Schritt} & \textbf{Aussage} & \textbf{Status} & \textbf{Quelle} \\\midrule
+B1 & Satz~6.1, gerader Grundzustand der angegebenen Faltungsform liefert reelle Nullstellen von $\widehat\eta$ & Anwendung offen & \cite{Connes2026} \\
+B2 & Satz~5.6, endliche Matrix dividierter Differenzen mit obiger Symmetrie, Positivität und einfachem geradem Kern. Zuordnung unserer Matrix offen & Anwendung offen & \cite{ConnesvS2025} \\
+B3 & err-collapse-Äquivalenz: Fehler, Normen, Quantoren und beide Implikationen fehlen & offen & Begleitende Beweisnotizen \S1 \\
+B4 & Historische endliche Fehlersamples, mindestens fünfzehn Nullstellen/vier $\lambda$-Punkte & nur Zahlenbericht & Begleitende Beweisnotizen \S9 \\
+B5 & Normalität und Grenzidentifikation getrennt; keine Äquivalenz bewiesen & Anwendung offen & \S E.2 \\
+B6 & Keine Absorption von (ii-c) aus Einfachheit/Parität; Divisor, ganzes Wachstum und nichtverschwindende Normierung fehlen & offen & \S E.14 \\
+B7 & Bei $L>0$ und endlichem $N$ ist gedrucktes $(2/\sqrt L)\sin(zL/2)F(z)$ mit $F(z)=\sum_{n\le N}\Lambda(n)n^{-1/2}\cos(z\log n/2)$ ganz, reell-auf-reell, ungerade und bei $0$ null; nicht mit $\Xi$ identifiziert & widersprüchliche Zielidentifikation; Originalobjekt offen & \S E.11, \S E.15 \\
+B8 & Sieben historische Messwerte bei $\delta=0.4$ & gedruckter Quotient unendlich & \Cref{tab:route-b-empirics} \\
+B9 & Uniforme wachstumsadaptierte Streifenkontrolle einer konsistent definierten, normierten Familie & offen, nicht einziges Gate & \S E.7, dieses Paper \\
+B10 & Delegiertes Programm zum historischen MS2-Ziel $k_\lambda\approx\xi_\lambda$ mit drei C2ca-Inputs plus Lücken-, Trunkierungs-, Leckage-, Ziel- und Grenzgates & Delegation offen & \cite{Geiger2026zookeeper} \\
+B11 & Beabsichtigte B9/B10-RH-Kette; volle Voraussetzungen, Kopplung, Grenz- und Nullstellenschritte nicht bewiesen & offenes Programm, hier kein Reduktionssatz & dieses Paper + \cite{Geiger2026evendom, Geiger2026zookeeper} \\
+\bottomrule\end{tabular}}
+\end{center}
+
+
+\subsection{Der I-1 Normal-Family Reframe und der Foundation-Lock}
+\label{sec:i1-reframe}
+
+Die vorgeschlagene Zerlegung $(ii)\Leftrightarrow(ii\hbox{-}a)\wedge(ii\hbox{-}c)$ und die err-collapse-Äquivalenz sind im Snapshot nicht bewiesen. Zuerst sind tatsächlicher Fehler, normierte Familie, Gebiet, Normen und Reihenfolge oder Kopplung von $N\to\infty$ und $\lambda\to\infty$ festzulegen; jede Implikation braucht einen eigenen Beweis. Lokale Normalität identifiziert weder einen Teilfolgengrenzwert noch dessen Nichtverschwinden und liefert in Rückrichtung keine globale Wachstumsschranke.
+Der feste O010-Korrekturtext gilt: Einfache Nullstellen identifizieren keinen vollständigen Nullstellendivisor, und Parität bestimmt keine verbleibende nichtverschwindende multiplikative Konstante. Ein Hadamard-Vergleich braucht unabhängig gleiche Divisoren samt Vielfachheiten, globale ganze Fortsetzungen benötigter Ordnung und eine kompatible nichtverschwindende Normierung.
+Der feste O011-Korrekturtext gilt für B7: Mit der gedruckten endlichen Cosinussumme ist der Ausdruck ungerade und im Ursprung null. Sein beabsichtigtes gerades, nichtverschwindend normiertes Ziel folgt daraus nicht. Die fehlenden Originaldefinitionen aus \S E.11/E.15 werden hier nicht rekonstruiert. Keine Division durch $z$, kein Wechsel zu $F_N$, keine Ersatzformel und keine Konvergenz gegen $\Xi$ wird geliefert. B9, (Z), externe Anwendbarkeit und B10/Kopplung bleiben getrennte offene Pflichten.
+Der frühere Abgleich $\le1.9\times10^{-52}$ bei $\lambda=5,7$,
+$\mathrm{dps}=50$, bleibt ungeprüfter historischer Zahlenbericht.
+Übereinstimmung dieser Samples identifiziert weder das Kriteriumsobjekt
+noch beseitigt sie dessen Paritäts-/Ursprungskonflikt.
+
+
+\subsection{Divergenz des Quotienten und historische Messwerte}
+\label{sec:branch-b-empirics}
+
+\begin{proposition}\label{prop:b7ref}
+Für die gedruckte B7-Funktion $J(z)=(2/\sqrt L)\sin(zL/2)F(z)$ mit $L>0$, $N\ge2$ ist für jedes $\delta>0$
+\[
+ A_\lambda(\delta)=\sup_{x\in\mathbb R,\, J(x)\ne0}
+ \frac{|J(x+i\delta)|}{|J(x)|}=+\infty .
+\]
+\end{proposition}
+\begin{proof}
+Wegen $\Lambda(2)>0$ und $\Lambda(n)\ge0$ sind $F(0)$ und $F(i\delta)$ positiv. Der Nenner ist bei $x\to0$ asymptotisch $\sqrt L F(0)|x|$. Der Zähler strebt gegen $(2/\sqrt L)\sinh(\delta L/2)F(i\delta)>0$.
+\end{proof}
+Auch das bloße Entfernen des Sinus und der Wechsel zum Quotienten zweier Suprema lösen das Problem nicht. Bei festem $0<\delta<1/2$ gilt für die B7-Kosinussumme mit Argument $z\log n/2$
+\[
+ \frac{\sup_x|F(x+i\delta)|}{\sup_x|F(x)|}
+ =\frac{F(i\delta)}{F(0)}
+ \sim\frac{N^{\delta/2}}{2(1+\delta)}.
+\]
+Die Gleichheit folgt aus Positivität und der Dreiecksungleichung. Partielle Summation mit $\sum_{n\le x}\Lambda(n)\sim x$ gibt $F(0)\sim 2\sqrt N$ und für die führende Hälfte des Hyperbelkosinus $N^{(1+\delta)/2}/(1+\delta)$. Die alte Tabelle kann also keine Messung des gedruckten punktweisen Quotienten sein.
+Die ursprünglichen Metadaten nennen $\delta=0.4$, Mac Studio als
+Produzenten, $\mathrm{dps}_{\min}\approx30\lambda$--$50\lambda$ und
+bit-identische Werte bei zwei geprüften Präzisionen für
+$\lambda=11,13,15$. Diese Metadaten bleiben ungeprüfte Historie,
+kein Zertifikat der gedruckten Observable oder eines uniformen Limes.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{r r r r r}
+\toprule
+$\lambda$ & $\sup|\hat\xi_\lambda|_{\mathbb R}$ & $A_{\rm hist}$ & $B_\lambda(0.4)$ & $B_\lambda(0.4)/\lambda^{0.4}$ \\
+\midrule
+ 3 & 0.858 & 1.0033  & 1.151 & 0.74 \\
+ 5 & 0.879 & 1.0037  & 1.340 & 0.70 \\
+ 7 & 0.886 & 1.0038  & 1.505 & 0.69 \\
+ 9 & 0.890 & 1.0039  & 1.649 & 0.68 \\
+11 & 0.890 & 1.0039  & 1.778 & 0.68 \\
+13 & 0.891 & 1.0039  & 1.895 & 0.68 \\
+15 & 0.892 & 1.00394 & 2.003 & 0.68 \\
+\bottomrule
+\end{tabular}
+\caption{Historische Werte bei $\delta=0.4$ (\S E.18). $A_{\rm hist}$ bezeichnet die alte Spalte. Die tatsächliche Messvorschrift ist ungeklärt.}
+\label{tab:route-b-empirics}
+\end{table}
+
+Die endlichen Samples einschließlich der Rücknahme früherer dps=30-Läufe und der berichteten korrigierten Präzisionsspanne bleiben als Historie erhalten. Sie beweisen weder Endlichkeit der gedruckten Observable, lokale Beschränktheit einer holomorphen Familie, eine uniforme Streifenschranke noch einen $\lambda$-Grenzwert. Producer, gemessenes Objekt und Vergleichsnorm sind vor analytischer Deutung genau zu binden. Die zurückgezogenen dps=30-Läufe sind historisch in \S E.16--E.17 und die korrigierten Berichte in \S E.18 der Begleitnotizen~\cite{Geiger2026evendom} lokalisiert; diese ungeprüften Lokatoren liefern keine fehlende Producer-/Objekt-/Normidentifikation.
+
+
+\subsection{Multiplikative kanonische Form}
+\label{sec:canonical-form}
+
+Der historische Streifen-Amplifikationsfit verwendet die getrennte Basislinie
+\begin{equation}\label{eq:A-Xi}
+ A_\Xi(\delta)=
+ \frac{\sup_{x\in\mathbb R}|\Xi(x+i\delta)|}
+      {\sup_{x\in\mathbb R}|\Xi(x)|},
+\end{equation}
+wobei $\Xi(z)=\xi(\tfrac12+iz)$. Dieser Quotient zweier Suprema ist
+nicht das gedruckte Supremum punktweiser Quotienten $A_\lambda$.
+\begin{proposition}\label{prop:xibaseline}
+Für reelles $\delta$,
+\[
+ A_\Xi(\delta)=\frac{\xi(1/2-\delta)}{\xi(1/2)},\qquad
+ \sup_{0\le\delta<1/2}A_\Xi(\delta)=B_\Xi=\frac{\xi(0)}{\xi(1/2)} .
+\]
+Es gilt $A_\Xi(\delta)=1+c_\Xi\delta^2+O(\delta^4)$ mit
+\begin{equation}\label{eq:c-Xi}
+ c_\Xi=\tfrac12(\log\xi)''(1/2)=-\frac12\sum_\rho\frac1{(\rho-\tfrac12)^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+In der positiven Theta-Darstellung aus Teil~I, unten in Abschnitt~\ref{sec:primetheta} ausgeschrieben, ist $|\cos((x+i\delta)u)|\le\cosh(\delta u)$ mit Gleichheit bei $x=0$. Das Integral wächst für $\delta\ge0$. Taylorentwicklung und Symmetrie ergeben die erste Koeffizientenformel. Im Hadamardprodukt vom Geschlecht eins verschwindet beim zweimaligen logarithmischen Differenzieren der lineare Term. Wegen $N(T)=O(T\log T)$ konvergiert die resultierende Summe lokal normal um $1/2$, wo $\xi$ positiv ist. Alle Nullstellen werden mit Vielfachheiten gezählt.
+\end{proof}
+Für eine noch zu identifizierende Größe war folgender Ansatz vorgeschlagen worden.
+\begin{equation}\label{eq:canonical-form}
+  A_{\rm hist}(\lambda,\delta)\ \stackrel{?}{=}\ A_\Xi(\delta)(1+\kappa(\lambda)\delta^2).
+\end{equation}
+Ein gebildeter Rest kann von beiden Parametern abhängen. Die folgende frühere Prognose ist mit den Daten allein nicht beweisbar.
+\begin{equation}\label{eq:kappa-inf}
+  \lim_{\lambda\to\infty}\kappa(\lambda)\ \stackrel{?}{\in}\ [1.6,1.8]\times10^{-3}.
+\end{equation}
+Die ältere Reihe über sechs $\lambda$ nennt für $\lambda=20$ den Wert $1.527\times10^{-3}$. Die spätere Anpassung bei $\lambda=11$ mit $N=137,160,200,220$ berichtet $|\kappa_\infty(11)|\lesssim10^{-4}$. Die beiden Rechnungen betreffen verschiedene Grenzwertfragen.
+
+
+\subsection{B-1. Was die Streifenschranke voraussetzt}
+\label{sec:theorem-b1}
+\begin{definition}\label{def:H-lambda}
+Für eine gesondert definierte, positive und endliche Größe $A$ sei $H(\delta)=\log(A(\delta)/A_\Xi(\delta))$. Der unendliche B7-Quotient ist damit ausgeschlossen.
+\end{definition}
+\begin{remark}\label{thm:B1}
+Gilt $H(\delta)\le K\delta^2$ mit $K\ge0$ auf $[0,1/2]$, so folgt
+\begin{equation}\label{eq:B1-bound}
+ A(\delta)\le B_\Xi e^{K\delta^2}\le B_\Xi e^{K/4}.
+\end{equation}
+Die alte Herleitung verwendete den Kehrwert $\Xi(0)/\Xi(i/2)$ und die falsche Schranke $e^{0.00045}\le1.00045$. Wir verwenden stattdessen den obigen exakten Supremumswert und die folgenden Intervalle.
+\[
+ \begin{split}
+  1.005791795350&< B_\Xi <1.005791795351,\\
+  1.006244503509&< B_\Xi e^{0.0018/4}<1.006244503510 .
+ \end{split}
+\]
+Dazu wertet \texttt{ArbLi.py} aus Teil~I die Potenzreihe von $\xi(1/2+t)$ mit \texttt{python-flint} 0.9.0 bei 512 und 1024 Bit aus. Der konstante Term liefert $B_\Xi$ über $\xi(0)=1/2$. Für die neue Familie unten ist die Anwendung mit $K=0.0018$ möglich.
+\end{remark}
+\subsection{Primzahlen als Stützstellen des Theta-Kerns}
+\label{sec:primetheta}
+Wir ändern nun Frequenzen und Gewichte. An der neuen Familie lässt sich erkennen, warum selbst eine gelungene Approximation mit Streifenkontrolle die Nullstellenfrage offenlassen kann. Die alten Messwerte spielen hier keine Rolle.
+
+Nach der \href{https://arxiv.org/pdf/1801.05914\#page=2}{Darstellung von Rodgers und Tao, (1)--(3)} einschließlich der Fourier-Darstellung vor (3), ist
+\[
+ \frac{\Xi(z)}{\Xi(0)}
+ =\int_0^\infty h(u)\cos(zu)\,du,\qquad
+ h(u)=\frac{4}{\Xi(0)}\sum_{n\ge1}
+ (2\pi^2n^4 e^{9u/2}-3\pi n^2 e^{5u/2})e^{-\pi n^2e^{2u}} .
+\]
+Die Summanden sind positiv auf $u\ge0$. Aus dem ersten Summanden und der summierbaren Majorante für die Verhältnisse der übrigen zum ersten folgt
+\begin{equation}\label{eq:thetasize}
+ h(u)\asymp \exp(9u/2-\pi e^{2u}),\qquad u\ge0 .
+\end{equation}
+Für eine natürliche Zahl $N$ verwenden wir die Primzahlen $\sqrt N<p<N$ mit $p\nmid N$. Setze
+\[
+ u_p=\log(N/p),\qquad w_p=\frac{\log p}{p}h(u_p),\qquad
+ G_N(z)=\frac{\sum_p w_p\cos(u_p z)}{\sum_p w_p}
+\]
+für jedes $N\ge3$ mit nichtleerer Primzahlmenge. Die Definition enthält den Zielkern. Sie ist keine unabhängige Herleitung von $\Xi$ aus Primzahlen.
+
+\begin{theorem}\label{thm:theta-sampling}
+Es gilt $G_N\to\Xi/\Xi(0)$ lokal gleichmäßig in $\mathbb C$. Für jedes feste $K>0$ gilt für hinreichend große $N$ gleichmäßig auf $0\le\delta\le1/2$
+\[
+ \left|\log\frac{\sup_{x\in\mathbb R}|G_N(x+i\delta)|}
+ {A_\Xi(\delta)}\right|\le K\delta^2 .
+\]
+Insbesondere gilt hier die Schranke $1.0063$ für das Supremum.
+\end{theorem}
+\begin{proof}
+Auf jedem festen Intervall $0\le a<b$ liefert der Primzahlsatz durch partielle Summation
+\[
+ \sum_{a\le u_p<b}\frac{\log p}{p}\longrightarrow b-a.
+\]
+Die entfernten Endpunkte und der höchstens eine ausgeschlossene Primteiler ändern den Grenzwert nicht. Wegen $\sum_{p\le x}\log p\ll x$ ist die Masse jedes Einheitsintervalls gleichmäßig beschränkt. Auf $|\Im z|\le H$ hat $h(u)\cos(zu)$ daher einen über die Einheitsintervalle summierbaren Majoranten nach \eqref{eq:thetasize}. Auf jedem kompakten $z$-Bereich folgt die gleichmäßige Konvergenz durch Abschneiden und Approximation auf einem festen $u$-Intervall. Der Nenner strebt gegen eins.
+
+Positivität ergibt $\sup_x |G_N(x+i\delta)|=G_N(i\delta)$ mit Gleichheit bei $x=0$. Der Logarithmus im Satz und seine erste Ableitung verschwinden bei null. Seine zweite Ableitung strebt gleichmäßig gegen null nach lokaler holomorpher Konvergenz, weil $G_N(i\delta)$ und $A_\Xi(\delta)$ mindestens eins sind. Zweifaches Integrieren genügt. Die letzte Behauptung folgt mit $K=0.0018$ aus der obigen Einschließung von $B_\Xi e^{K/4}$.
+\end{proof}
+
+\subsection{Nichtreelle Nullstellen der endlichen Summen}
+Den Abschluss von Nullstellenprojektionen für fastperiodische Funktionen untersuchen \href{https://www.carpathian.cunbm.utcluj.ro/wp-content/uploads/2022_vol_38_2/carpathian_2022_38_2_489_501.pdf\#page=1}{Sepulcre und Vidal (2022)}. Bei Kosinussummen sind die beiden Exponenten eines Paares abhängig. Für diesen Fall verwenden wir eine Umlaufzahl auf dem Phasentorus.
+
+\begin{lemma}\label{lem:torus}
+Sei $g(z)=\sum_{j=1}^d a_j\cos(t_jz)$ mit $a_j>0$ und $0<t_1<\cdots<t_d$ linear unabhängig über $\mathbb Q$. Setze $A_j=a_j\cosh(yt_j)$ für $y>0$. Falls
+\[
+ 2\max_j A_j\le\sum_j A_j ,
+\]
+dann liegen in jedem horizontalen Streifen $|\Im z-y|<\epsilon$, $\epsilon>0$, Nullstellen von $g$ mit beliebig großem Realteil. Genau dann sind alle Nullstellen reell, wenn $a_d\ge\sum_{j<d}a_j$.
+\end{lemma}
+\begin{proof}
+Betrachte auf dem Torus die Funktion
+\[
+ T(\theta)=\sum_j(A_j\cos\theta_j-iB_j\sin\theta_j),
+ \qquad B_j=a_j\sinh(yt_j).
+\]
+Wäre $T$ nullstellenfrei, hätte jeder Koordinatenkreis durch den Ursprung der Winkel bei der angegebenen Schranke Umlaufzahl null um den komplexen Nullpunkt. Tatsächlich hat die entsprechende Ellipse das Zentrum $\sum_{k\ne j} A_k$ und die horizontale Halbachse $A_j$. Im Gleichheitsfall trifft sie bereits null. Der Diagonalkreis hat jedoch Umlaufzahl $-1$, im Widerspruch zur Additivität auf der Fundamentalgruppe. Somit gibt es $\theta$ mit $T(\theta)=0$.
+
+Nach Kronecker gibt es $x_m\to+\infty$ mit $t_j x_m\to\theta_j$ modulo $2\pi$ für alle $j$. Damit strebt $g(z+x_m)$ lokal gleichmäßig gegen $\sum a_j\cos(t_jz+\theta_j)$. Diese Funktion verschwindet bei $iy$ und ist wegen der verschiedenen Frequenzen nicht identisch null. Hurwitz liefert die Nullstellen im Streifen.
+
+Ist $a_d<\sum_{j<d}a_j$, so gilt bei einer positiven Höhe $A_d=\sum_{j<d}A_j$, da jedes Verhältnis $A_j/A_d$ strikt gegen null fällt. Hier greift der erste Teil. Andernfalls gilt für alle $y>0$ schon $A_d>\sum_{j<d}A_j$. Im Koordinatensystem $(\Re/A_d,\Im/B_d)$ hat der letzte Summand Norm eins und jeder andere Norm höchstens $A_j/A_d$, denn $B_j/B_d\le A_j/A_d$. Das schließt jede Nullstelle oberhalb und durch Konjugation auch unterhalb der Achse aus.
+\end{proof}
+
+\begin{theorem}[Höhen aus Primzahllücken]\label{thm:heights}
+Für jedes feste $0<\alpha<38/59$ gilt für alle hinreichend großen $N$
+\[
+ (0,N^\alpha]\subset
+ \overline{\{\Im z:G_N(z)=0,\ \Re z>R\}}\qquad(R>0).
+\]
+Unter Verwendung von RH kann man $N^\alpha$ durch $N^{2/3}/(\log N)^2$ ersetzen. Der Abschluss ist für jedes einzelne $N$ zu bilden.
+\end{theorem}
+\begin{proof}
+Die $u_p$ sind rational unabhängig. Aus einem ganzzahligen Produkt $\prod (N/p)^{m_p}=1$ folgt $m_p=0$ durch die $p$-Bewertung, da $p\nmid N$. Wir prüfen die Hypothese von Lemma~\ref{lem:torus}. Mit $v=y+11/2$ gilt gleichmäßig
+\[
+ w_p\cosh(yu_p)\asymp \frac{\log N}N\exp(f_v(u_p)),\qquad
+ f_v(u)=vu-\pi e^{2u}.
+\]
+Das Maximum auf $[0,\infty)$ wird bei $u_*=\max(0,\frac12\log(v/(2\pi)))$ angenommen. Für $X=Ne^{-u_*}\asymp N/\sqrt v$ betrachte
+\[
+ X e^{-1/\sqrt v}<p<X .
+\]
+Auf diesem Intervall ist $f_v(u_p)\ge f_v(u_*)-O(1)$ nach Taylor, da $|f_v''|=O(v)$ auf dem entsprechenden $u$-Intervall und am Randmaximum $|f_v'(0)|=O(1)$. Das Primzahlintervall liegt für die angegebenen Höhen oberhalb $\sqrt N$. Seine Länge ist vergleichbar mit $X/\sqrt v$. Es genügt, dass die Anzahl seiner Primzahlen gleichmäßig gegen unendlich wächst. Jeder dieser Summanden ist bis auf einen festen Faktor so groß wie der maximal mögliche, und höchstens ein Primteiler von $N$ entfällt.
+
+Eine Lückenschranke $O(X^\vartheta)$ in dieser Größenordnung genügt, sobald
+\[
+ \frac{X^{1-\vartheta}}{\sqrt v}
+ \asymp N^{1-\vartheta} v^{-(2-\vartheta)/2}\longrightarrow\infty .
+\]
+Mit $\vartheta=21/40$ aus \href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf\#page=1}{Baker, Harman und Pintz, Satz~1}, ist die Grenze $2(1-\vartheta)/(2-\vartheta)=38/59$. Unter RH gibt \href{https://arxiv.org/pdf/1708.04122\#page=5}{Carneiro, Milinovich und Soundararajan, Satz~5}, die Lückenschranke $O(\sqrt X\log X)$. Der Quotient aus Intervalllänge und dieser Schranke ist dann
+$\gg\sqrt N/(v^{3/4}\log N)\gg\sqrt{\log N}$.
+Im Inneren lassen sich daher $m$ disjunkte Teilintervalle von jeweils mehr als der garantierten Lückenlänge wählen, im ersten Fall $m\gg N^{(38-59\alpha)/80}$ und im zweiten $m\gg\sqrt{\log N}$. Jedes enthält eine Primzahl. Nach Ausschluss höchstens eines Primteilers bleibt für $A_p=w_p\cosh(yu_p)$ die Schranke $\max_p A_p/\sum_p A_p\ll 1/(m-1)$. Somit gilt die Voraussetzung des Toruslemmas ab einem von $y$ und $R$ unabhängigen $N_0$. Für jedes solche feste $N$ folgt die Aussage über den Abschluss.
+\end{proof}
+
+Die zweite Höhenschranke nutzt RH nur als Eingabe, etwa über die Spezialisierung der externen ERH auf $\mathbb Q$. Der erste Bereich ist davon unabhängig. Die gleichmäßige Konvergenz auf kompakten Mengen kontrolliert diese weit entfernten Nullstellen nicht. Ein Ansatz über \emph{alle} Nullstellen jeder endlichen Summe scheitert. Für eine Übertragung durch Hurwitz würde ein lokaler Ausschluss auf einer Ausschöpfung außerhalb der reellen Achse genügen. Er ist hier nicht bewiesen.
+
+\subsection{Wann wird ein Höhenfenster getroffen?}
+\label{sec:returns}
+Die Existenz ferner Nullstellen sagt zunächst wenig über die dazwischenliegenden Abstände. Nahe der reellen Achse ist das Quadrat der Höhe die passende Variable.
+
+\begin{theorem}\label{thm:returns}
+Setze $A_j=a_j\cosh(yt_j)$ für $a_j=w_{p_j}$ und $t_j=u_{p_j}$. Seien $N$ und $H>0$ so gewählt, dass für die $d$ Summanden von $G_N$ die strikte Ungleichung $2\max A_j<\sum A_j$ auf $[0,H]$ gilt. Dies gilt in beiden Bereichen von Satz~\ref{thm:heights} unter den jeweiligen Annahmen für hinreichend große $N$, da dieselbe Abschätzung bei null gilt. Sei
+\[
+ 0\le y\le H,\quad 0<\delta<\min(1,H),\quad \eta=\delta(y+\delta).
+\]
+Jedes reelle Intervall der Länge $\exp(C/\eta)$ enthält den Realteil einer einfachen Nullstelle $z$ mit $\Im z>0$ und $|\Im z-y|<\delta$. Mit dem externen Unterraumsatz für Kurvenperioden genügt für jedes $\epsilon>0$ schon die Länge
+\[
+ C_\epsilon\,\eta^{-(d-1+\epsilon)} .
+\]
+Die positiven Konstanten dürfen von $N,H$ abhängen. Die Schranke mit Exponent $d-1+\epsilon$ ist hier nicht effektiv. Klassische Logarithmenschranken liefern dieselbe Aussage mit Exponent $\nu_N=2\cdot30^{d+3}d^{9/2}(\log N)^d$ und einer anderen Konstanten.
+\end{theorem}
+\begin{proof}
+\textit{Reguläre Phasen.} Schreibe $t_j=u_{p_j}$ und $a_j=w_{p_j}$ und lasse die Normierung weg. Für feste Höhe $y$ setze
+\[
+ F_\theta(z)=\sum_j a_j\cos(\theta_j+t_jz),\qquad
+ T_y(\theta)=\sum_j (A_j\cos\theta_j-iD_j\sin\theta_j),
+\]
+wobei $D_j=a_j\sinh(yt_j)/y$ und $D_j=a_j t_j$ bei $y=0$. Das Verhältnis $D_j/A_j$ ist strikt wachsend in $t_j$.
+
+Nur endlich viele Phasennullstellen von $T_y$ können reellen Differentialrang kleiner als zwei haben. Denn dort sind alle Ellipsentangenten parallel. Für eine gemeinsame Einheitsnormale $(\cos\varphi,\sin\varphi)$ liefert die Projektion der Summanden
+\[
+ \sum_j \epsilon_j A_j\sqrt{1-\big(1-(D_j/A_j)^2\big)\sin^2\varphi}=0,\qquad
+ \epsilon_j\in\{-1,1\}.
+\]
+Für jedes Vorzeichenmuster ist die linke Seite reell analytisch und nicht identisch null. Sonst ergäben die Potenzen $0,\ldots,d-1$ in der Entwicklung nach $\sin^2\varphi$ ein Vandermonde-System mit nichttrivialem Kern. Normale und Vorzeichen legen die Berührpunkte fest.
+
+Es muss auch eine reguläre Nullstelle geben. Andernfalls wäre die Nullstellenmenge endlich. Wegen der strikten Ungleichung ist $d\ge3$. Der Diagonalweg von $0$ nach $2\pi(1,\ldots,1)$ und der Polygonzug längs der Koordinaten haben unter $T_y$ Umlaufzahlen $-1$ und $0$ und treffen null nicht. Man kann die stückweise lineare Homotopie zwischen diesen Wegen mit festen Endpunkten als endliche Dreiecksfläche wählen. Eine beliebig kleine gemeinsame Verschiebung der Fläche verfehlt nach Projektion auf den Torus die endlich vielen Punkte, da jede Dreiecksfläche in Dimension $d\ge3$ Maß null hat. Die beiden Umlaufzahlen ändern sich bei hinreichend kleiner Verschiebung nicht. Dies ist ein Widerspruch.
+
+An mindestens einer regulären Nullstelle ist der konstante Vektor $t=(t_j)$ nicht tangential an die Nullstellenmannigfaltigkeit. Sonst verliefe durch jeden ihrer Punkte ein kurzes Stück des geraden Flusses in ihr. Schon der Realteil $\sum_j A_j\cos(\theta_j+t_j x)$ kann wegen der verschiedenen positiven Frequenzen auf keinem Intervall verschwinden.
+
+\textit{Verschiebung der Höhe.} Löse bei solcher Phase nach den reellen Variablen $x,v$ auf, ausgehend von $(0,y^2)$, mit
+\[
+ \left(\Re F_\theta(x+i\sqrt v),\
+       \Im F_\theta(x+i\sqrt v)/\sqrt v\right)=(0,0).
+\]
+Beide Komponenten sind durch ihre Reihen auch bei $v=0$ reell analytisch fortgesetzt. Bei $y>0$ ist die Jacobi-Determinante $|F_\theta'(iy)|^2/(2y^2)$, bei null ist sie $F_\theta''(0)^2/2$, da $F_\theta(0)=F_\theta'(0)=0$. Beide sind im jeweiligen Fall positiv nach der Nichttangentialität. Für den Randfall ist die Ableitung von $T_0$ in Richtung $t$ gerade $+iF_\theta''(0)$ an der Nullstelle.
+
+Der Satz über implizite Funktionen liefert wegen des vollen Phasenrangs auch passende Phasen für benachbarte Sollhöhen, indem zwei Winkel bei festem $x=0$ variiert werden. Auf einer endlichen Überdeckung des kompakten Höhenintervalls können wir daher die Radien der Phasenumgebungen von unten und die Ableitungen der Lösungen $(x,v)$ von oben gleichmäßig beschränken. Die Determinante bleibt von null getrennt. Wähle die Sollhöhe $b=\max(y,\delta/2)$. Eine Phasenabweichung bis $c\eta$ für hinreichend kleines $c>0$ ergibt
+\[
+ |x|<1,\qquad |v-b^2|<\delta b/8 .
+\]
+Hier ist $\eta\le3\delta b$. Somit ist $v>0$, $|\sqrt v-y|<\delta$ und die Nullstelle einfach.
+
+\textit{Zeit bis zur Phase.} Der Fluss $\theta=st$ liefert $F_{st}(z)=F_0(z+s)$. Nach \href{https://arxiv.org/pdf/1506.06469\#page=2}{Bounemoura, Satz~1}, reicht für die Annäherung an jede Phase bis $c\eta$ von jedem Startpunkt aus eine Zeit von höchstens
+\[
+ C_1\max_{0<\|k\|_\infty\le C_2/\eta}|k\cdot t|^{-1},\qquad k\in\mathbb Z^d.
+\]
+Eine Normierung von $t$ und die Periode $2\pi$ gehen in die Konstanten ein. Für größere Toleranzen verwenden wir einen festen kleinen Radius. An beiden Intervallenden wird eine Längeneinheit für $x$ reserviert. Der Logarithmus einer von eins verschiedenen positiven rationalen Zahl mit Zähler und Nenner höchstens $N^{d\|k\|_\infty}$ hat Betrag mindestens $N^{-d\|k\|_\infty}$. Das gibt die erste Schranke.
+
+Klassisch wenden wir die \href{https://hrcak.srce.hr/file/377107\#page=3}{Abschätzung von Matveev bei Alahmadi et al., Satz~2.1}, auf $\exp(k\cdot t)-1$ an. Dazu nehmen wir die positiven rationalen Zahlen $N/p_j$ mit nichtverschwindendem Exponenten, Körpergrad eins, $B=\|k\|_\infty$ und sämtliche Höhenparameter gleich $\log N>1$. Das Produkt ist wegen der Primvaluationen von eins verschieden. Es folgt
+$\log|\exp(k\cdot t)-1|>-\nu_N(1+\log B)$.
+Wegen $|e^u-1|\le e|u|$ für reelles $|u|\le1$ erhalten wir $|k\cdot t|\gg_N B^{-\nu_N}$.
+
+Für den Exponenten $d-1+\epsilon$ verwenden wir \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodSubspace.lean\#L84-L94}{Familie 382, \texttt{integer\_subspace}} mit leerer Menge endlicher Stellen, gemäß dem \href{https://math.mit.edu/~drew/leopoldt/\#CurvePeriodSubspace}{Prüfbericht zu \texttt{CurvePeriodSubspace}}. Die verlinkte Datei legt die Aussage fest. Für den Beweis siehe den \href{https://math.mit.edu/~drew/leopoldt/logs/CurvePeriodSubspace.olean-compare.log}{Vergleich mit der getrennten Lösung}. Die Logarithmen sind Kurvenperioden durch Integration von $du/u$ auf der multiplikativen Gruppe zwischen positiven rationalen Endpunkten. Für rational unabhängige reelle Elemente des Kurvenperiodenkörpers $\tau_1,\ldots,\tau_m$ folgt
+\[
+ |k\cdot\tau|\gg_{\tau,\epsilon}\|k\|_\infty^{-(m-1+\epsilon)}
+ \quad(0\ne k\in\mathbb Z^m).
+\]
+Im Fall $m=1$ ist das direkt. Sonst ergänze die Form $k\cdot\tau$ mit $m-1$ Koordinatenformen. Bei Verletzung der Schranke mit Konstante eins liegt das Produkt der Beträge unter $\|k\|_\infty^{-\epsilon}$. Der Unterraumsatz liefert endlich viele echte rationale Unterräume. Auf jedem Unterraum positiven Ranges verwendet man eine Basis seines ganzzahligen Gitters. Die eingeschränkten Koeffizienten sind weiterhin rational unabhängig und gehören diesem Körper an, die Normen vergleichbar. Induktion beendet den Beweis. Mit $\tau=t$ folgt die Behauptung.
+\end{proof}
+
+\subsection{Eine gemeinsame Schranke für algebraische Nullstellen}
+\label{sec:trans}
+Ein zweites Resultat aus Familie 382 betrifft die Frage, \emph{welche} Zahlen als Nullstellen auftreten können. Wir verwenden den \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/Schanuel.lean\#L35-L42}{komplexen Satz von Schanuel} genau in der \href{https://math.mit.edu/~drew/schanuel/\#Schanuel}{extern geprüften Form}. Für $m$ über $\mathbb Q$ linear unabhängige komplexe Zahlen haben diese Zahlen zusammen mit ihren Exponentialwerten Transzendenzgrad mindestens $m$ über $\mathbb Q$. Die folgenden Ableitungen sind eigene Argumente. Sie gehören nicht zum Umfang der externen Lean-Prüfung.
+
+\begin{theorem}\label{thm:algebraic}
+Unter der angegebenen Schanuel-Voraussetzung sind alle nichtreellen Nullstellen sämtlicher $G_N$ transzendent. Unter allen Indizes $N\ge3$ mit nichtleerer Primzahlmenge zusammen hat höchstens ein $G_N$ überhaupt algebraische Nullstellen. Bei diesem Index bilden sie höchstens ein einfaches reelles Paar $\pm x$.
+\end{theorem}
+
+Zum Vergleich behandelt \href{https://arxiv.org/abs/0910.2989}{Shkop} die Endlichkeit algebraischer Lösungen für Exponentialpolynome über algebraischen Zahlen. \href{https://arxiv.org/abs/2612.14963}{Yao} untersucht gemeinsame Nullstellen teilerfremder Exponentialpolynome. Hier enthalten schon die Koeffizienten Logarithmen und Theta-Werte. Die Schranke für die ganze Familie beruht darauf, dass nach Abzug der Logarithmen nur ein gemeinsamer Parameter nötig ist.
+
+\begin{lemma}\label{lem:theta-parameter}
+Für $f(s)=\sum_{n\in\mathbb Z} e^{-\pi n^2s}$, $L(s)=\lambda(is)$ mit der Modulfunktion $\lambda$ und $\kappa=L'(1)^2$ gilt
+\[
+ \frac{\Xi(0)h(\log r)}{4\sqrt r\, f(1)}
+       \in\overline{\mathbb Q}+\kappa\overline{\mathbb Q}
+       \qquad(r>1\text{ rational}).
+\]
+\end{lemma}
+\begin{proof}
+Setze $U(u)=2K(\sqrt u)/\pi$, mit dem vollständigen elliptischen Integral erster Art. Die \href{https://dlmf.nist.gov/22.2}{Jacobi-Formeln (22.2.1--2)} und \href{https://dlmf.nist.gov/19.5\#E1}{die hypergeometrische Reihe (19.5.1)} liefern
+\[
+ f(s)^2=U(L(s)),\qquad s=\frac{U(1-L(s))}{U(L(s))},\qquad
+ u(1-u)U''+(1-2u)U'-U/4=0 .
+\]
+Die beiden Lösungen $U(u),U(1-u)$ sind unabhängig, da ihr Quotient variiert. Ihr Wronskian ist ein von null verschiedenes konstantes Vielfaches von $1/(u(1-u))$. Also $L'=C L(1-L) f^4$ mit $C\ne0$. Durch Vertauschen der Lösungen folgen $L(1/s)=1-L(s)$ und $f(1/s)=\sqrt s f(s)$. Für $\alpha=L'(1)$ gilt daher
+\[
+ L(1)=1/2,\quad L''(1)=-\alpha,\quad
+ \frac{f'(1)}{f(1)}=-\frac14,\quad
+ \frac{f''(1)}{f(1)}=\frac{\alpha^2}{2}+\frac3{16}.
+\]
+Für die letzte Gleichung differenziert man $f^2=U(L)$ zweimal und setzt $U''(1/2)=U(1/2)$ ein.
+
+Für $t=r^2$ schreibe lokal $L(ts)=H_t(L(s))$ und $f(ts)/f(s)=R_t(L(s))$. Der Keim $H_t$ ist algebraisch über $\overline{\mathbb Q}(u)$. Tatsächlich ist $j$ eine nichtkonstante rationale Funktion von $\lambda$ über $\mathbb Q$, nach \href{https://dlmf.nist.gov/23.19\#E2}{(23.19.2)} $(j=1728J)$. Für $t=a/b$ verbindet man $j(is)$ und $j(its)$ über $j(is/b)$ mit den klassischen \href{https://math.mit.edu/classes/18.783/2023/LectureNotes20.pdf\#page=2}{Modulgleichungen für ganzzahlige Multiplikatoren}. Aus der Ableitung von $L$ folgt
+\[
+ R_t(u)^4=\frac{H_t'(u)\,u(1-u)}{t H_t(u)(1-H_t(u))}.
+\]
+Also ist auch $R_t$ algebraisch. Beide Funktionen sind bei $1/2$ analytisch, weil $L'(1)\ne0$. Ihre Taylor-Koeffizienten sind algebraisch. Das folgt auch rekursiv, indem man bekannte Terme von einem algebraischen Keim abzieht, durch die passende Potenz von $u-1/2$ teilt und nach Entfernen gemeinsamer Faktoren die Polynomgleichung bei $1/2$ auswertet.
+
+Die linke Seite des Lemmas ist $[t^2 f''(t)+3t f'(t)/2]/f(1)$. Differenziert man $f(ts)=f(s)R_t(L(s))$ bei $s=1$, so heben sich die Terme in $R_t'$ weg. Übrig bleibt
+\[
+ \kappa\left(R_t''(1/2)+\tfrac12 R_t(1/2)\right)-\tfrac3{16}R_t(1/2).
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:laurent}
+Sei $k$ ein algebraisch abgeschlossener Teilkörper von $\mathbb C$. Sind $v_1,\ldots,v_d\in\mathbb Z^m$ rational unabhängig, $a_j\in k$ positiv und $b_j\in k^\times$, so ist
+\[
+ \sum_j a_j(b_jX^{v_j}+b_j^{-1}X^{-v_j})
+\]
+im Laurent-Ring über $k$ irreduzibel für $d\ge3$, ebenso für $d=2$ mit $a_1\ne a_2$.
+\end{lemma}
+\begin{proof}
+Ergänze die $v_j$ zu einer rationalen Basis und teile deren Vektoren durch einen gemeinsamen Nenner $M\ge1$, so dass das entstehende Gitter $\mathbb Z^m$ enthält. Nichteinheiten bleiben Nichteinheiten, da verschiedene Monome verschieden bleiben. In den neuen Variablen werden aus den $X^{v_j}$ die Potenzen $X_j^M$. Skalierung entfernt die $b_j$. Setze über dem rationalen Funktionenkörper $E=k(X_2,\ldots,X_m)$
+\[
+ A=\sum_{j=2}^d(a_j/a_1)(X_j^M+X_j^{-M}).
+\]
+Als Funktionen von $X_2$ haben $A\pm2$ nur einfache Nullstellen über dem algebraischen Abschluss des restlichen Koeffizientenkörpers. Die Diskriminanten der beiden quadratischen Gleichungen in $X_2^M$ verschwinden nicht, wegen $X_3$ oder im Zweierfall wegen $a_1\ne a_2$. Die Wurzeln sind weder null noch unendlich. Somit ist $U^2+AU+1$ irreduzibel über $E$.
+
+Sei $U$ eine Wurzel, $V^M=U$. Über $E(U)$ ist die Erweiterung durch $V$ galoissch mit Gruppe in den $M$-ten Einheitswurzeln. Hätte sie Grad $k_0<M$, so wäre $W=V^{k_0}\in E(U)$ und $W^\ell=U$ für $\ell=M/k_0\ge2$. Für die quadratische Konjugation $\sigma$ gilt $\zeta=W\sigma W$ mit $\zeta^\ell=1$. Dann ist $B=W+\zeta/W\in E$ und
+\[
+ -A=D_\ell(B),\qquad D_\ell(w+\zeta/w)=w^\ell+(\zeta/w)^\ell .
+\]
+Das Polynom rechts in der Variablen $w+\zeta/w$ ergibt sich aus der Rekursion $D_0=2$, $D_1(X)=X$, $D_j=XD_{j-1}-\zeta D_{j-2}$. Wähle $w^{2\ell}=1$ mit $w^2\ne\zeta$. Dort ist die Ableitung der rechten Seite nach $w$ null, die der inneren Variablen ungleich null. Somit hat $D_\ell$ einen kritischen Wert $\pm2$. Die nichtkonstante rationale Funktion $B$ von $X_2$ trifft den zugehörigen kritischen Punkt auf der projektiven Geraden. Dort hätte $A-2$ oder $A+2$ eine mehrfache Nullstelle. Dieser Widerspruch liefert Grad $2M$ über $E$. Damit ist $X_1^{2M}+AX_1^M+1$ irreduzibel. Der Leitkoeffizient eins erlaubt die Rückkehr zum Laurent-Ring.
+\end{proof}
+
+\begin{proof}[Beweis von Satz~\ref{thm:algebraic}]
+Betrachte eine oder zwei algebraische Nullstellen, auch zu verschiedenen Indizes. Positivität schließt die imaginäre Achse aus. Durch Geradheit wählen wir $\Re z>0$. Sei $L_0$ der rationale Spann der Logarithmen aller hierbei beteiligten Primzahlen, einschließlich der Teiler der Indizes. Die Primlogarithmen sind rational unabhängig und nach Schanuel algebraisch unabhängig. Sei $B$ der von ihnen über $\overline{\mathbb Q}$ erzeugte Körper, $k$ der algebraische Abschluss von $B(\kappa)$ in $\mathbb C$. Nach Lemma~\ref{lem:theta-parameter} liegen alle Gewichte nach gemeinsamer Skalierung in $k$.
+
+Bilde in $\mathbb C/L_0$ die additive Gruppe, die von den Klassen der Exponenten $\beta=iz\log(N/p)$ für die gewählten Nullstellen erzeugt wird. Diese Gruppe ist endlich erzeugt und torsionsfrei. Für Vertreter $\gamma_1,\ldots,\gamma_m$ einer ganzzahligen Basis schreibe
+\[
+ \beta=v\cdot\gamma+l,\qquad v\in\mathbb Z^m,\quad l\in L_0 .
+\]
+Die $\gamma_j$ sind ganzzahlige Kombinationen der Exponenten bis auf Elemente von $L_0$. Sie liegen daher in $B$ und sind zusammen mit den Primlogarithmen rational unabhängig. Da die Exponentialwerte der Primlogarithmen algebraisch sind, liefert Schanuel
+\[
+ \operatorname{trdeg}_B B(e^{\gamma_1},\ldots,e^{\gamma_m})=m .
+\]
+Über $k$ bleiben mindestens $m-1$ Freiheitsgrade. Der Kern der Auswertung $X_j\mapsto e^{\gamma_j}$ im Laurent-Ring über $k$ ist also ein Primideal der Höhe höchstens eins. Ist es nicht null, so wird es von einem irreduziblen Element erzeugt.
+
+Für jeden einzelnen Nullstellenansatz sind die zugehörigen $v$ rational unabhängig. Man nehme Imaginärteile und verwende $\Re z>0$ sowie die Primvaluationen. Die Koeffizienten $b=e^l$ sind positiv algebraisch. Bei nur einem Summanden oder zwei gleich gewichteten Summanden ergäbe Division durch das gemeinsame Gewicht eine nichttriviale Relation über $B$. Das ist ausgeschlossen. Sonst liefert jede Nullstelle ein irreduzibles Polynom nach Lemma~\ref{lem:laurent}. Zwei solche Polynome müssen assoziiert sein.
+
+Die symmetrischen endlichen Träger haben Zentrum null. Eine monomiale Verschiebung entfällt also. Einander entsprechende Vektoren haben dasselbe Vorzeichen, weil die Imaginärteile der positiven Exponenten positiv sind. Für eine zweite Nullstelle $w$ zum Index $M$ folgt
+\[
+ \Re z\log(N/p)=\Re w\log(M/q).
+\]
+Da die Realteile algebraisch sind, stimmen die Primvaluationsvektoren bis auf einen positiven Faktor überein. Jeder hat genau einen negativen Eintrag $-1$. Damit sind $p=q$, der Faktor eins und $N=M$. Durch Vergleich des Koeffizientenverhältnisses bei $v,-v$ folgt $e^{2l}=e^{2l'}$, also $l=l'$ und $z=w$. Konjugation zeigt, dass diese einzige mögliche Nullstelle in der rechten Halbebene reell ist.
+
+Bei einer mehrfachen Nullstelle läge auch das Ableitungspolynom im Kern. Es hat dieselben Exponenten. Die Breite des Trägers in jeder Koordinatenrichtung addiert sich bei Multiplikation, also wäre der Quotient ein Monom und wegen des Zentrums konstant. Die Faktoren $\pm i\log(N/p)$ der Ableitung widersprechen dem.
+\end{proof}
+
+Die eine mögliche Ausnahme bleibt offen. Der Beweis überträgt keine algebraische Eigenschaft der Nullstellen auf den Grenzwert $\Xi$.
+
+
+
+% =============================================================================
+\section{Branch Z: CCM-Mikrocluster-Programm}
+\label{sec:branch-z}
+% =============================================================================
+
+Branch Z ist ein unvollständiges MS2-Programm, keine bewiesene Drei-Input-Reduktion. Die benannten Inputs sind C2ca.1 Skalare säkulare Auslöschung, C2ca.2 Projizierte Poisson-Quasimode und C2ca.5 Koerzives Komplement; historisches Ziel ist $k_\lambda\approx\xi_\lambda$. Die unabhängige Außengap-Hypothese $g_*\ge g_0$ bleibt offen; weder Beweis noch vollständige Einbettung in C2ca.5 wird behauptet. Endliche selbstadjungierte Galerkin-Matrix, Hilbertraum, vorgegebenes Spektralfenster, Residuum, normierter Vergleichsvektor, Phase und sämtliche $(\lambda,N)$-Quantoren sind festzulegen. Eine gesonderte H-Spektrallücken-/Fixed-Waterline- oder Collar-Annahme bleibt ausdrücklich bestehen, bis sie unabhängig bewiesen oder vollständig in C2ca.5 eingebettet ist. Uniforme Trunkierungs-, Rand- und Leckagekontrolle, Identifikation des gewählten Raums mit dem Ziel, $N\to\infty$- und $\lambda\to\infty$-Übergang, gewichteter Fouriertransfer und alle externen/Hurwitz-Voraussetzungen sind zusätzliche Gates. Branch-B- und Branch-Z-Zeilenlabels sind getrennte lokale Labels, keine austauschbaren Sätze.
+
+\subsection{Historische vorgeschlagene bedingte Reduktionskette (B1--B11, CCM-Branch; offene Prüfkette)}
+\label{sec:branch-z-chain}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.088\linewidth}Y{.367\linewidth}Y{.24\linewidth}Y{.252\linewidth}@{}}\toprule
+\textbf{Schritt} & \textbf{Aussage (CCM-Branch-Lesart)} & \textbf{Status} & \textbf{Quelle} \\\midrule
+B1 & Berichteter Rang-eins-W02$_{\rm even}$-Befund bei $(3,30)$; $\tilde C=4.864$, Nullraumdimension $30$ & endlicher Bericht, kein uniformer Satz & historischer Lauf 2026 (Projektskript; keine öffentliche Fundstelle angegeben) \\
+B2 & Berichteter PHP-/Cluster-Spektralabgleich $10^{-14}$ & endlicher Zahlenvergleich & historischer Lauf 2026 (Projektprotokoll; keine öffentliche Fundstelle angegeben) \\
+B3 & Berichtetes $F(\gamma)\approx0$, $10^{-14}$ bis $10^{-17}$ & endliche Diagnostik, keine Nullstellenidentität & historischer Lauf 2026 (Projektprotokoll; keine öffentliche Fundstelle angegeben) \\
+B4 & Berichtete fünfzehnstellige Pol-/Null-Auslöschung & endliche Diagnostik, kein Grenzbeweis & historischer Lauf 2026 (Projektprotokoll; keine öffentliche Fundstelle angegeben) \\
+B5 & Berichtete Überlappungen $10^{-21}$ bis $10^{-10}$ & endliche Diagnostik, kein exakter Orthogonalitätssatz & historischer Lauf 2026 (Projektprotokoll; keine öffentliche Fundstelle angegeben) \\
+B6 & Berichtete abgetastete $10^{13}$-Separation & endliche Samples, kein Ausschluss aller übrigen Nullstellen & historischer Lauf 2026 (Projektprotokoll; keine öffentliche Fundstelle angegeben) \\
+B7 & Berichteter Relativpositivitätstrend & kein uniformer $\lambda$-Zerfall bewiesen & historischer Lauf 2026 (Projektprotokoll; keine öffentliche Fundstelle angegeben) \\
+B8 & Berichtetes Verhalten bei festem $N$ nahe $-2.36$ & endliche Daten, keine bewiesene Asymptote & historischer Lauf 2026 (Projektprotokoll; keine öffentliche Fundstelle angegeben) \\
+B9 & Berichtete $N$-Studie & kein Galerkin-/$\lambda$-Limes; keine aktuelle Jobbehauptung & historischer Lauf 2026 (Projektprotokoll; keine öffentliche Fundstelle angegeben) \\
+B10 & Resolventenidentität $F(\gamma)=\beta[\alpha(\gamma)-R(\gamma,w)]$; berichteter endlicher $10^{-13}$-Check & festes endliches Modell; Resolventen/Nenner müssen existieren; kein MS2-Abschluss & historischer Lauf 2026 (Projektskript; keine öffentliche Fundstelle angegeben) \\
+B11 & Historisches beabsichtigtes MS2-Ziel $k_\lambda\approx\xi_\lambda$ mit C2ca.1/.2/.5, unabhängiger $g_*\ge g_0$-Annahme und den Voraussetzungen in \Cref{sec:branch-z} & offenes Programm, Zielidentifikation und Limites unbewiesen & \cite{Geiger2026zookeeper}, C2ca-Kette \\
+\bottomrule\end{tabular}}
+\end{center}
+
+
+\subsection{Die drei C2ca-Eingaben}
+\label{sec:c2ca-inputs}
+
+C2ca.1 Skalare säkulare Auslöschung, C2ca.2 Projizierte Poisson-Quasimode und C2ca.5 Koerzives Komplement sind benannte Pflichten, kein abgeschlossener MS2-Satz. Berichtete endliche säkulare und Transferidentitäten einschließlich $h=(1/n)P_0\Pi(E+B)$ bleiben unter ihren tatsächlichen algebraischen Voraussetzungen und mit nichtverschwindenden Nennern erhalten. Der historische Bericht 2026-06 beschreibt zusätzlich $|\mu/\alpha|\approx(4.1\to4.9)\times10^{-7}$ als mit $\lambda$ mild steigend; dies bleibt ungeprüfter endlicher Bericht, kein zertifizierter Galerkin-Limes oder Zerfall. Die Samples $|\mu/\alpha|\approx4$--$5\times10^{-7}$ bei $\lambda=3,5,7,9$, $N\le80$, Drift höchstens $6\%$, sowie $p_\lambda\approx2$--$3\times10^{-6}$ bleiben ungeprüfte endliche Berichte: Kleinheit und endliche Präzisionsstabilität beweisen weder $s_\lambda\to0$ noch einen Galerkin-Limes.
+Erhalten bleibt die historisch als C2cf.1 Fixed-Waterline Quasimode Projection (Fixed-Waterline-Quasimodenprojektion) bezeichnete endliche Spektralprojektorabschätzung: Für eine selbstadjungierte Matrix, ein festgelegtes Spektralfenster und einen Vektor mit kontrolliertem Residuum und Komplement-Spektralabstand ist $\|(I-P_{\lambda,g_0})k\|\le R_0/g_0$ ein bedingter endlicher Hilfsschritt. Fenster, Zentrum, Normierung und Bezug des Residuums auf dieselbe Matrix müssen vor Anwendung explizit sein. Er liefert Raumnähe, nicht die benötigte Richtung im Cluster oder Nähe zum MS2-Ziel. Cauchy-Interlacing liefert die unabhängige Außengap-Annahme nicht. Kohärente Phase/Norm, Ziel-Projektor-Identifikation, Leckage-/Randkontrolle und uniforme Zweiparameterlimites bleiben offen.
+
+
+\subsection{Empirische Konvergenz und der effektive Mikrocluster}
+\label{sec:branch-z-empirics}
+
+Die historische masseselektierte Diagnostik lautet
+\[
+ g_{\rm eff}(\varepsilon)=u_{J_\varepsilon+1}-u_0,\qquad
+ J_\varepsilon=\min\{J:M(J)\ge1-\varepsilon\}.
+\]
+Berichtet werden $g_{\rm eff}(10^{-12})\approx5$--$6$,
+$R_0/g_{\rm eff}\approx5\times10^{-7}$ und eine frühere instabile
+Festtoleranzwahl mit Schnitt in den Cluster. Das sind ungeprüfte
+endliche Beobachtungen, keine bewiesene $\lambda$-unabhängige
+makroskopische Lücke. Selektion nach Masse des geprüften Vektors
+liefert keinen unabhängigen äußeren Komplementabstand. Interne
+Aufspaltung und Außengap sind verschiedene Größen. Der Verweis auf
+Zookeeper C2by/C2bz \cite{Geiger2026zookeeper} bleibt Quellenpointer,
+kein MS2-, Uniformitäts- oder Galerkin-Grenzbeweis.
+
+
+\subsection[Determinanten-Kanal: Zero-Counting und Normierung]{Der Determinanten-Kanal: Zero-Counting-Reformulierung und
+Normalisierungs-Buchhaltung}
+\label{sec:det-channel}
+
+Der Determinantenkanal untersucht die getrennte rationale CCM-Funktion
+\[
+ F_N(z)=\sum_{j=-N}^{N}\frac{\xi_j}{z-p_j},\qquad
+ p_j=\frac{2\pi j}{\log c}.
+\]
+Hier bezeichnet $\xi$ den geraden Galerkin-Grundzustandskandidaten,
+unter tatsächlicher Existenz- und Normierungsprüfung der endlichen
+Matrix. Dieses $F_N$ ist weder die B7-Cosinussumme noch eine Reparatur
+ihres Paritätskonflikts. Für $c>1$ und $\xi_{-j}=\xi_j$ sind $F_N$ und das Produkt $\prod_j(z-p_j)$ ungerade. Ihr Produkt $P_N(z)$ ist ein gerades Polynom vom Grad höchstens $2N$ mit Koeffizient $\sum_j\xi_j$ bei $z^{2N}$. Die Paarung seiner Nullstellen unter $z\mapsto-z$ folgt algebraisch. Realität, voller Grad und Ausschluss von Nullstellen auf dem Frequenzgitter folgen daraus nicht.
+Die historische Kampagne 2026-06 verwendete drei
+Projektskripte (keine öffentliche Fundstelle angegeben) (Determinanten-Nullstellenzählung, Newton-Potenzsummenbilanz
+und ein Cartwright-Ledger); ihr Audit-Trail ist in
+\cite{Geiger2026zookeeper} referenziert. Die berichteten Läufe bei
+$c=9,14,25$, $N\le48$ sind endliche Zahlenberichte, kein Beweis von
+MS1/MS2, globaler Nullzählung oder eines Ersatzkriteriums.
+
+\begin{itemize}
+\item \textbf{Wurzel-Anatomie (historische endliche Läufe).} Berichtet wurden
+$2N$ reelle Wurzeln in $\pm$-Paaren, $K_h$ Treffer-Paare mit
+$\ge30$ Dezimalstellen bei $\gamma_k$ im Kamm-Bereich sowie frühere
+$\sim10^{-15}$-Referenznullstellen-Floors. Als Degradationsskala wurde
+$p_N=2\pi N/\log c$ berichtet; $T^*=2\pi c$ hinterließ in sechs Läufen
+keine Signatur. Berichtet wurden keine Kamm-Schatten-Wurzeln und
+$5/7/10$ äußere Paare bei $c=9/14/25$. Die endlichen Beobachtungen belegen für beliebige $N,c$ weder Realität noch Vollständigkeit.
+\item \textbf{Fernfeld.} Die gerundeten berichteten Verhältnisse
+$S_m(\mathrm{Tail})/c_m=1.000$ für $m=4,6$ bei drei $c$ sind numerische
+Beobachtungen, keine exakten Defektidentitäten. Die ausgedünnte äußere
+Knotenwolke wurde deskriptiv mit Gauß-Quadratur verglichen; weder diese
+Analogie noch die Rundungswerte beweisen eine Hadamard-Hüllkurven-Realisierung.
+\item \textbf{Nahfeld.} Ein logarithmischer Paarungsquotient auf Konturen um
+$\{\gamma_1,\gamma_2\}$ wurde in Treffer-Mismatch, Tail-Wolke, ungekürzte
+Nullstellen und Kamm zerlegt. Eine endliche Faktorisierung liefert diese
+Buchhaltung nur bei festgelegten nichtverschwindenden Faktoren und
+konsistenten Logarithmuszweigen. Rekonstruktion auf 3--4 Stellen in
+35 Konfigurationen und die berichtete Hierarchie Kamm $\gg$ ungekürzte
+Nullstellen $\gg$ Tail $\gg$ Treffer-Mismatch sind ungeprüfte endliche
+Diagnostik, keine uniforme Konturabschätzung.
+\item \textbf{Paarungskandidat.} Die nackte Paarung $P$ gegen $C\,\Xi$
+berichtete Margins $1.56/1.65/1.73$ bei $c=9/14/25$, $N=40$.
+Der formale Unendlich-Kamm-Ausdruck
+$\prod_{j\ge1}(1-z^2/p_j^2)=\operatorname{sinc}(z\log c/2)$ hat
+exponentiellen Typ $(\log c)/2$ in $\operatorname{Im}z$; seine Verwendung
+als unendliche Referenz benötigt zusätzlich Konvergenz und Normierung.
+In den getesteten Vergleichen wurde er als schlechter berichtet.
+Das klärt weder die regularisierte Determinantennormierung noch eine
+universelle Cartwright-Obstruktion.
+\item \textbf{Kandidat einer lokalen Rate.} Berichtet wurde ein Rückgang
+der nackten Paarungsmargin von $3.86$ bei $N=16$ auf $1.65$ bei $N=40$,
+nahezu $c$-unabhängig bei festem $N$, mit $T_{\mathrm{hit}}\approx50/100$.
+Ein gemessenes Spread-Verhältnis traf auf $1\%$ eine
+$\sigma_1(\gamma>T_{\mathrm{hit}})$-Vorhersage aus der
+Riemann--von Mangoldt-Dichte~\cite{Titchmarsh1986}.
+Diese endlichen Daten beweisen weder Rate noch Grenzwert.
+\end{itemize}
+\noindent\textbf{Offener Grenzübergang.}
+Gesucht ist eine Normierung $C_N\ne0$, für die bei festgelegter Kopplung der Parameter $P_N/C_N\to\Xi$ lokal gleichmäßig in $\mathbb C$ gilt. Davon getrennt ist der klassische Rest über positive Ordinaten mit Vielfachheiten. Partielle Summation der Riemann--von-Mangoldt-Formel ergibt
+\[
+ \sigma_1(T)=\sum_{\gamma>T}\gamma^{-2}
+ =-\frac{N(T)}{T^2}+2\int_T^\infty\frac{N(u)}{u^3}\,du
+ \sim\frac{\log T}{2\pi T}.
+\]
+Diese Formel betrifft den Rest der Nullstellenzählung. Sie liefert keine Rate im Polynomvergleich.
+
+
+% =============================================================================
+\section{Spektrale Konvergenzkonstanten}
+\label{sec:spectral-constants}
+% =============================================================================
+
+Die beiden spektralen Programme berichten Konstantenkandidaten zum
+Vergleich; Identifikation oder Sättigung belegen keine bewiesenen Reduktionen.
+Der Vergleich mit Branch A und $C^*=64\pi^2/3$
+(Teil~II~\cite{Geiger2026partII}, \S\,GF1) bleibt ein routenübergreifendes
+Thema von Teil~IV~\cite{Geiger2026partIV}; Aussagen anderer Teile werden
+hier nicht aufgewertet.
+\subsection{Die Krümmung der Vergleichsfunktion}
+In \eqref{eq:c-Xi} läuft die absolut konvergente Summe über alle Nullstellen. Unter RH liefern die beiden Höhen $\pm\gamma$ zusammen $1/\gamma^2$ pro Vielfachheit. Damit folgt
+\begin{equation}\label{eq:c-Xi-def}
+ c_\Xi=\frac{\xi''(1/2)}{2\xi(1/2)}
+ \ \stackrel{\mathrm{RH}}{=}\ \sum_{\gamma>0}\frac{m_\gamma}{\gamma^2}
+\end{equation}
+mit verschiedenen positiven Ordinaten und Vielfachheiten $m_\gamma$. Die erste Gleichheit gilt unbedingt. Der quadratische Koeffizient von $\log\xi(1/2+t)$ liefert in derselben Intervallrechnung wie oben
+$0.0231049931154<c_\Xi<0.0231049931155$.
+
+\subsection{\texorpdfstring{Residuale Krümmung $\kappa_\infty$ (Branch~B)}{Residuale Krümmung kappa-infinity (Branch B)}}
+
+Die multiplikative Anzeige~\eqref{eq:canonical-form} bleibt ein
+historischer Fitansatz, keine punktweise oder Streifensupremums-Zerlegung.
+Die anfänglichen $[1.6,1.8]\times10^{-3}$ und ein Vier-Punkt-Exponentialfit
+in $N$ bei $\lambda=11$, $N\in\{137,160,200,220\}$ mit berichtetem
+$|\kappa_\infty(11)|\lesssim10^{-4}$, ungefähr $15$-mal kleiner,
+bleiben als ungeprüfte historische Daten erhalten. Die Deutung als
+transienter Beitrag ist ebenfalls berichtet, kein zertifizierter
+$N$-Grenzwert. Das berichtete
+$\kappa_\infty(3)\approx-2.3\times10^{-3}$ war negativ und flach;
+daraus folgt weder ein uniformes Vorzeichen noch eine Schranke.
+Weder $\hat\xi_\lambda\to\Xi$ in der relevanten Topologie noch eine
+Streifenschranke ist hier bewiesen. Die vorgeschlagene Bedingung
+$\sup_\lambda|\kappa(\lambda)|<\infty$ benötigt eine definierte Observable,
+einen Bereich und einen unabhängigen Beweis; die endlichen Fits
+beweisen Branch B (ii-a) nicht.
+
+\subsection{\texorpdfstring{Hecke-normierte Lücke $g_0(m)$ (Branch~Z)}{Hecke-normierte Lücke g0(m) (Branch Z)}}
+
+Für die hier verwendete Skala differenzieren wir nur den glatten Hauptterm $(T/2\pi)\log(T/2\pi e)$ der Nullstellenzählung. Der Kehrwert der Dichte $2\pi/\log(T/2\pi)$ ist asymptotisch $2\pi/\log T$. In \href{https://public.websites.umich.edu/~hlm/paircor1.pdf\#page=1}{\S1 bei Montgomery} ist RH eine ausdrückliche Voraussetzung der Untersuchung der Paarkorrelation. Wir verwenden keine solche Korrelationsabschätzung.
+
+Die mittlere Nullstellenabstandsskala $2\pi/\log\gamma_m$
+\cite{Montgomery1973} ist eine Vergleichsskala, keine zertifizierte
+Mikrocluster- oder komplementäre Spektrallücke; ihre Zuordnung zur Lücke
+$g_0(m)$ ist heuristisch. Die behauptete
+Konsistenz von $g_{\mathrm{eff}}$ bleibt eine endliche Diagnose mit
+getrennten Normierungs- und Modellidentifikationspflichten.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{0.27\linewidth}p{0.22\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Branch & Constant & Value & Status \\
+\midrule
+B & $c_\Xi$ & $\approx0.0231$ & analytisch bestimmt \\
+B & $\kappa_\infty$ & $|\kappa_\infty(11)|\lesssim10^{-4}$ & $N$-Fit bei festem $\lambda=11$; früherer Bereich historisch \\
+B & $B_\Xi=\xi(0)/\xi(1/2)$ & $1.00579\ldots$ & exaktes Supremum \\
+Z & $g_0(m)$ vs.\ mittlerer Abstand $2\pi/\log\gamma_m$ & variiert & Vergleichsskala; Zuordnung zu $g_0$ heuristisch, kein Komplementlückensatz \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+% =============================================================================
+\section{Gemeinsame Wand und Ausblick des spektralen Sektors}
+\label{sec:common-wall}
+% =============================================================================
+
+Die Tabelle vergleicht Programmmechanismen an Wand (ii), keine
+abgeschlossenen B/Z-Reduktionen. Die Branch-A-Zeile bleibt ein
+Querverweis auf Teil II und wird durch dieses Vorbereitungspaket
+nicht neu abgenommen.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.158\linewidth}Y{.254\linewidth}Y{.285\linewidth}Y{.25\linewidth}@{}}\toprule
+Zweig & Ansatz & Offene Schritte & Stand \\\midrule
+A --- Even Dominance & vorgeschlagener Vergleich gerader/ungerader Schranken (A1, A2, A7) & A7 (Asymp.~Variational Gap Conj.) + A3 (Odd-Sektor untere Schranke), Operatoridentifikation, Transfers & offene Vergleichs- und Transferaufgabe, keine bewiesene Reduktion \\
+B --- I-1 Normal-Family & vorgeschlagene B9/B10-Kopplung, externe/Objekt-/Normierungsgates & (ii-a), (Z), separates (ii-c), volles MS2 und Limites & offenes Programm, keine bewiesene Reduktion \\
+Z --- CCM-Mikrocluster & C2ca.1/.2/.5 plus separate offene H-Lücke/Fixed-Waterline $g_*\ge g_0$ & Zielidentifikation, uniformer Galerkin-/gewichteter Streifentransfer & offenes Programm, kein bewiesener MS2-Abschluss \\
+\bottomrule\end{tabular}}
+\end{center}
+\noindent\textbf{Pflichten gemeinsamer Eingaben.}
+A1 und B1 werden weder durch Namen noch einen bloßen Verweis auf
+Connes--van Suijlekom~\cite{ConnesvS2025} identifiziert.
+Versionsgebundene volle Satzhypothesen, Kriteriumsfunktion und
+Operatorrealisierung müssen zusammenpassen. Das gedruckte
+$\hat\xi(z)=(2/\sqrt L)\sin(zL/2)F(z)$ hat den geprüften
+Paritäts-/Ursprungskonflikt und ist kein gemeinsam verifiziertes B/Z-Kriterium.
+\noindent\textbf{Unterschiedliche vorgeschlagene Mechanismen.}
+Branch A untersucht Ordnung $\lambda_1^+<\lambda_1^-$
+(Teil~II~\cite{Geiger2026partII}); Ordnung allein liefert weder
+Sektoreinfachheit noch ein isoliertes globales Spektralminimum.
+Branch B schlägt einen streifenuniformen Hurwitz-/Normalfamilienübergang
+vor. Branch Z schlägt eine Mikrocluster-Quasimode-zu-Projektor-Abschätzung
+vor (dieses Paper und Zookeeper~\cite{Geiger2026zookeeper}).
+Jeder Weg behält volle Voraussetzungen und getrennte Identifikations-/Grenzgates.
+Die neue Familie aus Abschnitt~\ref{sec:primetheta} erfüllt die Streifenschranke und hat dennoch nichtreelle Nullstellen. Die sieben historischen Werte erlauben keine Rangfolge der Beweiswege.
+
+\noindent\textbf{Promotionsprotokoll und Zukunftsszenarien} werden in
+Teil~V diskutiert (\Cref{sec:summary} gibt einen kurzen Vorverweis).
+
+
+% Literature review, December 2026
+\paragraph{Was muss ein Gram-Modell identifizieren?}
+In \href{https://github.com/ktynski/rh-proof-forcing-lemma/blob/7d1d31f1f5713962b4f2d8600db54398285f9aa0/COMPLETE_GRAM_PROOF.md\#L63-L102}{Tynskis Argument vom 27.~Dezember 2025, Schritte 3 und 3b}, soll eine Summe über Primzahlpaare eine Energie aus $\zeta'/\zeta$ darstellen. Man kann den erforderlichen Vergleich schon bei endlicher Höhe prüfen. Liegt $\rho=\beta+i\gamma$ mit Ordnung $m$ im Inneren des Integrationsintervalls, so gilt auf $\sigma=\beta$
+\[
+ \left|\frac{\zeta'}{\zeta}(\beta+it)\right|^2
+   = \frac{m^2}{(t-\gamma)^2}
+     +O\!\left(\frac1{|t-\gamma|}\right).
+\]
+Das Integral über jede Umgebung von $\gamma$ ist unendlich. Eine endliche Summe von Gram-Einträgen mit beschränktem Integrationsintervall bleibt dort endlich. Der unregularisierte Vergleich scheitert selbst für Nullstellen auf der kritischen Geraden. Ein Abzug des Hauptteils verändert das Objekt. Dann wären die neue Identität, die Minima und die Grenzübergänge zu beweisen.
+
+Für Zweig~Z folgt daraus ein praktischer Test. Man gebe vor dem Vergleich die beiden Spektralmaße, die Behandlung der Pole, die Ordnung der Grenzübergänge und die Norm des Fehlers an. Bei C2ca müssen insbesondere die äußere Lücke und die Zuordnung zum richtigen Nullstellenblock gesondert nachgewiesen werden. Das lokale Hindernis betrifft die Integralformel des angeführten Vorschlags. Es schließt regulierte Spurformeln nicht aus.
+
+
+% =============================================================================
+\section{Ausgeschlossene spektrale Wege}
+\label{sec:excluded-spectral}
+% =============================================================================
+
+Das Post-v2.0-Programm (Connes--van Suijlekom-Reformulierung,
+I-1-Normalfamilien-Reframe, err-collapse-Diagnostik) verzeichnete sechs
+historische spektrale Schwierigkeiten in genannten Modellen und
+endlichen Tests. Das bedingte Hauptprogramm bleibt offen.
+\begin{itemize}
+\item \textbf{Eigenwertordnung über eine uniforme Spektrallücke.}
+$\lambda_{\min}(W^+-W^-)<0$ impliziert nicht $\lambda_1^+<\lambda_1^-$.
+Kato--Temple, Davis--Kahan und Lehmann benötigen ihre tatsächlichen
+Isolationshypothesen. Berichtete gerade/ungerade Aufspaltungen
+$\sim10^{-65}$ bei $\lambda=5$ und $\sim10^{-84}$ bei $\lambda=7$
+sind ungeprüfte endliche Daten, keine uniforme Lücke oder Widerlegung
+punktweiser Einfachheit. Interne Aufspaltung und äußere Clusterlücke
+bleiben verschiedene Pflichten.
+\item \textbf{Lokalisierungshypothese für (ii-a).}
+Berichtete $r_{99}\approx L/2$ und $|\xi_\lambda(0)|\approx0$ sprechen
+gegen Konzentration nahe $t=0$ in diesen endlichen Läufen, nicht gegen
+jede Lokalisierungsmethode. Eine wachstumsadaptierte Normierung $\Phi$
+bleibt ein eigener definitions- und beweispflichtiger Vorschlag,
+keine notwendige Lösung.
+\item \textbf{Randprofil-Faktorisierung für (ii-a).}
+Bei den definierenden Randintegralen isoliert die algebraische Identität
+\[
+F_\lambda(z)=2\cos(zL/2)C_\lambda(z)+2\sin(zL/2)S_\lambda(z)
+\]
+die explizite $\lambda^\delta$-Modulation. Berichtete
+$r_{50}\approx1$ und $r_{99}\approx L/2$ betreffen endliche Profile;
+sie beweisen weder uniforme Typkontrolle noch universelles Ausbleiben
+eines Typgewinns.
+\item \textbf{Wörtliches MS1 (Cluster-Leiter).}
+Schrumpfende positive Aufspaltung des Minimaleigenwerts von $QW_N$
+widerlegt keine Einfachheit bei festem $(\lambda,N)$. Eine uniform
+positive untere Lücke fehlt; punktweise Einfachheit ist durch die
+Stichproben nicht bewiesen. Cluster/Quotienten-Reformulierung bleibt
+ein eigener Vorschlag, nicht der einzig mögliche Weg.
+\item \textbf{Streifen-Amplifikation bei $\mathrm{dps}=30$ (zurückgezogen).}
+Frühe Lesarten subgenerischen Wachstums und nichtmonotoner Instabilität
+sind zurückgezogen. Der spätere Bericht verwendete
+$\mathrm{dps}\approx30\text{--}50\cdot\lambda$ und fand
+$A_\lambda(0.4)\approx1.004$ flach. Diese ungeprüften endlichen
+Präzisionsvergleiche validieren weder die gedruckte Supremumsobservable
+noch ein universelles Präzisionsgesetz oder eine Streifenschranke.
+\item \textbf{Roher-$L^2$-Hurwitz-Versuch (2026-05-15).}
+Die alte archimedische $O(\lambda^{-1/2})$-Angabe mit der Bezeichnung
+Randexponent $\alpha=0$ ist eine ungeprüfte historische Rate, kein
+bewiesener gewichteter Operatorfehler. Der atomare Prim-Dirac-Tail im
+$m=1$-Branch behindert das naive rohe $L^2$-Modell, nicht eine
+regularisierte Weil-Form. Negativ-Sobolev-Räume sind weder als
+Reparatur aller Gates noch als universell unmöglich belegt.
+Operatornorm-Topologie (Branch B) ist ein offener Vorschlag, kein
+einziger gangbarer Ersatz. Das Connes--Hurwitz-Passage-Projekt wurde
+am 2026-05-17 darstellend umgewidmet
+(\texttt{Geiger2026hurwitz}, in Vorbereitung).
+\end{itemize}
+\begin{remark}[Umfang des gemeinsamen Musters]\label{rem:spectral-pattern}
+Endliche Diagnostik motiviert die Untersuchung des Minimaleigenvektor-
+Clusters. Sie schließt weder jede Lücken-/Lokalisierungs-/
+Funktionsklassenmethode aus noch erfüllt sie die unabhängigen Gates
+von Waterline-, Cluster-Quotienten- oder Normierungsvorschlägen.
+\end{remark}
+
+
+% =============================================================================
+\section{Ausgeschlossene CCM-Wege (Branch~Z-Erbe)}
+\label{sec:excluded-ccm}
+% =============================================================================
+
+Diese dreizehn historischen CCM-Schwierigkeiten betreffen genannte
+Modelle und endliche Berichte. Branch Z behält seine vollständigen
+unabhängigen Hypothesen.
+\begin{itemize}
+\item \textbf{Massebasierte Mikrocluster-Definition.} Eine Massedefinition,
+aus der MS2 gefolgert wird, wäre zirkulär. Zookeeper v1.2+ schlug einen
+spektralen Niedrigenergie-Eigenraum mit äußerer Lücke $g_*$ der Ordnung
+eins vor; Existenz und Uniformität dieser Lücke bleiben unbewiesen.
+\item \textbf{Naiver Hurwitz-Übergang.} Hurwitz ohne Approximationsqualität
+schließt err-collapse nicht. Slepian--Pollak/PSWF benötigt weiterhin
+Modell-/Zielidentifikation, Phase, Normierung, gewichtete globale Tails,
+holomorphe nichtverschwindende Faktoren und uniforme Konvergenz.
+\item \textbf{Ankerstörung / Banach-Kontraktion (C2br$'$).}
+Der historische Test $C_{\max}<M$ scheiterte laut Bericht um Faktoren
+55--7000 auf zwölf Konfigurationen. Das ungeprüfte endliche Ergebnis
+betrifft dieses Kriterium, nicht jedes Störungsargument.
+\item \textbf{Projizierte Frontier-Auslöschung $S_{bulk}\approx-S_{bd}$ (C2bs).}
+Die getesteten Beiträge hatten laut Bericht dasselbe Vorzeichen und
+Größenordnung $\sim10^{-7}$. Die Alternative $(A-w_0)k\approx0$ bleibt
+endliche Eigenwertgleichungsdiagnostik, kein uniformer Fehler- oder Abschlussbeweis.
+\item \textbf{Uniformes Massekriterium C2ak.}
+Die Schranken $6.68\to15.3\to1865$ bei $\lambda=3,5,7$ wurden für
+Off-Cluster-Masse nach Verwerfen interner Auslöschung berichtet.
+Drei endliche Werte beweisen keine Divergenz für $\lambda\to\infty$.
+\item \textbf{Kanonische lokale Geometrie C2al (Richtungsdefekt).}
+Die korrigierte lokale Ungleichung $g_R/d_m\le T_m^\beta/\beta_0$
+liefert bei positiven Nennern eine untere Schranke für $d/g$, nicht
+die benötigte obere Schranke. Diese Richtung schließt C2 nicht.
+\item \textbf{Clusterselektion via $\Delta$-Projektion.}
+Bei $\lambda=5,N=55$ wählte die berichtete $\delta_N$-Projektion
+\texttt{best\_zero=k=16}, während zwei andere $k=17$ wählten.
+Die ungeprüfte endliche Diskrepanz betrifft diesen Selektor, nicht
+jede mögliche Clusterdefinition.
+\item \textbf{Log-Konkavität / detailliertes Gleichgewicht (C2cc H1/H2/H4).}
+Log-Konkavität von $\beta_n$ oder $|b_n|$ (H1), Detailed Balance der
+Residuenkette (H2) und Mertens-Anker (H4) wurden bei
+$\lambda=3,N=30,\mathrm{dps}=50$ als falsifiziert berichtet, mit
+primzahlgetriebener arithmetischer Oszillation. Diese begrenzten
+endlichen Gegenberichte schließen nicht jede modifizierte Hypothese aus.
+\item \textbf{Direkte Frontier-Dominance v2.1 (Killer 0, 2026-05-14).}
+Die Identifikation $\Delta_{low}=\lambda_{\min}(D_{tot})
+=\Delta=\lambda_1^+-\lambda_1^-$ folgt weder aus einem gemeinsamen
+Rayleigh-Test noch aus $\lambda_{\min}(D_{tot})<0$. Bei
+$A=\mathrm{diag}(0,10)$, $B=\mathrm{diag}(5,-5)$ gilt
+$\lambda_{\min}(A-B)=-5$, aber
+$\lambda_{\min}(A)-\lambda_{\min}(B)=5$.
+Even Dominance benötigt eine gesonderte untere Odd-Sektor-Schranke.
+Teil~II~\cite{Geiger2026partII} dokumentiert dieses Even-spezifische
+Gegenbeispiel; B/Z-Vergleiche beweisen keine Ersatzreduktion.
+\item \textbf{Euler-Diagonal-Determinante\\(Z1, historische Schatten-Trichotomie, 2026-06-09).}
+Für das Euler-Diagonalmodell wird auf $\operatorname{Re}s=1/2$
+$\mathcal S_3\setminus\mathcal S_2$ berichtet: $\det_2$ hat die genannte
+Mertens-Obstruktion; $\det_3$ entfernt den arithmetischen $k=1,2$-Kern.
+Das ist kein No-go für jedes regularisierte Zählobjekt. Eine
+Ruelle-Transfer-Singulärwertklasse bleibt ein anderer unerforschter
+Vorschlag, nicht die einzige Option.
+\item \textbf{Konturzählung allein innerhalb $\Omega_E$ (F3, 2026-06-09).}
+Das Konvexitätslemma betrifft seinen festgelegten Bereich und
+Konvergenz-/Positivitätshypothesen. Ein Abschluss dort benötigt die
+fehlende Positivität/Tightness; kein Verbot anderer Konturen oder Modelle folgt.
+\item \textbf{Konstantes-$C$-Paket-Rouch\'e / Unendlich-Kamm-Referenz
+(2026-06-10/11).} Endliche berichtete Margins umfassen eine
+Plateau-Lesart $1.541$ bei $c=9$ und durch $\approx0.95$ steigende Werte
+bei $c=14$. Das beweist kein Scheitern im $N\to\infty$-Limes.
+Sinc-Vervollständigung wurde dabei als schlechter berichtet,
+vereinbar mit einem Typkonflikt, kein universelles No-go. Die
+$z$-abhängige Normierung bleibt in \Cref{sec:det-channel} offen.
+\item \textbf{Wurzel-Paarungs-Bulk-Modelle ($B_K$, PolyB, 2026-06-09/10).}
+Äußere Säkularwurzeln trafen laut Bericht äußere Nullstellen unter dem
+Mess-Floor, bei dieser Präzision als $B_K\equiv1$ notiert, keine exakte
+Identität. Ein nacktes lokales Wurzelpolynom gegen $C\,\Xi$ hatte
+berichtete Margin $35$ (als zwei Größenordnungen beschrieben).
+Die endliche Diagnostik beweist keine ausschließliche Bulk-Realisierung
+durch Kompensationspolynom und $\Xi$-Hüllkurve.
+\end{itemize}
+\begin{remark}[Umfang des CCM-Musters]\label{rem:ccm-pattern}
+Mehrere getestete Betragsschranken verlieren Auslöschung. Das beweist
+weder ein Scheitern jeder Normschranke noch die Notwendigkeit von
+Projektoridentitäten oder skalaren Säkulargleichungen für jeden Weg.
+\end{remark}
+
+
+% =============================================================================
+\section{Methodische Sackgassen}
+\label{sec:methodical}
+% =============================================================================
+
+Diese fünf historischen methodischen Versuche sind begrenzte
+Diagnosen; ihre fehlenden Hypothesen sind keine universellen Ausschlüsse.
+\begin{itemize}
+\item \textbf{Dobrushin--Zegarlinski-Eindeutigkeit $\to$ RH-CAP.}
+Die historische Einbettung lieferte weder erforderliches lokalisiertes
+Gibbs-Maß noch Gitter-/Kopplungsstruktur oder Kontraktionshypothesen.
+Nichtlokale Primzahlkopplung und fehlende vorausgesetzte multiplikative
+Unabhängigkeit behindern dieses Argument, nicht jede Gibbs-Darstellung
+oder jeden Eindeutigkeitsweg zu RH.
+\item \textbf{Sturm-Knotenzählung (naiv).}
+Endlichdimensionales $QW_N$ und eine kleine gerade/ungerade Lücke
+widerlegen allein keine Sturm-Methode. Eine exakte selbstadjungierte
+Differentialrealisierung mit Bereich, Randbedingungen und Knotensatz
+fehlt hier. Die vorgeschlagene Zählung ist unbegründet, nicht auf einer
+Präzisionsskala universell unmöglich.
+\item \textbf{Naive Abel-Summation für ferne Tails.}
+Die Summen $\sum_{p>\lambda}(\log p)^k/p^s$ benötigen Kontrolle von
+$\theta(x)-x$ und tatsächliche Konvergenz-/Fehlerhypothesen.
+Der Übergang über Primzahlsatz und Resolvente aus Teil~II bleibt offen. Der dort bewiesene Grenzwert einer abgeschnittenen Matrix genügt hier nicht.
+\item \textbf{Naive Superdeterminantenform für Möbius-$\mathbb Z_2$.}
+Für eine endliche Primzahlmenge $P$ sei $L_s^+=\operatorname{diag}(p^{-s}:p\in P)$ und $L_s^-=0$. Dann ist der Nenner eins und
+\[
+ \frac{\det(I-L_s^+)}{\det(I-L_s^-)}
+   =\prod_{p\in P}(1-p^{-s})=1/\zeta_P(s).
+\]
+Hier steht $\zeta_P$ für das endliche Eulerprodukt. Die Gleichung liefert keine unendliche Spurklassenrealisierung auf $\Re s=1/2$.
+\item \textbf{Friedrichs + Petersson als Hilbert--P\'olya-Hebel.}
+Der historische Plan bewies keine Halbbeschränktheit auf dem für seine
+Nullstellenkodierung benötigten Bereich. Eine Friedrichs-Konstruktion
+benötigt eine festgelegte dicht definierte halbbeschränkte Form und
+abgeschlossene Realisierung; ein solcher Operator oder ein
+Riemann-Nullstellenspektrum folgt hier nicht. Dies ist eine Lücke
+dieses Plans, kein universelles Hilbert--P\'olya-No-go.
+\end{itemize}
+
+
+% =============================================================================
+\section{Update (v3.2): Geschlossene Einheiten, Juni--August 2026}
+\label{sec:v32-update}
+% =============================================================================
+
+Alle folgenden Aussagen über abgeschlossene Rechnungen, Prüfquoten und verbleibende Schritte sind Berichte der jeweiligen internen Register von Juni bis August 2026. Sie sind an die damaligen Objekte und Parameter gebunden. Diese Ausgabe reproduziert weder sämtliche Intervallprotokolle noch einen vollständigen Abhängigkeitsbeweis. Aussagen über einen einzigen verbleibenden Schritt gelten nur innerhalb der jeweiligen Liste, für Dichteschlüsse insbesondere unter der Voraussetzung einer stetigen Fortsetzung der Form im benötigten Abschluss.
+
+\begin{remark}[Zum Lesen der Zahlenangaben in diesem Abschnitt]
+\label{rem:v32-counts}
+Zwei Arten von Verhältnisangaben treten unten auf und dürfen nicht gleich
+gelesen werden. Eine \emph{Verifikationsquote} --- ,,Produzent $18/18$``,
+,,unabhängiger Prüfer $22/22$`` --- nennt Prüfungen, die durchgeführt und
+bestanden wurden. Eine \emph{Fehlmengenangabe} nennt dagegen, wie viele
+geforderte Posten \emph{fehlen}: Wo unten steht, dass keine der fünfzehn
+Voraussetzungen erfüllt ist, dass keine der vierzehn beweistragenden
+Kategorien vorliegt oder dass keines der einundzwanzig Pakete existiert,
+sind das Angaben über fehlende Posten und ausdrücklich keine
+Bestehensquoten. Aus diesem Grund ist jede Fehlmenge ausgeschrieben,
+während echte Verifikationsquoten als Zahlen stehen und als solche benannt
+sind.
+\end{remark}
+
+\subsection{Block A: Die Freedman/Weyl-Kontinuumsroute}
+\label{sec:v32-block-a}
+
+\begin{itemize}
+  \item \textbf{Quotient$\to$Weyl-Verpflichtungsvertrag V1 (exakter
+    endlicher Vertrag mit Gegenmodell).} Die Einheit legt vertraglich fest,
+    was ein Lift von der endlichen Quotientenpositivität zur
+    Weyl-/Kontinuumsaussage leisten muss, und sichert dies durch ein
+    Gegenmodell ab, das den Schluss von Positivität auf $\ker R$ auf volle
+    Positivität sperrt. Verifikation: Produzent $14/14$, unabhängig
+    $16/16$, wobei ein Byte-Angriff auf die gebundenen Quellen fail-closed
+    scheitert. Eine spätere Lektüre des Projektregisters (Stand~V1.1,
+    jünger als der Planstand) präzisiert das Bild: Die Quelle erledigt die
+    Randpflichten selbst --- $\beta_{\mathrm{bdy}} = 0$ und
+    $D_{\mathrm{bdy}} = 0$ per primitiver Endpunktrechnung, und
+    $D_q|_Y = 0 \Longleftrightarrow D_q = 0$ auf $X_R$ per Dichte --- und
+    stellt die Äquivalenz
+    $D_q = 0 \Longleftrightarrow \Gamma^*\Gamma \le C
+    \Longleftrightarrow Q_\Phi \ge 0$ als direkten Lift-Satz des Originals
+    fest. Für die Routenkarte heißt das, dass der Weyl-Lift auf
+    Registerstand~V1.1 keine diffuse Liste von sieben Kontinuumspflichten
+    mehr ist, sondern auf eine einzige analytische Restpflicht konzentriert
+    ist: $\Gamma^*\Gamma \le C$ auf $X_R$, uniform in $\omega$, samt den
+    Rahmenpflichten. Der endliche Quotientenbefund allein trägt den Lift
+    weiterhin nicht. Claim-Grenze: Es wird kein PASS für
+    $\Gamma^*\Gamma \le C$, für den Lift, für Weyl, für KLM oder für RH
+    behauptet, und die ältere Formulierung ,,sieben Kontinuumspflichten
+    offen`` ist durch Registerstand~V1.1 überholt.
+
+  \item \textbf{Uniform-$\omega$-Umgewichtungsaudit V1 (endlicher
+    Negativbefund).} Positive und lokal uniform integrierbare
+    Zweiggewichte erhalten die aggregierte Quadratdomination \emph{nicht}
+    ohne Zusatzhypothese. Verifikation: Produzent $15/15$, unabhängig
+    $17/17$, fail-closed. Da der Befund endlich und exakt ist statt bloß
+    numerische Evidenz, lässt er sich unmittelbar als Routenentscheidung
+    verwenden. Seine Folge ist, dass die naheliegende
+    Umgewichtungsstrategie für $|\omega| < 1/2$ stirbt; offen bleibt die
+    operatorgebundene Alternative (zweigweise Domination, uniform
+    gewichteter Intertwiner, konjugierte Kontraktion und Parametercover mit
+    positiver Marge). Claim-Grenze: Dies ist \emph{kein} Gegenbeispiel zum
+    tatsächlichen Freedman-Kernel --- widerlegt ist die Strategie, nicht
+    die Aussage.
+
+  \item \textbf{Endpunkt$\to$Kontinuums-Folgekettenvalidierung und
+    DAG-Audit (negativ).} Elf Dashboardzeilen wurden auf vier
+    Quellenkohärenz-Schnitte reduziert, und die Folgekette Endpunkt $\to$
+    Rang $\to$ Green $\to$ Unique Continuation $\to$ Active Range wurde
+    negativ validiert. Die gebundenen Quellen führen für diese Einheit
+    keine Mutationszahlen, und es werden hier auch keine ergänzt. Der
+    Befund ist kein universelles No-Go: Er gilt negativ für genau diese
+    Kette und für keinen weiteren Anspruch. Als Nebenergebnis wurde der
+    Waisenakten-Querbezug als endliches Diagnoseinstrument geschlossen.
+    Claim-Grenze: Weder die Endpunktschicht noch das Kontinuumsziel ist
+    widerlegt; was scheitert, ist die spezifische Verkettung beider.
+
+  \item \textbf{Ganzzeit-/Kontinuums- und Pullback-Readiness-Audit V1
+    (fail-closed).} Fünfzehn Voraussetzungen einer ganzzeitfähigen,
+    kontinuumsfähigen und nichtzirkulären
+    KLM $\to$ de-Branges-Route wurden auditiert, und \emph{keine der
+    fünfzehn ist erfüllt} --- eine Fehlmengenangabe im Sinne von
+    \Cref{rem:v32-counts}, keine Bestehensquote. Das Audit selbst ist
+    sauber und führt eigene Quoten: Produzent $18/18$, unabhängiger Prüfer
+    $22/22$, Terminalstatus \texttt{NOT\_\allowbreak READY\_\allowbreak
+    MISSING\_\allowbreak BOUND\_\allowbreak CONTINUUM\_\allowbreak
+    AND\_\allowbreak PULLBACK\_\allowbreak OBJECTS\_\allowbreak
+    NEW\_\allowbreak MATHEMATICAL\_\allowbreak INPUT\_\allowbreak
+    REQUIRED}. In diesem Pfad verbleibt kein autonom ausführbarer
+    statischer oder endlicher Rechenschritt, sodass Fortschritt neuen
+    mathematischen Input erfordert statt weiterer Rechnung. Claim-Grenze:
+    Die Brücke ist unfertig, nicht widerlegt --- das Audit misst
+    Bereitschaft, nicht Wahrheit.
+\end{itemize}
+
+\subsection{Block B: Die KLM/de-Branges-Route}
+\label{sec:v32-block-b}
+
+\begin{itemize}
+  \item \textbf{KLM $\to$ de-Branges-Pull\-back\-pflicht-Audit V1
+    (Kreuz\-term-Gegen\-modell).} Aus separat nichtnegativen Tail- und
+    Boundary-Differenzen folgt \emph{nicht} volle signierte
+    Gram-Positivität. Verifikation: Produzent $17/17$, unabhängig $19/19$,
+    fail-closed. Die Routenfolge ist, dass die Strategie ,,separat
+    nichtnegativ genügt`` stirbt und die unbehandelten Kreuzterme damit als
+    Ent\-schei\-dungs\-ort für jeden Nach\-folge\-versuch benannt sind.
+    Claim-Grenze: Der tatsächliche Shifted-$\Xi$-Kern ist nicht widerlegt;
+    es fällt das Hin\-läng\-lich\-keits\-argument, und es fällt an einem
+    expliziten Gegenmodell statt an einer numerischen Marge.
+
+  \item \textbf{KLM-Träger-, Isometrie- und Defektlift-Schicht (vier
+    geschlossene Befunde).} Positiv: Ein gewichteter Vollgeraden-Träger
+    $H_\rho$ realisiert beide Mellin-Hälften (Produzent $28/28$,
+    unabhängig $34/34$), und ein zielunabhängiger Fixed-Trace-Träger
+    $\mathrm{Mu}$ wurde konstruiert (Produzent $19/19$; Prüfer mit $49$
+    Direktprüfungen plus $21/21$). Negativ: Kein Skalar $a_t T_t$ ist
+    isometrisch für $t \neq 0$, und ein exakter Gewichtskokzyklus zerstört
+    die $k_z$-Eigenrelation (Produzent $22/22$, unabhängig $28/28$); eine
+    universelle gemeinsame Kreuz-Gram-Reparatur der Defektlifts
+    $J_{(\sigma,u)}$ ist widerlegt (Produzent $26/26$, unabhängig $31/31$,
+    mit $126+378$ Kontrollen); und die
+    $(\Lambda_a, \mathrm{Mu}_z)$-Nullraumannihilation ist ab Sättigung
+    vakuos (Produzent $17/17$, unabhängig $21/21$). Die Routenlesart ist,
+    dass die Träger existieren, während die Isometrieroute und die
+    universelle Defektlift-Reparaturroute geschlossen sind --- was zugleich
+    einen früheren, als Fortschritt verbuchten Posten entwertet.
+    Claim-Grenze: Jede Negativaussage ist an ihre genannte Klasse gebunden
+    (skalare Isometrien, exakte Kokzyklen, universelle gemeinsame
+    Reparaturen), und keine von ihnen widerlegt das KLM-Pullbackziel
+    selbst.
+
+  \item \textbf{Vollständiger normalisierter KLM-Residualblock ---
+    gerichtet nicht-PSD (Endbefund).} Fünf präregistrierte Hardy-Knoten und
+    alle zehn Riesz-Vektoren stammen aus gerichteten normalisierten
+    $79\times 10$-Zweigabbildungen, und der Hardy-Zielblock wurde mit
+    Arb/Acb neu eingeschlossen ($20$ Moden, Majoranten unter $2^{-120}$).
+    Für den Residualblock $\Delta = H - C$ haben alle zehn reellen
+    Diagonalboxen strikt negative Oberränder, der größte davon
+    $\approx -0.2665171987\ldots$. Verifikation: $26/26$ Quellen
+    bytegebunden, $384$-Bit-Produzent $17/17$, unabhängiger
+    $512$-Bit-Prüfer $20/20$, fail-closed. Diese gemeinsame
+    zweigsymmetrische fünfknotige Polar- und Graphnormierung stirbt damit
+    rigoros als positiver Pullback-Kandidat, und zwar als Endbefund statt
+    als vorläufiger; zwei gröbere Varianten waren zuvor bereits numerisch
+    ausgeschlossen worden (Plus-Matching $(5,0,5)$ mit
+    $\lambda_{\min} \approx -0.11543$, Einheits-Direktsummen $(4,1,5)$ mit
+    $\lambda_{\min} = -12.2767\ldots$). Claim-Grenze: Das Resultat bindet
+    diesen einen endlichen Kandidaten; der Mellin-Split ist dadurch nicht
+    widerlegt.
+
+  \item \textbf{Operatorsemantischer Alternativen-Audit V1.} Drei
+    zugelassene Klassen wurden auf eine target-freie Alternative geprüft:
+    zweiggewichtete Graphmetriken, feste Trace-Augmentationen und
+    gekoppelte Defektkanäle. Keine der drei liefert eine eindeutige
+    target-freie Wahl, und es wurde keine Matrix erzeugt. Verifikation:
+    Produzent $15/15$, Prüfer $17/17$, Terminalstatus
+    \texttt{NO\_\allowbreak TARGET\_\allowbreak FREE\_\allowbreak
+    UNIQUE\_\allowbreak FINITE\_\allowbreak ALTERNATIVE\_\allowbreak
+    MATERIALIZED\_\allowbreak SWITCH\_\allowbreak TO\_\allowbreak
+    CONTINUUM\_\allowbreak PULLBACK}. Die Routenfolge ist, dass der finite
+    Matrixpfad erschöpft ist, was diese Linie in das Readiness-Audit von
+    Block~A oben überführt. Claim-Grenze: Erschöpfung wird allein für die
+    drei zugelassenen Klassen behauptet --- eine Klasse außerhalb dieser
+    Zulassung ist ungeprüft, nicht ausgeschlossen.
+\end{itemize}
+
+\subsection{Block C: Weil/CvS-Numerik}
+\label{sec:v32-block-c}
+
+\begin{itemize}
+  \item \textbf{RH-V4R-Fremdoperatorlauf (terminal, unabhängig
+    verifiziert).} Ein autorisierter Lauf eines Fremdoperators gab
+    Rückgabecode~$0$ zurück, mit Checkpoints bei $N = 48/56/64$. Sein
+    Terminalergebnis ist \texttt{C13\_\allowbreak FIXED\_\allowbreak
+    LADDER\_\allowbreak COMPLETE\_\allowbreak TAIL\_\allowbreak
+    GATES\_\allowbreak NOT\_\allowbreak REACHED}: Der Rayleigh-Tail
+    besteht, der Fit-Tail scheitert ($0.1273\ldots > 0.0005$). Die
+    Verifikation war auf zwei Ebenen unabhängig --- der Ergebnisprüfer
+    verwarf $10/10$ Mutationen, der Terminalumschlag-Prüfer $17/17$
+    einschließlich einer Checkpoint-Bytemutation. Die Routenlesart ist,
+    dass diese Linie gemessen, nicht bestätigt wurde; der offene Punkt
+    \texttt{CVS\_\allowbreak N\_\allowbreak RESOLUTION\_\allowbreak
+    UNRESOLVED} steht unverändert. Claim-Grenze: Der gescheiterte Fit-Tail
+    ist ein Gate-Ergebnis und keine Widerlegung der zugrunde liegenden
+    Route, und ohne neuen Vertrag ist kein Retry zulässig.
+
+  \item \textbf{K1-Skalaraudit, transitiver Quellen-Audit und
+    fail-closed Vollreplay-Eingabevertrag.} K1 bleibt auf der
+    Ursachenebene offen. Das Skalaraudit ($256$-Bit-Arb) ergibt einen
+    Fitfehlerquotienten von $3.9533\ldots$, während die Rayleigh-Seite nur
+    $1.4489\times 10^{-8}$ spannt. Der transitive Quellen-Audit zeigt, dass
+    der Wrapper den V4-Kern zwar ausführt, aber eine Provenienzlücke lässt,
+    weil Pfad und SHA in den Manifesten fehlen --- ein historischer Mangel,
+    der den Lauf nicht automatisch invalidiert. Ein fail-closed
+    Vollreplay-Eingabevertrag benennt nun exakt vierzehn beweistragende
+    Kategorien für $N = 40,\dots,64$, und \emph{keine dieser vierzehn
+    Kategorien liegt derzeit vor}; im Sinne von \Cref{rem:v32-counts} sind
+    die vierzehn die fehlenden Posten, keine bestandenen Prüfungen.
+    Claim-Grenze: Die Einheit beziffert den Preis einer Wiederaufnahme von
+    K1 exakt, nimmt sie aber weder wieder auf noch hebt sie einen Claim an.
+
+  \item \textbf{Matrix-Produktionslauf D-20260813-003 (terminal
+    verifiziert, Kandidat fehlt).} Ein einmalig autorisierter
+    Arb-Matrixlauf ($c = 13$, $N = 48/56/64$, $T = 200$, $3225.75$~s) gab
+    Rückgabecode~$0$ zurück und bestand die Verifikation. Der Prüfer
+    rekonstruierte die Matrizen $49\times 49$, $57\times 57$ und
+    $65\times 65$, bestätigte $10/10$ Primkomponenten und verwarf $12/12$
+    Mutationen; das Paket ist byteidentisch (SHA
+    \texttt{78ba72b5\ldots aab0e7}). Der Terminalstatus lautet
+    \texttt{RIGOROUS\_\allowbreak MATRIX\_\allowbreak
+    PRIMITIVES\_\allowbreak READY\_\allowbreak CANDIDATE\_\allowbreak
+    MISSING}, festgehalten mit \texttt{candidate\_\allowbreak
+    verified\_\allowbreak here=false} und \texttt{claim\_\allowbreak
+    upgrade=false}. Was der Lauf liefert, sind rigorose Matrixprimitive;
+    was er nicht liefert, ist der Kandidat --- Kandidatenrealisierung,
+    Winkelkontrolle und die Sektorbedingung
+    $\mu_{1,g^+} < \min(\mu_{2,g^-},\, \mu_{1,u^-})$ sind eigene Gates, die
+    hier nicht ausgeführt wurden. Claim-Grenze: Primitive bereit ist nicht
+    Kandidat verifiziert, und der Lauf hebt ausdrücklich keinen Claim an.
+\end{itemize}
+
+\subsection{Block D: Diagnostik und Hygiene}
+\label{sec:v32-block-d}
+
+\begin{itemize}
+  \item \textbf{CCM--Groskin-Metadatenpaket.} Einundzwanzig normalisierte
+    Zellen des Metadatenpakets wurden auditiert. Die gebundenen Quellen
+    führen für diese Einheit keine Produzenten- oder Prüferquoten, und es
+    werden hier auch keine ergänzt. Das Paket ist ausdrücklich
+    \texttt{DIAGNOSTIC\_\allowbreak ONLY\_\allowbreak NOT\_\allowbreak
+    VALIDATED}: Es trägt diagnostischen Wert, aber keine Evidenzstufe, und
+    seine Negativblöcke sind Warnsignale statt nachgewiesener
+    Spektralverschmutzung. Offen sind unter anderem die
+    $c = 100$-Runner-Bindung, die Rohspektren, die kleinste-positive
+    Zweigauswahl, die Klassifikation, der Spektralverschmutzungstest, die
+    Operatorrealisierung, die Grenztopologie und der
+    $c/N/T$-Übergang. Claim-Grenze: Nichts in diesem Paket stützt oder
+    widerlegt eine spektrale Aussage, und seine Negativblöcke als erwiesene
+    Verschmutzung zu lesen hieße, das Material zu überinterpretieren.
+
+  \item \textbf{Residuen-/Determinanten-Hygienegate
+    (Drei-Achsen-Labelaudit).} Ein Drei-Achsen-Labelaudit über $13/13$
+    Claim-Zeilen, $7/7$ aktive Akten und $21/21$ Achsen, mit $14/14$
+    verworfenen unabhängigen Mutationen, etablierte eine Buchführungsregel
+    mit Kill-Wirkung. Die Regel hält drei Kanäle strikt getrennt: das
+    numerische Eigenresiduum, das meromorphe Nullstellenresiduum und den
+    Determinantenkanal aus \Cref{sec:det-channel}. Neue Spektralakten
+    müssen diesen Vertrag fortschreiben, statt ihn nur zu wiederholen.
+    Seine operative Folge ist die Unterscheidung, dass ein technischer PASS
+    kein analytischer Kanal-PASS ist --- ein Label, das die drei vermengt,
+    ist unter dem Gate ungültig, unabhängig von den Zahlen dahinter.
+    Claim-Grenze: Das Gate ist ein Hygieneinstrument, es entscheidet also
+    über die Zulässigkeit von Labels und nicht über die Wahrheit einer
+    spektralen Aussage.
+\end{itemize}
+
+\subsection{Aktive Fronten (nur Statuszeilen)}
+\label{sec:v32-fronts}
+
+Die folgenden Fronten sind zum Zeitpunkt dieses Updates offen. Jede erhält
+eine Statuszeile und keine weiteren Details; die Substanz tragen die
+Arbeitsregister.
+
+\begin{itemize}
+  \item \textbf{Kongruenz-Reduktion / Restgate G-A/G-B.} Der Struktursatz
+    liegt vor und das Gate ist definiert, aber nicht ausgeführt, und es ist
+    ein neuer Vertrag mit gerichteter Arithmetik nötig.
+  \item \textbf{21-Knoten-Produktionslauf.} Keines der einundzwanzig
+    Pakete existiert, und ein eigener Produktionsvertrag samt Autorisierung
+    steht aus (der Entwurf verwendet $21$ Kollokationsknoten bei Ordnung
+    $200$, nicht $200$ Knoten).
+  \item \textbf{N1-/$\Phi_T$-Front.} Eine separate Front mit eigenem
+    Register; hier nicht zusammengefasst.
+  \item \textbf{KLM-Zweigabbildungen.} Bis zum normalisierten
+    Residualbefund oben fortgeschritten, ohne autonom ausführbaren Schritt
+    ohne neuen mathematischen Konstruktionsinput.
+\end{itemize}
+
+
+% =============================================================================
+\section{Zusammenfassung}
+\label{sec:summary}
+% =============================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+{\fontsize{9.15}{10.7}\selectfont\setlength{\tabcolsep}{3.25pt}%
+\renewcommand{\arraystretch}{1.13}\setlength{\emergencystretch}{3em}%
+\begin{tabular}{@{}Y{.367\linewidth}Y{.397\linewidth}Y{.192\linewidth}@{}}\toprule
+\textbf{Beitrag} & \textbf{Status} & \textbf{Ort} \\\midrule
+I-1 Normal-Family Reframe & vorgeschlagen; beide Richtungen/Anwendung offen & \Cref{sec:i1-reframe} \\
+(ii-c)-Absorption unter (Z) & nicht bewiesen; separate Pflicht & \Cref{sec:i1-reframe} \\
+Gedrucktes B7 & Quotient unendlich für $\delta>0$ & \Cref{prop:b7ref} \\
+Sieben Messwerte & Messgröße ungeklärt & \Cref{tab:route-b-empirics} \\
+Multiplikative kanonische Form & berichtete historische Fitgüte $0.012\%$; kein uniformer Fehler, keine Identität oder Limes & \Cref{sec:canonical-form} \\
+Neue Primzahlsumme & Schranke $1.0063$ für große $N$ & \Cref{thm:theta-sampling} \\
+Nichtreelle Nullstellen & Höhen aus Primzahllücken & \Cref{thm:heights} \\
+Einfache Nullstellen & Abstände, schärferer Exponent durch Kurvenperioden & \Cref{thm:returns} \\
+Algebraische Nullstellen & mit Schanuel höchstens ein Paar für alle Summen & \Cref{thm:algebraic} \\
+$c_\Xi,\ B_\Xi$ & beide analytisch bestimmt & \Cref{prop:xibaseline} \\
+Drei C2ca-Inputs plus separate Lücke/Ziel/Limites & MS2-Abschluss offen & \Cref{sec:c2ca-inputs} \\
+Effektives $g_{\rm eff}\approx5\text{--}6$ & endliche massenabhängige Diagnostik & \Cref{sec:branch-z-empirics} \\
+Getrennter Determinantenkanal & endliche Buchhaltung; kein Grenzsatz & \Cref{sec:det-channel} \\
+6 ausgeschlossene spektrale + 13 CCM-Wege & historische modellbegrenzte Berichte & \Cref{sec:excluded-spectral,sec:excluded-ccm} \\
+5 methodische Sackgassen & historische klassenbegrenzte Berichte & \Cref{sec:methodical} \\
+\bottomrule\end{tabular}}
+\end{center}
+\noindent Der spektrale Sektor dokumentiert zwei offene Programme,
+keine zwei bewiesenen unabhängigen bedingten Reduktionen. Weder eine
+Ein-Hypothesen-Reduktion noch eine privilegierte Abschlussrangfolge folgt.
+Externe Kriterien, Objekt-/Observablenkonsistenz, (Z), B9/B10-Kopplung,
+volle MS2-Hypothesen, Limites und endgültige Nullstellenlokalisierung
+bleiben offen. Die routenübergreifende Synthese steht in
+Teil~IV~\cite{Geiger2026partIV}; Atlas und Ausblick in
+Teil~V~\cite{Geiger2026partV}. Keine Route wird aktiviert.
+
+
+\bigskip
+\noindent\textbf{Danksagungen.} Berechnungen wurden auf einem
+Mac~Studio (Apple M1~Max, 32~GB) durchgeführt. Die
+Intervallarithmetik-Bibliothek mpmath wurde von Fredrik Johansson
+entwickelt.
+
+
+\section*{KI-Offenlegung}
+KI-Systeme trugen zur Konzeption, Quellenrecherche, mathematischen Analyse, Beweisarbeit, numerischen Prüfung, Textfassung, Übersetzung und zum Satz bei. Für die Dezemberfassung verglich Codex die archivierten Quellen mit den kompilierten Abhängigkeitsdaten und erstellte die Lean-Entwicklung. Gemini prüfte unabhängig die Lean-Spezifikationen und ausgewählte mathematische Argumente. Die Begleitdateien halten Fassungen, Rechnungen, Prüfsummen und den jeweiligen Prüfumfang fest. Claude unterstützte die Literatursuche und die fachliche Gegenprüfung. Externe Prüfberichte betreffen die drei veröffentlichten Entwicklungen.
+
+
+\begingroup\small\raggedright
+\bibliographystyle{plain}
+\bibliography{fst-rh-references}
+\endgroup
+
+\end{document}

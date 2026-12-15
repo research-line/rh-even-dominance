@@ -1,0 +1,461 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{atlaslink}{HTML}{17496E}
+\definecolor{atlascite}{HTML}{824028}
+\definecolor{atlasurl}{HTML}{005F68}
+\usepackage[colorlinks=true,linkcolor=atlaslink,citecolor=atlascite,urlcolor=atlasurl]{hyperref}
+\hypersetup{pdftitle={The Riemann Hypothesis: Conclusio (Part V)},pdfauthor={Lukas Geiger},
+ pdfsubject={RH Landscape 3.5, December 2026},pdflang={en},
+ pdfkeywords={Riemann Hypothesis, Dedekind zeta, Stepanov, Artin, Lean},pdfdisplaydoctitle=true}
+\renewcommand*{\HyperDestNameFilter}[1]{\jobname-#1}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=1.5em
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Riemann Hypothesis: Conclusio\\[4pt]
+\large Part~V of a Five-Part Series}
+\author{Lukas Geiger\\
+\small Bernau, Germany\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Atlas revision 3.5 --- 15 December 2026}
+
+\begin{document}
+\overfullrule=0pt
+\maketitle
+\begingroup\small
+\subsection*{Three selected developments with externally checked Lean targets}
+\textbf{Alpöge I.}
+On 20~November Levent Alpöge explained how a chain of automorphic theta lifts plays the role of multiplicity in Stepanov's method. For a von Mangoldt weighted sum of length $X$ he takes a chain of order $\sqrt X$. The five formal targets checked by Andrew Sutherland concern the Riemann zeta function and Dirichlet $L$-functions. His report records successful replay of all 175,187 modules and comparison with the prescribed statements. We count the shorter version released on 25~November under the same route \cite{Alpoge2026remark,Sutherland2026grh,LeanMathlib2026rh}.
+
+\textbf{Alpöge II.}
+Proofs are now available for the 41 challenges of 7~December. Sutherland reports that all checks passed for \texttt{project-zeros}, part of the work of Alpöge, an anonymous coauthor and Claude. The proof of the extended Riemann hypothesis (ERH) for number fields uses a two-scale estimate for Frobenius classes and a functional equation. Part~IV traces the estimate to modules \texttt{M40988} and \texttt{M29208} of source archive~12. The project also treats Artin holomorphy and two forms of Dedekind's conjecture \cite{Alpoge2026claims,Sutherland2026zeros}.
+
+\textbf{OpenAI.}
+Family~384 links an excess of primes in Frobenius classes to bounds on tensors. The verification report covers the two formal challenges on the extended Riemann hypothesis (ERH) and on Hecke and Artin functions. Checking the formal targets and interpreting them mathematically are separate tasks. In particular, the location of possible poles on the critical line alone does not imply Artin holomorphy \cite{OpenAI2026family,OpenAI2026formal,Sutherland2026erh}.
+
+\textbf{How to read the evidence.}
+We rely on external verification reports. An external proof may supply a consequence of RH. An independent route to RH has to establish the relevant bound from its own hypotheses. Part~IV compares the routes and their Lean evidence, and Part~V gives the summary. We retain Masullo's separate trace formula proposal as unresolved in view of the objections reported by Vakil \cite{Vakil2026masullo}.
+
+Taking RH as input gives von Koch's bound and the Li signs. Newman's threshold theorem and the result of Rodgers and Tao \cite{RodgersTao2020} then imply $\Lambda=0$. For $c_\Xi$ only the specialization to positive ordinates uses RH.
+
+\subsection*{Reading this part}
+The three internal programmes retain separate open hypotheses. We have no proof of their logical or analytic independence. The scalar growth bound alone did not give the prime-window energy estimate. The table compares these programmes with three formally checked external developments.
+\clearpage
+\endgroup
+
+
+\begin{abstract}\footnotesize
+This paper concludes a five-part investigation of the Riemann Hypothesis
+through spectral analysis, arithmetic thermodynamics, and the Weil
+quadratic form:
+\begin{description}[font=\bfseries,leftmargin=2em]
+  \item[Part~I \cite{Geiger2026partI}:] Foundations and Obstructions.
+  \item[Part~II \cite{Geiger2026partII}:] Even Dominance (Branch~A).
+  \item[Part~III \cite{Geiger2026partIII}:] Spectral Routes
+    (Branches~B and~Z).
+  \item[Part~IV \cite{Geiger2026partIV}:] Cross-Route Synthesis.
+  \item[Part~V (this paper):] Conclusio.
+\end{description}
+
+All three internal programmes remain open. We organize the evidence around four distinctions. The finite contribution to the Li coefficients first turns negative at $156$, while the full coefficient is positive there. A negative direction for the difference matrix from three modes onwards is consistent with identical spectra for the two uncompressed shift sectors. A new cosine sum satisfies the target strip bound for all sufficiently large sections yet has nonreal zeros. Finally, the test at twelfth powers is equivalent to the zero-location statement for a Dedekind zeta function. Its arithmetic hypothesis remains open for an independent proof. Each assessment refers to the specified construction.
+\emph{Research draft, 15~December 2026.} The three external developments are counted by the Lean target statements checked in the respective verification reports. This count does not measure independence of methods.
+\end{abstract}
+
+{\footnotesize
+\noindent\textbf{MSC 2020:} 11M26, 11M36, 47A75\\
+\textbf{Keywords:} Riemann Hypothesis, open routes, atlas,
+assessment, open problems, outlook
+}
+
+\clearpage
+
+
+% =============================================================================
+\section{Atlas Overview}
+\label{sec:atlas}
+% =============================================================================
+
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\small\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.15cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{6.98cm} >{\raggedright\arraybackslash}p{1.52cm}@{}}
+\toprule
+Route & Area & Status & Result and scope & Source \\
+\midrule
+A & Even (II) & Open & Three modes suffice for the difference. The pure shift sectors have identical spectra. Comparison for the full form remains open. & \cite{Geiger2026partII} \\[3pt]
+B & Spectral (III) & Open & B7 diverges. The new prime sum obeys the bound $1.0063$ eventually. Its zeros are not all real. & \cite{Geiger2026partIII} \\[3pt]
+Z & Spectral (III) & Open & The CCM comparison uses the mean scale $2\pi/\log\gamma_m$. C2ca.1, .2 and .5 still require a proved outer gap, target identification and transfer. & \cite{Geiger2026partIII,Geiger2026zookeeper} \\[3pt]
+Joint & Mixed (IV) & Heuristic & The Galerkin pattern is unverified. $\mathrm{RH}\Leftrightarrow\Lambda=0$ is an external input. Continuation remains open. & \cite{Geiger2026partIV} \\
+\midrule
+Alpöge I & Theta lifts & Formal checks passed & Stepanov multiplicity. RH and Dirichlet GRH. We count the shorter November text under the same route. & \cite{Alpoge2026remark,Sutherland2026grh} \\[3pt]
+Alpöge II & Frobenius & Formal checks passed & Two scales, subfields and reflection. ERH for number fields. Artin and Dedekind are separate targets. & \cite{Sutherland2026zeros} \\[3pt]
+OpenAI 384 & Tensors & Formal checks passed & ERH, including RH. Separate bounds on tensors. The Artin statement allows possible poles on the line. & \cite{OpenAI2026family,Sutherland2026erh} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{An external route from Stepanov's method.}
+In 2008, Machiel van Frankenhuijsen suggested adapting Bombieri's proof over function fields to the integers. An auxiliary function would vanish to high order at the first $N$ primes. He hoped that controlling its degree would provide a sufficiently strong upper bound for the prime count, with a view to an error estimate related to RH; the proposal names a Fourier or Dirichlet polynomial as a possible form of the auxiliary function. \href{https://arxiv.org/pdf/0806.0044\#page=4}{Van Frankenhuijsen (2008), p.~4}~\cite{vanFrankenhuijsen2008}.
+
+In his announcement of 20 November 2026, Levent Alpöge describes, in his own terms, the role of multiplicity in a Stepanov-type argument; van Frankenhuijsen's proposal and Alpöge's account are two separate source reports. For a von Mangoldt sum of length $X$, he uses a chain of $m$ automorphic theta lifts between totally definite unitary groups, with $m$ of order $\sqrt X$. The argument must also control the norms and divisibility of the iterated lifts. His account dates this choice of chain length to 15 November. The published Lean targets include RH and GRH for Dirichlet $L$-functions. The separate spectral estimates of A, B and Z remain open in the Atlas. \href{https://alpo.ge/remark.pdf\#page=4}{Alpöge, pp.~1 and 4, items 8--10}~\cite{Alpoge2026remark}. \href{https://math.mit.edu/~drew/grh/}{Sutherland, formal verification report}~\cite{Sutherland2026grh}.
+
+
+\paragraph{Which routes count separately?}
+A revision or the specialization of ERH to $\mathbb Q$ does not by itself give a new construction. In OpenAI's argument tensors and two independent bounds on the same quantity distinguish the method from the iterated theta lift of Alpöge~I. The \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md}{release history} lists eight papers on transcendence, three on Diophantine problems and one on ERH in the December group of twelve. The last of these is the route entered here \cite{OpenAI2026family,OpenAI2026formal}. In Alpöge~II the upper scale first varies in a short interval and is then fixed at $qx$. A prime series with its polar part removed provides the passage to the zeta function. These features warrant a separate entry in the Atlas. They do not measure full methodological independence among the three developments.
+
+\paragraph{What follows for our routes.}
+The Artin theorem proved in \texttt{project-zeros} settles the individual signs for the identified representations in the $A_5$ test. Their sum alone would not have sufficed. Part~IV, the proposition testing twelfth powers, uses scale ratio $2$, cut-off $p\le n^{18}$ and the lower bound $4\log 2-C_E n^{-6}$ for every sufficiently large integer $n$ at each fixed number field $E$. The equivalence is proved. An independent arithmetic derivation of the bound remains open.
+
+% Literature review, December 2026
+\subsection{How to use the literature entries}
+\label{subsec:survey-method}
+We searched on 14--15 December 2026 with priority given to works first recorded in 2024 and 2025. Earlier years were sampled by title, known criteria, reference chains and withdrawal notices. For 2026 we followed revisions and selected new claims. The search combined \emph{Riemann hypothesis, RH, zeta zeros, Robin, critical line} with terms for proofs, counterexamples, corrections and withdrawals. On arXiv we searched titles, abstracts and subject categories. We compared Zenodo records with DataCite version relations and read the repository notices. On GitHub we searched names, descriptions and README files, including language variants, and inspected selected source files at fixed commits. Separate checks covered the public repositories of OpenAI, Anthropic and Google DeepMind. The search has no claim to exhaustive coverage.
+
+A record is keyed by arXiv base identifier, Zenodo concept or repository. We use the latest identifiable version per work and link explicitly identified copies and merged papers. Earlier dates locate contributions in time. They establish neither priority of a complete proof nor an assessment of a later revision. Older criticism is retained only with its target version and any response located. A platform deletion, an author withdrawal and a mathematical objection have separate entries in the status field. The test for a new route is a change in the auxiliary object or in the mechanism excluding zeros. We treat choice of basis, scale and exposition as variants when they leave that step unchanged.
+
+The \href{https://github.com/research-line/rh-even-dominance}{companion repository} includes an index for version~3.5.
+\par\noindent\texttt{Literatur/Recherche.html} lists sources by route. The tabular files record queries and limits, individual checks, candidates and screening exclusions. Automatic matches indicate a reading lead. For individually checked entries we distinguish the author's claim, an attributed third-party assessment and our own check of a stated step. A numerical test covers its given range. A proof assistant checks a specified statement and its dependencies. None of these labels certifies an entire paper by association.
+
+\paragraph{Earlier surveys and the present index.}
+\href{https://doi.org/10.3390/sym17020225}{R.~Spigler (2025), \S\S2.1--2.6}, compares, among other topics, zero-free regions, the Hilbert--Pólya approach, Li's criterion and horizontal monotonicity. Classification by proof method also has precedents. In their abstract, \href{https://doi.org/10.2139/ssrn.6805179}{P.~Danesh and R.~Bianchetti (2026)} describe such an arrangement and recurring errors in spectral identifications and equivalent criteria. We adopt no verdict on an individual case from that source. Our index links the dated version to the route and the statement examined. For example, Part~IV spells out when even tests suffice to identify a divisor and which samples determine the Riemann kernel uniquely.
+
+\subsection{Route index for proof attempts and withdrawals}
+\label{sec:readings}
+
+The table above records our ongoing programmes and the principal external approaches. The index below locates further work at the step where its central argument would be needed. An objection to a formula affects a route only within its stated scope.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\small\begin{tabular}{@{}p{3.1cm}p{4.5cm}p{7.1cm}@{}}
+\toprule
+Approach & Location in the atlas & What remains to check?\\
+\midrule
+Li and Robin & I, coefficients and K3. IV, discrete minima &
+Does the sign comparison hold at all indices with the correct difference?\\
+Weil and Gram & II, route A. III, branch Z &
+Which test class is covered, and how are poles treated before the limit?\\
+Determinants and operators & III, branches B and Z. IV, BI-1 &
+Does continuation preserve the whole spectrum with the required orders?\\
+Horizontal curvature & IV, torus and Hadamard product &
+Convexity of the energy, convexity of its logarithm and the sign at a zero require separate tests.\\
+Spectral descent & IV, sphere geometry and Echo &
+Inclusion of the image alone is equivalent to RH. What would imply it?\\
+Attempted disproof & IV, numerical checks and BI-6 &
+Do the asserted signs persist under controlled evaluation?\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Withdrawals with specific locations on the map.}
+These findings come from the cited notices. We have not independently reviewed the withdrawn proofs.
+\begin{itemize}[leftmargin=*,itemsep=4pt]
+\item \href{https://arxiv.org/abs/2403.05347v2}{F.~Kenas (2024)} withdrew the reflection-formula approach. The author's notice refers to a Davenport--Heilbronn type comparison function. This belongs to the symmetry question in Part~IV. We treat the anonymous feedback solely as the author's report.
+\item \href{https://zenodo.org/records/17417539}{I.~Hoegfeldt (2025)} cites restatement of the functional equation, unjustified contour and residue steps, and numerical logging issues in his retraction notice. These points remain traceable in Parts~III and IV after withdrawal.
+\item \href{https://zenodo.org/records/14997641}{E.~Needham (2025)} records withdrawal for revision. \href{https://zenodo.org/records/15399563}{J.~Bisson (2025)} withdraws his proposal using a deformation of $\Xi$ and a Hermitian operator. Both stay with spectral identification in Part~III. Bisson's general report of gaps does not identify a particular erroneous formula.
+\item \href{https://www.rsmams.org/news.php?id=85}{B.~Gunes and the editors, 30 October 2025}, retract the June article in full. They cite the substitution of an asymptotic approximation for an exact function in Section~D, (3.16)--(3.17). In the atlas this belongs to the passage from approximations to analytic identities in branch~B.
+\end{itemize}
+
+\paragraph{Earlier cases with different reasons.}
+The \href{https://arxiv.org/abs/0810.2102v19}{arXiv administrators} cite disputed authorship for a withdrawal on the density route. This implies no judgement on the mathematics. \href{https://arxiv.org/abs/1210.1517v14}{Z.~Elhadj} reports a sign error in (1). \href{https://arxiv.org/abs/1807.06447v3}{V.~Oliva} withdraws an attempted disproof via the Nicolas criterion. It belongs to the same arithmetic approach as Robin with a different test sequence. \href{https://arxiv.org/abs/1910.02954v7}{T.~Kubalalika} locates the missing step in analyticity of a function built from the prime zeta function and reports that the needed assertion is itself equivalent to RH. The continuation question of Part~IV remains useful here.
+
+\paragraph{What the latest version claims.}
+\href{https://arxiv.org/abs/2401.07214v12}{Y.~D.~Kim} explicitly states that Proposition~4.12 lacks a proof. \href{https://arxiv.org/abs/2404.00583v2}{Z.~Rafik and P.~Caceres} describe an operator model and disclaim a proof. \href{https://doi.org/10.20944/preprints202505.2110.v8}{Y.~Shimizu, v8 of 3 July 2026}, retains a proof claim based on a self-adjoint determinant model. The \href{https://zenodo.org/records/21108581}{Zenodo record of 1 July} warns of errors in the file deposited there. \href{https://prereview.org/en-us/reviews/17143549}{A.~Chakraborty's public comments} addressed v2 and were followed by a \href{https://zenodo.org/records/17214882}{reply by the author}. Neither settles the later version. For BI-1 one must still check whether the determinant identity and the sign are justified independently.
+
+\paragraph{What an identical Lean output establishes.}
+The \href{https://alpo.ge/statements_only.tar.gz}{December file} and the version we reconstructed from the specification match in all 452 bytes including the placeholder line. Once the placeholder is replaced, two separate derivations yield
+\begin{center}
+\small\ttfamily ExtendedRiemannHypothesis.statement :\\ ExtendedRiemannHypothesis.Statement
+\end{center}
+The first uses the main result of \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{OpenAI~384} and the target comparison of Part~IV. The second uses four inputs from the same development and combines the exclusions across a finite Galois group at fixed scale. Specialisation to $\mathbb Q$ gives classical RH. This is how a proof of that statement could look.
+
+The published proof closes with \texttt{w493061.w765667}, a different name with exactly this type. Its proof term leads through \texttt{P.M80051} to the two inputs described in Part~IV \cite{Sutherland2026zeros}. Our two realizations show that the target type alone leaves the route open. Both use results from family~384 and add no further external development.
+
+The member \texttt{ExtendedRiemannHypothesis.lean} in the directory \texttt{statements\_only} has the following SHA-256 digest.
+\begin{center}\footnotesize\ttfamily
+babfb014ca22748a77c0146d93eb6f8bcc41b66f978052f0078a31bb8d8c477f
+\end{center}
+In the companion directory \texttt{Lean/Comparison}, \texttt{CompareErh.lean} and \texttt{ScaleErh.lean} document the two derivations. With the archive linked above the following command verifies the target comparison and stored verification logs.
+\begin{center}\small\ttfamily
+python check\_reference.py --archive statements\_only.tar.gz
+\end{center}
+A fresh build additionally requires the pinned sources and Lean~4.34.1.
+
+A library can also import a known statement. \href{https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumberTheory/LSeries/RiemannHypothesis.lean\#L175-L190}{DeepMind's PaperLib} records the November result as a \texttt{megatheorem} with an external foundation and derives the Mathlib statement from it. The \href{https://github.com/google-deepmind/formal-conjectures/blob/4e127f6ac19a4dab364af1e8d6cb43a23d47067a/FormalConjectures/Millennium/RiemannHypothesis.lean}{collection of problems} contains open proof bodies. Neither the import nor the problem statement counts as another independent derivation.
+
+
+% =============================================================================
+\section{Result Summary}
+\label{sec:results}
+% =============================================================================
+
+\subsection{Structural Quantities and Reported Comparisons}
+
+\begin{enumerate}
+\item \textbf{Hadamard curvature and supremum.}
+Using the positive theta kernel and the Hadamard product, Part~III proves
+\[
+ c_\Xi=\tfrac12(\log\xi)''(1/2)
+ =-\tfrac12\sum_\rho(\rho-\tfrac12)^{-2},\qquad
+ B_\Xi=\sup_{0\le\delta<1/2}\frac{\Xi(i\delta)}{\Xi(0)}
+ =\frac{\xi(0)}{\xi(1/2)} .
+\]
+The sum counts multiplicity and converges absolutely. The enclosures in Part~III give $c_\Xi\approx0.0231049931154$ and $B_\Xi\approx1.00579179535$. Under RH the expression for $c_\Xi$ becomes $\sum_{\gamma>0}m_\gamma/\gamma^2$ over distinct positive ordinates.
+
+\item \textbf{GF1.}
+The value $16\int_0^\infty t^2/\sinh^2(t/2)\,dt=64\pi^2/3$ is exact. Identifying the factor $16$ in the normalized Galerkin model of Part~II remains open. Three finite values at $\lambda=5,7$ yield no asymptotic remainder. The deviation at $\lambda=11,N=200$ is about $-20.4\%$. The earlier normalization at $\lambda=3$ needs separate treatment.
+
+\item \textbf{Proposed gap-scale comparison (not an identified operator
+gap).}
+Part~III reports a comparison of $g_0(m)$ with the mean zero-spacing scale
+$2\pi/\log\gamma_m$. The indexing, multiplicity convention, averaging,
+Hecke normalisation, limiting regime and source theorem remain to be
+specified. This is not a pointwise gap asymptotic, positive minimum, or
+operator-gap statement.
+(Part~III~\cite{Geiger2026partIII}.)
+\end{enumerate}
+
+\subsection{What a strip bound leaves open}
+In B7 the supremum of the printed quotient is infinite for every $\delta>0$. The odd sine factor vanishes at zero and the finite cosine sum is positive at $i\delta$. The measurement rule behind the seven reported finite values is unknown. The earlier calculation using the reciprocal xi ratio and $e^{0.00045}\le1.00045$ is withdrawn. Put $A_\Xi(\delta)=\xi(1/2-\delta)/\xi(1/2)$ and $B_\Xi=A_\Xi(1/2)$.
+
+For a finite positive quantity $A$ with $H=\log(A/A_\Xi)\le K\delta^2$, $K\ge0$, one has $A\le B_\Xi e^{K/4}$ on $[0,1/2]$. At $K=0.0018$ this bound is below $1.0063$. The family $G_N$ weighted by the theta kernel in Part~III satisfies it for every sufficiently large $N$. Despite local uniform convergence to $\Xi/\Xi(0)$, each sufficiently large section has nonreal zeros with arbitrarily large real part. The construction uses the target kernel. Local zero control from independent spectral data remains open.
+
+
+% =============================================================================
+\section{Localization Tables}
+\label{sec:localization}
+% =============================================================================
+
+\subsection{Li Coefficient Perspective}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\small\begin{tabular}{p{1.6cm}|p{5.8cm}|p{2.7cm}|p{3.3cm}}
+\textbf{Step} & \textbf{Statement} & \textbf{Status} & \textbf{Method} \\\hline
+S1 & $\xi$ and functional equation & classical & definition and theorem \\
+S2 & Li coefficients via Bombieri--Lagarias & proven & \cite{BombieriLagarias1999} \\
+S3 & Local split
+$\lambda_n=\lambda_n^{(\infty)}+\lambda_n^{(\mathrm{fin})}$
+& proven (local) & Explicit factorisation, Part~I, Proposition~\emph{Archimedean--Finite
+Decomposition}; $(s-1)\zeta(s)$ is holomorphic at $s=1$ with value $1$. The identification
+of the two summands with Atlas model quantities remains open \\
+S4 & $\lambda_n^{(\infty)}=\tfrac n2\log n+O(n)$ & proved & Part~I, OP3 \\
+\textbf{S5} & \textbf{$\lambda_n \geq 0$ for all $n \geq 1$} & \textbf{Atlas derivation open}${}^{\ast}$ & \textbf{$\Longleftrightarrow$ RH} \\
+S6 & All nontrivial zeros of $\zeta(s)$ (equivalently, all zeros of the
+completed Riemann $\xi$-function) lie on $\Re(s)=1/2$
+& $\Longleftrightarrow$ S5 & \cite{Li1997,BombieriLagarias1999} \\
+S7 & Prime counting: $\pi(x)=\mathrm{Li}(x)+O(\sqrt{x}\log x)$ & $\Leftarrow$ RH (S6) & von Koch
+\end{tabular}%
+}
+\end{center}
+
+{\footnotesize\noindent${}^{\ast}$ S5 is equivalent to RH (Li, 1997); via this criterion the formally checked external RH statement reported on the title page (peer review pending) gives the nonnegativity of all Li coefficients, if the announced proof holds. Their independent derivation from Atlas data remains open, and the routes of this series are open programmes.\par}
+\noindent\emph{Normalisation note.}
+Li's convention is
+\[
+  \xi_{\mathrm{Li}}(s)
+  =s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)
+  =2\xi_{\mathrm{std}}(s).
+\]
+\[
+  \lambda_n=\frac{1}{(n-1)!}
+  \left[
+    \frac{d^n}{ds^n}
+    \bigl(s^{n-1}\log\xi_{\mathrm{Li}}(s)\bigr)
+  \right]_{s=1},\quad n\geq1.
+\]
+The factor $2$ does not change the logarithmic derivatives. We follow \href{https://websites.umich.edu/lagarias/doc/bombieri.pdf\#page=1}{Bombieri and Lagarias} for the symmetric zero sum and \href{https://doi.org/10.1006/jnth.1997.2137}{Li's criterion}. For the archimedean part, Part~I proves an error at most $3$ from $\tfrac n2(\log n+\gamma-1-\log(2\pi))$. The finite part is positive through $155$ and negative at $156$. S5 requires the sign of the sum for unbounded $n$. The height verification of Platt and Trudgian yields a finite initial range via Part~I, OP4.
+
+
+
+\subsection{Even Dominance Perspective}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\small\begin{tabular}{p{1.6cm}|p{5.8cm}|p{2.7cm}|p{3.3cm}}
+\textbf{Step} & \textbf{Statement} & \textbf{Status} & \textbf{Method} \\\hline
+E1 & Weil explicit formula & proven & Weil (1952) \\
+E2 & Weil form on the interval in (16) & external & \cite{Connes2026} \\
+E3 & Parity splitting for invariant form and domain & under assumptions & Part~II \\
+E4 & Negative direction from three modes with fixed pairing & proved & Part~II \\
+E5 & Reported diagnostics at $33$ values, $\lambda\leq1{,}300{,}000$ & finite evidence & Part~II \\
+E5b & Reported target $\rho^{\mathrm{EM}}<0$ for $\lambda\geq1.2\mathrm{M}$ & uniform proof open & Part~II \\
+\textbf{E6} & Cumulative even dominance for all $\lambda$ & open target (A6) & Part~II \\
+E7 & Proposed Connes/Hurwitz route to RH & E6 alone insufficient & \cite{Connes2026}
+\end{tabular}%
+}
+\end{center}
+\noindent E4 gives $\lambda_{\min}(\widehat D_N(r))<-r(2-r)^5/100$ for $N\ge3$ and $0<r<2$. Two modes fail at $r=1/3$. E4 does not order separately minimized sectors. The bounded shift parts on the whole window even have identical essential spectra in both parities. The theorem does not cover the unbounded archimedean term. E5 is a sample. E5b lacks uniform remainder control and E6 remains open. E7 additionally needs the correct form realization, simplicity, isolation and locally uniform complex convergence to the identified function.
+
+
+
+% =============================================================================
+\section{Remaining Open Problems}
+\label{sec:open-problems}
+% =============================================================================
+
+\begin{remark}[V-OP1. Lower bound in the odd sector]
+A quantitative lower bound for $\lambda_1^-(\lambda)$, as proposed by the
+Asymptotic Variational Gap Conjecture in Part~II, is one spectral task.
+No reduction to that single task is established here. The same fully
+identified form/operator, even upper bound, odd lower bound, uniform
+tails and errors, simplicity/isolation and the function/convergence
+transfer must be validated separately.
+\end{remark}
+
+\begin{remark}[V-OP2. Finite tests of simplicity]
+The $33$ diagnostic values in Part~II are distinct from the \href{https://github.com/research-line/rh-even-dominance/blob/37b03e87a52b03ebe361940db3dc4fe628701f81/results/certificates/simplicity_certificates.json}{$29$ reported tests of simplicity of the lowest eigenvalue of an even $4\times4$ block}. In all $29$ rows the displayed gap minus twice the sum of the two error terms is positive. We checked this arithmetic without recomputing the enclosures. The last four rows ($\lambda=40\,000,80\,000,160\,000,320\,000$) omit the archimedean contribution. These data establish neither uniform isolation for the full operator nor a $\sqrt\lambda$ growth law.
+\end{remark}
+
+\begin{remark}[V-OP3 $\to$ I-OP1]
+Once the form domain and truncations have been specified, the target is
+$\exists N_0\ \forall N\ge N_0\ \forall\sigma\in(1,\sigma_{\max})\colon
+ n_-(K_{\sigma,N}^{\rm sym})=2$.
+Part~I separates this inertia index from the Li signs.
+\end{remark}
+\begin{remark}[V-OP4 $\to$ I-OP5]
+For a trace-class family $\mathcal L_s$ the identity $\det(I-\mathcal L_s)=\xi(s)/\xi(0)$ alone is possible in rank one. The additional spectral-radius bound below one on $\Re s>1/2$ excludes every uniformly bounded rank, as Part~I shows.
+\end{remark}
+\begin{remark}[V-OP5]
+Real zeros of $D(z)=\det_2(I-zR)$ do not guarantee that $\log D$ maps the upper half-plane into its closure. Take $R=-1$ on $\mathbb C$. Then
+\[
+ D(z)=(1+z)e^{-z},\qquad
+ \Im\log D(iy)=\arctan y-y+2k\pi\longrightarrow-\infty
+\]
+for every fixed branch. In contrast, for a self-adjoint Hilbert--Schmidt operator with nonzero eigenvalues $1/a_j$, the regularized product gives
+\[
+ -D'(z)/D(z)=\sum_j\big((a_j-z)^{-1}-a_j^{-1}\big).
+\]
+The series converges locally normally in the upper half-plane since $\sum |a_j|^{-2}<\infty$ and has nonnegative imaginary part. Passing to the logarithmic derivative changes the statement.
+\end{remark}
+
+
+% =============================================================================
+\section{Assessment and Outlook}
+\label{sec:outlook}
+% =============================================================================
+
+\subsection{What Has Been Achieved}
+
+\begin{enumerate}
+\item Part~I locates the unique sign change of the gauge functional $F$ at $1.20686126624<\sigma_*<1.20686126626$. A positive Hausdorff moment model for $\lambda_n/n$ already fails at $c_2>c_1$.
+\item Part~II quantifies the negative direction and shows that the least cut-off difference eigenvalue is asymptotic to $-4\sqrt\lambda$. The earlier 33 samples do not settle the full sector question.
+\item Part~III separates an infinite supremum from a successful approximation with nonreal zeros. Classical prime gaps give heights through $N^\alpha$, $0<\alpha<38/59$, in the closure of the imaginary parts. Taking RH as external input enlarges this range to $N^{2/3}/(\log N)^2$.
+\item Part~IV traces the actual released second Alpöge development and derives a distinct test from its weight. The criterion supplies no additional proof of RH.
+\end{enumerate}
+
+
+\subsection{Current Atlas Status}
+
+The series title remains ``From Landscape to Atlas: Multi-Route
+Cartography of an Ongoing Expedition Toward the Riemann Hypothesis.''
+The three internal programmes remain open. Earlier pauses describe the state of work at the time. This edition adds local proofs and counterexamples. A new reduction requires a complete argument from a precise hypothesis to RH.
+
+
+\subsection{Future Scenarios}
+
+When a hypothesis fails we record the affected construction and its counterexample. Related models may have different hypotheses. For each further development we specify the external theorems used and the implication established within the argument.
+
+
+\subsection{Outlook}
+
+For A the contribution of the archimedean form on both parity spaces needs control. For B the local zero problem on growing compact sets remains. For Z one must establish the target projector and an independent distance to the complementary spectrum. The prime test in Part~IV needs an independent arithmetic lower bound.
+
+
+% =============================================================================
+\section{Connections to the Wider Landscape}
+\label{sec:connections}
+% =============================================================================
+
+\subsection{Connes' Program}
+
+The series reports connections with Connes' spectral programme
+\cite{Connes2026}. The single-shift parity analysis does not establish
+even dominance or a Hurwitz bridge. The reported I-1 Normal-Family
+reframe and CCM Fourier programme (Part~III) retain their separate
+proposed tasks and source references; no common operator, convergence
+object or completed transfer is identified here.
+
+\subsection{Nyman--Beurling and Báez-Duarte}
+The strong discrete condition of \href{https://arxiv.org/pdf/math/0202141\#page=1}{Báez-Duarte} implies the Nyman--Beurling condition by inclusion of the approximation spaces. Integer dilations are real dilations. The converse is the strengthening theorem. For a direct route from Weil to Li see \cite{BombieriLagarias1999}.
+
+\subsection{Reported Trace-Class Obstruction and Finite Models}
+Obstruction~K4 in Part~I is discussed alongside QFT ultraviolet divergences,
+thermodynamic limits and zeta regularisation. Finite Galerkin blocks are
+finite models, not a proved circumvention of full-operator or trace-class
+obstructions. Their form domains, complementary spectrum, uniform errors
+and limiting transfer require separate control. This comparison is a
+reported programme, not a common-obstruction or continuation theorem.
+
+
+% =============================================================================
+\section{Full Summary Table}
+\label{sec:full-summary}
+% =============================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\textwidth}{!}{%
+\small\begin{tabular}{p{8.1cm}|p{4.4cm}|p{1.2cm}}
+\textbf{Contribution} & \textbf{Status} & \textbf{Paper} \\\hline
+Thermodynamic formalism and R1--R9 & scope as in Part~I & I \\
+K2, sign change of $F$ and maximum of $A/P$ & unique, with interval bounds & I \\
+K3, K4a and model obstructions & specific to the formulations & I \\
+Li components, first negative finite part at $n=156$ & full coefficient positive there & I \\
+$\lambda_{\min}(\widehat D_N)<-r(2-r)^5/100$ for $0<r<2$ & proved for $N\ge3$ & II \\
+Parity spectra for the bounded shift terms & equal, including essential spectra & II \\
+Four profiles, right-hand coefficient $-(2+\sqrt2)$ & local expansion & II \\
+GF1, $64\pi^2/3$ & model integral value, transfer open & II \\
+B7, quotient with sine factor & unbounded & III \\
+$B_\Xi$ and Hadamard curvature $c_\Xi$ & determined analytically & III \\
+Theta-weighted prime sums & compact convergence and strip bound & III \\
+Distant nonreal zeros of these sums & two height ranges, one using RH & III \\
+Time to a simple zero near a given height & sharper exponent via curve periods & III \\
+Algebraic zeros across all $G_N$ & at most one real pair assuming Schanuel & III \\
+CCM, outer gap and identification & transfer open & III \\
+Twelfth powers, one-sided prime-ideal proxy & equivalence for each fixed number field & IV \\
+Sign test for $A_5$ & via external Artin theorem & IV \\
+Reflected Weil kernel & inertia on each positive interval & IV \\
+Sphere model and further attempts & individual assessments & IV \\
+Cumulative step A6 & open for the full form & II \\
+\textbf{RH} & \textbf{externally checked, independent proof here open} & I--V
+\end{tabular}%
+}
+\end{center}
+
+
+\bigskip
+\noindent\textbf{Computations.} The new interval calculations use Arb via \texttt{python-flint}. The Bernstein check uses integers and an exact sign test in $\mathbb Q(\sqrt2)$. Companion files to I and II include scripts and output.
+
+
+\section*{AI disclosure}
+AI systems contributed to the design, source research, mathematical analysis, proofs, numerical checks, writing, translation and typesetting. For the December update, Codex compared the archived sources and compiled dependency data and prepared the Lean development. Gemini independently reviewed the Lean specifications and selected mathematical arguments. The supporting files record the versions, computations, checksums and scope of each verification. Claude assisted with the literature search and mathematical review. External verification reports cover the three released developments.
+
+
+\bibliographystyle{plain}
+\bibliography{fst-rh-references}
+
+\end{document}

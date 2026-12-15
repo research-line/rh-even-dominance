@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added on 15 December 2026
+
+- [Atlas 3.5](paper/v3.5/) with all five parts in English and German. The [Zenodo edition](https://doi.org/10.5281/zenodo.25223490) contains the same ten PDFs. The repository adds TeX sources, a literature index, computations, Lean evidence and a SHA-256 manifest.
+- The [open-route companion 2.3](paper/even-dominance-2.3/) has two verified PDFs. Embedding the published disclosure in each TeX file makes it possible to rebuild the papers without an external template. Rebuilt page text matches all 47 published pages.
+- Tests verify the archive, the twelve published file hashes and citation consistency on both operating systems.
+
+### Changed on 15 December 2026
+
+- Both reading guides and citation files point to Atlas 3.5. The papers compare three external developments and distinguish the remaining independent route. Earlier editions retain their original file paths.
+- The software version stays at 3.1.2. The managed exclusions now cover internal glossaries and registers.
+
 ### Added (2026-12-08)
 - **Forensic Audit Package (`alpoge-41-lean-forensics/`, v0.1, Zenodo `10.5281/zenodo.24977939`, Concept DOI `10.5281/zenodo.24977938`):** Bilingual English/German manuscripts and PDFs (19 pp. each), reproducible Lean `v4.36.0` kernel audit script (`audit_alpoge_41.py`), machine-readable AST census tables, and SHA-256 manifest.
 - **Conditional Corollaries & Cold 5-Gate Lean 4 Package (`alpoge-41-automorphic-bsd-kam-corollaries/`, v0.1, Zenodo `10.5281/zenodo.24978036`, Concept DOI `10.5281/zenodo.24978035`):** Bilingual English (24 pp.) and German (19 pp.) manuscripts and PDFs, frozen `Spec.lean`, `3,427`-line `0 sorry` `Proof.lean`, four `leanchecker`-verified 5-gate certificates (`alpoge_cor1..4`), and SHA-256 manifest.

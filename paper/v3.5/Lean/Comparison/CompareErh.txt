@@ -1,0 +1,12 @@
+def ExtendedRiemannHypothesis.Statement : Prop :=
+∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],
+  ∃ Z,
+    Differentiable ℂ Z ∧
+      (∀ (s : ℂ), 1 < s.re → Z s = (s - 1) * NumberField.dedekindZeta F s) ∧
+        ∀ (s : ℂ), 0 < s.re → Z s = 0 → s.re = 1 / 2
+ExtendedRiemannHypothesis.statement : ExtendedRiemannHypothesis.Statement
+'ErhComparison.internal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExtendedRiemannHypothesis.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
